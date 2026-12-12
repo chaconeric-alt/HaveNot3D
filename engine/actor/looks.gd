@@ -235,6 +235,8 @@ func footfall() -> void:
 	var ff: Dictionary = d["footfall"]
 	var nm: String = d.get("clips", {}).get("walk", "walk")
 	var anim := a.anim
+	if anim != null and anim.current_animation == d.get("clips", {}).get("run", "run"):
+		nm = anim.current_animation                  # (running too: its own clip, its own points)
 	if anim == null or anim.current_animation != nm:
 		_foot_at = -1.0
 		return

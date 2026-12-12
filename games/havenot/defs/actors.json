@@ -5646,6 +5646,140 @@
    },
    "faction": "robots",
    "search": 20
+  },
+  "chatterpillar": {
+   "name": "Chatterpillar",
+   "model": "actors/chatterpillar_tripo.glb",
+   "own_materials": true,
+   "scale": 2.4,
+   "hp": 75,
+   "armor": 0.1,
+   "speed": 6.4,
+   "accel": 34,
+   "radius": 0.55,
+   "height": 1.3,
+   "eye": 1.15,
+   "sight": 22,
+   "hearing": 22,
+   "relentless": true,
+   "behavior": "chaser",
+   "call": 18,
+   "blood": [
+    0.55,
+    0.12,
+    0.1
+   ],
+   "walk_rate": 1.0,
+   "run": {
+    "above": 3.5,
+    "rate": 1.0
+   },
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 12,
+     "range": 2.5,
+     "windup": 0.3,
+     "recover": 0.4,
+     "cooldown": 1.1,
+     "knock": 3.0,
+     "sound": "swing"
+    },
+    {
+     "type": "melee",
+     "clip": "attack2",
+     "damage": 8,
+     "range": 2.4,
+     "windup": 0.25,
+     "recover": 0.35,
+     "cooldown": 1.6,
+     "knock": 1.5,
+     "sound": "swing"
+    },
+    {
+     "type": "pounce",
+     "range": 9.0,
+     "min_range": 3.5,
+     "windup": 0.35,
+     "speed": 15,
+     "damage": 10,
+     "knock": 4.0,
+     "recover": 0.3,
+     "recover_miss": 0.8,
+     "cooldown": 5.0,
+     "sound": "chatter",
+     "hit_sound": "swing"
+    }
+   ],
+   "climb": {
+    "speed": 6.0,
+    "ceiling": true,
+    "perch": 0.35,
+    "chance": 0.55,
+    "min_dist": 7,
+    "drop_at": 2.2,
+    "drop_damage": 8
+   },
+   "spine": {
+    "bones": [
+     "body1",
+     "body2",
+     "body3",
+     "body4",
+     "body5",
+     "loop1",
+     "loop2",
+     "tail1",
+     "tail2",
+     "tail3",
+     "tail4",
+     "tail5"
+    ],
+    "most": 100,
+    "settle": 2.0
+   },
+   "footfall": {
+    "at": [
+     0.0,
+     0.25,
+     0.5,
+     0.75
+    ],
+    "sound": "chatter",
+    "db": -5,
+    "pitch": 1.0,
+    "reach": 0
+   },
+   "sounds": {
+    "alert": "chatter_alert",
+    "die": "chatter_die"
+   },
+   "faction": "monsters",
+   "talk": {
+    "greet": [
+     "tk-tk-tk-tk-tk",
+     "*clatter*"
+    ],
+    "idle": [
+     "*its blades tap together*",
+     "tktktktktk",
+     "*somewhere inside it, a carriage return*"
+    ],
+    "hurt": [
+     "SKRRREEEK"
+    ],
+    "open": [
+     "It rears up to look at you. Its blades fold and unfold, very fast, as if it is typing something about you."
+    ],
+    "options": [
+     {
+      "label": "Stand very still",
+      "results": [
+       "It types for a while longer. Then it stops, as if it has saved the file, and lowers itself away from you."
+      ]
+     }
+    ]
+   }
   }
  }
 }

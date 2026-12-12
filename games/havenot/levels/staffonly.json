@@ -5066,6 +5066,17 @@
       "result": "Called. Give it a moment to walk here."
      },
      {
+      "label": "Call Chatterpillar",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "chatterpillar",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
       "label": "Call Custodian",
       "effects": [
        {
@@ -9301,10 +9312,17 @@
    ]
   },
   {
-   "actor": "custodian",
+   "actor": "chatterpillar",
    "at": [
     34,
     30
+   ]
+  },
+  {
+   "actor": "custodian",
+   "at": [
+    35,
+    35
    ]
   },
   {
@@ -9346,16 +9364,16 @@
   {
    "target": "spot",
    "at": [
-    31,
-    60
+    32,
+    15
    ],
    "face": "e"
   },
   {
    "actor": "emitter",
    "at": [
-    34,
-    60
+    35,
+    15
    ],
    "face": "w"
   },
@@ -9369,8 +9387,8 @@
   {
    "actor": "heavy",
    "at": [
-    34,
-    30
+    35,
+    35
    ]
   },
   {
@@ -9414,64 +9432,64 @@
   {
    "actor": "doomdash",
    "at": [
-    34,
-    25
-   ]
-  },
-  {
-   "actor": "glorph",
-   "at": [
     35,
     30
    ]
   },
   {
-   "actor": "glorph_spore",
+   "actor": "glorph",
    "at": [
     34,
     35
    ]
   },
   {
-   "actor": "gunslinger",
+   "actor": "glorph_spore",
    "at": [
     35,
     40
    ]
   },
   {
-   "actor": "happy_fun",
+   "actor": "gunslinger",
    "at": [
     34,
     45
    ]
   },
   {
-   "actor": "nurse_bot",
+   "actor": "happy_fun",
    "at": [
     35,
     50
    ]
   },
   {
-   "actor": "scrubber",
+   "actor": "nurse_bot",
    "at": [
     34,
     55
    ]
   },
   {
-   "actor": "smile",
+   "actor": "scrubber",
    "at": [
     35,
     60
    ]
   },
   {
-   "actor": "whamster",
+   "actor": "smile",
    "at": [
     34,
     15
+   ]
+  },
+  {
+   "actor": "whamster",
+   "at": [
+    35,
+    20
    ]
   },
   {

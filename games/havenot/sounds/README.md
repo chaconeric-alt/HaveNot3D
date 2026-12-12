@@ -31,6 +31,7 @@ imports a new file the next time the editor opens the project; until then it is 
 | Creatures and machines | `growl`, `chitter`, `rattle`, `squeak`, `servo`, `whine`, `hiss`, `yolk` |
 | Loops | `machine_hum`, `fountain` |
 | The Artilect Asylum | `aa_horn`, `aa_belt`, `aa_cookie` |
+| The Chatterpillar (recordings here, made by `tools/sounds/chatterpillar_sounds.py`) | `chatter` (`chatter_1` to `chatter_4`: its legs, typing), `chatter_alert` (typing, then the carriage bell), `chatter_die` (typing that slows, the carriage dragged back) |
 
 ## Credits
 
@@ -41,4 +42,4 @@ repository private while it holds them.
 
 | File | Source (URL) | Author | Licence | Added |
 | --- | --- | --- | --- | --- |
-| | | | | |
+| `chatter_1.wav` to `chatter_4.wav`, `chatter_alert.wav`, `chatter_die.wav` | made by `tools/sounds/chatterpillar_sounds.py` (no source recording) | Claude, for this game | the game's own | 12 Dec 2026 |

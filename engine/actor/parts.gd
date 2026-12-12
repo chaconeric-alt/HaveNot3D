@@ -41,3 +41,5 @@ static func add_all(a: ActorCore) -> void:
 		a.steal = a.add_part(ActorSteal.new())
 	if a.d.get("aloof") is Dictionary:
 		a.aloof = a.add_part(ActorAloof.new())
+	if a.d.get("spine") is Dictionary:              # a long body that follows its front (a skeleton modifier)
+		a.spine = ActorSpine.attach(a, LM.find_type(a.vis, "Skeleton3D") as Skeleton3D, a.d["spine"])

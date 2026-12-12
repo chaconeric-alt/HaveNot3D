@@ -18,8 +18,12 @@ func run() -> void:
 			near.size(), busy.size(), int(s["far_every"]), far.size()])
 	await frames(int(s["far_every"]) + 1)          # a tick of each far one's cycle has passed
 	groups = _groups(s)
-	say(groups[1].all(func(a): return _by_hand(a)) and groups[0].all(func(a): return not _by_hand(a)),
-		"a far, calm one's animation plays with its thoughts, a near one's every frame (%d far, %d near)" % [groups[1].size(), groups[0].size()])
+	# Only those far (or near) and calm both before and after the wait: one that has just calmed down, or just come
+	# within 20 m, may not have had its tick yet (GitHub, 12 Dec: the Works failed it there, with two far, not here).
+	var still_far: Array = groups[1].filter(func(a): return far.has(a))
+	var still_near: Array = groups[0].filter(func(a): return near.has(a))
+	say(still_far.all(func(a): return _by_hand(a)) and still_near.all(func(a): return not _by_hand(a)),
+		"a far, calm one's animation plays with its thoughts, a near one's every frame (%d far, %d near)" % [still_far.size(), still_near.size()])
 	var was := Debug.think_always
 	Debug.think_always = true
 	await frames(int(s["far_every"]) + 1)

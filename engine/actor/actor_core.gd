@@ -64,6 +64,7 @@ var mending: ActorMending         # it mends, or gets up again ("regen", "rises"
 var steal: ActorSteal             # a thief ("steals"): it takes things lying about home to its nest
 var lured: ActorLure              # drawn to a bait (Bait): added the first time one lures it
 var aloof: ActorAloof             # keeping its distance from the player ("aloof")
+var spine: ActorSpine             # a long body that goes the way its front went ("spine"; on its skeleton)
 var afflictions: Afflictions      # burning, poisoned, stunned: added the first time it is
 var pace: ActorPace               # how often it thinks: every tick, or every few when far off and calm (always)
 # shared state the components read and write
