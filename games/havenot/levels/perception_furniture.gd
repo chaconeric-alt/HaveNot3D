@@ -4,7 +4,12 @@ extends RefCounted
 ## the thing between it and the player, and reach them:
 ##   - a dead body lying across the way, the player just the other side of it, in plain sight over it (`_body`);
 ##   - a desk wide enough to shut its cell in the walking graph, the player just behind it (`_desk`);
-##   - a dead body on the middle of a cell its route goes through, far down the hall (`_on_route`).
+##   - a dead body on the middle of a cell its route goes through, far down the hall (`_on_route`);
+##   - a shelving run three cells long (Eric, 12 Dec: monsters going back and forth behind furniture, never far enough
+##     to get round it): the player in the free part of a run's cell, just behind it, and the Nurse Bot two cells off
+##     the other side; then the Nurse Bot in the free part of a run's cell on its side and the player beyond. The
+##     walking graph shuts those cells and let the route go straight out of (or into) one through the shelving; it must
+##     go round the run's end and reach the player, without getting stuck on the way (`_run_end`).
 ## Each thing and monster is made where it is needed and taken away after.
 
 const REACH := 2.0                    # the Nurse Bot's
@@ -20,6 +25,7 @@ func run() -> void:
 	await _body()
 	await _desk()
 	await _on_route()
+	await _run_end()
 
 
 func _body() -> void:
@@ -51,6 +57,30 @@ func _on_route() -> void:
 	t.say(r[0] < REACH, "a hunting Nurse Bot coming down the hall goes round a dead body on its route and reaches you (%.1f m, %.1f s; stuck %d times)" % [
 		r[0], r[1], m.move.steer.stuck_total])
 	await _done(m, body)
+
+
+func _run_end() -> void:
+	var cells := [Vector2i(5, 5), Vector2i(5, 6), Vector2i(5, 7)]
+	var run: Array = cells.map(func(c: Vector2i) -> Node3D: return t.level.spawn_thing({"prop": "rt_shop_gondola", "face": "e"}, c))
+	_put(Vector2i(5, 6), Vector3(-1.4, 0, 0))                     # in the run's cell, just behind it
+	var m := _make(Vector2i(7, 6))
+	var r: Array = await _reaches(m, 10.0)
+	t.say(r[0] < REACH and m.move.steer.stuck_total == 0, "a hunting Nurse Bot goes round the end of a shelving run to you, just behind it in its cell (%.1f m, %.1f s; stuck %d times)" % [
+		r[0], r[1], m.move.steer.stuck_total])
+	await _done(m, null)
+	_put(Vector2i(4, 6), Vector3(1.0, 0, 0))                      # beyond the run
+	m = _make(Vector2i(5, 6))
+	m.global_position += Vector3(1.4, 0, 0)                      # in the run's cell, on its own side
+	r = await _reaches(m, 10.0)
+	t.say(r[0] < REACH and m.move.steer.stuck_total == 0, "a hunting Nurse Bot beside a shelving run in its cell goes round its end to you, beyond it (%.1f m, %.1f s; stuck %d times)" % [
+		r[0], r[1], m.move.steer.stuck_total])
+	await _done(m, null)
+	for g in run:
+		if g != null:
+			g.queue_free()
+	for c in cells:
+		t.level.block(c, false)
+	await t.frames(5)
 
 
 ## Alerted, how near does `m` get to the player within `limit` seconds: [nearest metres, seconds taken].

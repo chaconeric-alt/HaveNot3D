@@ -1334,6 +1334,7 @@
  "rt.a.directory.east": "East Arcade: A9 to A16",
  "rt.a.directory.east_r": "A9  Kill the Humanoid Fun Arcade\nA10  The Echo Chamber\nA11  While-U-Wait Fabrication\nA12  Extended Warranty\nA13  The Infinite Feed Lounge\nA14  Bunker Down\nA15  Meat Drag\nA16  The Department Store (upper floor by the escalator)",
  "rt.a.map.title": "CONCOURSE A · DIRECTORY",
+ "rt.a.map.head": "YOU ARE HERE: CONCOURSE A",
  "rt.a.map.west": "WEST ARCADE",
  "rt.a.map.east": "EAST ARCADE",
  "rt.a.map.court": "THE COURT",

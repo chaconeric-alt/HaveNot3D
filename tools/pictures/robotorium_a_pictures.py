@@ -4,7 +4,8 @@ showing the back areas)"):
 
 - rt_a_plan_w.png, rt_a_plan_e.png: the plan on the directory's panel, YOU ARE HERE at the west or the east totem;
 - rt_a_totem_plan_w.png, rt_a_totem_plan_e.png: the same plan on the totem's own face, the shops by number only;
-- rt_a_totem_west.png, rt_a_totem_east.png: the totem's faces listing each arcade's shops.
+- rt_a_totem_west.png, rt_a_totem_east.png: the totem's faces listing each arcade's shops;
+- rt_a_totem_head.png: the totem's crown, YOU ARE HERE: CONCOURSE A (it showed Landing Zone 1's until 12 Dec).
 
 Only the public floor is drawn: the arcades, the court and the shops (their fronts and doors), the ways out to the
 landing zones, the escalator, the Troll Farm's deck upstairs. The back of house, the Eye in the Sky and the Undercroft
@@ -253,9 +254,10 @@ def main():
     for end in TOTEMS:
         panel_plan(end)
         totem_plan(end)
+    LZ.head(word('map.head'), 'rt_a_totem_head.png')            # the crown: YOU ARE HERE in Concourse A, not LZ1
     wing('west', ['a%d' % n for n in range(1, 9)]).save(os.path.join(OUT, 'rt_a_totem_west.png'))
     wing('east', ['a%d' % n for n in range(9, 17)]).save(os.path.join(OUT, 'rt_a_totem_east.png'))
-    print('wrote Concourse A\'s directory: two plans, two totem plans, two wing lists')
+    print('wrote Concourse A\'s directory: two plans, two totem plans, two wing lists, the crown')
 
 
 if __name__ == '__main__':

@@ -65,15 +65,18 @@ def fit(d, text, path, size, width):
     return font(path, 10)
 
 
-def head():
+def head(text=None, name='rt_totem_head.png'):
+    """The totem's crown panel: the gold pyramid, the red dot, YOU ARE HERE and where (Landing Zone 1's, unless
+    another floor's totem gives its own words and file)."""
+    text = text or word('totem.head')
     w, h = 1024, 286
     im, d = panel(w, h)
     pyramid(d, 120, 143, 70, GOLD)
     d.ellipse([200, 115, 256, 171], fill=RED)                        # the red dot: you
     d.ellipse([214, 129, 242, 157], fill=(255, 120, 100))
-    f = fit(d, word('totem.head'), BOLD, 120, w - 320)
-    d.text((290, 143), word('totem.head'), font=f, fill=CREAM, anchor='lm')
-    im.save(os.path.join(OUT, 'rt_totem_head.png'))
+    f = fit(d, text, BOLD, 120, w - 320)
+    d.text((290, 143), text, font=f, fill=CREAM, anchor='lm')
+    im.save(os.path.join(OUT, name))
 
 
 def shops(key):

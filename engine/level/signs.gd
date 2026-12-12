@@ -9,6 +9,10 @@ extends RefCounted
 ## "over": true hangs it over the way through its own cell (a door's or a window's frame, a shop front's fascia) on the
 ## side it faces, "out" measured from the cell's middle. "plain": true is bare glowing lettering, as before. The words are wrapped here (to "width" pixels; a word too long
 ## for it makes the lettering smaller) so the screen or plate is exactly the size of what it shows. SPEC.md 4.5, 4.8.
+## "room": [w, h] is the space painted words have (a fascia's band, 12 m by 0.6): they run out along it before they
+## wrap, and get smaller until they fit it (Eric, 12 Dec: shop names wrapped at a cell's width and ran off the band);
+## words that would have to shrink below seven tenths of their size hang under it on a board instead. "hang": true (or
+## the board's colour) hangs a sign from the ceiling on two rods, a board seen from under a gallery or down a hall.
 class_name LevelSigns
 
 
@@ -34,7 +38,15 @@ static func draw(board: Node3D, ld: LevelData, e: Dictionary, p: Vector2i, text:
 	l.shaded = made                                     # paint and enamel are lit by the room; a screen and neon glow
 	l.double_sided = false
 	l.outline_size = 0
-	var px := _wrap(l, minf(float(e.get("width", 800)), (ld.C - 0.7) / l.pixel_size))
+	var room: Array = e.get("room", []) if e.get("room") is Array else []
+	var laid := _lay_out(l, e, ld, text, room)
+	var px: Vector2 = laid[0]
+	var hang: Variant = laid[1]
+	var hung: bool = hang is Array or (hang is bool and hang)
+	if hung:
+		made = true
+		l.shaded = true
+		plate = hang if hang is Array else plate
 	var sw: float = px.x + 0.3
 	var sh: float = px.y + 0.2
 	var st := int(e.get("level", 0))
@@ -46,6 +58,11 @@ static func draw(board: Node3D, ld: LevelData, e: Dictionary, p: Vector2i, text:
 	if not e.get("plain", false) and not e.get("painted", false):      # all of it below the ceiling (lower under a room than under rock) and clear of the floor
 		var top: float = ld.ceiling_y(p.x, p.y, st) - st * ld.H - 0.12
 		yy = clampf(yy, sh / 2 + 0.2, maxf(sh / 2 + 0.2, top - sh / 2 - 0.07))
+	var rods := 0.0                             # a hanging board's rods, up to the band or the ceiling over it
+	if hung:
+		var above: float = yy - float(room[1]) / 2 if room.size() == 2 else ld.ceiling_y(p.x, p.y, st) - st * ld.H
+		yy = above - 0.18 - sh / 2 if room.size() == 2 else minf(yy, above - 0.2 - sh / 2)
+		rods = above - (yy + sh / 2 + 0.08)
 	var back: float = -out if over else ld.C / 2 - out          # from the cell's middle towards its wall
 	board.position = ld.center(p, st * ld.H) + Vector3(LevelData.DIRS[d].x, 0, LevelData.DIRS[d].y) * back + Vector3(0, yy, 0) + LM.vec(e.get("offset"), Vector3.ZERO)
 	board.rotation.y = LevelData.DIR_ROT[d]
@@ -53,13 +70,66 @@ static func draw(board: Node3D, ld: LevelData, e: Dictionary, p: Vector2i, text:
 	if e.get("plain", false):
 		l.outline_size = 8
 	elif made:
-		if not e.get("painted", false):
+		if hung or not e.get("painted", false):
 			l.position.z = 0.012
 			_plate(board, LM.col(plate if plate is Array else null, Color(0.1, 0.1, 0.11)), sw, sh)
+		if hung:
+			_rods(board, sw, sh, rods)
 	else:
 		l.position.z = 0.012
 		_monitor(board, l.modulate, sw, sh, out - 0.35 if over else out)
 	return l
+
+
+## The lettering laid out: in its `room` (a fascia's band) when it has one and the words fit it, else wrapped to its
+## "width". [its size in metres, its "hang"]: hang is true when its words did not fit their room (it hangs under it).
+static func _lay_out(l: Label3D, e: Dictionary, ld: LevelData, text: String, room: Array) -> Array:
+	if room.size() == 2 and _fit(l, text, float(room[0]), float(room[1])):
+		return [measure(l), e.get("hang", false)]
+	var hang: Variant = e.get("hang", false)
+	if room.size() == 2:                        # too much to paint on its band: it hangs under it, at its own size
+		hang = true
+		l.text = text
+		l.font_size = int(e.get("size", 96))
+	return [_wrap(l, minf(float(e.get("width", 800)), (ld.C - 0.7) / l.pixel_size)), hang]
+
+
+## Painted words in their room (w by h metres): on as few lines as its width allows, made smaller until they fit its
+## height, but no smaller than seven tenths of their size. False, the label at that size, if they do not fit even so.
+static func _fit(l: Label3D, text: String, w: float, h: float) -> bool:
+	var size := l.font_size
+	var s := size
+	while s >= int(size * 0.7):
+		l.text = text
+		l.font_size = s
+		var px := _wrap(l, w / l.pixel_size)
+		if px.x <= w and px.y <= h:
+			return true
+		s = int(s * 0.94)
+	return false
+
+
+## What the label shows now, in metres (its lines as wrapped).
+static func measure(l: Label3D) -> Vector2:
+	var fnt: Font = l.font if l.font != null else ThemeDB.fallback_font
+	var px := Vector2.ZERO
+	var lines := l.text.split("\n")
+	for ln in lines:
+		px.x = maxf(px.x, fnt.get_string_size(ln, HORIZONTAL_ALIGNMENT_LEFT, -1, l.font_size).x)
+	px.y = lines.size() * (fnt.get_height(l.font_size) + l.line_spacing)
+	return px * l.pixel_size
+
+
+## A hanging board's two rods, from its top up `len` metres to what it hangs from.
+static func _rods(root: Node3D, sw: float, sh: float, len: float) -> void:
+	if len <= 0.0:
+		return
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(0.12, 0.12, 0.13)
+	m.metallic = 0.7
+	m.roughness = 0.4
+	for sx in [-1.0, 1.0]:
+		_box(root, Vector3(0.025, len, 0.025), Vector3(sx * (sw / 2 - 0.12), sh / 2 + 0.08 + len / 2, -0.01), m)
 
 
 ## Wrap the label's words to maxw pixels (shrinking the lettering if one word will not fit), and return the size of

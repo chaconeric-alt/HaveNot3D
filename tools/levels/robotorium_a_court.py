@@ -55,9 +55,9 @@ PILLARS = ((8, 14, 's'), (19, 14, 's'), (13, 17, 'n'), (19, 17, 'n'),
 
 
 def totem(end):
-    """A directory totem's lit faces: Landing Zone 1's YOU ARE HERE head, the plan with this totem marked, and the two
-    arcades' shops (tools/pictures/robotorium_a_pictures.py)."""
-    return {"head": "pictures/rt_totem_head.png", "a": "pictures/rt_a_totem_plan_%s.png" % end,
+    """A directory totem's lit faces: its YOU ARE HERE crown (Concourse A's own; it had Landing Zone 1's), the plan
+    with this totem marked, and the two arcades' shops (tools/pictures/robotorium_a_pictures.py)."""
+    return {"head": "pictures/rt_a_totem_head.png", "a": "pictures/rt_a_totem_plan_%s.png" % end,
             "b": "pictures/rt_a_totem_west.png", "c": "pictures/rt_a_totem_east.png"}
 
 
@@ -75,8 +75,9 @@ def arcades(F):
                  count={"from": 41227918, "per_sec": 3})
     F.put('mp_vendor', (67, 15), None, face='w', blocks=True, broken=True, tip=[0, 80], solid=False)   # burnt-out cart
     F.put('rt_wreck_boards', (57, 16), None, face='n', tag='fallen_fascia')                           # a fallen fascia
-    # the directories
-    F.put('rt_totem', (3, 16), None, face='e', blocks=True, tag='directory', use=T.directory('w'), pictures=totem('w'))
+    # the directories, their lit faces to the way in from Landing Zone 1 (Eric, 12 Dec: the player walked in on the
+    # west one's blank back)
+    F.put('rt_totem', (3, 16), None, face='w', blocks=True, tag='directory', use=T.directory('w'), pictures=totem('w'))
     F.put('rt_totem', (44, 16), None, face='w', blocks=True, tag='directory', use=T.directory('e'), pictures=totem('e'))
     # Recycle Your Lazy Buddy, outside A5; Ready-Made Opinions in the East Arcade
     F.put('cu_reward', (7, 17), 's', tag='recycler', use=T.recycler())

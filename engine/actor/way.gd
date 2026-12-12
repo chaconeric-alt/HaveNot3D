@@ -251,7 +251,8 @@ static func _shoots_from(eye: Vector3, pl: Node3D, per: LevelPerception) -> bool
 	return true
 
 
-## The places it can walk to from where it stands (no lift, no pit), nearer first by steps, at most PLACES.
+## The places it can walk to from where it stands (no lift, no pit), nearer first by steps, at most PLACES; not the
+## middle of its own cell when furniture shuts it (it stands beside that furniture: Eric, 12 Dec).
 func _walkable() -> Array:
 	var nav: LevelNav = a.level.nav_graph
 	var s := nav.point_at(a.global_position)
@@ -259,7 +260,7 @@ func _walkable() -> Array:
 		return []
 	var seen := {s: true}
 	var ring: Array = [s]
-	var out: Array = [nav.astar.get_point_position(s)]
+	var out: Array = [] if nav.astar.is_point_disabled(s) else [nav.astar.get_point_position(s)]   # not inside furniture
 	while not ring.is_empty() and out.size() < PLACES:
 		var next: Array = []
 		for q in ring:

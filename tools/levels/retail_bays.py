@@ -32,6 +32,7 @@ TURN = {'n': 0, 'e': 1, 's': 2, 'w': 3}
 FACES = 'nesw'
 HALF = 2.0              # half a cell: from a cell's middle to its edge, where a slab over it ends
 BULKHEAD_UP = 0.22      # the fascia's band (3.08-3.68 m) raised to the middle of a slab's face (3.2-4.0 m)
+FASCIA_ROOM = [11.4, 0.48]   # what of the band (12 m by 0.6, inside its gilt rails) a name may be painted on (SPEC 4.8 room)
 
 
 def turned(face, k):
@@ -121,7 +122,7 @@ class Bay:
             e['scheme'] = self.scheme
             colour = list(SC.rgb(SC.SCHEMES[self.scheme]['text']))
         self.F.T.sign(W(name_key, self.area), list(at), self.front, 84, 3.38 + up, colour, painted=True, over=True,
-                      out=out + 0.13)
+                      out=out + 0.13, room=FASCIA_ROOM)
 
     def plaque(self, i, picture, title, text):
         """The bay's marker just inside its door: its number and layout on a lit panel, and, used, what the layout is

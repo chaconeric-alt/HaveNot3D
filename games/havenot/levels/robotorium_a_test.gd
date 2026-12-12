@@ -54,6 +54,9 @@ func run() -> void:
 	await _out_and_back()
 
 
+const FACES := {"n": Vector2(0, -1), "s": Vector2(0, 1), "e": Vector2(1, 0), "w": Vector2(-1, 0)}
+
+
 func _props(tag: String) -> Array:
 	return level.things_by_tag.get(tag, []).filter(func(n: Node) -> bool: return n is Prop and is_instance_valid(n))
 
@@ -140,7 +143,8 @@ func _over_and_under() -> void:
 ## Eric's playtest (11 Dec): each shop's name shows under the ceiling where it hangs (the north row's on the face of the
 ## Eye in the Sky's slab, not inside it); the pieces meant for a wall stand against one; every bolt's lever hangs on the
 ## flattest wall its room's style has (the hex panels swallowed one); no doorway opens onto the side of a ramp (A9's
-## back door did); the directory shows its plan and each wing's shops a line apiece.
+## back door did); the directory shows its plan and each wing's shops a line apiece. And (12 Dec) both directories turn
+## their lit faces to the way in from Landing Zone 1.
 func _playtest_notes() -> void:
 	var hidden: Array = []
 	var names := 0
@@ -154,6 +158,7 @@ func _playtest_notes() -> void:
 			if b.global_position.y + 0.25 > level.ceiling_y(q.x, q.y, 0) or not level.is_open(q.x, q.y):
 				hidden.append(b.words)
 	say(names == 15 and hidden.is_empty(), "every shop's name over its door hangs under the ceiling where it is (%d; hidden: %s)" % [names, hidden])
+	_names_on_bands(shop_names)
 	var hung := LevelHung.find(level.ld)
 	var loose: Array = []
 	for tag in ["cage_shelf", "snack_bar", "photo_booth", "dressing_mirror"]:
@@ -183,6 +188,39 @@ func _playtest_notes() -> void:
 		for o in use.get("options", []):
 			lists += 1 if Words.text(o.get("result", "")).split("\n").size() >= 4 else 0
 	say(plans.size() == 2 and plans[0] != plans[1] and lists == 6, "both directories show the plan with their own YOU ARE HERE, and each wing's shops a line apiece (%s, %d lists)" % [plans, lists])
+	var way_in: Dictionary = level.arrival("lz1")
+	var backs: Array = []
+	for p in _props("directory"):
+		var at := Vector2((p as Prop).e["at"][0], (p as Prop).e["at"][1])
+		var face: Vector2 = FACES.get(str((p as Prop).e.get("face", "")), Vector2.ZERO)
+		if way_in.is_empty() or face.dot(Vector2(way_in["cell"]) - at) <= 0.0:
+			backs.append(at)
+	say(backs.is_empty(), "both directories show their lit faces to a player walking in from Landing Zone 1 (backs: %s)" % [backs])
+
+
+## Eric's playtest (12 Dec): CUSTODIAL SUPPLY CO. wrapped at a cell's width and CO. ran off its band. Every shop's name
+## runs along its fascia on one line, inside the band's room (SPEC 4.8 `room`); and words given too little room hang
+## under it on a board of their own, at their full size, on two rods.
+func _names_on_bands(shop_names: Array) -> void:
+	var off: Array = []
+	for n in level.get_children():
+		if n is SignBoard and (n as SignBoard).words in shop_names:
+			var b := n as SignBoard
+			var room: Array = b.e.get("room", [0, 0])
+			var px := LevelSigns.measure(b.label)
+			if b.label.text.contains("\n") or px.x > float(room[0]) or px.y > float(room[1]):
+				off.append("%s (%.1f x %.2f m)" % [b.words, px.x, px.y])
+	say(off.is_empty(), "every shop's name runs along its fascia on one line, inside the band (not %s)" % [off])
+	var q := Vector2i(4, 13)                                      # Custodial Supply's doorway
+	var e := {"sign": "A NAME FAR TOO LONG FOR SO SHORT A BAND", "face": "s", "size": 84, "y": 3.38, "color": [1, 1, 1],
+		"painted": true, "over": true, "out": 0.48, "room": [3.0, 0.48]}
+	var board := LevelSigns.make(level, level.ld, e, q) as SignBoard
+	var rods := board.get_children().filter(func(c: Node) -> bool: return c is MeshInstance3D \
+		and (c as MeshInstance3D).mesh is BoxMesh and ((c as MeshInstance3D).mesh as BoxMesh).size.y > 0.1 \
+		and ((c as MeshInstance3D).mesh as BoxMesh).size.x < 0.05)
+	var hangs := board.label.font_size == 84 and board.position.y - level.center(q).y < 3.38 - 0.24 and rods.size() == 2
+	say(hangs, "a name with too little room on its band hangs under it on a board, at its full size, on two rods (%d, %.2f m, %d rods)" % [board.label.font_size, board.position.y - level.center(q).y, rods.size()])
+	board.queue_free()
 
 
 ## How far a wall tile's face stands out and in where a lever hangs on it (the middle of the tile, from knee to head

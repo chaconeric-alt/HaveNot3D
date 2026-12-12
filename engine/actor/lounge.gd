@@ -113,7 +113,7 @@ func tick(dt: float) -> void:
 		if a.bark_t <= 0.0:
 			a.bark_t = randf_range(5.0, 10.0)
 			var sy: Array = current["says"]
-			Fx.words(a.level, a.eye() + Vector3(0, 0.6, 0), sy[randi() % sy.size()], LM.col(d.get("bark_color"), Color(1.0, 0.4, 0.3)))
+			a.speak(sy[randi() % sy.size()], LM.col(d.get("bark_color"), Color(1.0, 0.4, 0.3)))
 	if current.get("smoke", false):
 		_puff_t -= dt
 		if _puff_t <= 0.0:
@@ -132,4 +132,4 @@ func caught() -> void:
 	if a.anim:
 		a.anim.seek(0.0)
 	if d.has("startle_text"):
-		Fx.words(a.level, a.eye() + Vector3(0, 0.6, 0), d["startle_text"], LM.col(d.get("bark_color"), Color(1.0, 0.4, 0.3)))
+		a.speak(d["startle_text"], LM.col(d.get("bark_color"), Color(1.0, 0.4, 0.3)))

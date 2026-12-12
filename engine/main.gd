@@ -191,6 +191,7 @@ func end_load(data: Dictionary, back: Dictionary) -> void:
 	var sortie := _put_player(data, back)
 	Game.player = player
 	Game.playing = true
+	Game.run_log.entered(str(data.get("name", level_key())))      # the log's heading for it, before its intro
 	if data.has("intro") and back.is_empty():
 		Game.say(data["intro"], "info")
 	hud.refresh()

@@ -5289,7 +5289,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 2.13
+   "out": 2.13,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "mark": "leak",
@@ -5725,7 +5729,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 2.13
+   "out": 2.13,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "prop": "debris",
@@ -6726,7 +6734,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 2.13
+   "out": 2.13,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "mark": "leak",
@@ -7753,7 +7765,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 2.13
+   "out": 2.13,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "prop": "rt_wreck_lamp_dangling",
@@ -8139,7 +8155,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 2.13
+   "out": 2.13,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "prop": "rt_shop_fabricator",
@@ -8343,7 +8363,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 2.13
+   "out": 2.13,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "mark": "leak",
@@ -8743,7 +8767,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 2.13
+   "out": 2.13,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "prop": "rt_wreck_lamp_dangling",
@@ -9314,7 +9342,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 0.48,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "mark": "leak",
@@ -9998,7 +10030,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 0.48,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "prop": "rt_wreck_spill",
@@ -10414,7 +10450,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 0.48,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "mark": "leak",
@@ -11372,7 +11412,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 0.48,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "prop": "cu_recliner",
@@ -11600,7 +11644,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 0.48,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "prop": "rt_wreck_lamp_dangling",
@@ -12181,7 +12229,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 0.48,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "mark": "leak",
@@ -13156,7 +13208,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 0.48,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "prop": "rt_wreck_tiles_hanging",
@@ -13700,7 +13756,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 0.48,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "prop": "cu_cage",
@@ -14944,7 +15004,7 @@
     16
    ],
    "blocks": true,
-   "face": "e",
+   "face": "w",
    "tag": "directory",
    "use": {
     "type": "terminal",
@@ -14974,7 +15034,7 @@
     "size": "wide"
    },
    "pictures": {
-    "head": "pictures/rt_totem_head.png",
+    "head": "pictures/rt_a_totem_head.png",
     "a": "pictures/rt_a_totem_plan_w.png",
     "b": "pictures/rt_a_totem_west.png",
     "c": "pictures/rt_a_totem_east.png"
@@ -15017,7 +15077,7 @@
     "size": "wide"
    },
    "pictures": {
-    "head": "pictures/rt_totem_head.png",
+    "head": "pictures/rt_a_totem_head.png",
     "a": "pictures/rt_a_totem_plan_e.png",
     "b": "pictures/rt_a_totem_west.png",
     "c": "pictures/rt_a_totem_east.png"

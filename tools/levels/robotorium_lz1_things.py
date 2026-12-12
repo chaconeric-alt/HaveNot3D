@@ -62,7 +62,7 @@ def doors(F):
     for key, at, face in DOORS:
         sign(F, key, at, face, 36, 3.55, ENAMEL, plate=NAVY_PLATE, over=True)
     F.put('rt_fascia', (8, 11), None, face='n', offset=[0, 0, -0.35])
-    sign(F, 'sign.guest', (8, 11), 'n', 84, 3.38, ENAMEL, painted=True, over=True, out=0.48)
+    sign(F, 'sign.guest', (8, 11), 'n', 84, 3.38, ENAMEL, painted=True, over=True, out=0.48, room=[11.4, 0.48])
     F.put('rt_fascia_svelte', (22, 11), None, face='n', offset=[0, 0, -0.35], tag='svelte_fascia', pictures={
         "logo": "pictures/rt_brand_svelte_fascia.png", "left": "pictures/rt_brand_svelte_band_l.png",
         "right": "pictures/rt_brand_svelte_band_r.png"})

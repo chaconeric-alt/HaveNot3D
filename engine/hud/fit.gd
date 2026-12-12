@@ -31,6 +31,12 @@ func to_top() -> void:
 	scroll.scroll_horizontal = 0
 
 
+## To the bottom, once it is laid out (the log screen: its newest entry).
+func to_bottom() -> void:
+	await get_tree().process_frame
+	scroll.scroll_vertical = int(scroll.get_v_scroll_bar().max_value)
+
+
 ## Does all of it show without scrolling?
 func fits() -> bool:
 	var c: Control = scroll.get_child(0)

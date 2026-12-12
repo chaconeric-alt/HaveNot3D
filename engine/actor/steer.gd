@@ -8,7 +8,10 @@ extends RefCounted
 ##  - it charges straight at its target only when the walk there is clear as well as the sight (walk_clear);
 ##  - it notices when it is not getting anywhere: it takes its route again at once and goes round by one side for a
 ##    moment, the other side if that fails too;
-##  - it keeps AVOID metres from anything it "avoids" (a Wet Floor sign set down), as from furniture.
+##  - it keeps AVOID metres from anything it "avoids" (a Wet Floor sign set down), as from furniture;
+##  - a route from or to the free part of a cell that furniture shuts (a gondola 1.1 m deep in a 4 m cell) leaves or
+##    reaches it by an open cell next to it that it can walk to straight, not through what shuts it (mend_route; Eric,
+##    12 Dec: monsters going back and forth behind a shelving run, never round its end).
 ## Flyers, climbers and things on the ceiling go their own ways (ActorWary, ActorClimb).
 class_name ActorSteer
 
@@ -100,15 +103,17 @@ func _pick_side(dir: Vector3, reach: float) -> int:
 	return 1 if a.rng.randf() < 0.5 else -1
 
 
-## How far it could go that way (up to `reach`) before its middle or either side meets something, at knee height.
-func _free(dir: Vector3, reach: float) -> float:
+## How far it could go that way (up to `reach`) before its middle or either side meets something, at knee height:
+## from where it stands, or from `origin`.
+func _free(dir: Vector3, reach: float, origin := Vector3.INF) -> float:
 	var side := dir.cross(Vector3.UP).normalized() * _radius() * 0.9
-	var from := a.global_position + Vector3(0, KNEE, 0)
+	var base := a.global_position if origin == Vector3.INF else origin
+	var from := base + Vector3(0, KNEE, 0)
 	var best := reach
 	for off in [Vector3.ZERO, side, -side]:
 		best = minf(best, _ray(from + off, dir, reach))
 	for p in _avoid:                                 # a thing it avoids is a ring AVOID metres round to keep out of
-		var rel: Vector3 = p - a.global_position
+		var rel: Vector3 = p - base
 		rel.y = 0.0
 		var t := rel.dot(dir)
 		var across := (rel - dir * t).length()
@@ -147,6 +152,82 @@ func walk_clear(to: Vector3, short := 0.6) -> bool:
 	_clear_at = to
 	_clear_t = CLEAR_CACHE
 	return _clear
+
+
+## Could it walk straight from `from` to `to`, its middle and both sides at knee height? (Not kept.)
+func clear_between(from: Vector3, to: Vector3) -> bool:
+	var flat := Vector3(to.x - from.x, 0, to.z - from.z)
+	return flat.length() < 0.05 or _free(flat.normalized(), flat.length(), Vector3(from.x, maxf(from.y, to.y), from.z)) >= flat.length()
+
+
+## A route (`route`, from the walking graph) mended at an end in a cell that furniture shuts but does not fill: the
+## graph lets that end in and goes out of it any way, through the furniture too. From such a cell it leaves by the
+## open cell next to it that it can walk to straight and that makes the way shortest; to one, it arrives by the open
+## cell next to it from which `to` can be walked to straight (both, in the same shut cell on either side of what
+## shuts it: the player just behind a shelving run, in its cell). As it was, if there is no such cell.
+func mend_route(from: Vector3, to: Vector3, route: PackedVector3Array, avoid: Array) -> PackedVector3Array:
+	if not walker():
+		return route
+	var nav: LevelNav = a.level.nav_graph
+	var s := nav.point_at(from)
+	var e := nav.point_at(to)
+	var shut_s := s >= 0 and nav.astar.is_point_disabled(s)
+	var shut_e := e >= 0 and nav.astar.is_point_disabled(e)
+	if not shut_s and not shut_e:
+		return route
+	if s == e and clear_between(from, to):          # the same shut cell, nothing between: as it was
+		return route
+	if route.size() < 2 and s != e:                 # no way there at all
+		return route
+	var best := route                               # (through what shuts it: any way round is better)
+	var best_len := INF
+	var starts: Array = _ways_out(nav, s, from, true) if shut_s else [from]
+	for p0 in starts:
+		var r := _to(nav, p0, to, e, shut_e, avoid)
+		if r.size() < 2:
+			continue
+		var whole := PackedVector3Array([from]) + r if shut_s else r
+		if _length(whole) < best_len:
+			best = whole
+			best_len = _length(whole)
+	return best
+
+
+## The open cells next to nav point `id` (a shut one) that `at` can be walked to from straight (`out`: from `at` to
+## them; else from them to `at`): their middles.
+func _ways_out(nav: LevelNav, id: int, at: Vector3, out: bool) -> Array:
+	var ways: Array = []
+	for n in nav.astar.get_point_connections(id):
+		if nav.astar.is_point_disabled(n):
+			continue
+		var c := nav.astar.get_point_position(n)
+		if absf(c.y - at.y) < 0.8 and (clear_between(at, c) if out else clear_between(c, at)):
+			ways.append(c)
+	return ways
+
+
+## The route from `from` to `to`, arriving (when `to` is in a shut cell, nav point `e`) by its shortest way in.
+func _to(nav: LevelNav, from: Vector3, to: Vector3, e: int, shut_e: bool, avoid: Array) -> PackedVector3Array:
+	if not shut_e:
+		return a.level.path(from, to, avoid)
+	var best := PackedVector3Array()
+	var best_len := INF
+	for c in _ways_out(nav, e, to, false):
+		var r: PackedVector3Array = a.level.path(from, c, avoid)
+		if r.size() < 1:
+			continue
+		r.append(to)
+		if _length(r) < best_len:
+			best = r
+			best_len = _length(r)
+	return best if best.size() > 1 else a.level.path(from, to, avoid)
+
+
+static func _length(r: PackedVector3Array) -> float:
+	var n := 0.0
+	for i in range(1, r.size()):
+		n += r[i - 1].distance_to(r[i])
+	return n
 
 
 ## Forget the last walk_clear answer (a different place is asked about next).

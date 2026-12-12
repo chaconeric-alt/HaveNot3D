@@ -68,7 +68,7 @@ const THING_KINDS := {
 		"trip", "effects", "delay", "volleys", "interval", "cooldown", "height", "radius", "blast", "cloud", "time",
 		"hidden", "rearm", "model", "warn", "afflict", "pulse", "near", "door", "knock", "bare"],
 	"belt": ["belt", "speed", "model", "off"],
-	"sign": ["sign", "size", "color", "y", "out", "width", "plain", "count", "plate", "painted", "over"],
+	"sign": ["sign", "size", "color", "y", "out", "width", "plain", "count", "plate", "painted", "over", "room", "hang"],
 	"light": ["light", "y", "flicker", "shadows"],
 	"mark": ["mark", "size", "wall", "strength"],       # a place's later life marked on its surfaces (LevelWear)
 }

@@ -123,10 +123,24 @@ func lure(b: Node) -> void:
 	lured.set_bait(b)
 
 
+## Words in the air over it (Fx.words), written in the run's log under its name (Game.run_log: the log screen, L).
+func speak(line: String, c: Color, life := 1.8) -> void:
+	Fx.words(level, eye() + Vector3(0, 0.6, 0), line, c, life)
+	Game.run_log.said(display_name(), line)
+
+
+## What it is called: its level entry's "name", else its kind's.
+func display_name() -> String:
+	return str(e.get("name", d.get("name", "It")))
+
+
 ## Its way from one place to another: the level's walking route, kept out of the cells of anything it "avoids" (a
-## Wet Floor sign set down: PlayerTools), unless it starts or ends in one.
+## Wet Floor sign set down: PlayerTools), unless it starts or ends in one; from or to the free part of a cell that
+## furniture shuts, by the open cell beside it it can walk to straight (ActorSteer.mend_route).
 func route(from: Vector3, to: Vector3) -> PackedVector3Array:
-	return level.path(from, to, avoid_cells())
+	var avoid := avoid_cells()
+	var r: PackedVector3Array = level.path(from, to, avoid)
+	return move.steer.mend_route(from, to, r, avoid) if move != null and move.steer != null else r
 
 
 ## The cells of what it avoids ("avoids": tags of things), on their floors: [Vector2i, floor].

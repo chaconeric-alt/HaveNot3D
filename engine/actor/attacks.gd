@@ -184,7 +184,7 @@ func _begin(at: Dictionary, i: int) -> void:
 	LM.sound(at.get("windup_sound", ""), a.global_position)
 	if at.has("say") and randf() < at.get("say_chance", 0.6):      # what it shouts as it does it
 		var sa: Array = at["say"]
-		Fx.words(a.level, a.eye() + Vector3(0, 0.6, 0), sa[randi() % sa.size()], LM.col(d.get("bark_color"), Color(1.0, 0.4, 0.3)))
+		a.speak(sa[randi() % sa.size()], LM.col(d.get("bark_color"), Color(1.0, 0.4, 0.3)))
 
 
 func _strike(pl: Node3D, dist: float) -> void:
@@ -224,7 +224,7 @@ func _grapple(at: Dictionary, pl: Node3D, dist: float) -> void:
 		_grab_hp = a.hp
 		pl.held_by = a
 		pl.hurt(at.get("damage", 6.0), {"type": "crush", "by": a})
-		Fx.words(a.level, a.eye() + Vector3(0, 0.6, 0), at.get("text", "GOT YOU"), LM.col(d.get("bark_color"), Color(1.0, 0.4, 0.3)))
+		a.speak(at.get("text", "GOT YOU"), LM.col(d.get("bark_color"), Color(1.0, 0.4, 0.3)))
 	elif a.anim and at.has("miss_at"):
 		a.anim.seek(at["miss_at"])                  # closed on nothing: straight to the end of the clip
 

@@ -103,6 +103,9 @@ func choose(i: int) -> void:
 	var r := await run(o, str(i))
 	if not r["done"]:
 		return
+	Game.run_log.add("you", "You", str(o.get("label", "")))          # the run's log (L): what was chosen, and the answer
+	if str(r["text"]) != str(spec.get("text", "")):
+		Game.run_log.said(str(spec.get("title", "")), str(r["text"]))
 	answer_picture = o.get("picture")                # what it shows with what it says: a camera still, a schematic
 	if o.get("close", false):
 		close_panel()

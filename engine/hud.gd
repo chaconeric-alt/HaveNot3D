@@ -177,6 +177,7 @@ func open_panel(prop: Node, spec: Dictionary) -> void:
 		return
 	spec = Words.fill(spec)                              # its words from the game's words files (Words)
 	Game.interaction.open(prop, spec)
+	Game.run_log.said(str(spec.get("title", "")), str(spec.get("text", "")))     # what it says, in the run's log (L)
 	_state = "panel"
 	get_tree().paused = not HudPanels.world_runs(spec)       # the default pauses; "world": "runs" lets it go on
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
@@ -290,6 +291,11 @@ func show_keyring() -> void:
 	_overlay("keyring", _screens.keyring)
 
 
+## The run's log (L): what was said and what happened (RunLog, HudLog).
+func show_log() -> void:
+	_overlay("log", func() -> void: HudLog.draw(_screens))
+
+
 func _overlay(state: String, draw: Callable) -> void:
 	_state = state
 	get_tree().paused = true
@@ -342,8 +348,12 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 			elif ev.is_action("keyring"):
 				show_keyring()
 				used = true
-		"pause", "inventory", "keyring":
-			if ev.keycode == KEY_ESCAPE or (_state == "inventory" and ev.is_action("inventory")) or (_state == "keyring" and ev.is_action("keyring")):
+			elif ev.is_action("log"):
+				show_log()
+				used = true
+		"pause", "inventory", "keyring", "log":
+			if ev.keycode == KEY_ESCAPE or (_state == "inventory" and ev.is_action("inventory")) or (_state == "keyring" and ev.is_action("keyring")) \
+					or (_state == "log" and ev.is_action("log")):
 				begin_play()
 				used = true
 			elif _state == "inventory" and ev.is_action("keyring"):

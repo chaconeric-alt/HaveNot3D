@@ -3944,7 +3944,11 @@
    ],
    "painted": true,
    "over": true,
-   "out": 0.48
+   "out": 0.48,
+   "room": [
+    11.4,
+    0.48
+   ]
   },
   {
    "prop": "rt_fascia_svelte",

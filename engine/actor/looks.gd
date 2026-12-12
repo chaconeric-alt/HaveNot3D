@@ -120,7 +120,7 @@ func bark(dt: float) -> void:
 		var b: Array = d["barks"]
 		var line: String = b[randi() % b.size()]
 		show(line)
-		Fx.words(a.level, a.eye() + Vector3(0, 0.6, 0), line, LM.col(d.get("bark_color"), Color(1.0, 0.4, 0.3)))
+		a.speak(line, LM.col(d.get("bark_color"), Color(1.0, 0.4, 0.3)))
 		LM.sound(d.get("sounds", {}).get("bark", ""), a.global_position)
 
 

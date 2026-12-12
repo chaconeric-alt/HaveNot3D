@@ -159,6 +159,7 @@ func pause() -> void:
 	box.add_child(style.label("PAUSED", 56, style.accent))
 	box.add_child(style.button("Resume", hud.begin_play, true))
 	box.add_child(style.button(str(LM.game.get("words", {}).get("carry_button", "What you carry   (I)")), hud.show_inventory))
+	box.add_child(style.button(str(LM.game.get("words", {}).get("log_button", "Log   (L)")), hud.show_log))
 	box.add_child(style.button("Controls", hud.show_controls))
 	box.add_child(style.button(("Sound: off" if Game.muted else "Sound: on") + "   (M)", func():
 		Game.set_muted(not Game.muted)
@@ -186,7 +187,8 @@ const CONTROLS := [
 		["Change weapon", "=1 to 9, or the mouse wheel"]]],
 	["USING THINGS", [["Use, open, talk, pick up", "use"], ["Lamp on or off", "flashlight"],
 		["Set down or throw your last tool or bait", "tool"], ["Map: small or large", "map"],
-		["What you carry", "inventory"], ["Key ring: every key and pass, by place", "keyring"], ["Choose in a panel", "=1 to 9, or click"],
+		["What you carry", "inventory"], ["Key ring: every key and pass, by place", "keyring"],
+		["Log: what was said, and what happened", "log"], ["Choose in a panel", "=1 to 9, or click"],
 		["Step away from a panel", "=Esc"]]],
 	["THE GAME", [["Pause, and this menu", "=Esc"], ["Sound off or on", "mute"], ["Save", "=F9"],
 		["Back to your last save", "=F10"], ["Frame rate and timings", "=F4"]]],

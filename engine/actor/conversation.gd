@@ -47,7 +47,7 @@ func say(kind: String, fallback: Array = []) -> void:
 		return
 	var line: String = Words.text(lines[a.rng.randi() % lines.size()])
 	a.set_screen(line)
-	Fx.words(a.level, a.eye() + Vector3(0, 0.6, 0), line, LM.col(d.get("talk", {}).get("color", d.get("bark_color")), Color(0.6, 0.95, 0.8)), 2.6)
+	a.speak(line, LM.col(d.get("talk", {}).get("color", d.get("bark_color")), Color(0.6, 0.95, 0.8)), 2.6)
 	LM.sound(d.get("sounds", {}).get("bark", ""), a.global_position, -6.0)
 
 

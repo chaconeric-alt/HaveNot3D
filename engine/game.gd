@@ -43,11 +43,16 @@ var effects := EffectRegistry.new()     # effect type -> handler: the one place 
 var _prop_uses := PropUses.new()        # held here: the registry's handlers do not keep their owners alive
 var _gates := OptionGates.new()
 var interaction := Interaction.new()    # the rules of panels, and what has been used (engine/interaction.gd)
+var run_log := RunLog.new()             # what was said and what happened on this expedition (L: HudScreens.run_log)
 var _last_pick: Dictionary = {}         # a message's "pick" list -> the line said last from it
 
 
 func _init() -> void:
 	_register_effects()
+
+
+func _ready() -> void:
+	run_log.listen()                  # (the event bus is up once every autoload is)
 
 
 ## Easy mode, the Shadows and Draw distance settings, the looks turned on and the sound on or off are remembered between sessions
@@ -127,6 +132,7 @@ func take_scale() -> float:
 func reset(keep_run := false) -> void:
 	if not keep_run:                  # a save being come back to keeps the run it was saved with
 		State.reset_run()             # (the level's flags and keys start afresh as Main enters it: State.enter_level)
+		run_log.clear()               # (and its log: travel and a save keep it)
 	over = false
 	interaction.reset()
 
@@ -172,7 +178,9 @@ func has_flag(f: Variant) -> bool:
 
 
 func say(text: String, kind := "info") -> void:
-	toast.emit(Points.fill(Words.text(text)), kind)        # "@key" and "{w:key}": the game's words files (Words)
+	var t := Points.fill(Words.text(text))                 # "@key" and "{w:key}": the game's words files (Words)
+	run_log.add(kind, "", t)
+	toast.emit(t, kind)
 
 
 func give_key(color: String) -> void:
