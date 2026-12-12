@@ -1,0 +1,93 @@
+# HaveNot3D: the self-test baseline on every push and pull request.
+# It runs tests/run_baseline.py (every run in tests/baseline.txt, repeatable, with --fixed-fps 60) on
+# headless Godot, fails if any run fails a check, hits a script error or prints no result, and keeps the logs.
+name: self-test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:                       # a newer push to the same branch replaces a run still going
+  group: selftest-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Godot (cached)
+        id: godot-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux
+
+      - name: Download Godot
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/godot
+          curl -sSL -o /tmp/godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q /tmp/godot.zip -d ~/godot
+          mv ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 ~/godot/godot
+          chmod +x ~/godot/godot
+
+      - name: Keep Godot
+        if: steps.godot-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/godot
+          key: godot-${{ env.GODOT_VERSION }}-linux
+
+      # Godot's imported models: re-importing every model takes minutes, and only what changed needs doing again.
+      # Saved straight after the import, so a run whose tests fail still keeps it.
+      - name: Imported files (cached)
+        id: import-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .godot
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('**/*.import', 'project.godot') }}
+          restore-keys: godot-import-${{ env.GODOT_VERSION }}-
+
+      - name: Import
+        run: ~/godot/godot --headless --path . --import || true
+
+      - name: Keep the imported files
+        if: steps.import-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: .godot
+          key: godot-import-${{ env.GODOT_VERSION }}-${{ hashFiles('**/*.import', 'project.godot') }}
+
+      - name: Self-test baseline
+        run: |
+          set -o pipefail
+          status=0
+          python3 tests/run_baseline.py --jobs 3 --godot ~/godot/godot | tee baseline.txt || status=$?
+          { echo '```'; cat baseline.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $status
+
+      # Every run's check lines in the job's own log, so a failure can be read (and compared with a run elsewhere)
+      # without downloading the artifact.
+      - name: The runs' lines
+        if: always()
+        run: |
+          for f in tests/out/*.log; do
+            echo "::group::$(basename "$f" .log)"
+            grep -E '^(PASS|FAIL|INFO|RESULT)|SCRIPT ERROR' "$f" || true
+            echo "::endgroup::"
+          done
+
+      - name: Keep the logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: selftest-logs
+          path: tests/out/
+          retention-days: 14

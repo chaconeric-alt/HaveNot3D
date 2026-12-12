@@ -2,13 +2,13 @@
 
 A fast first-person shooter engine in Godot 4, and the first game on it: one level of HaveNot, *Kaveros Deepworks · Sublevel 1*, a ruined Age of War installation.
 
-It is a separate codebase from the 2D Linear Maze engine in this repository (that one is JavaScript and canvas; this is a Godot project). It keeps the same idea: **the engine knows nothing about any game.** A game is a folder of data (weapons, monsters, items, levels) and one or more **kits** (tile sets: walls, floors, ceilings, doors, props, and the materials they wear).
+It began as the `maze3d` folder of the 2D Linear Maze repository (`chaconeric-alt/linear-maze`, JavaScript and canvas) and moved to a repository of its own, HaveNot3D, on 12 Dec 2026, with its history. It keeps the Linear Maze's idea: **the engine knows nothing about any game.** A game is a folder of data (weapons, monsters, items, levels) and one or more **kits** (tile sets: walls, floors, ceilings, doors, props, and the materials they wear).
 
 ![The Prototype Vault](docs/vault.png)
 
 ## Running it
 
-1. Open Godot 4.4 or newer (built and tested on 4.7.2) and import `maze3d/project.godot`. The first import takes a minute while Godot converts the models.
+1. Open Godot 4.4 or newer (built and tested on 4.7.2) and import `project.godot`. The first import takes a minute while Godot converts the models.
 2. Press F5.
 
 Controls: WASD move, mouse look, left click fire, Shift dash, Space jump, E use, 1–9 or the wheel to change weapon, F lamp, Tab bigger map, Esc pause, F9 save, F10 load (the pause screen has Save too, and the title screen Restore from save and New game). You carry two guns (three with a sling) and a pack of 12 bulk (more with a backpack): what does not fit stays where it lies; the HUD shows the pack beside your credits. At the bunker the armoury rack chooses what you take; by default, what you came home with. Hold the right mouse button for sniper mode (zoomed, slow). In easy mode, E also names what you are looking at (name, file id, kit, cell), and P then writes an image-generator prompt for it (low-poly, its measured colour scheme and proportions, its kit's style line) to the console, the clipboard and `image_prompts.txt` in the game's user folder. Wording: `games/havenot/prompts.json` and `kits/<kit>/prompt.json` (SPEC.md, "Image prompts").
@@ -84,9 +84,9 @@ Every model was written as a script and exported to glTF, so there is real geome
 ## Testing
 
 ```
-godot --headless --path maze3d -- --level=deepworks --selftest
-godot --headless --path maze3d -- --level=gen:rooms --seed=5 --selftest
-godot --headless --path maze3d -- --level=anomalous --selftest --story
+godot --headless --path . -- --level=deepworks --selftest
+godot --headless --path . -- --level=gen:rooms --seed=5 --selftest
+godot --headless --path . -- --level=anomalous --selftest --story
 ```
 
 The self-test plays the level by script: it checks the data's keys, walks and jumps, checks that everything placed can be reached, stands in every trap, fights every actor with every weapon in turn, opens every container, works every terminal, takes every pickup, opens every door and finishes the level. It prints PASS/FAIL lines and exits with the number of failures. The commands above pass. `CLAUDE.md` lists the full baseline and how to compare two versions exactly.

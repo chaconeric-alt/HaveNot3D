@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Run the self-test baseline (tests/baseline.txt) the repeatable way and say how it went.
 
-Every run is started as   godot --headless --fixed-fps 60 --path maze3d -- <its arguments>
+Every run is started as   godot --headless --fixed-fps 60 --path <this game> -- <its arguments>
 and --selftest is repeatable by default (a fixed seed and the clock counted in frames), so with --fixed-fps 60 a run
 prints the same lines every time. Two runs of different code can then be compared line for line: --compare.
 
