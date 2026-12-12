@@ -1,12 +1,12 @@
 """robotorium_a_who.py - who lives in Concourse A (the area spec's section 9, "Monsters"), as far as the game has them
 today: the roaches (customers in the arcades, feeders in Everything Mart, nests in the vents), the Mall Rats, the
-Receipt Worms, the Muzak Cicadas, the Knife Fighters' two patrols (four more dock at the Composer:
-robotorium_a_court.py), the Monoids (Vape, the sleepers, the smokers, the Troll Farm's snipers, the doomscrollers, the
+Receipt Worms, the Muzak Cicadas, two Chatterpillars (Eric, 12 Dec: "Put a couple on Concourse A"), the Knife
+Fighters' two patrols (four more dock at the Composer: robotorium_a_court.py), the Monoids (Vape, the sleepers, the smokers, the Troll Farm's snipers, the doomscrollers, the
 salesbots and their supervisor), the custodians' beat (two more dock in A2: robotorium_a_shops.py), the scrubbers, the
 twelve ceiling turrets, the Mall Watch drones at Area X's gate, the Sphinx gun over the Cash Office, and Fleshy Fred.
 
-Not here yet (new monsters, phase 3): the Footfallers and their Run, the Chatterpillars and their cocoons, the
-Second-Hand Crabs, the Wunk, the R04ch3z Stalkers, the Mystery Shopper.
+Not here yet (new monsters, phase 3): the Footfallers and their Run, the Chatterpillars' cocoons, the Second-Hand
+Crabs, the Wunk, the R04ch3z Stalkers, the Mystery Shopper.
 
 Sides: the robots and the bugs fight the player; the turrets ("stockwatch") fire on nobody until shoplifting is
 taught to the engine; Mall Watch fights only once Leadership's manager has been asked for; the cleaners (the scrubbers)
@@ -47,6 +47,17 @@ def bugs(F):
         F.actor('rt_worm', at, lounge='none', faction=BUGS, tag='worms')   # the pay kiosks, the toilets, the archive
     for at, s in (((14, 14), 0), ((57, 17), 0), ((37, 2), 0), ((28, 5), 1)):
         F.actor('rt_cicadas', at, still=True, faction=BUGS, tag='cicadas', floor=s)
+    chatterpillars(F)
+
+
+def chatterpillars(F):
+    """Two Chatterpillars (the books' Gamma, a cybernetic centipede that infests installations): one has moved into the
+    empty unit, A3, and lies beside the chalker's body (typing heard from the West Arcade through its smashed front);
+    the other lurks in the Print Farm, by the console that stops the printers and their swinging arm,
+    as in the books' ambush in an engineering room whose console must be worked (Vol. 2: "Chatterpillars make noise
+    (like typewriters) so alert PCs will have a chance to get ready before they come out of hiding")."""
+    F.actor('chatterpillar', (17, 10), face='w', faction=BUGS, tag='chatterpillar_a3')
+    F.actor('chatterpillar', (60, 3), face='w', faction=BUGS, tag='chatterpillar_farm')
 
 
 def knives(F):

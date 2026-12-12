@@ -19828,6 +19828,26 @@
    "tag": "cicadas"
   },
   {
+   "actor": "chatterpillar",
+   "at": [
+    17,
+    10
+   ],
+   "face": "w",
+   "faction": "monsters",
+   "tag": "chatterpillar_a3"
+  },
+  {
+   "actor": "chatterpillar",
+   "at": [
+    60,
+    3
+   ],
+   "face": "w",
+   "faction": "monsters",
+   "tag": "chatterpillar_farm"
+  },
+  {
    "actor": "drone",
    "at": [
     31,

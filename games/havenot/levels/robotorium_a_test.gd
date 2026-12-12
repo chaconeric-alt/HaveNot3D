@@ -6,6 +6,8 @@ extends SelfTestPart
 ##     open cell of every shop walkable from its door; nothing that lives or lies there stands inside a fixture.
 ##   Eric's playtest (11 Dec): the shops' names under the ceiling, the wall pieces on their walls, the bolts on flat
 ##     walls, no doorway onto the side of a ramp, the directory's plan and its lists.
+##   Its two Chatterpillars (Eric, 12 Dec: "Put a couple on Concourse A"): one in the empty unit, A3, one in the Print
+##     Farm by its console, each where it can move and asleep till something wakes it.
 ##   Its back of house: the north corridor bricked across behind A3 and A3's back fallen into the Compactor Room; the
 ##     west rim's floor fallen in; a way from Receiving to the Switchboard that never sets foot in an arcade or the court
 ##     (over the Catwalk), and from the west rim to the east under the court (the Undercroft).
@@ -33,6 +35,7 @@ func run() -> void:
 	_bricked()
 	_over_and_under()
 	_playtest_notes()
+	_chatterpillars()
 	await load("res://games/havenot/levels/robotorium_a_play.gd").new(runner).run()
 	if Game.hud.in_panel():
 		Game.hud.close_panel()
@@ -116,6 +119,21 @@ func _nothing_inside() -> void:
 		if level.is_blocked(p) and level.doors.get(p) == null:
 			inside.append("%s at %s" % [t.get("item", t.get("actor", "")), p])
 	say(inside.is_empty(), "nothing that lives or lies in Concourse A stands inside a fixture (%s)" % [inside])
+
+
+const LAIRS := {"chatterpillar_a3": Rect2i(15, 7, 4, 6), "chatterpillar_farm": Rect2i(58, 1, 4, 3)}
+
+
+func _chatterpillars() -> void:
+	var wrong: Array = []
+	for tag in LAIRS:
+		var them: Array = level.things_by_tag.get(tag, []).filter(func(n: Node) -> bool: return n is Actor)
+		var a: Actor = them[0] if them.size() == 1 else null
+		var c := level.cell_of(a.global_position) if a != null else Vector2i(-1, -1)
+		if a == null or str(a.e.get("actor", "")) != "chatterpillar" or not (LAIRS[tag] as Rect2i).has_point(c) \
+				or level.is_blocked(c) or a.aware.state_name() != "unaware":
+			wrong.append("%s at %s" % [tag, c])
+	say(wrong.is_empty(), "a Chatterpillar lurks in A3 and another in the Print Farm, free to move and not yet roused (not %s)" % [wrong])
 
 
 func _bricked() -> void:
