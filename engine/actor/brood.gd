@@ -1,7 +1,8 @@
 extends Node
 ## ActorBrood - what it makes while it fights, and the doors it seals (defs "makes" and "seals_doors"; SPEC.md 3.3).
 ## "makes" is a list of:
-##   {"actor": "roach", "every": 12, "max": 6, "when": "fight"}   born at its feet every 12 s while it hunts
+##   {"actor": "roach", "every": 12, "max": 6, "when": "fight"}   born at its feet every 12 s while it hunts (clear of its
+##       body: ahead of it, else beside or behind it)
 ##   {"trap": "mine", "ignore": "robots", "every": 5, "max": 4, "when": "walk"}   laid behind it as it goes (one due
 ##       while it stands is laid when it next moves)
 ##   {"actor": "roach", "when": "hurt", "chance": 0.35, "max": 6}   shed when it is hurt
@@ -56,6 +57,11 @@ func hurt() -> void:
 			make(i, false)
 
 
+## What one entry has made, whether still about or not.
+func made(i: int) -> Array:
+	return _made[i]
+
+
 ## How many of one entry's are still about.
 func count(i: int) -> int:
 	return _made[i].filter(func(n: Variant) -> bool: return is_instance_valid(n) and not (n is Actor and n.dead) and not (n is Trap and not n.enabled)).size()
@@ -66,9 +72,9 @@ func make(i: int, behind: bool) -> Node3D:
 	var m: Dictionary = a.d["makes"][i]
 	if count(i) >= int(m.get("max", 4)):
 		return null
-	var at := a.global_position
-	if behind:
-		at -= Vector3(a.global_transform.basis.z.x, 0, a.global_transform.basis.z.z).normalized() * (float(a.d.get("radius", 0.5)) + 0.8)
+	var at: Variant = _behind() if behind else (_beside(m) if m.has("actor") else a.global_position)
+	if at == null:
+		return null
 	var c := a.level.cell_of(at)
 	var s := a.level.floor_of(a.global_position)
 	if not a.level.open_s(c.x, c.y, s):
@@ -85,6 +91,30 @@ func make(i: int, behind: bool) -> Node3D:
 	if n != null:
 		_made[i].append(n)
 	return n
+
+
+func _behind() -> Vector3:
+	return a.global_position - _ahead() * (float(a.d.get("radius", 0.5)) + 0.8)
+
+
+## Where a monster it makes is born: at its feet but clear of its body, ahead of it, else to a side or behind, on open
+## floor of its own storey; null if there is no room. (Born inside it, the two bodies were pushed apart, the big one up
+## onto the small one: a Brood Matron, 3.4 m tall in a 4 m room, was pushed up through the ceiling. GitHub, 13 Dec.)
+func _beside(m: Dictionary) -> Variant:
+	var gap := float(a.d.get("radius", 0.5)) + float(LM.get_def("actors", str(m["actor"])).get("radius", 0.5)) + 0.2
+	var s := a.level.floor_of(a.global_position)
+	var f := _ahead()
+	for dir in [f, f.rotated(Vector3.UP, PI / 2), f.rotated(Vector3.UP, -PI / 2), -f]:
+		var at: Vector3 = a.global_position + dir * gap
+		var c := a.level.cell_of(at)
+		if a.level.open_s(c.x, c.y, s) and not a.level.is_blocked(c, s):
+			return at
+	return null
+
+
+## The way it faces, level.
+func _ahead() -> Vector3:
+	return Vector3(a.global_transform.basis.z.x, 0, a.global_transform.basis.z.z).normalized()
 
 
 ## Seal the unlocked doors within reach on its floor (once a fight).

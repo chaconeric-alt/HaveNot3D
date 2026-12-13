@@ -239,11 +239,25 @@ func _matron() -> void:
 	await _clear()
 	go(Vector2i(2, 2))
 	var m := _make("matron", Vector2i(4, 2))
+	var ground: float = m.global_position.y
 	var stunned := false
+	var high := 0.0                                  # how far she was ever lifted off her floor (her startle hops 0.26 m;
+	                                                 # stood on one she bore, 0.9)
+	var inside := 0                                  # those born inside her body
+	var seen := {}
 	for t in 840:
 		stunned = stunned or (pl.afflictions != null and pl.afflictions.stunned())
+		if is_instance_valid(m) and not m.dead:
+			high = maxf(high, m.global_position.y - ground)
+		for n in m.brood.made(0) if is_instance_valid(m) else []:
+			if is_instance_valid(n) and not seen.has(n):
+				seen[n] = true
+				var gap := Vector2(n.global_position.x - m.global_position.x, n.global_position.z - m.global_position.z).length()
+				if gap < float(m.d.get("radius", 0.5)) + float(n.d.get("radius", 0.5)):
+					inside += 1
 		await get_tree().physics_frame
 	say(stunned and m.brood.count(0) >= 1, "the Brood Matron screeches the player still, and gives birth to %d as she fights" % m.brood.count(0))
+	say(seen.size() >= 1 and inside == 0 and high < 0.5, "  each born clear of her body (%d of %d inside it), and she stays on her floor (lifted %.2f m at most)" % [inside, seen.size(), high])
 
 
 func _foreclosure() -> void:
