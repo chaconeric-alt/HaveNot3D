@@ -48,14 +48,17 @@ BACK = 1.44                  # the case's back wall behind the glass (the window
 GLOW = 1.0                   # the cards light themselves (they are a lit display): their own colours at this brightness
 
 
-def layout():
-    with open(os.path.join(HERE, 'rt_vitrine_svelte.json')) as f:
+def layout(name='svelte'):
+    """Where a display's cards stand (rt_vitrine_<name>.json: robotorium_window_layers.py wrote SVELTE's,
+    tools/pictures/window_cards.py the mall's showcases')."""
+    with open(os.path.join(HERE, 'rt_vitrine_%s.json' % name)) as f:
         return json.load(f)
 
 
-def top_of_pane():
-    w, h = layout()['size']
-    return Z0 + WW * h / w
+def top_of_pane(name='svelte', z0=Z0):
+    """The top of a display's pane: as high above its sill as its picture is tall for its width."""
+    w, h = layout(name)['size']
+    return z0 + WW * h / w
 
 
 def rt_shopfront():
@@ -78,8 +81,9 @@ def rt_shopfront():
     return dict(objects=[m.to_object()], meta=dict(type='prop'))
 
 
-def _case(m, Z1):
-    """The box behind the glass, its sides along the lines from the eye through the opening's edges."""
+def case(m, Z1, Z0=Z0):
+    """The box behind the glass, its sides along the lines from the eye through the opening's edges (the pane, from
+    its sill Z0 to Z1). Returns s(d), how much bigger a thing d behind the glass is made."""
     s = lambda d: (EYE_D + d) / (EYE_D + AP)
     hw = lambda d: WW / 2 * s(d)
     top = lambda d: EYE + (Z1 - EYE) * s(d)
@@ -101,11 +105,18 @@ def _case(m, Z1):
 
 
 def rt_vitrine_svelte():
-    m = Mesh('rt_vitrine_svelte')
-    L = layout()
+    return vitrine('svelte')
+
+
+def vitrine(name, Z0=Z0, extra=None, model=None):
+    """The case behind a window (`model`, else rt_vitrine_<name>), its pane's sill at Z0, a card for each layer of the
+    display's picture; `extra(m, Z1)` draws what is particular to it and returns its picture places, if any (the
+    mall's showcases: kits_robotorium_showcase.py)."""
+    m = Mesh(model or 'rt_vitrine_' + name)
+    L = layout(name)
     wpx, hpx = L['size']
-    Z1 = top_of_pane()
-    s = _case(m, Z1)
+    Z1 = top_of_pane(name, Z0)
+    s = case(m, Z1, Z0)
     pictures = {}
     for k, c in L['cards'].items():
         u0, v0, u1, v1 = c['box']
@@ -115,6 +126,7 @@ def rt_vitrine_svelte():
         za = Z1 - (v0 + v1) / 2 / hpx * (Z1 - Z0)
         pictures[k] = dict(at=(xa * k_, d, EYE + (za - EYE) * k_), tilt=0, glow=GLOW, cut=(k != 'back'),
                            size=((u1 - u0) / wpx * WW * k_, (v1 - v0) / hpx * (Z1 - Z0) * k_))     # ... and at its depth
+    pictures.update(extra(m, Z1) if extra else {})
     hw = WW / 2 * s(BACK)
     return dict(objects=[m.to_object()], meta=dict(
         type='prop', name='Window Display', pictures=pictures,

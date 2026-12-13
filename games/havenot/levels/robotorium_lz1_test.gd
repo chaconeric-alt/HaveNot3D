@@ -3,7 +3,8 @@ extends SelfTestPart
 ## the standard parts, which are made for whole levels (a part stood on its lift would be carried off mid-check).
 ##   SVELTE first, while its line still waits (robotorium_lz1_more.gd): the booth, the line, the remake, the
 ##     mannequins, the High Fashion Monoids. Then its windows (robotorium_lz1_windows.gd): the displays that look
-##     deep, their cards lined up from the promenade, the east one's mannequin in its case.
+##     deep, their cards lined up from the promenade, the east one's mannequin in its case. The mall's three showcase
+##     windows (robotorium_showcases.gd, Eric, 12 Dec): set into the walls, their cards lined up, the fountain's sign.
 ##   Its people (robotorium_lz1_people.gd): the turnstiles shut; a wrong answer sounds HUMAN ON PREMISES and wakes
 ##     the Break Room only; walked in on, the card players stand and talk, and Lost & Found's coolant sticks deal the
 ##     player in; a hand won pays the pot and lets the Staff Badge slip; the kiosk answered the cold way opens the
@@ -22,6 +23,7 @@ func run() -> void:
 	await frames(20)
 	await load("res://games/havenot/levels/robotorium_lz1_more.gd").new(runner).run()      # SVELTE and its Monoids
 	await load("res://games/havenot/levels/robotorium_lz1_windows.gd").new(runner).run()   # ... and its windows
+	await load("res://games/havenot/levels/robotorium_showcases.gd").new(runner, 3).run()  # the mall's showcases
 	await load("res://games/havenot/levels/robotorium_lz1_people.gd").new(runner).run()
 	await load("res://games/havenot/levels/robotorium_lz1_halls.gd").new(runner).run()
 	if Game.hud.in_panel():

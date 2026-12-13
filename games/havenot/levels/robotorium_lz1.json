@@ -3969,6 +3969,65 @@
     "left": "pictures/rt_brand_svelte_band_l.png",
     "right": "pictures/rt_brand_svelte_band_r.png"
    }
+  },
+  {
+   "prop": "rt_showcase_heads",
+   "at": [
+    14,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "showcase",
+   "pictures": {
+    "back": "pictures/rt_win_heads_back.png",
+    "floor": "pictures/rt_win_heads_floor.png",
+    "left_front": "pictures/rt_win_heads_left_front.png",
+    "right_front": "pictures/rt_win_heads_right_front.png",
+    "left_back": "pictures/rt_win_heads_left_back.png",
+    "right_back": "pictures/rt_win_heads_right_back.png",
+    "ring": "pictures/rt_win_heads_ring.png",
+    "far": "pictures/rt_win_heads_far.png"
+   }
+  },
+  {
+   "prop": "rt_showcase_fountain",
+   "at": [
+    16,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "showcase",
+   "pictures": {
+    "back": "pictures/rt_win_fountain_back.png",
+    "front": "pictures/rt_win_fountain_front.png",
+    "left_out": "pictures/rt_win_fountain_left_out.png",
+    "right_out": "pictures/rt_win_fountain_right_out.png",
+    "floaters": "pictures/rt_win_fountain_floaters.png",
+    "fountain": "pictures/rt_win_fountain_fountain.png",
+    "left_in": "pictures/rt_win_fountain_left_in.png",
+    "right_in": "pictures/rt_win_fountain_right_in.png",
+    "sign": "pictures/rt_win_fountain_sign.png"
+   }
+  },
+  {
+   "prop": "rt_showcase_helix",
+   "at": [
+    26,
+    10
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "showcase",
+   "pictures": {
+    "back": "pictures/rt_win_helix_back.png",
+    "floor": "pictures/rt_win_helix_floor.png",
+    "column": "pictures/rt_win_helix_column.png",
+    "cables": "pictures/rt_win_helix_cables.png",
+    "left": "pictures/rt_win_helix_left.png",
+    "right": "pictures/rt_win_helix_right.png"
+   }
   }
  ],
  "triggers": [

@@ -12529,14 +12529,38 @@
    "blocks": false
   },
   {
-   "prop": "rt_signup_kiosk",
+   "prop": "rt_showcase_fountain",
    "at": [
     51,
     138
    ],
-   "face": "w",
+   "face": "w"
+  },
+  {
+   "prop": "rt_showcase_heads",
+   "at": [
+    55,
+    138
+   ],
+   "face": "w"
+  },
+  {
+   "prop": "rt_showcase_helix",
+   "at": [
+    59,
+    138
+   ],
+   "face": "w"
+  },
+  {
+   "prop": "rt_signup_kiosk",
+   "at": [
+    61,
+    140
+   ],
+   "face": "e",
    "offset": [
-    1.58,
+    -1.58,
     0,
     0.0
    ],
@@ -12545,12 +12569,12 @@
   {
    "prop": "rt_svelte_booth",
    "at": [
-    55,
-    138
+    64,
+    140
    ],
-   "face": "w",
+   "face": "e",
    "offset": [
-    1.03,
+    -1.03,
     0,
     0.0
    ],
@@ -12559,12 +12583,12 @@
   {
    "prop": "rt_totem",
    "at": [
-    59,
-    138
+    67,
+    140
    ],
-   "face": "w",
+   "face": "e",
    "offset": [
-    1.56,
+    -1.56,
     0,
     0.0
    ],
@@ -12573,7 +12597,7 @@
   {
    "prop": "rt_valve",
    "at": [
-    61,
+    37,
     140
    ],
    "face": "e"
@@ -12581,7 +12605,7 @@
   {
    "prop": "rt_vitrine_svelte",
    "at": [
-    64,
+    41,
     140
    ],
    "face": "e",
@@ -12590,7 +12614,7 @@
   {
    "prop": "rt_wall_map",
    "at": [
-    67,
+    45,
     140
    ],
    "face": "e"

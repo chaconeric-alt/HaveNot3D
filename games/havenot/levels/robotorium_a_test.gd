@@ -7,7 +7,8 @@ extends SelfTestPart
 ##   Eric's playtest (11 Dec): the shops' names under the ceiling, the wall pieces on their walls, the bolts on flat
 ##     walls, no doorway onto the side of a ramp, the directory's plan and its lists.
 ##   Its two Chatterpillars (Eric, 12 Dec: "Put a couple on Concourse A"): one in the empty unit, A3, one in the Print
-##     Farm by its console, each where it can move and asleep till something wakes it.
+##     Farm by its console, each where it can move and asleep till something wakes it. The mall's three showcase
+##     windows (robotorium_showcases.gd, Eric, 12 Dec): set into the walls, their cards lined up, the fountain's sign.
 ##   Its back of house: the north corridor bricked across behind A3 and A3's back fallen into the Compactor Room; the
 ##     west rim's floor fallen in; a way from Receiving to the Switchboard that never sets foot in an arcade or the court
 ##     (over the Catwalk), and from the west rim to the east under the court (the Undercroft).
@@ -36,6 +37,7 @@ func run() -> void:
 	_over_and_under()
 	_playtest_notes()
 	_chatterpillars()
+	await load("res://games/havenot/levels/robotorium_showcases.gd").new(runner, 3).run()
 	await load("res://games/havenot/levels/robotorium_a_play.gd").new(runner).run()
 	if Game.hud.in_panel():
 		Game.hud.close_panel()

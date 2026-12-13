@@ -4,14 +4,18 @@ extends RefCounted
 ## what hangs there is not lost among pipes and screens, and nothing stands in front of lockers or shelves that are part
 ## of the wall (Eric, 22 Nov: "if an object is meant to be against a wall, it should be against a bare wall"). A thing
 ## marked "crammed" (a room meant to be crammed full) stands in front of whatever the wall shows. A wall piece taller
-## than a storey (grand architecture) gets the plain wall behind it on every storey it covers.
+## than a storey (grand architecture) gets the plain wall behind it on every storey it covers. A wall piece that is
+## the wall's face itself (its model's "wall_face": a showcase window set into the wall, its display behind the face)
+## gets no tile at all there (FACE), and its wall cell is no occluder (LevelOccluders), so what is behind the face shows.
 class_name LevelHung
 
 ## How near the wall's face the back of a piece of furniture must come to stand against it, in metres.
 const AGAINST := 0.6
+## What `find` gives a face that a wall piece stands in place of (its model's "wall_face").
+const FACE := "face"
 
 
-## Every such face of the level: Vector4i(x, y, storey, side) -> true.
+## Every such face of the level: Vector4i(x, y, storey, side) -> true, or FACE where the piece is the face itself.
 static func find(ld: LevelData) -> Dictionary:
 	var hung := {}
 	for e in ld.data.get("things", []):
@@ -22,9 +26,10 @@ static func find(ld: LevelData) -> Dictionary:
 		var meta: Dictionary = LM.model_meta(ld.kit_id, e["prop"]) if e.has("prop") else {}
 		if e.has("sign") or meta.get("mount", "") == "wall":
 			var d := ld.wall_side(p, e.get("face", ""), s)
+			var what: Variant = FACE if meta.get("wall_face", false) else true
 			for q in along(ld, e, meta, p, d):
 				for k in up(ld, meta):
-					hung[Vector4i(q.x, q.y, s + k, d)] = true
+					hung[Vector4i(q.x, q.y, s + k, d)] = what
 		elif e.has("prop"):
 			for d in _backed(ld, e, meta, p, s):
 				hung[Vector4i(p.x, p.y, s, d)] = true

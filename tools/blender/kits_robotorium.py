@@ -20,6 +20,7 @@ import kits_robotorium_kiosk as KIOSK
 import kits_robotorium_atelier as ATELIER
 import kits_robotorium_lz1 as LZ1
 import kits_robotorium_vitrine as VITRINE
+import kits_robotorium_showcase as SHOWCASE
 import kits_robotorium_retail as RETAIL
 import kits_robotorium_retail2 as RETAIL2
 import kits_robotorium_retail3 as RETAIL3
@@ -374,6 +375,7 @@ PROPS.update(ATELIER.PROPS)                     # SVELTE's body booth and the Hi
 PROPS.update(LZ1.PROPS)                         # Landing Zone 1's fountain, totem, Greeter, monitors, plan, dragged body
 MATS.update(LZ1.MATS)
 PROPS.update(VITRINE.PROPS)                     # SVELTE's shop windows, and the display behind one that looks deep
+PROPS.update(SHOWCASE.PROPS)                    # the mall's showcase windows, displays that look deep (Eric's pictures)
 MATS.update(VITRINE.MATS)
 for _r in (RETAIL, RETAIL2, RETAIL3, APPAREL):  # the shop fixtures, their goods on one picture (kits_robotorium_retail*.py;
     PROPS.update(_r.PROPS)                      # the clothing stores' racks and their clothes, kits_robotorium_apparel.py)

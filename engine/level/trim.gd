@@ -64,6 +64,8 @@ func _wall(c: Dictionary, p: Vector2i, f: int, d: int, lv: int) -> bool:
 	var edge: String = c["edges"].get(d, "")
 	if edge != "":
 		return edge != "window" or lv > 0
+	if str(ld.hung.get(Vector4i(p.x, p.y, f + lv, d), "")) == LevelHung.FACE:      # a showcase set into the wall: as a window
+		return false
 	var n: Vector2i = p + LevelData.DIRS[d]
 	return not ld.open_s(n.x, n.y, f + lv)
 

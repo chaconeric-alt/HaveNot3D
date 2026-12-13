@@ -23,6 +23,7 @@ The ride up from the Ground Floor plays the "lift_ride" show; the ride down, "li
 import robotorium_kit as K
 from robotorium_kit import W, msg, flag, fx
 import robotorium_lz1_things as things
+import robotorium_showcase_windows as showcases
 
 F = K.Floor(36, 21)
 DARK = dict(every=50, ox=0, oy=0)                       # (no ceiling lamps: the engine lights none of its cells)
@@ -76,6 +77,7 @@ F.tag('jingle', (17, 10))                                              # the Gre
 F.tag('break_door', (6, 8))                                            # HUMAN ON PREMISES: heard at the Break Room
 F.tag('pa', (15, 9))
 things.place(F)
+showcases.place(F, showcases.LZ1)                                      # the mall's showcase windows (Eric, 12 Dec)
 
 # ---------------------------------------------------------------- triggers
 F.trigger({"type": "every", "secs": 0.5}, [fx('open', tag='c_gate')], once=True)        # the C gate stands open

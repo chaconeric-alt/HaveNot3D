@@ -8,7 +8,8 @@ extends RefCounted
 ## solid at that height (LevelData.open_s), merged into as few rectangles as cover them, each a box one storey high; and
 ## the slab between two storeys where a room stands on top of another (inside the slab the builder draws, between the
 ## lower room's ceiling tiles and the upper room's floor). Windows, doors, cells a slanted face cuts, and the
-## air of a tall room are open, so they occlude nothing. Each box is drawn in by INSET on every side, so it stays behind
+## air of a tall room are open, so they occlude nothing; nor does the rock behind a wall piece that is the wall's face
+## itself (LevelHung.FACE: a showcase, its display in the wall). Each box is drawn in by INSET on every side, so it stays behind
 ## the walls, floors and ceilings that are drawn on its faces and never hides a thing standing against them.
 ## All of it is one ArrayOccluder3D under one OccluderInstance3D ("Occluders"), made from the data, never baked.
 class_name LevelOccluders
@@ -24,8 +25,9 @@ static func build(ld: LevelData) -> OccluderInstance3D:
 	var idx := PackedInt32Array()
 	var boxes := 0
 	var top := LevelOccluders.top(ld)
+	var faced := LevelOccluders.faced(ld)
 	for s in range(ld.f_min, top + 1):
-		for r in LevelOccluders.rects(ld.w, ld.h, func(x: int, y: int) -> bool: return not ld.open_s(x, y, s)):
+		for r in LevelOccluders.rects(ld.w, ld.h, func(x: int, y: int) -> bool: return not ld.open_s(x, y, s) and not faced.has(Vector3i(x, y, s))):
 			LevelOccluders._box(verts, idx, ld, r, s * ld.H + INSET, (s + 1) * ld.H - INSET)
 			boxes += 1
 		if s > ld.f_min:                             # the slab under a room that stands on another
@@ -44,6 +46,16 @@ static func build(ld: LevelData) -> OccluderInstance3D:
 	oi.occluder = occ
 	oi.set_meta("boxes", boxes)
 	return oi
+
+
+## The rock cells behind a wall piece that is the face itself (LevelHung.FACE): Vector3i(x, y, storey) -> true.
+static func faced(ld: LevelData) -> Dictionary:
+	var out := {}
+	for k: Vector4i in ld.hung:
+		if str(ld.hung[k]) == LevelHung.FACE:
+			var n: Vector2i = Vector2i(k.x, k.y) + LevelData.DIRS[k.w]
+			out[Vector3i(n.x, n.y, k.z)] = true
+	return out
 
 
 ## The highest storey any room reaches into.

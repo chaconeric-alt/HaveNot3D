@@ -28,6 +28,7 @@ import robotorium_a_stock as stock
 import robotorium_a_court as court
 import robotorium_a_back as back
 import robotorium_a_who as who
+import robotorium_showcase_windows as showcases
 import robotorium_a_words as words
 import robotorium_a_talk as T
 
@@ -93,6 +94,7 @@ def build():
     court.place(F)
     back.place(F)
     who.place(F)
+    showcases.place(F, showcases.CONCOURSE_A)        # the mall's showcase windows (Eric, 12 Dec)
     F.tag('composer_floor', (35, 19), (33, 16), (38, 15))
     F.tag('rim_w', (17, 30), (21, 30))
     F.tag('a12_front', (65, 14), (66, 14), (67, 14))
