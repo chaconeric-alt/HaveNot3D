@@ -47,12 +47,15 @@ func run() -> void:
 		_climber_waits(t)
 
 
-## Hold it in the trap for a while; how much it lost (its health is put back).
+## Hold it in the trap for a while; how much it lost (its health is put back). A climber is held on its feet: one that
+## went up a wall between checks (it is awake and hunting meanwhile), or tries to climb out, is knocked off first, or
+## it hangs where the trap cannot reach it (GitHub, 13 Dec: a Gladiator Roach on a wall, held over a shock plate).
 func _hurt_in(a: Actor, t: Trap) -> float:
 	var home := a.global_position
 	var hp0: float = a.hp
 	var spot := t.global_position + Vector3(0, 0.05, 0)
 	for i in WAIT:
+		a.knock_off()
 		a.global_position = spot
 		a.velocity = Vector3.ZERO
 		await get_tree().physics_frame
