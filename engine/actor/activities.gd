@@ -24,12 +24,14 @@ var pl: Node3D = null
 var to := Vector3.ZERO
 var flat := Vector3.ZERO
 var dist := 0.0
+var search: ActorSearch            # going to look (_searching)
 var _order: Array[Callable] = []
 var _idle: Array[Callable] = []    # the not-awake ones, aloof to wandering: also what it does with nobody to fight
 
 
 func _init(actor: ActorCore) -> void:
 	a = actor
+	search = ActorSearch.new(actor)
 	_idle.assign([_aloof, _lounging, _patrolling, _still, _dancing, _wandering])
 	_order.assign([
 		_dead,           # dead: its remains fall and are laid out (ActorRemains)
@@ -44,7 +46,7 @@ func _init(actor: ActorCore) -> void:
 		_hailing,        # it walks up and speaks before it fights (ActorHail)
 	] + _idle + [        # not awake: keeping its distance, lounging, its beat, standing, dancing, pottering about
 		_stunned,        # startled, or picking itself up
-		_searching,      # awake, not in contact: to where it heard or lost them, and it looks round (ActorAware.seek)
+		_searching,      # awake, not in contact: to where it heard or lost them, and it looks round (ActorSearch)
 		_shout,          # (step) hunting: it barks and aims
 		_attacking,      # an attack under way, or one just begun, has the tick (ActorAttacks)
 		_climbing,       # on a wall or a ceiling, falling off one, or heading for one (ActorClimb)
@@ -116,7 +118,8 @@ func _no_target() -> bool:
 	if pl != null and is_instance_valid(pl) and not pl.dead:
 		return false
 	a.state = ActorCore.State.IDLE
-	a.aware.no_target(dt)
+	if a.aware.no_target(dt):
+		a.give_up()
 	if a.foes or a.patrol:
 		if a.attacks:
 			a.attacks.drop_attack()
@@ -209,7 +212,7 @@ func _stunned() -> bool:
 func _searching() -> bool:
 	if a.off_duty or a.aware.hunting() or a.attacking():
 		return false
-	a.aware.seek(dt)
+	search.tick(dt)
 	return true
 
 

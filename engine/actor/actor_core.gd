@@ -208,10 +208,37 @@ func anger() -> void:
 	awake = true
 
 
-## It wakes: how it noticed ("saw", "hurt", "heard", "call", or "told": a spawn, an alarm, a station, a neighbour) and
-## the place that told of, if any (ActorAware.wake: it startles, sounds, and wakes the others near it).
+## It wakes: how it noticed ("saw", "hurt" by someone, "pain" from a trap or the like, "heard", "call", or "told": a
+## spawn, an alarm, a station, a neighbour) and the place that told of, if any. In a station it is let out first; a
+## lounger is caught; a thing on a wall comes off it; a thing powered down plays its startle clip and stands its
+## `startle_time`. What it knows from what woke it is ActorAware's (noticed). Every one startles (ActorStartle), makes
+## its alert sound and wakes the others near it (ActorSenses.wake_others); woken by seeing them or being hurt, it also
+## calls the others of its side (ActorAware.woke).
 func alert(how := "told", at: Variant = null) -> void:
-	aware.wake(how, at)
+	if awake or dead or off_duty or powered_down:
+		return
+	if dock != null:                                 # in its station: the station opens first, then switches it on
+		dock.release()
+		return
+	if lounge and lounge.active():                   # caught slacking
+		lounge.caught()
+	if surf == 1:
+		climb.on_alert()
+	var clip := false
+	if d.has("dormant_clip") and stun <= 0.0:        # powering up takes a moment
+		awake = true
+		if _play("startle"):
+			clip = true
+			stun = d.get("startle_time", 1.0)
+			anim.seek(0.0)
+	awake = true
+	aware.noticed(how, at)
+	ActorStartle.play(self, at if at is Vector3 else aware.place, clip)
+	var cue: String = d.get("sounds", {}).get("alert", "")
+	LM.sound(cue, global_position)
+	Events.emit("actor.noticed", {"key": level.key_of(self), "how": how, "cue": cue})
+	senses.wake_others()
+	aware.woke()
 
 
 func eye() -> Vector3:

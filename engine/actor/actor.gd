@@ -227,12 +227,26 @@ func post() -> Vector3:
 	return od.post if od else home
 
 
+## It gives up its search, or what it fought is gone (ActorSearch, ActorActivities): it knows nothing now (ActorAware.
+## forget), its attack is dropped, and it goes back to its post (its beat, if it walks one), asleep.
+func give_up() -> void:
+	aware.forget()
+	if attacks:
+		attacks.drop_attack()
+	if patrol:
+		patrol.back_to_beat()
+	else:
+		awake = false
+		senses.reset()
+	Events.emit("actor.gave_up", {"key": level.key_of(self)})
+
+
 ## Sent back where it belongs, knowing nothing (Detention): to its station's spot or where it was put, asleep, its
 ## attack dropped; a robot that talks before it fights (ActorHail) will talk again.
 func send_home() -> void:
 	if dead or powered_down:
 		return
-	aware.give_up()
+	give_up()
 	awake = false
 	roused = false
 	stun = 0.0
