@@ -6,11 +6,13 @@ extends Node
 ## Not hunting, it walks from point to point at a walk, waits `pause` seconds at each, and goes round again. It sees
 ## and hears as any monster does, and wakes to fight. When it loses what it was after it searches for `give_up` seconds
 ## (ActorAware), then breaks off and goes back to its beat, from the point nearest where it is, until it notices
-## something again.
+## something again. A point it gets no nearer to for STALL seconds (a laser across its way that it cannot pass: it waits
+## short of a trap, ActorDrive), it gives up and goes on to the next.
 class_name ActorPatrol
 
 const PACE := 0.45                # of its speed: a walk, not a chase
 const NEAR := 0.6                 # metres: at the point
+const STALL := 6.0                # seconds getting no nearer to a point before it goes on to the next
 
 var a: Actor
 var route: Array[Vector3] = []
@@ -18,6 +20,8 @@ var pause := 1.5
 var give_up := 10.0
 var at := -1                      # the point it is making for (-1: not chosen yet; it has not been placed at setup)
 var _wait := 0.0
+var _best := INF                  # the nearest it has been to the point it is making for
+var _stall := 0.0
 
 
 func setup(actor: Actor) -> void:
@@ -54,14 +58,28 @@ func tick(dt: float) -> void:
 	if at < 0:
 		at = nearest()
 	var dest: Vector3 = route[at]
-	if Vector2(dest.x - a.global_position.x, dest.z - a.global_position.z).length() < NEAR:
+	var left := Vector2(dest.x - a.global_position.x, dest.z - a.global_position.z).length()
+	if left < NEAR:
 		a.move.stand(dt)
 		_wait -= dt
 		if _wait <= 0.0:
-			at = (at + 1) % route.size()
+			_next()
 			_wait = pause
 		return
+	if left < _best - 0.5:
+		_best = left
+		_stall = 0.0
+	else:
+		_stall += dt
+		if _stall > STALL:                           # it cannot get there: on to the next
+			_next()
 	a.move.go(dt, dest, PACE)
+
+
+func _next() -> void:
+	at = (at + 1) % route.size()
+	_best = INF
+	_stall = 0.0
 
 
 ## Break off: it goes back to its beat from the nearest point, and wakes again when it next sees something.
@@ -70,3 +88,5 @@ func back_to_beat() -> void:
 	a.senses.reset()
 	at = nearest()
 	_wait = 0.0
+	_best = INF
+	_stall = 0.0

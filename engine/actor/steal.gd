@@ -65,8 +65,7 @@ func holds(dt: float) -> bool:
 ## Stopped over the thing, its grab clip playing: taken `at` seconds in; done after `secs`, and off home with it.
 func _grabbing(dt: float, g: Dictionary, at: Vector3) -> bool:
 	_grab = maxf(_grab, 0.0) + dt
-	a.velocity.x = move_toward(a.velocity.x, 0, 30 * dt)
-	a.velocity.z = move_toward(a.velocity.z, 0, 30 * dt)
+	ActorDrive.ease_to(a, Vector3.ZERO, 30.0, dt)
 	a.move.fall(dt)
 	a.pace.slide()
 	a.move.turn_to(Vector3(at.x - a.global_position.x, 0, at.z - a.global_position.z), dt, 8.0)

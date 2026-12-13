@@ -217,8 +217,7 @@ func _burst(dt: float) -> void:
 
 # ------------------------------------------------------------------ helpers
 func _still(dt: float) -> void:
-	a.velocity.x = move_toward(a.velocity.x, 0, 30 * dt)
-	a.velocity.z = move_toward(a.velocity.z, 0, 30 * dt)
+	ActorDrive.ease_to(a, Vector3.ZERO, 30.0, dt)
 	a.move.fall(dt)
 	a.pace.slide()
 

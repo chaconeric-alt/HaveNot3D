@@ -125,8 +125,7 @@ func tick(dt: float) -> void:
 	else:
 		_shrink()
 	a.velocity.y -= Actor.G * dt
-	a.velocity.x = move_toward(a.velocity.x, 0, 6 * dt)
-	a.velocity.z = move_toward(a.velocity.z, 0, 6 * dt)
+	ActorDrive.ease_to(a, Vector3.ZERO, 6.0, dt)
 	var vy := a.velocity.y
 	a.pace.slide()
 	a.vis.rotation.x = move_toward(a.vis.rotation.x, 0.0, 3.0 * dt)

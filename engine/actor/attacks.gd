@@ -125,17 +125,27 @@ func _under_way(dt: float, pl: Node3D, flat: Vector3, dist: float) -> bool:
 			_strike(pl, dist)
 	if _atk != null and _atk_t >= _atk.get("windup", 0.3) + _atk.get("recover", 0.35) + _atk_hold:
 		_atk = null
-	if not _atk or not _atk.get("moving", false):
-		a.velocity.x = move_toward(a.velocity.x, 0, 30 * dt)
-		a.velocity.z = move_toward(a.velocity.z, 0, 30 * dt)
+	if (not _atk or not _atk.get("moving", false)) and not in_trap():
+		ActorDrive.ease_to(a, Vector3.ZERO, 30.0, dt)
 		a.move.fall(dt)
 		a.pace.slide()
 		return false
 	return true
 
 
-## The first attack in the list that is ready, in range, and possible from where it is.
+## In a trap that would hurt it, or will before it could be out (crossing a laser's beams while it is off, for one that
+## looks out for traps): it does not stop there to attack, and
+## an attack already under way does not hold it there; it goes on through. (The Proving Ground, 12 Dec: a Visitor
+## Services Drone that set off through a one-lane laser while it was off stopped in the beams to shoot, and was burned
+## when they came back on, in 9 tries of 10.)
+func in_trap() -> bool:
+	return not a.level.traps.is_empty() and a.level.hazard(a, a.global_position, a.wary.lead() if a.wary else 0.0)
+
+
+## The first attack in the list that is ready, in range, and possible from where it is: none while it is in a trap.
 func _choose(pl: Node3D, to: Vector3, dist: float) -> void:
+	if in_trap():
+		return
 	var see: bool = a.senses.see
 	var rig := a.aim
 	var i := 0
@@ -302,8 +312,7 @@ func _pounce_tick(dt: float, pl: Node3D, to: Vector3, dist: float) -> void:
 
 ## Before the leap: still, facing them; at the end of the windup it lets go of any wall and is thrown.
 func _gather(dt: float, at: Dictionary, pl: Node3D, to: Vector3, dist: float) -> void:
-	a.velocity.x = move_toward(a.velocity.x, 0, 40 * dt)
-	a.velocity.z = move_toward(a.velocity.z, 0, 40 * dt)
+	ActorDrive.ease_to(a, Vector3.ZERO, 40.0, dt)
 	if a.surf == 0:
 		a.move.turn_to(Vector3(to.x, 0, to.z), dt, 10.0)
 		a.move.fall(dt)

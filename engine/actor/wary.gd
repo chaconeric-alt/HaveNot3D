@@ -1,18 +1,22 @@
 extends Node
 ## ActorWary - a flyer or a wall-climber keeps out of a trap that would hurt it (a walker hunting does not see one
-## coming; one pottering about at home does not walk into one: ActorLocomotion.wander_tick).
+## coming; a calm one at home knows where its traps are: ActorDrive). ActorDrive asks it each step, whatever the
+## monster is doing (hunting, searching, walking a beat, going to a bait, pottering about).
 ## Before it moves it looks a little way ahead, the way it means to go, and asks the level's traps (Level.hazard)
-## whether its body would be hurt there now, or before it could be through (a flyer works that out from its size and
-## speed; a climber allows LEAD). A hunting flyer then rises over the trap, or sinks under it, when the room has the
+## whether its body would be hurt there now, or before it could be through (worked out from its size and speed; on a
+## wall or a ceiling a climber allows LEAD). A flyer then rises over the trap, or sinks under it, when the room has the
 ## height, holding back until it is there; when no height clears it, it goes round: to the side where the nearest clear
 ## way past it is (a step aside that is open air, that it can get to, and from which the way ahead is clear, looked for
 ## up to WIDE metres either way), at its own speed, keeping to that side until it is past; with no clear way past on
 ## either side, it holds back until the trap goes off. (Staff Only's Visitor Services Drone, 12 Dec, took a side each
 ## tick, the one its strafing leaned to, at what speed it had left, and wandered to and fro in front of a laser for
-## 40 s.) Its route keeps out of such traps' cells when there is a way round (Actor.route, trap_cells). A wandering
-## flyer turns away. A climber holds still on its wall or ceiling until the way is clear (on a wall, after a while it
-## turns back), and does not let go over a trap. Inside one already with no clear way out, it keeps going: that is the
-## quickest way through. A trap that spares it ("ignore") is no obstacle. Added for "fly" and "climb".
+## 40 s.) A climber on the floor goes round the same way; with no way round, hunting, it goes up the wall beside it and
+## over on the ceiling (ActorClimb.climb_now; Eric, 12 Dec: a climber "has the ability to go around / over them, and
+## should use it"); otherwise it waits. Its route keeps out of such traps' cells when there is a way round
+## (Actor.route). A wandering flyer turns away. A climber holds still on its wall or ceiling until the way is clear (on
+## a wall, after a while it turns back), and does not let go over a trap. Inside one already with no clear way out, it
+## keeps going: that is the quickest way through. A trap that spares it ("ignore") is no obstacle. Added for "fly" and
+## "climb".
 class_name ActorWary
 
 const LOOK := 1.2           # metres it looks ahead, past its own radius
@@ -35,11 +39,11 @@ func setup(actor: Actor) -> void:
 	d = actor.d
 
 
-## A hunting flyer about to move: `want` the way it means to go and `speed` how fast (ActorLocomotion.hunt), its
-## velocity already turning that way. Sets `lift` (the height it keeps over the floor, ActorLocomotion._hover_vy) and
-## stops it short when it must wait or rise first, or turns it aside to go round. It looks the way it means to go, not
-## the way it is moving: a velocity coming round from still turns each way at the same rate, so it points along a
-## diagonal whichever way is meant (the drone, 12 Dec, looked that way, found no way round it, and held still).
+## A flyer about to move (ActorDrive): `want` the way it means to go and `speed` how fast, its velocity already eased
+## that way. Sets `lift` (the height it keeps over the floor, ActorDrive.hover_vy) and stops it short when it must wait
+## or rise first, or turns it aside to go round. It looks the way it means to go, not the way it is moving: a velocity
+## coming round from still used to turn each way at the same rate, so it pointed along a diagonal whichever way was
+## meant (the drone, 12 Dec, looked that way, found no way round it, and held still).
 func fly(want: Vector3, speed: float) -> void:
 	var pos := a.global_position
 	var hv := Vector3(a.velocity.x, 0, a.velocity.z)
@@ -51,10 +55,7 @@ func fly(want: Vector3, speed: float) -> void:
 	var dir := meant.normalized() if meant.length() >= 0.1 else hv.normalized()
 	var ground: float = a.level.floor_y(pos)
 	if _way_clear(pos, dir, reach, lead):
-		_round = 0.0
-		if hv.length() > 0.5 and not _way_clear(pos, hv.normalized(), reach, lead):
-			a.velocity.x = dir.x * hv.length()   # still carried toward a trap it has turned from: turned now
-			a.velocity.z = dir.z * hv.length()
+		_turned(pos, dir, hv, reach, lead)
 		var low := Vector3(pos.x, ground, pos.z)
 		if lift != 0.0 and not a.level.hazard(a, low, lead) and _way_clear(low, dir, reach, lead):
 			lift = 0.0                          # past it, and its usual height is clear here and ahead: back down
@@ -65,19 +66,62 @@ func fly(want: Vector3, speed: float) -> void:
 		if absf(dy) > 0.05:
 			_hold()                             # up (or down) first, then across
 		return
-	if _round == 0.0:                           # no height clears it: round it, by the side with the nearest way past
-		_round = _side_past(pos, dir, reach, lead)
-	if _round != 0.0:
-		for ang in [PI / 4, PI / 2]:                 # forward and aside if that is clear, else straight aside
-			var side: Vector3 = dir.rotated(Vector3.UP, ang * _round)
-			if _open(pos + side * reach) and _way_clear(pos, side, reach, lead):
-				a.velocity.x = side.x * maxf(speed, hv.length())
-				a.velocity.z = side.z * maxf(speed, hv.length())
-				return
-		_round = 0.0                            # that side has closed: it looks again next time
-	if not a.level.hazard(a, pos):
+	if _go_round(pos, dir, reach, lead, speed, hv):  # no height clears it: round it, by the side with the nearest way past
+		return
+	if not a.level.hazard(a, pos, lead):
 		_hold()                                 # no way round: wait for it to go off
-	# (in it already, with no clear way out: it keeps going, the quickest way through)
+	# (in it already, or where it will be on before it could be out, with no clear way out: it keeps going, the
+	# quickest way through. Held where it stood, a drone that set off through a laser while it was off stopped in its
+	# beams when they were about to come back on, and was burned: the Proving Ground, 12 Dec.)
+
+
+## A climber on its feet about to move (ActorDrive), as fly(): round a trap ahead by the side with the nearest clear
+## way past; with none, and hunting (`may_climb`), up the wall beside it to go over on the ceiling; else it waits.
+func walk(want: Vector3, speed: float, may_climb: bool) -> void:
+	var pos := a.global_position
+	var hv := Vector3(a.velocity.x, 0, a.velocity.z)
+	var meant := Vector3(want.x, 0, want.z)
+	if meant.length() < 0.1 and hv.length() < 0.1:
+		return
+	var reach := LOOK + float(d.get("radius", 0.5))
+	var lead := _lead()
+	var dir := meant.normalized() if meant.length() >= 0.1 else hv.normalized()
+	if _way_clear(pos, dir, reach, lead):
+		_turned(pos, dir, hv, reach, lead)
+		return
+	if _go_round(pos, dir, reach, lead, speed, hv):
+		return
+	if may_climb and a.climb != null and a.climb.climb_now():
+		_hold()                                 # up the wall, and over
+		return
+	if not a.level.hazard(a, pos, lead):
+		_hold()
+
+
+## The way it means to go is clear: it is not going round anything now, and if it is still carried toward a trap it has
+## turned from, it turns now.
+func _turned(pos: Vector3, dir: Vector3, hv: Vector3, reach: float, lead: float) -> void:
+	_round = 0.0
+	if hv.length() > 0.5 and not _way_clear(pos, hv.normalized(), reach, lead):
+		a.velocity.x = dir.x * hv.length()
+		a.velocity.z = dir.z * hv.length()
+
+
+## Round the trap ahead, by the side with the nearest way past (kept to until it is past): forward and aside if that is
+## clear, else straight aside, at its own speed. False if neither side has a way.
+func _go_round(pos: Vector3, dir: Vector3, reach: float, lead: float, speed: float, hv: Vector3) -> bool:
+	if _round == 0.0:
+		_round = _side_past(pos, dir, reach, lead)
+	if _round == 0.0:
+		return false
+	for ang in [PI / 4, PI / 2]:
+		var side: Vector3 = dir.rotated(Vector3.UP, ang * _round)
+		if _open(pos + side * reach) and _way_clear(pos, side, reach, lead):
+			a.velocity.x = side.x * maxf(speed, hv.length())
+			a.velocity.z = side.z * maxf(speed, hv.length())
+			return true
+	_round = 0.0                                # that side has closed: it looks again next time
+	return false
 
 
 ## Which side (+1 or -1, a quarter turn from `dir`) has the nearest clear way past what is ahead: a step aside, STEP_ASIDE
@@ -114,6 +158,11 @@ func _way_clear(from: Vector3, dir: Vector3, dist: float, lead: float) -> bool:
 	return true
 
 
+## How far ahead in time it looks: a trap that will be on within this many seconds counts as on (see _lead).
+func lead() -> float:
+	return _lead()
+
+
 ## How long it would take to get through a trap from where it first sees it: past the look ahead, its own width and
 ## the trap's, at its speed. A beam that comes on sooner than that counts as on.
 func _lead() -> float:
@@ -125,16 +174,6 @@ func _lead() -> float:
 func _open(at: Vector3) -> bool:
 	var c := a.level.cell_of(at)
 	return not a.level.air(c.x, c.y, a.move.storey())["solid"]
-
-
-## The cells of the level's traps that would hurt it, on their storeys: [Vector2i, storey] (Actor.route keeps a flyer
-## out of them when it can).
-func trap_cells() -> Array:
-	var out: Array = []
-	for t in a.level.traps:
-		if is_instance_valid(t) and t.harms(a):
-			out.append([t.cell_pos, t.storey])
-	return out
 
 
 ## A wandering flyer: would going this way take it into a trap?

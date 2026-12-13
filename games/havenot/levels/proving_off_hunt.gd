@@ -7,11 +7,15 @@ extends RefCounted
 ##   - Walking a beat from the west end to the east, through the laser's cell; searching for the player, last seen
 ##     east of the laser; drawn to a bait east of it. The player is away and sees nothing (but the search).
 ## Each: whether it got past, and how much it was burned. A Visitor Services Drone (big, slow) and a Knife Fighter
-## (small: it can go over the beams). In two lanes it goes round by the other: a check. In one it flies into the beams
-## every time: a known fault, printed as one (an INFO line) until the mover is mended (recommendation 1), not a check.
+## (small: it can go over the beams). In two lanes each goes round by the other. In one, the Knife Fighter goes over the
+## beams, and the drone, which cannot, waits short of them unburned (its beat goes on to the next point, the bait is
+## given up). Until the one mover (ActorDrive, 12 Dec) both flew into the beams every time in one lane. And a Custodian
+## walking its beat, calm, at home: it knows where its traps are, goes round one with a way round and waits short of one
+## without.
 
 const TRIES := 6
 const LIMIT := 1800                # frames a try may take
+const WAITS := 900                 # frames a flyer that cannot pass is watched for, waiting unburned
 const PAST := 1.2                  # metres past the laser's middle that count as past it
 
 var t: SelfTestPart
@@ -26,10 +30,16 @@ func run() -> void:
 		for how in ["beat", "search", "bait"]:
 			var r: RefCounted = await _tries(id, how, "side_lane", 10)
 			t.say(r.within(1500), "two lanes, a laser across one, always on: a %s %s past it unburned within 1500 frames (%s; burned in %d)" % [_name(id), _doing(how), r.spread(), r.noted()])
-	for id in ["heavy", "drone"]:
-		for how in ["beat", "search", "bait"]:
-			var r: RefCounted = await _tries(id, how, "beat", 8)
-			print("INFO  known fault (only the hunt checks for traps): one lane, a laser always on: a %s %s past it unburned: %s; burned in %d, most lost %.0f" % [_name(id), _doing(how), r.spread(), r.noted(), r.most()])
+	for how in ["beat", "search", "bait"]:
+		var r: RefCounted = await _tries("drone", how, "beat", 8)
+		t.say(r.within(600), "one lane, a laser always on: a Knife Fighter %s over it unburned within 600 frames (%s; burned in %d)" % [_doing(how), r.spread(), r.noted()])
+	var w: RefCounted = await _tries("custodian", "beat", "side_lane", 10)
+	t.say(w.within(1500), "a Custodian walking its beat (calm: it knows where its traps are) goes round a laser across one of two lanes unburned within 1500 frames (%s; burned in %d)" % [w.spread(), w.noted()])
+	w = await _tries("custodian", "beat", "beat", 8, WAITS)
+	t.say(w.noted() == 0, "  and does not walk into one across its only lane in %d frames (%d tries; burned in %d)" % [WAITS, w.tries(), w.noted()])
+	for how in ["beat", "search", "bait"]:
+		var r: RefCounted = await _tries("heavy", how, "beat", 8, WAITS)
+		t.say(r.noted() == 0 and r.took.is_empty(), "  a Visitor Services Drone %s, which cannot get past it, is not burned in %d frames (%d tries; burned in %d)" % [_doing(how).trim_suffix(" gets"), WAITS, r.tries(), r.noted()])
 
 
 func _doing(how: String) -> String:
@@ -37,7 +47,7 @@ func _doing(how: String) -> String:
 
 
 ## Tries of flyer `id` doing `how` from the west of the laser tagged `tag` (in row `y`) to the east of it.
-func _tries(id: String, how: String, tag: String, y: int) -> RefCounted:
+func _tries(id: String, how: String, tag: String, y: int, limit := LIMIT) -> RefCounted:
 	var r: RefCounted = t.tries()
 	var mid := (t.thing(tag) as Node3D).global_position
 	var east := Vector2i(16, y)
@@ -56,11 +66,11 @@ func _tries(id: String, how: String, tag: String, y: int) -> RefCounted:
 			bait = t.level.spawn_thing({"item": "cookies"}, east)
 			Bait.lure(t.level, bait, {"for": [id], "reach": 60.0, "secs": 30.0})
 		var k := 0
-		while k < LIMIT and is_instance_valid(a) and not a.dead and a.global_position.x < mid.x + PAST:
+		while k < limit and is_instance_valid(a) and not a.dead and a.global_position.x < mid.x + PAST:
 			await t.step()
 			k += 1
 		var lost: float = hp0 - a.hp if is_instance_valid(a) else hp0
-		r.add(k, k < LIMIT and lost <= 0.0, lost)
+		r.add(k, k < limit and lost <= 0.0, lost)
 		await t.kill(a)
 		if is_instance_valid(bait):
 			bait.queue_free()

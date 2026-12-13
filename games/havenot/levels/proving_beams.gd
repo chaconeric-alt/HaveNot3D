@@ -6,12 +6,12 @@ extends RefCounted
 ##     chases) round it or over the beams; the Knife Fighter over them. (Staff Only's Visitor Services Drone once took
 ##     20 s and timed out on GitHub, 12 Dec; here 560 to 870 frames since.)
 ##   - The One Lane: the laser on 1.5 s and off 3 s, and no way round: a flyer waits, and goes through while it is off.
-##     A Slorn does. The Visitor Services Drone (3.4 m/s, 1.1 m across) is burned in most tries: a known fault, printed
-##     as one (an INFO line) until the mover is mended, not a check.
+##     (The Visitor Services Drone, 3.4 m/s and 1.1 m across, was burned in 9 tries of 10 until it went on through a
+##     beam about to come back on rather than stop in it, and stopped attacking while it crossed: 12 Dec.)
 ##   - The Wall Run: the laser always on. A climber waiting on the ceiling before it, woken, goes along the ceiling over
-##     the beams and drops beyond them. One waiting on a wall goes up to the ceiling when woken, more often than not
-##     (ActorClimb.on_alert), and over; otherwise down to the floor, where it hunts as a walker does, and a walker
-##     hunting does not see a trap coming (ActorWary): it walks into the beams. Printed, not checked.
+##     the beams and drops beyond them; one waiting on a wall goes up to the ceiling and over, or down, and on its feet
+##     up the wall again before the beams; one hunting on the floor goes up the wall beside it and over (ActorWary.walk,
+##     ActorClimb.climb_now; Eric, 12 Dec: a climber "has the ability to go around / over them, and should use it").
 ## The player stands a few metres past the laser (a chaser), or as far as the flyer keeps its distance and 6 m more (one
 ## that keeps its distance comes no nearer than that), or 8 m past it for a climber, and is kept there.
 
@@ -42,7 +42,7 @@ func _one_lane() -> void:
 	var r: RefCounted = await _past("ch_slorn", "one_lane", 0.0)
 	t.say(r.within(500), "one lane, a laser on 1.5 s and off 3 s: a hunting Slorn gets past it unburned within 500 frames (%s)" % r.spread())
 	r = await _past("heavy", "one_lane", 0.0)
-	print("INFO  known fault (the hunt's trap check): one lane, a laser on 1.5 s and off 3 s: a hunting Visitor Services Drone gets past it unburned: %s; burned in %d, most lost %.0f" % [r.spread(), r.noted(), r.most()])
+	t.say(r.within(1500), "  a hunting Visitor Services Drone too, within 1500 frames (%s; burned in %d)" % [r.spread(), r.noted()])
 
 
 func _wall_run() -> void:
@@ -50,12 +50,14 @@ func _wall_run() -> void:
 		var r: RefCounted = await _past(id, "wall_run", 8.0, "ceiling")
 		t.say(r.within(600), "one lane, a laser always on: a %s waiting on the ceiling before it, woken, crosses over the beams unburned within 600 frames (%s; burned in %d)" % [_name(id), r.spread(), r.noted()])
 		r = await _past(id, "wall_run", 8.0, "wall")
-		print("INFO    one waiting on a wall, woken, goes up to the ceiling and over (or down, and on the floor hunts as a walker, into the beams): %s; burned in %d" % [r.spread(), r.noted()])
+		t.say(r.within(600), "  one waiting on a wall before it, woken, within 600 frames (%s; burned in %d)" % [r.spread(), r.noted()])
+		r = await _past(id, "wall_run", 8.0, "floor")
+		t.say(r.within(600), "  one hunting on the floor goes up the wall before it and over, within 600 frames (%s; burned in %d)" % [r.spread(), r.noted()])
 
 
 ## Tries of a hunting `id` getting past the laser tagged `tag`, from its west side to the player on its east (`beyond`
-## metres past it, or as far as its kind needs). With `perch` it starts waiting there in the cell before the laser's,
-## and is woken.
+## metres past it, or as far as its kind needs). With `perch` ("ceiling", "wall") it starts waiting there in the cell
+## before the laser's, and is woken; "floor", it starts hunting 3.5 m short of the laser.
 func _past(id: String, tag: String, beyond: float, perch := "") -> RefCounted:
 	var r: RefCounted = t.tries()
 	var mid := (t.thing(tag) as Node3D).global_position
@@ -67,8 +69,8 @@ func _past(id: String, tag: String, beyond: float, perch := "") -> RefCounted:
 	for i in TRIES:
 		t.put(mid + Vector3(far, 0, t.jitter(0.6)), 90.0)
 		var a: Actor = null
-		if perch == "":
-			a = t.make(id, mid + Vector3(-2.6 + t.jitter(0.5), 0, t.jitter(0.6)), {"alert": true})
+		if perch == "" or perch == "floor":
+			a = t.make(id, mid + Vector3((-2.6 if perch == "" else -3.5) + t.jitter(0.5), 0, t.jitter(0.6)), {"alert": true})
 		else:
 			a = t.level.spawn_thing({"actor": id, "perch": perch, "face": "e"}, t.level.cell_of(mid) - Vector2i(1, 0)) as Actor
 			await t.step()

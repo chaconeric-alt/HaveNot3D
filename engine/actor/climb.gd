@@ -87,8 +87,7 @@ func let_go() -> void:
 
 func fall_tick(dt: float, flat: Vector3) -> void:
 	a.velocity.y -= Actor.G * dt
-	a.velocity.x = move_toward(a.velocity.x, 0, 4 * dt)
-	a.velocity.z = move_toward(a.velocity.z, 0, 4 * dt)
+	ActorDrive.ease_to(a, Vector3.ZERO, 4.0, dt)
 	a.pace.slide()
 	var f := flat if flat.length() > 0.1 else Vector3(a.basis.z.x, 0, a.basis.z.z)
 	_orient(Vector3.UP, f if f.length() > 0.05 else Vector3.BACK, 9 * dt)
@@ -118,16 +117,37 @@ func consider(dt: float, dist: float) -> bool:
 	next_t = a.rng.randf_range(3.0, 6.0)
 	var cl: Dictionary = d["climb"]
 	if dist > cl.get("min_dist", 7.0) and a.rng.randf() < cl.get("chance", 0.5) and a.is_on_floor() and not a.move.wet:
-		var c := a.level.cell_of(a.global_position)
-		var walls := a.move.walls_at(c)
-		if not walls.is_empty():
-			var dv: Vector3 = walls[a.rng.randi() % walls.size()]
-			_approach = a.level.center(c) + dv * (a.level.C / 2 - cl.get("off", 0.3))
-			_approach_t = 2.0
-			a.wall_n = -dv
-			a.surf = 4
-			return true
+		return _to_wall()
 	return false
+
+
+## Up the wall beside it now: on the floor, hunting, with a trap ahead that it cannot go round (ActorWary.walk), so it
+## goes over it on the ceiling. True when it has set off for the wall (there is one in its cell, it is on its feet,
+## not in water, not in the middle of an attack).
+func climb_now() -> bool:
+	if a.surf != 0 or a.attacking() or a.fixed or not a.is_on_floor() or a.move.wet:
+		return false
+	return _to_wall(true)
+
+
+## To a wall of the cell it is in, and up it: to the middle of that wall, or (`here`) straight across to it from where it
+## stands, not along it (the middle of the wall of a laser's cell is in its beams: the Proving Ground, 12 Dec). False if
+## its cell has none.
+func _to_wall(here := false) -> bool:
+	var c := a.level.cell_of(a.global_position)
+	var walls := a.move.walls_at(c)
+	if walls.is_empty():
+		return false
+	var dv: Vector3 = walls[a.rng.randi() % walls.size()]
+	var from := a.level.center(c)
+	if here:
+		from = Vector3(a.global_position.x, from.y, a.global_position.z)
+		from -= dv * dv.dot(from - a.level.center(c))
+	_approach = from + dv * (a.level.C / 2 - d["climb"].get("off", 0.3))
+	_approach_t = 2.0
+	a.wall_n = -dv
+	a.surf = 4
+	return true
 
 
 func tick(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:

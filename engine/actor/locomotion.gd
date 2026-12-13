@@ -3,14 +3,15 @@ extends Node
 ## skirmish, follow a path, the way down or up when it is on another level, somewhere useful with no way), wandering
 ## near home, dancing, walking a route (off duty), flying ("fly", "bob", keeping over the floor under it), swimming
 ## ("swim"), scuttling ("gait"). Every actor has it; walls and ceilings are ActorClimb; what is left when it dies is
-## ActorRemains. Round furniture in its way, and out of being stuck: ActorSteer.
+## ActorRemains. Each of these says which way it means to go and how fast, and ActorDrive moves the body the same way
+## for all of them: round furniture (ActorSteer), round or over traps (ActorWary), its speed eased, falling or
+## hovering, the slide, facing and its clip.
 ##   "speed": 4, "accel": 30, "walk_rate": 1, "behavior": "chaser" | "skirmisher" | "turret", "keep": [6, 12],
 ##   "flee_below": 0.3, "flee_text": "...", "turn": 4 (a turret), "mass": 1
 class_name ActorLocomotion
 
 
 const LEVEL_GAP := 1.5        # more height than this between it and its target, and they are not on the same level
-const HOVER_RATE := 3.0       # metres a second a hunting flyer rises or sinks to keep over the floor under it
 var a: Actor
 var d: Dictionary
 var fly := false
@@ -21,6 +22,7 @@ var path_t := 0.0
 var roam: PackedVector3Array = PackedVector3Array()      # a route it is walking (off duty)
 var way: ActorWay                 # which way it wants to go, hunting
 var steer: ActorSteer             # round what is in its way, and out of being stuck
+var drive: ActorDrive             # what moves the body, whatever it is doing
 var _wander_t := 0.0
 var _wander := Vector3.ZERO
 var _vis_bot := 0.0               # how far the model's underside is below its origin (negative)
@@ -39,6 +41,7 @@ func setup(actor: Actor) -> void:
 	fly = d.get("fly", false)
 	way = ActorWay.new(actor)
 	steer = ActorSteer.new(actor)
+	drive = ActorDrive.new(actor)
 
 
 func fall(dt: float) -> void:
@@ -64,18 +67,6 @@ func turn_to(dir: Vector3, dt: float, rate: float) -> void:
 	if a.aim and a.aim.active():                     # the head does the looking; the body follows when it gets round to it
 		rate *= d["aim"].get("body_turn", 0.25)
 	a.rotation.y = lerp_angle(a.rotation.y, atan2(dir.x, dir.z), clamp(rate * dt, 0.0, 1.0))
-
-
-## Walking: the walk clip at the pace it is going, and its feet if they are heavy; going faster than its "run"'s
-## `above` (m/s), its run clip, at `rate` (SPEC 3.2).
-func _walk_anim(hv: Vector3) -> void:
-	var rn: Dictionary = d.get("run", {})
-	if not rn.is_empty() and hv.length() > float(rn.get("above", 3.0)) \
-			and a.play("run", hv.length() / max(0.1, d.get("speed", 4.0)) * float(rn.get("rate", 1.0))):
-		return
-	a.play("walk", clamp(hv.length() / max(0.1, d.get("speed", 4.0)), 0.5, 1.5) * d.get("walk_rate", 1.0))
-	if a.looks:
-		a.looks.footfall()
 
 
 ## The storey it is in. Taken from where it last had its feet on the ground: on a wall or a ceiling its height cannot say.
@@ -115,18 +106,6 @@ func fly_tick() -> void:
 		a.vis.position.y = minf(a.vis.position.y, maxf(0.0, room_top - _vis_top))
 
 
-## A hunting flyer keeps its hover over whatever floor is under it: off a balcony's edge it sinks to the floor below,
-## up a ramp it rises with it, at no more than HOVER_RATE metres a second; going up through the air to a target on a
-## floor above (ActorWay.air_height), it rises to `over`. (Its body rides at "center" above its origin, so the origin is
-## where its floor is; ActorWary's lift raises it over a trap.)
-func _hover_vy(over := -INF) -> float:
-	var ground: float = maxf(a.level.floor_y(a.global_position), over) + (a.wary.lift if a.wary else 0.0)
-	var gap: float = ground - a.global_position.y
-	if absf(gap) < 0.02:
-		return 0.0
-	return clampf(gap * 4.0, -HOVER_RATE, HOVER_RATE)
-
-
 ## A swimmer rides low in it.
 func swim_tick(dt: float) -> void:
 	if d.has("swim"):
@@ -134,6 +113,9 @@ func swim_tick(dt: float) -> void:
 
 
 # ------------------------------------------------------------------ hunting
+## After its target, the way ActorWay says: facing them when it keeps its distance or is close, else the way it goes;
+## standing, facing them if it sees them. It weaves if it scuttles and is not yet close; a climber may take to the
+## walls to get over a trap; a flyer rises toward a target on a floor above.
 func hunt(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 	var speed: float = d.get("speed", 4.0)
 	if a.fixed:
@@ -144,35 +126,10 @@ func hunt(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 	var want := way.want(dt, pl, flat, dist)
 	if fleeing():
 		speed *= 1.4
-	want = steer.steer(_out_of_station(want).normalized(), dt)
-	if wet:
-		speed = d["swim"].get("speed", speed) if d.has("swim") else speed * 0.6
-	if d.has("gait"):
-		speed *= _gait(dt)
-		var wv: float = d["gait"].get("weave", 0.0)
-		if wv > 0.0 and dist > 3.0:
-			want = want.rotated(Vector3.UP, sin(_gait_ph * d["gait"].get("weave_rate", 9.0)) * wv)
-	a.velocity.x = move_toward(a.velocity.x, want.x * speed, d.get("accel", 30.0) * dt)
-	a.velocity.z = move_toward(a.velocity.z, want.z * speed, d.get("accel", 30.0) * dt)
-	if fly and a.wary:
-		a.wary.fly(want, speed)                   # a trap ahead: over it, under it, round it, or wait
-	fall(dt)
-	if fly:
-		a.velocity.y = _hover_vy(way.air_height(pl))
-	a.pace.slide()
-	steer.track(dt, 0.0 if a.attacking() else want.length() * speed)
-	var hv := Vector3(a.velocity.x, 0, a.velocity.z)
-	if a.senses.see and (d.get("behavior", "") == "skirmisher" or dist < 5.0):
-		turn_to(flat, dt, 8.0)
-	elif hv.length() > 0.4:
-		turn_to(hv, dt, 8.0)
-	elif a.senses.see:                               # standing where it can do no better (ActorWay): facing them
-		turn_to(flat, dt, 6.0)
-	if not a.attacking():
-		if hv.length() > 0.5:
-			_walk_anim(hv)
-		else:
-			a.play("idle")
+	var face := flat if a.senses.see and (d.get("behavior", "") == "skirmisher" or dist < 5.0) else Vector3.ZERO
+	var how := ActorDrive.STEER | ActorDrive.HUNT | (ActorDrive.WEAVE if dist > 3.0 else 0)
+	drive.toward(dt, want, speed, d.get("accel", 30.0), how, face, flat if a.senses.see else Vector3.ZERO, 8.0,
+		ActorDrive.CLIP_KEEP if a.attacking() else ActorDrive.CLIP_WALK, way.air_height(pl))
 
 
 ## Running away: hurt enough to ("flee_below"), dazzled by the lamp (ActorWounds), or keeping away after a latch.
@@ -182,7 +139,7 @@ func fleeing() -> bool:
 
 
 ## A station has walls: the way out is the front, wherever it is going.
-func _out_of_station(want: Vector3) -> Vector3:
+func out_of_station(want: Vector3) -> Vector3:
 	if leaving == null:
 		return want
 	if not is_instance_valid(leaving):
@@ -213,6 +170,11 @@ func gait_factor(dt: float) -> float:
 	return _gait(dt) if d.has("gait") else 1.0
 
 
+## How long it has scuttled for (its weave swings with it).
+func gait_phase() -> float:
+	return _gait_ph
+
+
 # ------------------------------------------------------------------ not awake
 ## Not awake: lounging, standing (a turret, on a wall, told to keep still), dancing, or wandering near home.
 func idle_tick(dt: float) -> void:
@@ -236,10 +198,7 @@ func idle_tick(dt: float) -> void:
 ## Startled, or picking itself up after a leap.
 func stunned_tick(dt: float) -> void:
 	a.stun -= dt
-	a.velocity.x = move_toward(a.velocity.x, 0, 30 * dt)
-	a.velocity.z = move_toward(a.velocity.z, 0, 30 * dt)
-	fall(dt)
-	a.pace.slide()
+	drive.halt(dt, 30.0, true, ActorDrive.CLIP_KEEP)
 
 
 ## Pottering about near home: a slow step now and then, back toward home if it has strayed.
@@ -254,23 +213,14 @@ func wander_tick(dt: float) -> void:
 			_wander.y = 0
 	if fly and a.wary and a.wary.blocked(_wander):
 		_wander = Vector3.ZERO                       # a trap that way: stay put, and think again
-	elif not fly and _into_trap(_wander):
+	elif not fly and into_trap(_wander):
 		_wander = Vector3.ZERO                       # on foot too: at home it knows where its traps are
-	var sp: float = d.get("speed", 4.0) * 0.25
-	a.velocity.x = move_toward(a.velocity.x, _wander.x * sp, 10 * dt)
-	a.velocity.z = move_toward(a.velocity.z, _wander.z * sp, 10 * dt)
-	fall(dt)
-	a.pace.slide()
-	if _wander != Vector3.ZERO:
-		turn_to(_wander, dt, 3.0)
-		a.play("walk", 0.5)
-	else:
-		a.play("idle")
+	drive.toward(dt, _wander, d.get("speed", 4.0) * 0.25, 10.0, ActorDrive.STEER, Vector3.ZERO, Vector3.ZERO, 3.0)
 
 
-## Pottering about on foot, would a step that way take it into a trap that would hurt it (on now, or within half a
-## second)? Already in one, no: it walks on out.
-func _into_trap(dir: Vector3) -> bool:
+## On foot, would a step that way take it into a trap that would hurt it (on now, or within half a second)? Already in
+## one, no: it walks on out.
+func into_trap(dir: Vector3) -> bool:
 	if dir.length() < 0.01 or a.level.traps.is_empty() or a.level.hazard(a, a.global_position):
 		return false
 	return a.level.hazard(a, a.global_position + dir.normalized() * (float(d.get("radius", 0.5)) + 0.8), 0.5)
@@ -303,24 +253,13 @@ func dance_tick(dt: float) -> void:
 	var ang: float = Debug.now_msec() * 0.001 * dn.get("speed", 1.6) / rad + phase
 	var spot := mid + Vector3(cos(ang), 0, sin(ang)) * rad
 	var go := Vector3(spot.x - a.global_position.x, 0, spot.z - a.global_position.z) * 3.0
-	if go.length() > 3.5:
-		go = go.normalized() * 3.5
-	a.velocity.x = move_toward(a.velocity.x, go.x, 12 * dt)
-	a.velocity.z = move_toward(a.velocity.z, go.z, 12 * dt)
-	fall(dt)
-	a.pace.slide()
-	turn_to(Vector3(mid.x - a.global_position.x, 0, mid.z - a.global_position.z), dt, 4.0)      # facing its partner, or the middle of its own circle
-	a.play("idle")
+	var to_mid := Vector3(mid.x - a.global_position.x, 0, mid.z - a.global_position.z)      # facing its partner, or the middle of its own circle
+	drive.toward(dt, go, minf(go.length(), 3.5), 12.0, 0, to_mid, Vector3.ZERO, 4.0, ActorDrive.CLIP_IDLE)
 
 
 ## Stopping where it is, and standing.
 func stand(dt: float, move := true) -> void:
-	a.velocity.x = move_toward(a.velocity.x, 0, 30 * dt)
-	a.velocity.z = move_toward(a.velocity.z, 0, 30 * dt)
-	if move:
-		fall(dt)
-		a.pace.slide()
-	a.play("idle")
+	drive.halt(dt, 30.0, move)
 
 
 # ------------------------------------------------------------------ walking a route (off duty)
@@ -336,37 +275,18 @@ func follow(dt: float, pace: float) -> bool:
 			return true
 		roam.remove_at(1)
 		next = roam[1]
-	var want := steer.steer(Vector3(next.x - a.global_position.x, 0, next.z - a.global_position.z).normalized(), dt)
-	var speed: float = d.get("speed", 4.0) * pace
-	if wet:
-		speed = d["swim"].get("speed", speed) * pace if d.has("swim") else speed * 0.6
-	a.velocity.x = move_toward(a.velocity.x, want.x * speed, d.get("accel", 30.0) * dt)
-	a.velocity.z = move_toward(a.velocity.z, want.z * speed, d.get("accel", 30.0) * dt)
-	fall(dt)
-	if fly:
-		a.velocity.y = _hover_vy()
-	a.pace.slide()
-	steer.track(dt, speed)
-	var hv := Vector3(a.velocity.x, 0, a.velocity.z)
-	if hv.length() > 0.3:
-		turn_to(hv, dt, 6.0)
-		_walk_anim(hv)
-	else:
-		a.play("idle")
+	drive.toward(dt, Vector3(next.x - a.global_position.x, 0, next.z - a.global_position.z), d.get("speed", 4.0) * pace,
+		d.get("accel", 30.0), ActorDrive.STEER)
 	return false
 
 
-## Go to dest at `pace`: by the nav's route, and the last step (or all of it, `direct`) straight at it.
+## Go to dest at `pace`: by the nav's route, and the last step (or all of it, `direct`) straight at it: round furniture
+## on the way, except `direct`, which is into a station, between its walls.
 func go(dt: float, dest: Vector3, pace: float, direct := false) -> void:
 	var left := Vector3(dest.x - a.global_position.x, 0, dest.z - a.global_position.z)
 	if left.length() < 1.6 or direct or a.level.cell_of(dest) == a.level.cell_of(a.global_position):                          # the last step, off the cell's middle: straight at it
-		var speed: float = d.get("speed", 4.0) * pace * clampf(left.length() / 1.0, 0.35, 1.0)
-		a.velocity.x = move_toward(a.velocity.x, left.normalized().x * speed, d.get("accel", 30.0) * dt)
-		a.velocity.z = move_toward(a.velocity.z, left.normalized().z * speed, d.get("accel", 30.0) * dt)
-		fall(dt)
-		a.pace.slide()
-		turn_to(left, dt, 6.0)
-		a.play("walk", 0.6 * d.get("walk_rate", 1.0))
+		drive.toward(dt, left, d.get("speed", 4.0) * pace * clampf(left.length() / 1.0, 0.35, 1.0), d.get("accel", 30.0),
+			0 if direct else ActorDrive.STEER)
 		return
 	path_t -= dt
 	if path_t <= 0.0 or roam.size() < 2:
