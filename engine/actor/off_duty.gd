@@ -205,10 +205,10 @@ func _stay(dt: float, flat: Vector3, dist: float) -> void:
 	if d.has("dance"):
 		mv.dance_tick(dt)
 		return
-	if mv.roam.size() > 1:
+	if mv.course.has_way():
 		_roam_for += dt
 		if mv.follow(dt, 0.4) or _roam_for > 14.0:
-			mv.roam = PackedVector3Array()
+			mv.course.clear()
 			_roam_t = a.rng.randf_range(3.0, 9.0)
 		return
 	mv.stand(dt)
@@ -231,7 +231,7 @@ func _pick_stroll() -> void:
 		return
 	var pth := a.route(a.global_position, a.level.center(c, st * a.level.H))
 	if pth.size() > 1 and pth.size() < 16:
-		a.move.roam = pth
+		a.move.course.take(pth)
 		_roam_for = 0.0
 
 
@@ -246,14 +246,14 @@ func drill(target: Node3D = null) -> bool:
 	target.busy = a
 	_foe = target
 	_od = ""
-	a.move.roam = PackedVector3Array()
+	a.move.course.clear()
 	_drill_t = float(d.get("talk", {}).get("drill_time", 8.0))
 	_drill_max = 240.0                               # however far it has to walk
 	_drill_on = false
 	if a.attacks:
 		a.attacks.forget()
 	a.senses.reset()
-	a.move.path_t = 0.0
+	a.move.reroute()
 	if a.lounge and a.lounge.active():
 		a.lounge.get_up()
 	a.awake = true
@@ -280,9 +280,9 @@ func drill_end() -> void:
 	_foe = null
 	a.awake = false
 	_od = "back"
-	a.move.roam = PackedVector3Array()
+	a.move.course.clear()
 	_roam_for = 0.0
-	a.move.path_t = 0.0
+	a.move.reroute()
 	_rouse_t = 0.0
 	if a.anim:
 		a.anim.speed_scale = 1.0

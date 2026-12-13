@@ -210,17 +210,10 @@ func _ceiling_tick(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 		return
 	var mv := a.move
 	var want := Vector3.ZERO
-	mv.path_t -= dt
-	if mv.path_t <= 0.0:
-		mv.path_t = 0.4
-		mv.path = a.route(Vector3(a.position.x, a.base_y, a.position.z), pl.global_position)      # the way there, as the floor under it knows it
-	if mv.path.size() > 1:
-		var next := mv.path[1]
+	if mv.course.to(dt, pl.global_position, 0.4, Vector3(a.position.x, a.base_y, a.position.z)):      # the way there, as the floor under it knows it
+		mv.course.next()                             # (on past the point it has reached)
+		var next := mv.course.points[1]
 		var gap := Vector3(next.x - a.position.x, 0, next.z - a.position.z)
-		if gap.length() < 1.0 and mv.path.size() > 2:
-			mv.path.remove_at(1)
-			next = mv.path[1]
-			gap = Vector3(next.x - a.position.x, 0, next.z - a.position.z)
 		var nc := a.level.cell_of(next)
 		var there := a.level.air(nc.x, nc.y, a.move.storey())
 		if nc != c and (there["door"] != "" or there["solid"] or _ceil_y(nc) != _ceil_y(c)):

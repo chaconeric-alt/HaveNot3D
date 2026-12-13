@@ -242,7 +242,7 @@ func clear_cache() -> void:
 
 
 ## Each tick it moves: how far it got against how far it meant to (`meant`, metres a second; 0 when it means to
-## stand). Not getting anywhere for WINDOW seconds, it is stuck: its route is taken again at once (a.move.path_t), and
+## stand). Not getting anywhere for WINDOW seconds, it is stuck: its route is taken again at once (a.move.reroute), and
 ## it goes round by a side for DETOUR seconds, longer and by the other side each time in a row.
 func track(dt: float, meant: float) -> void:
 	if meant < 0.3 or not walker():
@@ -266,7 +266,7 @@ func track(dt: float, meant: float) -> void:
 		_side_t = KEEP_SIDE
 		_detour_t = DETOUR * minf(float(stuck_count), 3.0)
 		_clear_t = 0.0
-		a.move.path_t = 0.0
+		a.move.reroute()
 	else:
 		stuck_count = 0
 	_win = 0.0

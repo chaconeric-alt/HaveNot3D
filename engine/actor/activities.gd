@@ -4,7 +4,8 @@ extends RefCounted
 ## four files (ActorCore._physics_process, _decide and _hunt, ActorLocomotion.idle_tick, and the lure's, the thief's
 ## and the hail's holds()); it is the same order, written down once, in _init. Each activity is a small function that
 ## says whether it applies now, and if it does, does its tick's work and takes the tick (true). The steps (body, whom,
-## know, shout) go on whatever comes after them and never take the tick. What ran is `doing` (--trace shows it).
+## know, shout) go on whatever comes after them and never take the tick. What ran is `doing` (--trace shows it); what
+## is running is `now` (a route belongs to the activity that asked for it: ActorCourse).
 ## A new activity is a function here and a place in the order.
 class_name ActorActivities
 
@@ -19,6 +20,7 @@ const CALM := ["powered down", "off duty", "no target", "lounging", "patrolling"
 
 var a: ActorCore
 var doing := -1                    # what took its last tick: an index into the order (NAMES), -1 before it has thought
+var now := -1                      # what is running (between ticks, what took the last)
 var dt := 0.0                      # what it knows this tick (whom, know), for the activities after
 var pl: Node3D = null
 var to := Vector3.ZERO
@@ -59,6 +61,7 @@ func _init(actor: ActorCore) -> void:
 func think(step: float) -> void:
 	dt = step
 	for i in _order.size():
+		now = i
 		if _order[i].call():
 			doing = i
 			return

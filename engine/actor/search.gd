@@ -32,7 +32,7 @@ func tick(dt: float) -> void:
 		_search -= dt                                # the time it gives counts from when it first gets there
 	if not a.fixed and flat.length() > ActorAware.NEAR and _look <= 0.0:
 		a.move.go(dt, spot, ActorAware.PACE)
-		if a.move.roam.size() < 2 and flat.length() > a.level.C:      # no way there (a gallery only a lift reaches):
+		if not a.move.course.has_way() and flat.length() > a.level.C:      # no way there (a gallery only a lift reaches):
 			var near: Variant = a.move.way.nearest(spot)                # it goes as near as it can, and looks from there
 			if near != null and Vector2(near.x - a.global_position.x, near.z - a.global_position.z).length() > ActorAware.NEAR:
 				spot = near

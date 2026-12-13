@@ -17,9 +17,7 @@ var d: Dictionary
 var fly := false
 var wet := false                  # in fluid
 var leaving: Node3D = null        # the station it is on its way out of: out through the front first
-var path: PackedVector3Array = PackedVector3Array()      # hunting: the way to the target
-var path_t := 0.0
-var roam: PackedVector3Array = PackedVector3Array()      # a route it is walking (off duty)
+var course: ActorCourse           # the route it is following, whatever it is doing
 var way: ActorWay                 # which way it wants to go, hunting
 var steer: ActorSteer             # round what is in its way, and out of being stuck
 var drive: ActorDrive             # what moves the body, whatever it is doing
@@ -39,6 +37,7 @@ func setup(actor: Actor) -> void:
 	a = actor
 	d = actor.d
 	fly = d.get("fly", false)
+	course = ActorCourse.new(actor)
 	way = ActorWay.new(actor)
 	steer = ActorSteer.new(actor)
 	drive = ActorDrive.new(actor)
@@ -243,25 +242,26 @@ func stand(dt: float, move := true) -> void:
 	drive.halt(dt, 30.0, move)
 
 
-# ------------------------------------------------------------------ walking a route (off duty)
+# ------------------------------------------------------------------ walking a route (ActorCourse)
 func roaming() -> bool:
-	return roam.size() > 1
+	return course.has_way()
 
 
-## Walk along roam at `pace` of its speed. True when it has got to the end.
+## Take its route again at once, whatever it is going to (it has got stuck: ActorSteer.track).
+func reroute() -> void:
+	course.stale()
+	way.reroute()
+
+
+## Walk along its course at `pace` of its speed. True when it has got to the end.
 func follow(dt: float, pace: float) -> bool:
-	var next := roam[1]
-	if Vector2(next.x - a.global_position.x, next.z - a.global_position.z).length() < 0.9:
-		if roam.size() <= 2:
-			return true
-		roam.remove_at(1)
-		next = roam[1]
-	drive.toward(dt, Vector3(next.x - a.global_position.x, 0, next.z - a.global_position.z), d.get("speed", 4.0) * pace,
-		d.get("accel", 30.0), ActorDrive.STEER)
+	if course.arrived():
+		return true
+	drive.toward(dt, course.next(), d.get("speed", 4.0) * pace, d.get("accel", 30.0), ActorDrive.STEER)
 	return false
 
 
-## Go to dest at `pace`: by the nav's route, and the last step (or all of it, `direct`) straight at it: round furniture
+## Go to dest at `pace`: by its course, and the last step (or all of it, `direct`) straight at it: round furniture
 ## on the way, except `direct`, which is into a station, between its walls.
 func go(dt: float, dest: Vector3, pace: float, direct := false) -> void:
 	var left := Vector3(dest.x - a.global_position.x, 0, dest.z - a.global_position.z)
@@ -269,12 +269,8 @@ func go(dt: float, dest: Vector3, pace: float, direct := false) -> void:
 		drive.toward(dt, left, d.get("speed", 4.0) * pace * clampf(left.length() / 1.0, 0.35, 1.0), d.get("accel", 30.0),
 			0 if direct else ActorDrive.STEER)
 		return
-	path_t -= dt
-	if path_t <= 0.0 or roam.size() < 2:
-		path_t = 0.7
-		roam = a.route(a.global_position, dest)
-	if roam.size() > 1:
+	if course.to(dt, dest, 0.7):
 		if follow(dt, pace):
-			roam = PackedVector3Array()
+			course.clear()
 	else:
 		stand(dt)

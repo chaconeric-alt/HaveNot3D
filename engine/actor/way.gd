@@ -8,8 +8,8 @@ extends RefCounted
 ## nearest out of its target's sight; any other goes to the place nearest its target (under the balcony, at the foot of
 ## the lift) and waits there, facing it.
 ## Straight at it only when the walk there is clear too, not just the sight (a body or a desk between: ActorSteer, Eric
-## 5 Dec), and not while it is going round after getting stuck; along a route it goes on past a point it can walk
-## beyond straight, so it is not drawn into the middle of every cell, where furniture stands.
+## 5 Dec), and not while it is going round after getting stuck. Its routes, to its target or to somewhere useful, are
+## its course (ActorCourse): one route, whatever it is doing.
 ## One whose level entry has "keep_to" (a tag of cells: the Artilect Asylum's guardian on its transfer lanes) never
 ## leaves those cells: hunting somebody off them, it goes to the cell of them nearest its target and waits there, and
 ## does not charge at them (ActorAttacks asks off_lanes).
@@ -23,6 +23,7 @@ const CLEAR := 1.4                 # metres over the target's floor the undersid
                                    # railing (1.12 m, LevelBuilder), with room to spare
 const THERE := 0.6                 # metres: it has got there
 const ROOM := 0.7                  # metres round a place that a clear shot must hold over: wherever it stops in it
+const PROBE := 0.45                # seconds between asking whether it can walk to its target, hunting
 
 var a: Actor
 var d: Dictionary
@@ -30,9 +31,9 @@ var _fled := false
 var _strafe := 1.0
 var _strafe_t := 0.0
 var _cut_off := false              # the last route to its target came back empty
+var _probe := 0.0                  # seconds until it next asks for a way to its target
 var _t := 0.0
 var _spot: Variant = null          # where it goes with no route (Vector3), or null
-var _route: PackedVector3Array = PackedVector3Array()
 var _hurt := false                 # hurt lately, at the last look: hurt now, it looks again at once
 
 
@@ -74,17 +75,22 @@ func want(dt: float, pl: Node3D, flat: Vector3, dist: float) -> Vector3:
 	if clear and dist < 7.0 and absf(pl.global_position.y - a.global_position.y) < ActorLocomotion.LEVEL_GAP \
 			and not mv.steer.detouring() and mv.steer.walk_clear(pl.global_position):
 		return flat.normalized() if dist > d.get("radius", 0.5) + 0.9 else Vector3.ZERO
-	mv.path_t -= dt
-	if mv.path_t <= 0.0:
-		mv.path_t = 0.45
-		mv.path = a.route(a.global_position, pl.global_position)
-		_cut_off = mv.path.size() < 2
+	_probe -= dt
+	if _probe <= 0.0 or not (_cut_off or mv.course.leads_to(pl.global_position)):   # (its course went elsewhere: asked again)
+		_probe = PROBE
+		var r := a.route(a.global_position, pl.global_position)
+		_cut_off = r.size() < 2
 		if not _cut_off:
 			_t = 0.0                                 # cut off again later: it looks round afresh
-			mv.path = _shorten(mv.path)
-	if mv.path.size() > 1:
-		return _along(mv.path)
+			mv.course.take(r, pl.global_position)
+	if not _cut_off:
+		return mv.course.next()
 	return _no_route(dt, pl, flat)
+
+
+## Ask for the way to its target again next time (it has got stuck: ActorLocomotion.reroute).
+func reroute() -> void:
+	_probe = 0.0
 
 
 ## Is `pl` off the cells it keeps to (and so not to be charged at)? False for one that keeps to none.
@@ -122,11 +128,7 @@ func _to_spot(dt: float, spot: Vector3) -> Vector3:
 	if flat.length() < THERE:
 		return Vector3.ZERO
 	var mv: ActorLocomotion = a.move
-	mv.path_t -= dt
-	if mv.path_t <= 0.0:
-		mv.path_t = 0.45
-		mv.path = a.route(a.global_position, spot)
-	return _along(mv.path) if mv.path.size() > 1 else flat.normalized()
+	return mv.course.next() if mv.course.to(dt, spot, PROBE) else flat.normalized()
 
 
 ## The height a flyer holds going through the air to `pl`, on a floor above the one under it, in sight and near:
@@ -154,30 +156,6 @@ func _deck_ahead(flat: Vector3, pl: Node3D) -> bool:
 	return a.level.floor_y(Vector3(ahead.x, theirs + 0.2, ahead.z)) > theirs - 0.5
 
 
-## A route straightened where it can be: while the point after next is on the same floor and walking straight to it
-## is clear, the next one is dropped (at most two), so it goes past a cell's middle instead of through it.
-func _shorten(route: PackedVector3Array) -> PackedVector3Array:
-	var st: ActorSteer = a.move.steer
-	for i in 2:
-		if route.size() < 3 or absf(route[2].y - route[1].y) > 0.5 or absf(route[2].y - a.global_position.y) > 0.8:
-			break
-		st.clear_cache()
-		if not st.walk_clear(route[2], 0.0):
-			break
-		route.remove_at(1)
-	st.clear_cache()
-	return route
-
-
-## The way along a route: to its next point, dropping those it has reached.
-func _along(route: PackedVector3Array) -> Vector3:
-	var next := route[1]
-	if Vector2(next.x - a.global_position.x, next.z - a.global_position.z).length() < 1.0 and route.size() > 2:
-		route.remove_at(1)
-		next = route[1]
-	return Vector3(next.x - a.global_position.x, 0, next.z - a.global_position.z).normalized()
-
-
 ## No walking route to its target: go somewhere useful; with nowhere, straight at it if it is in sight.
 func _no_route(dt: float, pl: Node3D, flat: Vector3) -> Vector3:
 	_t -= dt
@@ -187,14 +165,15 @@ func _no_route(dt: float, pl: Node3D, flat: Vector3) -> Vector3:
 	if _t <= 0.0:
 		_t = RETHINK
 		_spot = _choose(pl)
-		_route = a.route(a.global_position, _spot) if _spot != null else PackedVector3Array()
+		if _spot != null:
+			a.move.course.take(a.route(a.global_position, _spot), _spot)
 	if _spot == null:
 		return flat.normalized() if a.senses.see else Vector3.ZERO
 	var to: Vector3 = _spot - a.global_position
 	if Vector2(to.x, to.z).length() < THERE:
 		return Vector3.ZERO                          # there: it waits, facing them (ActorLocomotion.hunt)
-	if _route.size() > 1:
-		return _along(_route)
+	if a.move.course.leads_to(_spot):
+		return a.move.course.next()
 	return Vector3(to.x, 0, to.z).normalized()
 
 
@@ -229,7 +208,7 @@ func _choose(pl: Node3D) -> Variant:
 	return _nearest(places, pl.global_position)
 
 
-## The place it can walk to that is nearest `to` (a search's spot it has no route to: ActorAware.seek), or null.
+## The place it can walk to that is nearest `to` (a search's spot it has no route to: ActorSearch), or null.
 func nearest(to: Vector3) -> Variant:
 	var places := _walkable()
 	return null if places.is_empty() else _nearest(places, to)
