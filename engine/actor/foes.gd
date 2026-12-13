@@ -9,6 +9,8 @@ extends Node
 ## the player if it is at war with them (it knows where they are, as monsters always have), else nothing, and it
 ## potters. Hurt by an enemy, it turns on them; hurt by its own side, it does not. A neutral hurt by the player is
 ## at war with the player from then on (this one only); an ally takes the player's stray shots without turning.
+## It sees as far, and as the level is drawn, by its senses (ActorSenses.sight, sees): one rule for both. Turning on
+## something new, its senses look at it at once (they used to go on with the last one for up to a fifth of a second).
 class_name ActorFoes
 
 const LOOK_EVERY := 0.25
@@ -66,7 +68,7 @@ func _physics_process(dt: float) -> void:
 func _choose() -> void:
 	if not _alive(_foe):
 		_foe = null
-	var sight: float = a.d.get("sight", 24.0) if a.awake else a.d.get("wake_sight", a.d.get("sight", 24.0) * 0.75)
+	var sight: float = a.senses.sight()
 	var near: Array = []
 	for c in _enemies():
 		var dist: float = c.global_position.distance_to(a.global_position)
@@ -79,10 +81,10 @@ func _choose() -> void:
 		if near[i][1] == _foe:
 			break                                    # the nearest it might see is the one it is after
 		if (not keep or near[i][0] < foe_d * NEARER) and _sees(near[i][1]):
-			_foe = near[i][1]
+			_turn_on(near[i][1])
 			break
 	if _foe == null and at_war_with_player():
-		_foe = Game.player
+		_turn_on(Game.player)
 
 
 ## Everything it is at war with, alive and fighting.
@@ -107,14 +109,21 @@ func hurt_by(by: Variant) -> void:
 	if by == Game.player:
 		if faction != Factions.PLAYER and not at_war_with_player():
 			angry = true
-			_foe = Game.player
+			_turn_on(Game.player)
 		return
 	if by is Actor and Factions.hostile(faction, Factions.of(by)) and _alive(by):
-		_foe = by
+		_turn_on(by)
 
 
 func _sees(n: Node3D) -> bool:
-	return a.level.perception.sees(a.eye(), n)
+	return a.senses.sees(n)
+
+
+## After `n` now: its senses look at it at once.
+func _turn_on(n: Node3D) -> void:
+	if n != _foe:
+		_foe = n
+		a.senses.reset()
 
 
 func _alive(n: Variant) -> bool:

@@ -35,7 +35,12 @@ var tag := ""
 var hp := 30.0
 var max_hp := 30.0
 var dead := false
-var awake := false
+var awake: bool:                  # awake, or asleep: kept by its awareness, the one place it is said (ActorAware.awake)
+	get:
+		return aware != null and aware.awake
+	set(v):
+		if aware != null:
+			aware.awake = v
 var off_duty := false             # it will talk, and show what it does, but it will not fight (ActorOffDuty)
 var state: int = State.IDLE       # what it is doing this tick: set by _physics_process, read by anyone
 var seen := false                 # the player has laid eyes on it: it shows on the map

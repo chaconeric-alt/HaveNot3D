@@ -33,7 +33,17 @@ const CALL := 25.0               # metres a call carries, if the def says nothin
 const CALL_GAP := 6.0            # seconds between one actor's calls
 
 var a: Actor
-var state := UNAWARE
+var awake := false:              # the one place its being awake is kept (ActorCore.awake reads and sets it): put to sleep,
+	set(v):                      # it knows nothing at once (it used to say so only at its next look, and a monster put
+		awake = v                # off duty or powered down while hunting went on counting as aware for good)
+		if not v:
+			_state = UNAWARE
+var state: int:                  # what it knows: unaware whenever it is asleep or off duty, whatever it knew before
+	get:
+		return UNAWARE if not awake or (a != null and a.off_duty) else _state
+	set(v):
+		_state = v
+var _state := UNAWARE
 var place := Vector3.ZERO        # where it last knew them to be (hunting), or where it was told to look
 var sent := 0                    # times it has been sent somewhere to look (ActorSearch sets off afresh each time)
 var clock := 0                   # times it has been given a time to look for (look_for): alerted, or a search begun
@@ -174,8 +184,8 @@ func tick(dt: float, target: Node3D) -> void:
 	_hurt += dt
 	_called += dt
 	_gone = 0.0
-	if not a.awake or a.off_duty:
-		state = UNAWARE
+	if not awake or a.off_duty:
+		_state = UNAWARE                         # off duty, what it saw while showing its attacks is not knowing
 		return
 	_since += dt
 	if relentless or _since < GRACE:
@@ -203,9 +213,8 @@ func no_target(dt: float) -> bool:
 	return false
 
 
-## It gives up (Actor.give_up): it knows nothing now, and is warier for a while.
+## It gives up (Actor.give_up, which puts it to sleep): it is warier for a while.
 func forget() -> void:
-	state = UNAWARE
 	_eyes = false
 	_wary = WARY
 	_since = 100.0

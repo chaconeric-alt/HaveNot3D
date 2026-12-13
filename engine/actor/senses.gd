@@ -27,14 +27,14 @@ func look(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 	if _see_t > 0.0:
 		return
 	_see_t = 0.2
-	var clear: bool = a.level.perception.sees(a.eye(), pl)
+	var clear: bool = sees(pl)
 	if clear and not a.seen and dist < 46.0 and pl == Game.player and (a.cloak == null or a.cloak.showing()):      # the player has laid eyes on it (the map); a shimmer is not seen
 		var pf := Vector3(-sin(pl.rotation.y), 0, -cos(pl.rotation.y))
 		if dist < 3.0 or pf.dot(-flat.normalized()) > 0.45:
 			a.seen = true
 	aim_y = a.level.perception.shot_height(a.eye(), pl) if clear else -1.0
 	shot = aim_y >= 0.0
-	see = not Game.calm and dist < (d.get("sight", 24.0) if a.awake else d.get("wake_sight", d.get("sight", 24.0) * 0.75)) and clear
+	see = not Game.calm and dist < sight() and clear
 	if see and a.e.has("keep_to") and a.move != null and a.move.way.off_lanes(pl):
 		see = false                                  # it watches its lanes only: in a refuge off them, they are not seen
 	if see and not a.awake:
@@ -43,6 +43,17 @@ func look(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 			a.alert("saw", pl.global_position)
 	if see and a.awake:
 		a.aware.saw(pl.global_position)
+
+
+## How far it sees: its "sight" awake, its "wake_sight" asleep. ActorFoes looks as far.
+func sight() -> float:
+	return d.get("sight", 24.0) if a.awake else d.get("wake_sight", d.get("sight", 24.0) * 0.75)
+
+
+## Could it see `n` from its eyes, as the level is drawn (LevelPerception)? The one place it asks, for its target and
+## for the foes ActorFoes chooses among.
+func sees(n: Node3D) -> bool:
+	return a.level.perception.sees(a.eye(), n)
 
 
 ## Off duty: is somebody here to talk to? (within reach, on about the same level, out of its station, in sight)
