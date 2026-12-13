@@ -125,6 +125,14 @@ func get_def(kind: String, id: String) -> Dictionary:
 	return {}
 
 
+## Add a def made while the game runs, or put another in its place: the self-test's test weapons (the Proving
+## Range's guns with magazines). Data the game ships is read at boot; this is not for that.
+func put_def(kind: String, id: String, def: Dictionary) -> void:
+	if not defs.has(kind):
+		defs[kind] = {}
+	defs[kind][id] = def
+
+
 func col(v: Variant, fallback := Color.WHITE) -> Color:
 	if v is Array and v.size() >= 3:
 		return Color(v[0], v[1], v[2], v[3] if v.size() > 3 else 1.0)

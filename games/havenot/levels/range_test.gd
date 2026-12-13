@@ -4,6 +4,9 @@ extends SelfTestPart
 ## it did. A rocket's blast hurts most at its centre and less with distance, throws what it hurts back and up (less for
 ## a heavier body), and does not go through a wall. The player picks up the launcher and a crate of rockets, fires one
 ## rocket a shot, and kills a dummy at the far end; a rocket fired at a wall close by hurts the one who fired it.
+## Then magazines, reloads, recoil's climb and fall-off with range, on guns the test makes (range_magazines.gd).
+
+const Magazines := preload("res://games/havenot/levels/range_magazines.gd")
 
 
 func replaces_standard() -> bool:
@@ -17,6 +20,7 @@ func run() -> void:
 	_the_wall()
 	await _the_launcher()
 	await _back_blast()
+	await Magazines.new(self).run()
 
 
 func _the_types() -> void:

@@ -235,7 +235,7 @@ func _physics_process(dt: float) -> void:
 	eye.settle(dt)
 	arms.settle(dt)
 	hurt_flash = move_toward(hurt_flash, 0.0, dt * 1.4)
-	eye.step(dt, inp.x, movement.bob, arms.recoil, movement.dashing())
+	eye.step(dt, inp.x, movement.bob, arms.view_kick(), movement.dashing())
 	arms.step(dt, eye.zoom, movement.bob, not frozen and not stunned and controls.fire_held())
 	_find_focus()
 

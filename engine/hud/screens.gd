@@ -184,7 +184,7 @@ const CONTROLS := [
 	["MOVING", [["Move", "move_forward move_left move_back move_right"], ["Look around", "=Mouse"], ["Jump", "jump"],
 		["Dash", "dash"]]],
 	["FIGHTING", [["Fire", "fire"], ["Aim (zoom in)", "=Hold the right mouse button"],
-		["Change weapon", "=1 to 9, or the mouse wheel"]]],
+		["Change weapon", "=1 to 9, or the mouse wheel"], ["Reload", "reload"]]],
 	["USING THINGS", [["Use, open, talk, pick up", "use"], ["Lamp on or off", "flashlight"],
 		["Set down or throw your last tool or bait", "tool"], ["Map: small or large", "map"],
 		["What you carry", "inventory"], ["Key ring: every key and pass, by place", "keyring"],

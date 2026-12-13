@@ -76,10 +76,11 @@ func settle(dt: float) -> void:
 	_shake = move_toward(_shake, 0.0, dt * 1.6)
 
 
-## Where the camera sits this frame: the head's tilt plus the gun's kick, shake, the bob of walking, a lean into
-## sidesteps, and the field of view (zoomed in, or widened by a dash).
-func step(dt: float, side: float, bob: float, recoil: float, dashing: bool) -> void:
-	rotation.x = pitch + recoil * 0.05
+## Where the camera sits this frame: the head's tilt plus the gun's kick and climb (`kick`, radians:
+## PlayerWeapons.view_kick), shake, the bob of walking, a lean into sidesteps, and the field of view (zoomed in, or
+## widened by a dash).
+func step(dt: float, side: float, bob: float, kick: float, dashing: bool) -> void:
+	rotation.x = pitch + kick
 	cam.position = Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * _shake * 0.08 + Vector3(0, sin(bob * 2.0) * 0.035, 0)
 	cam.rotation.z = -side * 0.025 + randf_range(-1, 1) * _shake * 0.02
 	cam.fov = lerp(cam.fov, lerpf(cfg.get("fov", 84.0), cfg.get("zoom_fov", 20.0), zoom) + (10.0 if dashing else 0.0), 14 * dt)

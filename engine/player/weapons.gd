@@ -1,7 +1,8 @@
 extends Node
 ## PlayerWeapons - what the player carries and fires: the weapons (ids into defs/weapons), ammo by kind, the one in
-## hand and its model in the camera's hand, its kick (recoil), and firing: hitscan rays or projectiles, with spread,
-## pellets and fall-off as the weapon's def says. A shot is heard by every actor in the level.
+## hand and its model in the camera's hand, its kick (recoil, and the view's climb), and firing: hitscan rays or
+## projectiles, with spread, pellets and fall-off as the weapon's def says. A gun with a magazine fires from it and
+## reloads (PlayerMagazines). A shot is heard by every actor in the level.
 class_name PlayerWeapons
 
 const NOISE := 30.0              # metres a shot carries, for a weapon whose def does not say (its "noise"; 0 is silent)
@@ -10,6 +11,8 @@ var weapons: Array = []
 var ammo: Dictionary = {}
 var current := 0
 var recoil := 0.0
+var climb := 0.0                  # radians the view has climbed with the last shots (a weapon's `climb`), sinking back
+var mags: PlayerMagazines         # the rounds loaded in each gun with a magazine, and reloading
 var _vm: Node3D                   # the model in hand
 var _cool := 0.0
 var _sway := Vector2.ZERO
@@ -25,6 +28,7 @@ func setup(player: Player) -> void:
 		ammo[k] = int(pl.cfg["ammo"][k])
 	for wid in pl.cfg.get("weapons", []):
 		weapons.append(wid)
+	mags = PlayerMagazines.new(self, pl.cfg.get("mags", {}))
 	equip(0)
 
 
@@ -38,6 +42,9 @@ func equip(i: int) -> void:
 	if weapons.is_empty():
 		return
 	current = clampi(i, 0, weapons.size() - 1)
+	mags.stop()
+	if PlayerMagazines.has_mag(weapon()):
+		mags.shots(weapons[current], weapon())      # a gun drawn for the first time comes loaded
 	if _vm:
 		_vm.queue_free()
 	var w := weapon()
@@ -95,9 +102,63 @@ func add_ammo(kind: String, n: int) -> bool:
 	return true
 
 
-## The gun has cooled down from its last shot.
+## The gun has cooled down from its last shot, and is not in the middle of a reload it cannot fire through.
 func cooled() -> bool:
-	return _cool <= 0.0
+	if _cool > 0.0:
+		return false
+	var w := weapon()
+	return not (PlayerMagazines.has_mag(w) and mags.reloading(weapons[current]) and not mags.can_fire(weapons[current], w))
+
+
+## R: reload the gun in hand, if it has a magazine with room in it and ammo to fill it.
+func reload() -> bool:
+	var w := weapon()
+	return PlayerMagazines.has_mag(w) and mags.start(weapons[current], w)
+
+
+## Shots in the magazine of the gun in hand; -1 for a gun without one.
+func in_magazine() -> int:
+	var w := weapon()
+	return mags.shots(weapons[current], w) if PlayerMagazines.has_mag(w) else -1
+
+
+## Is the gun in hand being reloaded?
+func is_reloading() -> bool:
+	return not weapons.is_empty() and mags.reloading(weapons[current])
+
+
+## How far the view is kicked up this frame, in radians: the last shot's kick and the climb of the shots before.
+func view_kick() -> float:
+	return recoil * 0.05 + climb
+
+
+## The spread the next shot of `w` would have, in radians: wider with recoil; none at all for a weapon whose first
+## shot flies true (`first_exact`, Doom's pistol) when the recoil has died away.
+func next_spread(w: Dictionary) -> float:
+	if bool(w.get("first_exact", false)) and recoil < 0.05:
+		return 0.0
+	return deg_to_rad(w.get("spread", 1.0)) * (1.0 + minf(2.0, recoil + w.get("recoil", 0.5)) * 0.5)
+
+
+## The share of a hitscan shot's damage left at `d` metres: all of it to `falloff_from`, then less, down to
+## 1 - `falloff` at its `range` (from the muzzle, if `falloff_from` is not given).
+static func falloff_share(w: Dictionary, d: float) -> float:
+	var fall: float = w.get("falloff", 0.0)
+	if fall <= 0.0:
+		return 1.0
+	var from: float = w.get("falloff_from", 0.0)
+	return 1.0 - fall * clamp((d - from) / (w.get("range", 80.0) - from), 0.0, 1.0)
+
+
+## Shots a second it keeps up over a fight: its rate, less the time its reloads take (a magazine's worth of shots,
+## then a reload; shell by shell, a shell's loading for every shot).
+static func sustained_rate(w: Dictionary) -> float:
+	var rate: float = w.get("rate", 4.0)
+	if not PlayerMagazines.has_mag(w):
+		return rate
+	var mag := float(w["mag"])
+	var reload := float(w.get("reload", 1.5)) * (mag if bool(w.get("reload_each", false)) else 1.0)
+	return mag / (mag / rate + reload)
 
 
 ## The mouse moved: the gun lags behind the look a little.
@@ -105,9 +166,12 @@ func sway(rel: Vector2) -> void:
 	_sway += rel * 0.0004
 
 
-## The kick of the last shot dies away (the camera reads it before the hand is placed).
+## The kick of the last shot dies away, and the view's climb sinks back, at the gun's `settle` (6 if not said: recoil
+## a second, and degrees of climb a second). The camera reads them before the hand is placed.
 func settle(dt: float) -> void:
-	recoil = move_toward(recoil, 0.0, dt * 6.0)
+	var rate: float = weapon().get("settle", 6.0)
+	recoil = move_toward(recoil, 0.0, dt * rate)
+	climb = move_toward(climb, 0.0, deg_to_rad(rate) * dt)
 
 
 ## One frame: place the gun in hand (sway, bob, the dip of switching, kick; out of the scope's view when zoomed),
@@ -117,11 +181,14 @@ func step(dt: float, zoom: float, bob: float, pressing: bool) -> void:
 	_switch = move_toward(_switch, 0.0, dt * 4.0)
 	var w := weapon()
 	var hp_off := LM.vec(w.get("hold"), Vector3(0.26, -0.24, -0.5))
-	pl.hold.position = hp_off + Vector3(-_sway.x + cos(bob) * 0.012, _sway.y + abs(sin(bob)) * 0.014 - _switch * 0.4 - zoom * 0.5, recoil * 0.07)      # zoomed: the gun drops out of the scope's view
+	if not w.is_empty():
+		mags.tick(dt, weapons[current], w)
+	var r := mags.pose()                             # reloading: the gun dips, tips and comes back
+	pl.hold.position = hp_off + Vector3(-_sway.x + cos(bob) * 0.012, _sway.y + abs(sin(bob)) * 0.014 - _switch * 0.4 - zoom * 0.5 - r * 0.16, recoil * 0.07)      # zoomed: the gun drops out of the scope's view
 	pl.hold.visible = zoom < 0.85
-	pl.hold.rotation = Vector3(0.05 + recoil * 0.22 - _switch * 0.8, 0.06 - _sway.x * 1.5, 0)
+	pl.hold.rotation = Vector3(0.05 + recoil * 0.22 - _switch * 0.8 - r * 0.55, 0.06 - _sway.x * 1.5, r * 0.45)
 	_cool -= dt
-	if pressing and _cool <= 0.0 and not w.is_empty() and (w.get("auto", true) or not _fire_held):
+	if pressing and cooled() and not w.is_empty() and (w.get("auto", true) or not _fire_held):
 		fire(w)
 	_fire_held = pressing
 
@@ -141,21 +208,18 @@ func _empty(kind: String) -> void:
 	Game.say("Out of %s." % LM.defs.get("ammo", {}).get(kind, {}).get("name", kind), "warn")
 	for i in weapons.size():
 		var o := LM.get_def("weapons", weapons[i])
-		if o.get("ammo") == null or ammo.get(o["ammo"], 0) >= int(o.get("per_shot", 1)):
+		if o.get("ammo") == null or ammo.get(o["ammo"], 0) >= int(o.get("per_shot", 1)) or int(mags.loaded.get(weapons[i], 0)) > 0:
 			equip(i)
 			break
 
 
 func fire(w: Dictionary) -> void:
-	var kind: Variant = w.get("ammo")
-	var per: int = int(w.get("per_shot", 1))
-	if kind != null:
-		if ammo.get(kind, 0) < per:
-			_empty(kind)
-			return
-		ammo[kind] -= per
+	if not _take_shot(w):
+		return
+	var spread := next_spread(w)
 	_cool = 1.0 / w.get("rate", 4.0)
 	recoil = min(2.0, recoil + w.get("recoil", 0.5))
+	climb += deg_to_rad(w.get("climb", 0.0))
 	pl.shake(w.get("kick", 0.05))
 	var mz := muzzle_pos()
 	var c := LM.col(w.get("color"), Color(1.0, 0.8, 0.4))
@@ -163,7 +227,6 @@ func fire(w: Dictionary) -> void:
 	LM.sound(w.get("sound", "shot"), null, -2.0, randf_range(0.95, 1.05))
 	var cam := pl.cam
 	var fwd := -cam.global_transform.basis.z
-	var spread: float = deg_to_rad(w.get("spread", 1.0)) * (1.0 + recoil * 0.5)
 	for i in int(w.get("pellets", 1)):
 		var dir := fwd.rotated(cam.global_transform.basis.y, pl.rng.randf_range(-spread, spread)).rotated(cam.global_transform.basis.x, pl.rng.randf_range(-spread, spread))
 		if w.has("projectile"):
@@ -172,6 +235,29 @@ func fire(w: Dictionary) -> void:
 			_ray(w, mz, dir, c)
 	pl.level.perception.noise(pl.global_position + Vector3(0, 1.4, 0), float(w.get("noise", NOISE)), "gunfire", pl)
 	Game.changed.emit()
+
+
+## A shot's ammunition: from the magazine of a gun that has one (an empty one starts reloading instead, and a shot of a
+## gun with nothing left to load says so), else from the ammo carried. False if no shot is fired.
+func _take_shot(w: Dictionary) -> bool:
+	var kind: Variant = w.get("ammo")
+	if PlayerMagazines.has_mag(w):
+		var wid: String = weapons[current]
+		if mags.can_fire(wid, w):
+			mags.fire(wid)
+			if mags.shots(wid, w) == 0:
+				mags.start(wid, w)                   # the last round gone: it reloads by itself
+			return true
+		if not mags.start(wid, w) and not mags.reloading(wid):
+			_empty(str(kind))
+		return false
+	var per: int = int(w.get("per_shot", 1))
+	if kind != null:
+		if ammo.get(kind, 0) < per:
+			_empty(kind)
+			return false
+		ammo[kind] -= per
+	return true
 
 
 func _launch(w: Dictionary, mz: Vector3, fwd: Vector3, dir: Vector3) -> void:
@@ -197,9 +283,7 @@ func _ray(w: Dictionary, mz: Vector3, dir: Vector3, c: Color) -> void:
 		var col: Object = hit["collider"]
 		if col and col.has_method("hurt"):
 			var dmg: float = w.get("damage", 10.0) * Game.deal_scale()
-			var fall: float = w.get("falloff", 0.0)
-			if fall > 0.0:
-				dmg *= 1.0 - fall * clamp(from.distance_to(end) / w.get("range", 80.0), 0.0, 1.0)
+			dmg *= PlayerWeapons.falloff_share(w, from.distance_to(end))
 			col.hurt(dmg, {"type": w.get("kind", "bullet"), "from": pl.global_position, "by": pl, "point": end})
 		else:
 			Fx.sparks(pl.level, end, Color(1.0, 0.75, 0.4), 5, 3.0, 0.3, 0.04)
