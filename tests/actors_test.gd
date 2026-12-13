@@ -38,7 +38,9 @@ func run() -> void:
 			for _i in 110:
 				await get_tree().physics_frame
 			Game.calm = was_calm
-		if a.surf != 0:                              # bring it down off the wall to be fought
+		for _k in 3:                                 # bring it down off the wall to be fought (a climber hunting from afar
+			if not is_instance_valid(a) or a.surf == 0:      # may make for a wall again at once: down again)
+				break
 			a.knock_off()
 			for _i in 50:
 				await get_tree().physics_frame

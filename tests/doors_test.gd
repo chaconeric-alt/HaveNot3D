@@ -1,7 +1,7 @@
 extends SelfTestPart
 ## Doors: every door closes an opening wall to wall; pits drop you, lifts carry you (a lift held by its lock stays
 ## put; one sent down onto a monster in its shaft waits a moment, then moves it out), and every door opens and can be
-## stood in. A door still shut on a flag that a thing of the level sets by its use alone (a gate's release, which no
+## stood in (with no lift left up to send down onto a monster, one is taken up again). A door still shut on a flag that a thing of the level sets by its use alone (a gate's release, which no
 ## other part uses) is tried once that thing is used, as a player would.
 
 
@@ -32,6 +32,7 @@ func run() -> void:
 			if not _crush_tried and n.at > 0 and not n._travel.has("level"):
 				_crush_tried = true
 				await _not_on_a_monster(n)
+	await _up_again()
 	await _released()
 	var was_calm := Game.calm
 	Game.calm = true                                 # nothing turns on the player at a door: a grab mid-check is not the door
@@ -81,6 +82,23 @@ func _names(f: Variant) -> Array:
 	if f is Dictionary:
 		return _names(f.get("all", []))
 	return [str(f)]
+
+
+## Every lift came down with the player (each was up already: the player had ridden it, picking things up): one taken up
+## again, so that it can be sent down onto a monster all the same.
+func _up_again() -> void:
+	if _crush_tried:
+		return
+	for n in level.get_children():
+		if not (n is Lift) or n.is_locked() or n._travel.has("level") or n.stops.size() < 2 or n.at != 0:
+			continue
+		pl.velocity = Vector3.ZERO
+		pl.global_position = n.global_position + Vector3(0, 0.1, 0)
+		await frames(420)
+		if n.at > 0:
+			_crush_tried = true
+			await _not_on_a_monster(n)
+		return
 
 
 ## A lift sent down onto a monster standing in its shaft waits a moment above it, then moves it out beside the
