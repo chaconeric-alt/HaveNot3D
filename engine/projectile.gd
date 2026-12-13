@@ -51,6 +51,8 @@ func _physics_process(dt: float) -> void:
 	if _life <= 0.0:
 		queue_free()
 		return
+	if not is_instance_valid(by):                     # whoever fired it is gone (its body taken away) while it flies
+		by = null
 	vel.y -= d.get("gravity", 0.0) * dt
 	var to := global_position + vel * dt
 	var q := PhysicsRayQueryParameters3D.create(global_position, to, 1 | Level.GLASS | (4 if from_player else (6 if at_actors else 2)))

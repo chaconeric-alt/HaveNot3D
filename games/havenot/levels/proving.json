@@ -1,0 +1,273 @@
+{
+ "id": "proving",
+ "name": "The Proving Ground (how monsters get about)",
+ "kit": "omni",
+ "style": "corridor",
+ "intro": "Every way through, tried a dozen times.",
+ "ambient_energy": 0.8,
+ "legend": {
+  "+": {
+   "door": "door_split"
+  }
+ },
+ "map": [
+  "####################################",
+  "#......................##.........##",
+  "#......................##.........##",
+  "#########################.........##",
+  "#......................##.........##",
+  "#########################.........##",
+  "#......................##.........##",
+  "####################################",
+  "#......................##..........#",
+  "#########################..........#",
+  "#......................#############",
+  "#......................#############",
+  "####################################",
+  "#..........##........###############",
+  "#..........##........###############",
+  "#########..##........###############",
+  "#########..##........###############",
+  "#########..##........###############",
+  "#########..##........###############",
+  "#########..#########################",
+  "####################################"
+ ],
+ "rooms": [
+  {
+   "name": "The Two Lanes",
+   "rect": [
+    1,
+    1,
+    22,
+    2
+   ],
+   "style": "corridor",
+   "height": 1
+  },
+  {
+   "name": "The One Lane",
+   "rect": [
+    1,
+    4,
+    22,
+    1
+   ],
+   "style": "corridor",
+   "height": 1
+  },
+  {
+   "name": "The Wall Run",
+   "rect": [
+    1,
+    6,
+    22,
+    1
+   ],
+   "style": "corridor",
+   "height": 1
+  },
+  {
+   "name": "The Beat",
+   "rect": [
+    1,
+    8,
+    22,
+    1
+   ],
+   "style": "corridor",
+   "height": 1
+  },
+  {
+   "name": "The Side Lane",
+   "rect": [
+    1,
+    10,
+    22,
+    2
+   ],
+   "style": "corridor",
+   "height": 1
+  },
+  {
+   "name": "The Showroom",
+   "rect": [
+    25,
+    1,
+    9,
+    6
+   ],
+   "style": "white_hall",
+   "height": 1
+  },
+  {
+   "name": "The Narrow Room",
+   "rect": [
+    25,
+    8,
+    10,
+    2
+   ],
+   "style": "white_hall",
+   "height": 1
+  },
+  {
+   "name": "The Corner",
+   "rect": [
+    1,
+    13,
+    10,
+    2
+   ],
+   "style": "corridor",
+   "height": 1
+  },
+  {
+   "name": "The Corner",
+   "rect": [
+    9,
+    15,
+    2,
+    5
+   ],
+   "style": "corridor",
+   "height": 1
+  },
+  {
+   "name": "The Nest",
+   "rect": [
+    13,
+    13,
+    8,
+    6
+   ],
+   "style": "storage",
+   "height": 1
+  }
+ ],
+ "things": [
+  {
+   "trap": "laser",
+   "at": [
+    6,
+    1
+   ],
+   "tag": "two_lanes",
+   "damage": 14
+  },
+  {
+   "trap": "laser",
+   "at": [
+    6,
+    4
+   ],
+   "tag": "one_lane",
+   "damage": 14,
+   "cycle": [
+    1.5,
+    3.0
+   ]
+  },
+  {
+   "trap": "laser",
+   "at": [
+    6,
+    6
+   ],
+   "tag": "wall_run",
+   "damage": 14
+  },
+  {
+   "trap": "laser",
+   "at": [
+    8,
+    8
+   ],
+   "tag": "beat",
+   "damage": 14
+  },
+  {
+   "trap": "laser",
+   "at": [
+    8,
+    10
+   ],
+   "tag": "side_lane",
+   "damage": 14
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "face": "e",
+   "at": [
+    29,
+    2
+   ],
+   "tag": "run"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "face": "e",
+   "at": [
+    29,
+    3
+   ],
+   "tag": "run"
+  },
+  {
+   "prop": "rt_shop_gondola",
+   "face": "e",
+   "at": [
+    29,
+    4
+   ],
+   "tag": "run"
+  },
+  {
+   "prop": "ex_desk",
+   "face": "e",
+   "at": [
+    27,
+    5
+   ],
+   "tag": "desk"
+  },
+  {
+   "prop": "crate",
+   "at": [
+    19,
+    17
+   ],
+   "tag": "rat_nest",
+   "blocks": false
+  },
+  {
+   "start": true,
+   "face": "n",
+   "at": [
+    16,
+    15
+   ]
+  },
+  {
+   "sign": "THE PROVING GROUND\nhow monsters get about",
+   "at": [
+    16,
+    13
+   ],
+   "face": "s",
+   "size": 40,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.3,
+    0.85
+   ]
+  }
+ ],
+ "objectives": [
+  {
+   "text": "Watch them go."
+  }
+ ],
+ "triggers": []
+}
