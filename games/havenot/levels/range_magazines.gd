@@ -1,8 +1,7 @@
 extends RefCounted
 ## The Proving Range's magazines, reloads, recoil and range (range_test.gd; Eric's testers, 13 Dec: magazine sizes,
-## reload times, a reload you see, recoil that makes long-range guns hard to use again and again; SPEC.md 3.2). The
-## game's own guns have none of it yet, so the test makes guns of its own (LM.put_def), each the Frontier Handgun with
-## one thing changed:
+## reload times, a reload you see, recoil that makes long-range guns hard to use again and again; SPEC.md 3.2). Each
+## is tried on a gun the test makes (LM.put_def): a plain gun (the handgun without any of them) with one thing changed:
 ##   - a magazine of 5 that reloads in a second: the rounds come out of the ammo carried as it is loaded, an empty one
 ##     reloads by itself, it cannot fire while reloading, R tops up a part-empty one and keeps what was in it, changing
 ##     weapons stops a reload, and with nothing left to load it says so and the player changes weapons;
@@ -11,7 +10,8 @@ extends RefCounted
 ##   - fall-off from 20 m (`falloff_from`): a shot at 40 m does about 0.6 of one at 8 m;
 ##   - the first shot true (`first_exact`): with a wide spread every settled shot lands at 40 m, and few without it;
 ##   - the view's climb (`climb`) rising with a burst and sinking back as the gun settles (`settle`);
-##   - a save keeping what is loaded.
+##   - a save keeping what is loaded;
+## and that the game's arsenal keeps its ladder: every gun that uses ammunition well above the starter gun.
 
 const LANE := 1                    # the range's north row: clear of the dummies the blasts are tried on
 
@@ -27,6 +27,7 @@ func _init(test: SelfTestPart) -> void:
 func run() -> void:
 	_make_guns()
 	_static_checks()
+	_ladder()
 	await _magazine()
 	await _shells()
 	await _free()
@@ -36,9 +37,13 @@ func run() -> void:
 	_saved()
 
 
-## The test's guns: the handgun with one thing changed in each.
+## The test's guns: a plain gun (the handgun without its magazine, recoil's climb and settle, true first shot or
+## fall-off) with one thing changed in each.
 func _make_guns() -> void:
-	var base: Dictionary = LM.get_def("weapons", "handgun")
+	var base: Dictionary = LM.get_def("weapons", "handgun").duplicate(true)
+	for k in ["mag", "reload", "reload_each", "reload_sound", "climb", "settle", "first_exact", "falloff", "falloff_from"]:
+		base.erase(k)
+	base["range"] = 90.0
 	var guns := {
 		"range_mag": {"ammo": "bullets", "pickup_ammo": 0, "rate": 10.0, "mag": 5, "reload": 1.0},
 		"range_shells": {"ammo": "shells", "pickup_ammo": 0, "rate": 4.0, "mag": 3, "reload": 0.5, "reload_each": true},
@@ -63,10 +68,40 @@ func _static_checks() -> void:
 	var old := {"falloff": 0.6, "range": 34.0}
 	t.say(is_equal_approx(PlayerWeapons.falloff_share(old, 17.0), 0.7) and is_equal_approx(PlayerWeapons.falloff_share({}, 50.0), 1.0),
 		"without falloff_from it falls from the muzzle, as before (a scattergun's 0.7 at half its range); without falloff, not at all")
-	t.say(is_equal_approx(PlayerWeapons.sustained_rate(LM.get_def("weapons", "range_mag")), 5.0 / 1.5)
-		and is_equal_approx(PlayerWeapons.sustained_rate(LM.get_def("weapons", "range_shells")), 3.0 / 2.25)
-		and is_equal_approx(PlayerWeapons.sustained_rate(LM.get_def("weapons", "handgun")), float(LM.get_def("weapons", "handgun")["rate"])),
-		"shots a second kept up with reloads: 5 then a 1 s reload at 10 a second, 3.33; three shells loaded singly, 1.33; no magazine, its rate")
+	t.say(is_equal_approx(PlayerWeapons.sustained_rate(LM.get_def("weapons", "range_mag")), 5.0 / 1.4)
+		and is_equal_approx(PlayerWeapons.sustained_rate(LM.get_def("weapons", "range_shells")), 3.0 / 2.0)
+		and is_equal_approx(PlayerWeapons.sustained_rate(LM.get_def("weapons", "range_exact")), float(LM.get_def("weapons", "range_exact")["rate"])),
+		"shots a second kept up with reloads (the reload starting as the last shot goes): 5 at 10 a second and a 1 s reload, 3.57; three shells at 4 a second loaded singly in half a second each, 1.5; no magazine, its rate")
+
+
+## The arsenal's ladder (the weapons plan, after Doom): every gun that uses ammunition keeps up at least 1.75 times
+## the starter gun's damage a second, with its reloads (its damage, pellets and a projectile's blast, at its sustained
+## rate), and no other gun of no ammunition (the Mall Watch Stunner, whose shot stuns) keeps up more than the starter.
+func _ladder() -> void:
+	var starter: String = str(LM.game.get("player", {}).get("weapons", ["handgun"])[0])
+	var base := _per_second(LM.get_def("weapons", starter))
+	var least := INF
+	var which := ""
+	var free_most := 0.0
+	for id in LM.defs["weapons"]:
+		if id == starter or str(id).begins_with("range_"):
+			continue
+		var w: Dictionary = LM.get_def("weapons", id)
+		var r := _per_second(w) / base
+		if w.get("ammo") == null:
+			free_most = maxf(free_most, r)
+		elif r < least:
+			least = r
+			which = str(w.get("name", id))
+	t.say(least >= 1.75 and free_most <= 1.0,
+		"every gun that uses ammunition keeps up at least 1.75 times the starter gun's %.0f a second, with reloads (the least: the %s, %.2f times); no other gun of none keeps up more (at most %.2f times)" % [base, which, least, free_most])
+
+
+static func _per_second(w: Dictionary) -> float:
+	var shot: float = float(w.get("damage", 10.0)) * int(w.get("pellets", 1))
+	if w.has("projectile"):
+		shot += float(LM.get_def("projectiles", str(w["projectile"])).get("blast", {}).get("damage", 0.0))
+	return shot * PlayerWeapons.sustained_rate(w)
 
 
 ## Fire until the gun in hand will not (at most `most` shots, or `limit` frames). Returns the shots fired.

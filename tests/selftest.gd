@@ -85,7 +85,7 @@ func frames(n: int) -> void:
 func look_at(target: Vector3) -> void:
 	var d := target - pl.cam.global_position
 	pl.rotation.y = atan2(-d.x, -d.z)
-	pl.pitch = clampf(asin(clamp(d.y / max(0.01, d.length()), -1.0, 1.0)), -PlayerCamera.PITCH_LIMIT, PlayerCamera.PITCH_LIMIT)      # no further than a mouse can tilt the head
+	pl.pitch = clampf(asin(clamp(d.y / max(0.01, d.length()), -1.0, 1.0)) - pl.arms.climb, -PlayerCamera.PITCH_LIMIT, PlayerCamera.PITCH_LIMIT)      # no further than a mouse can tilt the head; pulled down against the gun's climb, as a player would
 	pl.head.rotation.x = pl.pitch
 
 

@@ -80,13 +80,14 @@ func _the_wall() -> void:
 		"a blast does not go through a wall: a dummy %.1f m off in the open is hurt (%.0f), one %.1f m off behind the wall is not" % [da, a0 - open.hp, db])
 
 
-## The launcher and a crate are picked up (the launcher comes with one rocket, the crate holds two); each shot uses one;
-## the far dummy dies to them.
+## The launcher and a crate are picked up (each brings as many rockets as its data says); one goes into the
+## launcher's magazine; each shot uses one; the far dummy dies to them.
 func _the_launcher() -> void:
+	var want: int = int(LM.get_def("weapons", "launcher").get("pickup_ammo", 10)) + int(LM.get_def("items", "rockets").get("amount", 0))
 	var got: int = await take("launcher")
 	got += await take("rockets")
-	say(got == 2 and pl.weapons.has("launcher") and int(pl.ammo.get("rockets", 0)) == 3,
-		"the launcher and a crate of rockets are picked up: three rockets (%d)" % int(pl.ammo.get("rockets", 0)))
+	say(got == 2 and pl.weapons.has("launcher") and _rockets() == want,
+		"the launcher and a crate of rockets are picked up: %d rockets (%d, one of them loaded)" % [want, _rockets()])
 	pl.equip(pl.weapons.find("launcher"))
 	var far: Actor = thing("far")
 	go(Vector2i(10, 2))
@@ -100,8 +101,15 @@ func _the_launcher() -> void:
 		await frames(1)
 		t += 1
 	await frames(20)
-	say((not is_instance_valid(far) or far.dead) and int(pl.ammo.get("rockets", 0)) == 3 - fired,
-		"the far dummy dies to the launcher (%d rocket(s), one a shot: %d left)" % [fired, int(pl.ammo.get("rockets", 0))])
+	say((not is_instance_valid(far) or far.dead) and _rockets() == want - fired,
+		"the far dummy dies to the launcher (%d rocket(s), one a shot: %d left)" % [fired, _rockets()])
+
+
+## Rockets carried and loaded in the launcher.
+func _rockets() -> int:
+	var i := pl.weapons.find("launcher")
+	var loaded: int = int(pl.arms.mags.loaded.get("launcher", 0)) if i >= 0 else 0
+	return int(pl.ammo.get("rockets", 0)) + loaded
 
 
 ## A rocket fired at the wall two metres in front: the blast hurts the one who fired it, and throws them back.

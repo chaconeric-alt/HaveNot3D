@@ -150,15 +150,16 @@ static func falloff_share(w: Dictionary, d: float) -> float:
 	return 1.0 - fall * clamp((d - from) / (w.get("range", 80.0) - from), 0.0, 1.0)
 
 
-## Shots a second it keeps up over a fight: its rate, less the time its reloads take (a magazine's worth of shots,
-## then a reload; shell by shell, a shell's loading for every shot).
+## Shots a second it keeps up over a fight: its rate, less the time its reloads take. A magazine's worth of shots,
+## then a reload, which starts as the last shot goes, so the last shot's wait between shots is part of it (shell by
+## shell, a shell's loading for every shot).
 static func sustained_rate(w: Dictionary) -> float:
 	var rate: float = w.get("rate", 4.0)
 	if not PlayerMagazines.has_mag(w):
 		return rate
 	var mag := float(w["mag"])
 	var reload := float(w.get("reload", 1.5)) * (mag if bool(w.get("reload_each", false)) else 1.0)
-	return mag / (mag / rate + reload)
+	return mag / ((mag - 1.0) / rate + maxf(1.0 / rate, reload))
 
 
 ## The mouse moved: the gun lags behind the look a little.
