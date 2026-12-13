@@ -50,7 +50,7 @@ func nearest() -> int:
 	return best
 
 
-## Not hunting: on along the beat (ActorLocomotion.idle_tick asks).
+## Not hunting: on along the beat (one of the not-awake activities, ActorActivities).
 func tick(dt: float) -> void:
 	if route.is_empty():
 		a.move.wander_tick(dt)

@@ -6,7 +6,7 @@ extends Node
 ## it says one of `shoo` and goes: to a place `off` metres from them, along the way most away from them that it can
 ## walk, at `pace` of its speed, or at `run_pace` (running: its def's "run" clip) when they came that close. There it
 ## stands, and goes about its business again. Hurt by the player it is at war with them (ActorFoes) and none of this
-## applies. Asked first by ActorLocomotion.idle_tick. SPEC.md 3.3.
+## applies. The first of the not-awake activities (ActorActivities). SPEC.md 3.3.
 ##   "aloof": {"near": 3.5, "patience": 2.5, "run": 1.6, "off": 9, "pace": 0.45, "run_pace": 1.0}
 class_name ActorAloof
 

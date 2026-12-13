@@ -7,7 +7,7 @@ extends Node
 ## "detain" takes the player in, and {"type": "hail", "group": "lp", "to": "fight"} ends the talking. Closed with nothing
 ## settled ("Step away"), or kept out of reach for "wait" seconds after it first saw them, it runs "ignored" and fights.
 ## Hurt before the talking is over, it forgets it and fights. A "group" shares one hail: the first in reach speaks for
-## all, and all are settled together. Added by ActorCore when the key is there; asked each tick before it hunts.
+## all, and all are settled together. Added by ActorCore when the key is there; one of its activities (ActorActivities).
 ## SPEC.md 4.11.
 class_name ActorHail
 

@@ -19,7 +19,8 @@ extends CharacterBody3D
 ##   ActorMoves         beam, latch, charge, burst                         engine/actor/moves.gd
 ##   ActorBrood         what it makes, doors it seals, while it fights     engine/actor/brood.gd
 ##   ActorCloak         a shimmer while it hunts ("cloak")                 engine/actor/cloak.gd
-## Who it is after is target(): the player, or, with factions at war in the level, what ActorFoes picks.
+## Who it is after is target(): the player, or, with factions at war in the level, what ActorFoes picks. What it does
+## each tick it thinks is the first of its activities, in their written order, that takes the tick (ActorActivities).
 class_name ActorCore
 
 enum State { DORMANT, IDLE, ALERT, ATTACKING, STUNNED, CLIMBING, OFF_DUTY, DEAD }
@@ -67,6 +68,7 @@ var aloof: ActorAloof             # keeping its distance from the player ("aloof
 var spine: ActorSpine             # a long body that goes the way its front went ("spine"; on its skeleton)
 var afflictions: Afflictions      # burning, poisoned, stunned: added the first time it is
 var pace: ActorPace               # how often it thinks: every tick, or every few when far off and calm (always)
+var acts: ActorActivities         # what it does when it thinks: the first of its activities that takes the tick (always)
 # shared state the components read and write
 var surf := 0                     # 0 floor · 1 on a wall · 2 on the ceiling · 3 falling off · 4 on foot, heading for a wall
 var wall_n := Vector3.ZERO        # the wall's normal, pointing into the room
@@ -88,6 +90,7 @@ func setup(lv: Level, def: Dictionary, entry: Dictionary) -> void:
 	d = def
 	e = entry
 	pace = ActorPace.new(self)
+	acts = ActorActivities.new(self)
 	tag = e.get("tag", "")
 	hp = d.get("hp", 30.0) * e.get("hp_mul", 1.0) * Threat.actor_scale(lv, e)      # (tougher at a higher threat level)
 	max_hp = hp
@@ -229,54 +232,12 @@ func _physics_process(dt: float) -> void:
 				m.material_overlay = null
 	if looks:
 		looks.trail_tick(dt)
-	if dead:
-		state = State.DEAD
-		remains.dead_tick(dt)
-		return
-	_body_tick(dt)
-	if powered_down:
-		state = State.DORMANT
-		return
-	var pl: Node3D = target()
-	if off_duty:
-		pl = od.tick(dt, pl)                         # its own doings, or the Target it is showing its attacks on
-		if pl == null:
-			if not od.drilling():
-				state = State.OFF_DUTY
-			return
-	if pl == null or not is_instance_valid(pl) or pl.dead:
-		state = State.IDLE
-		aware.no_target(dt)
-		if foes or patrol:                           # nothing to fight: it goes about its business (its beat, pottering),
-			if attacks:                              # and an attack on what has gone is over
-				attacks.drop_attack()
-			move.idle_tick(dt)
-		else:
-			_play("idle")
-		return
-	var to: Vector3 = pl.global_position - global_position
-	var flat := Vector3(to.x, 0, to.z)
-	var dist := flat.length()
-	senses.look(dt, pl, flat, dist)
-	aware.tick(dt, pl)
-	if attacks:
-		attacks.cool(dt)
-	state = _decide()
-	if (lured and lured.holds(dt)) or (steal and steal.holds(dt)):      # a bait, or something to steal, comes first
-		return
-	if hail and hail.holds(dt, pl, flat, dist):
-		return
-	match state:
-		State.DORMANT, State.IDLE:
-			move.idle_tick(dt)
-		State.STUNNED:
-			move.stunned_tick(dt)
-		_:
-			_hunt(dt, pl, to, flat, dist)
+	acts.think(dt)                                   # what it does: the first of its activities that takes the tick
 
 
-## What it is doing, from what has happened to it. Hunting (alert, attacking, climbing) is refined in _hunt.
-func _decide() -> int:
+## What state it is in, from what has happened to it (ActorActivities, as it looks and listens): asleep (dormant or
+## idle), stunned, attacking, climbing, or alert. Hunting (alert, attacking, climbing) is refined by its activities.
+func decide() -> int:
 	if not awake:
 		return State.DORMANT if d.has("dormant_clip") and not roused else State.IDLE
 	if stun > 0.0:
@@ -287,7 +248,7 @@ func _decide() -> int:
 
 
 ## What goes on whatever it is doing: wading, its lights, its burning skin, flying, its face, swimming.
-func _body_tick(dt: float) -> void:
+func body_tick(dt: float) -> void:
 	move.wet = surf == 0 and level.fluid_at(global_position)
 	if looks:
 		looks.eq_tick(dt)
@@ -297,32 +258,6 @@ func _body_tick(dt: float) -> void:
 	if looks:
 		looks.face_idle_tick(dt)
 	move.swim_tick(dt)
-
-
-## Awake and after its target: shout, aim, hold on, strike or choose a strike, climb, or go after it. Not in contact
-## (ActorAware: alerted by a noise, or searching where it lost them), it goes to look instead.
-func _hunt(dt: float, pl: Node3D, to: Vector3, flat: Vector3, dist: float) -> void:
-	if not off_duty and not aware.hunting() and not attacking():
-		aware.seek(dt)
-		return
-	if looks:
-		looks.bark(dt)
-	if aim:
-		aim.tick(dt, pl)
-	if attacks:
-		if not attacks.tick(dt, pl, to, flat, dist):  # an attack in progress, or one just begun, has the whole tick
-			state = State.ATTACKING
-			return
-		if attacks.busy():
-			state = State.ATTACKING
-	if surf != 0:
-		state = State.CLIMBING
-		climb.tick(dt, pl, flat, dist)
-		return
-	if climb and climb.consider(dt, dist):          # on the floor, thinking about the walls
-		state = State.CLIMBING
-		return
-	move.hunt(dt, pl, flat, dist)
 
 
 func attacking() -> bool:

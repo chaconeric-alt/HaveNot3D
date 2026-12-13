@@ -9,7 +9,7 @@ extends Node
 ## "near" metres, stops and plays that clip, and takes the thing "at" seconds into it (the Mall Rat rears up on its hind
 ## legs for it: Eric, 7 Dec); with "carry" ({"bone": "head", "at": [x, y, z]}) what it carries rides on that bone of its
 ## model, at that place in the model's rest pose, rather than in front of its body.
-## Added when the def has "steals"; asked each tick before it hunts.
+## Added when the def has "steals"; one of its activities, before it hunts (ActorActivities).
 class_name ActorSteal
 
 const LOOK := 0.5                  # seconds between looks

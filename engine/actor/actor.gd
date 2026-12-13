@@ -260,7 +260,7 @@ func leave_station(st: Node3D) -> void:
 
 ## What it is doing, in a line, for --trace.
 func trace_text() -> String:
-	return "state=%s surf=%d awake=%s atk=%s leap=%s stunned=%s dead=%s" % [state_name(), surf, awake, attacks.attack_type() if attacks else "-", attacks != null and attacks.leaping(), stun > 0.0, dead]
+	return "doing=%s state=%s surf=%d awake=%s atk=%s leap=%s stunned=%s dead=%s" % [acts.doing_name(), state_name(), surf, awake, attacks.attack_type() if attacks else "-", attacks != null and attacks.leaping(), stun > 0.0, dead]
 
 
 # ------------------------------------------------------------------ talking (ActorConversation)

@@ -175,26 +175,7 @@ func gait_phase() -> float:
 	return _gait_ph
 
 
-# ------------------------------------------------------------------ not awake
-## Not awake: lounging, standing (a turret, on a wall, told to keep still), dancing, or wandering near home.
-func idle_tick(dt: float) -> void:
-	if a.aloof and a.aloof.holds(dt):               # keeping its distance from the player (ActorAloof)
-		return
-	if a.lounge and a.lounge.active():
-		a.lounge.tick(dt)
-		return
-	if a.patrol:                                     # walking its beat (ActorPatrol)
-		a.patrol.tick(dt)
-		return
-	if a.fixed or a.surf != 0 or d.get("still", false) or a.e.get("still", false):
-		a.play("idle")
-		return
-	if d.has("dance"):
-		dance_tick(dt)
-		return
-	wander_tick(dt)
-
-
+# ------------------------------------------------------------------ not awake (ActorActivities says which)
 ## Startled, or picking itself up after a leap.
 func stunned_tick(dt: float) -> void:
 	a.stun -= dt
