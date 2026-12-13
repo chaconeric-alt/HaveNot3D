@@ -86,7 +86,7 @@ func look_at(target: Vector3) -> void:
 	var d := target - pl.cam.global_position
 	pl.rotation.y = atan2(-d.x, -d.z)
 	pl.pitch = clampf(asin(clamp(d.y / max(0.01, d.length()), -1.0, 1.0)) - pl.arms.climb, -PlayerCamera.PITCH_LIMIT, PlayerCamera.PITCH_LIMIT)      # no further than a mouse can tilt the head; pulled down against the gun's climb, as a player would
-	pl.head.rotation.x = pl.pitch
+	pl.head.rotation.x = pl.pitch + pl.arms.climb      # as the camera will set it (PlayerCamera.step), so a shot fired now goes where it looks
 
 
 ## The storey something is in: the one its height says, or the nearest one below that has air there (it may be on a ceiling).

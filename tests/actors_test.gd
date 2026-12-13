@@ -110,11 +110,11 @@ func _time_allowed(a: Actor) -> int:
 ## For a weapon of many pellets, the share of them that land on it from where the player stands, and what is left of
 ## each after its falloff: its pellets go out in a square as wide as twice its spread once the recoil has built up
 ## (PlayerWeapons.fire), and its body is the circle of its radius. At a turret twelve metres up a scattergun lands about
-## one pellet in thirty, and a player would go on firing. A weapon of one shot is taken to land it.
+## one pellet in thirty, and a player would go on firing. A weapon of one shot is taken to land it, less its falloff.
 func _landing(w: Dictionary, a: Actor) -> float:
-	if int(w.get("pellets", 1)) <= 1:
-		return 1.0
 	var d := pl.cam.global_position.distance_to(_middle(a))
+	if int(w.get("pellets", 1)) <= 1:
+		return PlayerWeapons.falloff_share(w, d)
 	var half := d * tan(deg_to_rad(float(w.get("spread", 1.0))) * 2.0)
 	var share := clampf(PI * pow(float(a.d.get("radius", 0.5)), 2) / maxf(4.0 * half * half, 0.001), 0.02, 1.0)
 	return share * PlayerWeapons.falloff_share(w, d)

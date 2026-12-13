@@ -73,7 +73,8 @@ func _shows(a: Actor, nm: String) -> void:
 	var was: Vector3 = a.global_position
 	pl.global_position = tgt.global_position + Vector3(0, 0.05, 0) - tgt.global_transform.basis.z * 3.0 + tgt.global_transform.basis.x * 3.0      # out of the way, watching
 	if not rooted:                               # the walk to the range is not what is being tested
-		a.global_position = tgt.global_position + tgt.global_transform.basis.z * 9.0
+		a.knock_off()                            # off its wall or ceiling first: a climber still clinging to the ceiling,
+		a.global_position = tgt.global_position + tgt.global_transform.basis.z * 9.0      # put down on the floor, let go of it below the floor
 		a.velocity = Vector3.ZERO
 	var hits0: int = tgt.hits
 	var ok: bool = a.drill(tgt)

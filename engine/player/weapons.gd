@@ -6,6 +6,7 @@ extends Node
 class_name PlayerWeapons
 
 const NOISE := 30.0              # metres a shot carries, for a weapon whose def does not say (its "noise"; 0 is silent)
+const MAX_CLIMB := 20.0          # degrees the view can climb with a burst: past it, the gun climbs no further
 var pl: Player
 var weapons: Array = []
 var ammo: Dictionary = {}
@@ -220,7 +221,7 @@ func fire(w: Dictionary) -> void:
 	var spread := next_spread(w)
 	_cool = 1.0 / w.get("rate", 4.0)
 	recoil = min(2.0, recoil + w.get("recoil", 0.5))
-	climb += deg_to_rad(w.get("climb", 0.0))
+	climb = minf(climb + deg_to_rad(w.get("climb", 0.0)), deg_to_rad(MAX_CLIMB))
 	pl.shake(w.get("kick", 0.05))
 	var mz := muzzle_pos()
 	var c := LM.col(w.get("color"), Color(1.0, 0.8, 0.4))
