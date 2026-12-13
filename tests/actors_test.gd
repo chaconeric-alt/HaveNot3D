@@ -1,7 +1,7 @@
 extends SelfTestPart
 ## Every weapon the game has, fired at every actor (on an off-duty floor, the off-duty checks first; on the test
 ## floor, that it has everything). Each actor is let out of its station or knocked off its wall, and fought from a spot
-## with a clear line to it, moving to another spot when the line is lost or no shot has landed for two seconds. A fight
+## with a clear line to it (with none, it is given a moment to come on, three times), moving to another spot when the line is lost or no shot has landed for two seconds. A fight
 ## may last 900 frames, or three times as long as the weapon would take to kill it if every shot hit, whichever is
 ## longer: a tough monster (the Princess: 650 health and armour; the Bailiff's shield, shot at from the front) gets
 ## the time a player would need. Known to be
@@ -46,8 +46,10 @@ func run() -> void:
 				await get_tree().physics_frame
 		if not is_instance_valid(a) or a.dead:
 			continue
-		if not stand_near(_middle(a)) and not stand_near(_middle(a), 5.0, true):      # in a tight corner: closer, or from a doorway
+		if not await _stand_to_fight(a):
 			say(false, "no place to stand to fight %s at %s (%s)" % [nm, level.cell_of(a.global_position), a.global_position])
+			continue
+		if not is_instance_valid(a) or a.dead:
 			continue
 		var hp0 := pl.hp
 		var t := 0
@@ -76,6 +78,19 @@ func run() -> void:
 	if not level.data.get("off_duty", false):
 		say(took > 0.0, "actors fight back (%.0f damage taken in all)" % took)
 	await frames(30)
+
+
+## A place to stand to fight `a` from: near it, or in a tight corner closer, or from a doorway. With none (it is on a
+## ledge, or high on something), it is given two seconds to come on or get down, and looked for again, three times.
+func _stand_to_fight(a: Actor) -> bool:
+	for i in 4:
+		if not is_instance_valid(a) or a.dead:
+			return true
+		if stand_near(_middle(a)) or stand_near(_middle(a), 5.0, true):
+			return true
+		if i < 3:
+			await frames(120)
+	return false
 
 
 ## Frames a fight may take: 900, or three times what the weapon in hand needs to kill it if every shot hits
