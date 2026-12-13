@@ -42,6 +42,9 @@ var _clear_at := Vector3.INF
 var _clear := false
 var _clear_t := 0.0
 var _avoid: Array = []            # where the things it avoids stand, at its last look
+var _phase := -1                  # which of every EVERY frames it looks on: from its own seed, not its object's id (an
+                                  # id moves whenever anything else is made first, and a run with it would not repeat
+                                  # across a change that only made one more object per actor)
 
 
 func _init(actor: Actor) -> void:
@@ -58,7 +61,8 @@ func detouring() -> bool:
 	return _detour_t > 0.0
 
 
-## The way it wants to go, turned round whatever is in the way. Looks every EVERY frames, staggered across actors.
+## The way it wants to go, turned round whatever is in the way. Looks every EVERY frames, staggered across actors by
+## their own seeds.
 func steer(want: Vector3, dt: float) -> Vector3:
 	_side_t -= dt
 	_detour_t -= dt
@@ -66,8 +70,10 @@ func steer(want: Vector3, dt: float) -> Vector3:
 	if want.length() < 0.01 or not walker():
 		_turn = 0.0
 		return want
+	if _phase < 0:                                   # its own place in the cycle, from its key's seed (as ActorPace's)
+		_phase = int(absi(a.rng.seed) % EVERY)
 	_frame += 1
-	if (_frame + a.get_instance_id()) % EVERY == 0:
+	if (_frame + _phase) % EVERY == 0:
 		_avoid = a.avoided().map(func(n: Node3D) -> Vector3: return n.global_position) if a.d.has("avoids") else []
 		_turn = _choose(Vector3(want.x, 0, want.z).normalized())
 	if _turn == 0.0:
