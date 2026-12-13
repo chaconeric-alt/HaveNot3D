@@ -1,12 +1,13 @@
 extends RefCounted
 ## ActorPace - how often a monster thinks. Near the camera, or with anything going on (it knows of someone, it is
-## fighting, stunned, climbing, falling, hurt by a burn, carrying, talking, lured, keeping its distance), it thinks every
-## physics tick, as it always has. Far off and calm it thinks every few ticks, with all the time since its last thought:
-## it walks its beat as fast, in longer steps (slide), its timers run as long, and its animation plays on as far, only
-## less often. Eric (11 Dec) ran the Carbon House on an old laptop: its 93 monsters' thinking and animation were most of
-## each frame's work, and nearly all of them were far off, doing nothing much. The distances and how often are the
-## game's "thinking" (game.json); Debug.think_always has every monster think every tick (--thinking=all, and the diagnose
-## run's "every_tick"). The camera, not the player, is what is near: the benchmark's tour walks the camera round.
+## fighting, stunned, climbing, falling, hurt by a burn, or doing anything but the calm activities: ActorActivities),
+## it thinks every physics tick, as it always has. Far off and calm it thinks every few ticks, with all the time since
+## its last thought: it walks its beat as fast, in longer steps (slide), its timers run as long, and its animation plays
+## on as far, only less often. Eric (11 Dec) ran the Carbon House on an old laptop: its 93 monsters' thinking and
+## animation were most of each frame's work, and nearly all of them were far off, doing nothing much. The distances and
+## how often are the game's "thinking" (game.json); Debug.think_always has every monster think every tick
+## (--thinking=all, and the diagnose run's "every_tick"). The camera, not the player, is what is near: the benchmark's
+## tour walks the camera round.
 class_name ActorPace
 
 const DEFAULTS := {"near": 20.0, "far": 40.0, "mid_every": 2, "far_every": 4}
@@ -14,7 +15,7 @@ const DEFAULTS := {"near": 20.0, "far": 40.0, "mid_every": 2, "far_every": 4}
 var a: ActorCore
 var steps := 1.0                 # ticks of time this thought carries: slide moves it that far
 var _held := 0.0                 # time since its last thought
-var _phase := -1                 # its own place in the cycle, from its key's seed, so the far ones do not all think at once
+var _phase := -1                 # its own place in the cycle, from its key's seed: the far ones do not all think at once
 var _manual := false             # its animation is advanced with its thoughts, not by Godot every frame
 var _mode := AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
 
@@ -65,12 +66,14 @@ func ticks() -> int:
 	return int(s["mid_every"]) if dd < float(s["far"]) * float(s["far"]) else int(s["far_every"])
 
 
-## Nothing going on that a tick's time matters to: unaware, not fighting anyone, on its feet (or flying, or a turret),
-## and none of the things that keep their own close time (a thief, a bait, a hail, keeping its distance, a burn).
+## Nothing going on that a tick's time matters to: what it is doing is one of the calm activities (ActorActivities.CALM:
+## not a bait, a theft, a hail or keeping its distance, which keep their own close time; it used to be enough to be a
+## thief, or to have been lured once, to think every tick for good), unaware, not fighting anyone, on its feet (or
+## flying, or a turret), and not afflicted (a burn).
 func calm() -> bool:
-	if a.dead or a.stun > 0.0 or a.surf != 0 or a.roused:
+	if a.dead or a.stun > 0.0 or a.surf != 0 or a.roused or a.afflictions:
 		return false
-	if a.steal or a.lured or a.hail or a.aloof or a.afflictions:
+	if not a.acts.calm():
 		return false
 	if a.aware and a.aware.state != ActorAware.UNAWARE:
 		return false

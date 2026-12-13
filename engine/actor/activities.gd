@@ -13,6 +13,10 @@ const NAMES := ["dead", "body", "powered down", "whom", "off duty", "no target",
 	"aloof", "lounging", "patrolling", "still", "dancing", "wandering", "stunned", "searching", "shout", "attacking",
 	"climbing", "to the walls", "hunting"]
 
+## The activities in which nothing goes on that a tick's time matters to: far off, it may think every few ticks
+## (ActorPace.calm). Not a bait, a theft, a hail, keeping its distance, a fight, a search, the walls.
+const CALM := ["powered down", "off duty", "no target", "lounging", "patrolling", "still", "dancing", "wandering"]
+
 var a: ActorCore
 var doing := -1                    # what took its last tick: an index into the order (NAMES), -1 before it has thought
 var dt := 0.0                      # what it knows this tick (whom, know), for the activities after
@@ -61,6 +65,11 @@ func think(step: float) -> void:
 ## What took its last tick, by name.
 func doing_name() -> String:
 	return NAMES[doing] if doing >= 0 else "-"
+
+
+## Is what it is doing one with nothing going on (CALM)? Before it has thought, yes.
+func calm() -> bool:
+	return doing < 0 or CALM.has(NAMES[doing])
 
 
 # ------------------------------------------------------------------ before it looks
