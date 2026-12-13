@@ -136,10 +136,20 @@ func display_name() -> String:
 
 ## Its way from one place to another: the level's walking route, kept out of the cells of anything it "avoids" (a
 ## Wet Floor sign set down: PlayerTools), unless it starts or ends in one; from or to the free part of a cell that
-## furniture shuts, by the open cell beside it it can walk to straight (ActorSteer.mend_route).
+## furniture shuts, by the open cell beside it it can walk to straight (ActorSteer.mend_route). A flyer that keeps
+## out of traps (ActorWary) also keeps out of the cells of those that would hurt it, when there is a way round them
+## (Staff Only's Visitor Services Drone, 12 Dec: going round a laser it lost sight of its target behind the laser's
+## post, and its route led it back into the beams); with none, its route goes through, and it waits there or rises.
 func route(from: Vector3, to: Vector3) -> PackedVector3Array:
 	var avoid := avoid_cells()
-	var r: PackedVector3Array = level.path(from, to, avoid)
+	var r := PackedVector3Array()
+	var traps: Array = wary.trap_cells() if wary != null and d.get("fly", false) else []
+	if not traps.is_empty():
+		r = level.path(from, to, avoid + traps)
+		if r.size() > 1:
+			avoid = avoid + traps
+	if r.size() < 2:
+		r = level.path(from, to, avoid)
 	return move.steer.mend_route(from, to, r, avoid) if move != null and move.steer != null else r
 
 

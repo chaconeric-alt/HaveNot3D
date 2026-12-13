@@ -147,6 +147,11 @@ func _process(dt: float) -> void:
 
 ## Does it hurt this one at all? Robots and living things are told apart by the actor def's "robot"; a faction named
 ## in "ignore" is spared whatever it is made of.
+## Would it hurt that one anywhere, as it is now: running, not sparing it, and doing harm at all (a tripwire does none)?
+func harms(who: Node3D) -> bool:
+	return enabled and hurts(who) and not job.harmless()
+
+
 func hurts(who: Node3D) -> bool:
 	if who is Actor:
 		return not ignore.has("robots" if (who as Actor).is_robot() else "monsters") and not ignore.has(Factions.of(who))

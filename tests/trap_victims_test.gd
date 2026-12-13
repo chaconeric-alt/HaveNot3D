@@ -7,7 +7,8 @@ extends SelfTestPart
 
 const WAIT := 300           # frames: longer than any trap's cycle on the test floor (a vent breathes every 4 s)
 const PAST := 2400          # frames a flyer has to get past the laser: a skirmisher stops to shoot most of the way
-                            # (the Heavy Security Drone took 1,240, going round by the next lane)
+                            # (the Visitor Services Drone, going round by the next lane, 200 to 780 in a copy of
+                            # Staff Only's corridor, 12 Dec; before ActorWary chose a side and kept to it, up to 2,400)
 
 
 func run() -> void:

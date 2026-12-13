@@ -155,7 +155,7 @@ func hunt(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 	a.velocity.x = move_toward(a.velocity.x, want.x * speed, d.get("accel", 30.0) * dt)
 	a.velocity.z = move_toward(a.velocity.z, want.z * speed, d.get("accel", 30.0) * dt)
 	if fly and a.wary:
-		a.wary.fly()                              # a trap ahead: over it, under it, or wait
+		a.wary.fly(want, speed)                   # a trap ahead: over it, under it, round it, or wait
 	fall(dt)
 	if fly:
 		a.velocity.y = _hover_vy(way.air_height(pl))
