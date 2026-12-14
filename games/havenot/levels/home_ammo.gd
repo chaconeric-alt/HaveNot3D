@@ -8,7 +8,9 @@ extends RefCounted
 ##   - home alive, the rounds carried and those loaded in a magazine go back into the store;
 ##   - the outfitter sells by the round up to what can be carried, at the ammo def's price: with 100 cr, 50 shells at
 ##     2 cr; with nothing, none; with more, the rest of the 80 and no further; half-credit cells are paid rounded up;
-##   - "top up" fills every kind the guns being taken use, and the outfitter's first line opens the counter.
+##   - "top up" fills every kind the guns being taken use, and the outfitter's first line opens the counter;
+##   - a bandolier from the outfitter carries a quarter more of every kind (100 shells), an ammunition rig double, in
+##     the store and in a level alike.
 ## The store, the credits and the load are put back as they were.
 
 var t: SelfTestPart
@@ -24,12 +26,15 @@ func run() -> void:
 	var was_store: Variant = Profile.d.get("ammo")
 	var was_credits := int(Profile.d["credits"])
 	var was_load: Dictionary = Profile.load_of().duplicate(true)
+	var was_gear: Array = Profile.d.get("gear", []).duplicate()
 	Profile.d.erase("ammo")
 	var st := Profile.ammo_store()
 	t.say(int(st.get("shells", -1)) == 40 and int(st.get("cells", -1)) == 180, "a new bunker keeps half a load of each ammunition (%d shells, %d cells)" % [int(st.get("shells", -1)), int(st.get("cells", -1))])
 	_setting_out()
 	_coming_home()
 	await _buying()
+	_bandolier()
+	Profile.d["gear"] = was_gear
 	if was_store == null:
 		Profile.d.erase("ammo")
 	else:
@@ -67,6 +72,31 @@ func _coming_home() -> void:
 	t.say(int(st["shells"]) == 10, "home alive, the 7 shells carried and the 3 loaded go back into the store (%d)" % int(st["shells"]))
 	arms.ammo = kept_ammo
 	arms.mags.loaded = kept_loaded
+
+
+## A bandolier: a quarter more of every kind, at home and in a level; an ammunition rig, double.
+func _bandolier() -> void:
+	var st := Profile.ammo_store()
+	st["shells"] = 80
+	Profile.d["credits"] = 1000
+	var i := -1
+	for g in hm.armoury.goods().size():
+		if hm.armoury.goods()[g][0] == "bandolier":
+			i = g
+	var bought := i >= 0 and hm.armoury.buy(i)
+	Profile.wear("bandolier")
+	var room := hm.ammo.room("shells")
+	t.say(bought and room == 20 and hm.ammo.most("shells") == 100 and Carrying.ammo_max("cells", ["ammo_rig"]) == 720,
+		"a bandolier from the outfitter carries a quarter more: 100 shells, room for 20 in the store; an ammunition rig, 720 cells (%d, %d)" % [hm.ammo.most("shells"), room])
+	var kept_gear: Array = t.pl.gear.duplicate()
+	var kept: int = int(t.pl.ammo.get("shells", 0))
+	t.pl.gear = ["bandolier"]
+	t.pl.arms.ammo["shells"] = 80
+	var more := t.pl.add_ammo("shells", 10)
+	t.say(more and int(t.pl.ammo["shells"]) == 90, "  and in a level, wearing it, 80 shells take 10 more (%d)" % int(t.pl.ammo["shells"]))
+	t.pl.gear = kept_gear
+	t.pl.arms.ammo["shells"] = kept
+	Profile.take_off("bandolier")
 
 
 ## The outfitter's ammunition, by the round.

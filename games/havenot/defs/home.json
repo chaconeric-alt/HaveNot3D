@@ -3,7 +3,7 @@
   "home": {
    "robot": "custodian",
    "lift_show": "bunker_ride",
-   "healing": {"rest_day": 0.1, "per_credit": 1.0},
+   "healing": {"rest_day": 0.1, "per_credit": 1.0, "pack": 40},
    "repair": {
     "circuit": 3,
     "fuel_cell": 2
@@ -13,6 +13,11 @@
     ["sling", 200],
     ["hauler", 400],
     ["gas_mask", 120],
+    ["bandolier", 200],
+    ["med_pouch", 250],
+    ["bandolier_double", 600, 2],
+    ["munitions_harness", 1500, 3],
+    ["ammo_rig", 3000, 4],
     ["scattergun", 250, 1],
     ["mesh_armor", 300, 1],
     ["sharkha", 700, 2],
@@ -168,6 +173,11 @@
     "catalogue_back": "Back to the ledger",
     "catalogue_title": "Furnishings by post",
     "catalogue_text": "Banked: %d cr.   Waiting to be put down: %d.\nWhat you order arrives at once, which is the only thing the old world still does on time. Put it down with B.",
+"medic_pack": "Buy a med pack to take along (heals %d, H): %d cr",
+"medic_packs": "Med packs in the store: %d of the %d you can carry.",
+"medic_pack_said": "A med pack into the store: %d there now.",
+"medic_pack_full": "You could not carry another med pack. A med pouch holds more.",
+"medic_pack_name": "A med pack",
     "buy_short": "%s costs %d cr. You have %d banked.",
     "buy_done": "%s: delivered.",
     "cradle_kicker": "Home · robot room",

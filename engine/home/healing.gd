@@ -6,6 +6,8 @@ extends RefCounted
 ##     more with Medicine (CharacterSheet "heal"); the days go by in the world (State.pass_days), and the places left
 ##     behind catch up on them as they are visited again (Restock, Regrow: what was killed may come back);
 ##   - money, at the medical station: "per_credit" health a credit (1), out of the credits banked.
+## The station also sells med packs to take along (H in a level: PlayerMeds), each "pack" health (40) at its price, into
+## the bunker's store, up to what can be carried (Profile.med_store; Carrying.med_packs).
 ## The bed asks how many days (a number to type or step: PanelInputs), or offers to rest until whole; the station asks
 ## how much to heal, or offers it all. Coming home hurt, the bunker asks at once (homecoming): rest it off, pay for it,
 ## or leave it; and a box to tick has it heal with money every time from now on, without asking (Profile.auto_heal).
@@ -91,6 +93,29 @@ func buy(points: int) -> int:
 	return spent
 
 
+## Buy a med pack into the store. False if there is no room for one, or not the money (said).
+func buy_pack() -> bool:
+	var amount := int(_cfg().get("pack", 0))
+	if amount <= 0 or pack_room() <= 0:
+		Game.say(home.word("medic_pack_full"), "info")
+		return false
+	if banked() < cost(amount):
+		Game.say(home.word("buy_short") % [home.word("medic_pack_name"), cost(amount), banked()], "warn")
+		LM.sound("denied")
+		return false
+	Profile.d["credits"] = banked() - cost(amount)
+	Game.credits = banked()
+	Profile.med_store().append(amount)
+	Profile.save()
+	Game.changed.emit()
+	return true
+
+
+## Med packs the store has room for: what can be carried, with what will be worn.
+func pack_room() -> int:
+	return maxi(0, Carrying.med_packs(Profile.worn()) - Profile.med_store().size())
+
+
 func _heal(points: float) -> void:
 	Profile.set_wounds(Profile.wounds() - points / maxf(most(), 1.0))
 	if _pl() != null:
@@ -123,7 +148,12 @@ func medic() -> void:
 		opts.append({"label": home.word("medic_heal"), "do": func(): _bought(buy(Game.hud.panel_host().number(can)))})
 	if h > 0 and can >= h:
 		opts.append({"label": home.word("medic_all") % cost(h), "do": func(): _bought(buy(h))})
+	var pack := int(_cfg().get("pack", 0))
+	if pack > 0 and pack_room() > 0:
+		opts.append({"label": home.word("medic_pack") % [pack, cost(pack)], "do": _pack_bought})
 	var text: String = home.word("medic_text") % [int(ceil(health())), int(most()), cost(1), banked()]
+	if pack > 0:
+		text += "\n\n" + home.word("medic_packs") % [Profile.med_store().size(), Carrying.med_packs(Profile.worn())]
 	if h > 0 and can < h:
 		text += "\n\n" + home.word("medic_short") % [cost(h), banked()]
 	var extra := {"check": _auto_check()}
@@ -141,6 +171,13 @@ func _paid() -> void:
 	var spent := buy(hurt())
 	Game.say(home.word("medic_said") % [spent, _state_words()], "good")
 	Game.hud.close_panel()
+
+
+func _pack_bought() -> void:
+	if buy_pack():
+		Game.say(home.word("medic_pack_said") % Profile.med_store().size(), "good")
+		LM.sound("pickup")
+	medic()
 
 
 func _bought(spent: int) -> void:

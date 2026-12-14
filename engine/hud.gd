@@ -131,7 +131,8 @@ func refresh() -> void:
 	_health.value = pl.hp
 	_armor.max_value = pl.max_armor
 	_armor.value = pl.armor
-	_hp_label.text = "%d" % ceil(pl.hp) + ("   +%d" % pl.armor if pl.armor > 0 else "") + ("   EASY" if Game.easy else "")
+	_hp_label.text = "%d" % ceil(pl.hp) + ("   +%d" % pl.armor if pl.armor > 0 else "") \
+		+ ("   ✚%d" % pl.meds.packs.size() if not pl.meds.packs.is_empty() else "") + ("   EASY" if Game.easy else "")
 	var w: Dictionary = pl.weapon()
 	_weapon.text = str(w.get("name", "")).to_upper()
 	var carried := "∞" if w.get("ammo") == null else str(pl.ammo.get(w.get("ammo"), 0))

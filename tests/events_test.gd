@@ -73,18 +73,28 @@ func _deaths(log: Array) -> void:
 	say(untold.is_empty() and twice == 0, "every death was announced, once (%d dead%s)" % [dead, "" if untold.is_empty() and twice == 0 else "; not: %s; twice: %d" % [", ".join(untold.slice(0, 5)), twice]])
 
 
-## Everything reported taken is gone from the level, and nothing was taken twice.
+## Everything reported taken is gone from the level, and nothing was taken twice. A key names a thing only in one
+## making of a level: made again (the bunker, after a save is restored; a level travelled back to), it has its own
+## things by the same keys, things made in play "extra:0" on. So nothing is taken twice in one making of a level, and
+## what was taken in this one is gone from it (what was taken in an earlier one went with it).
 func _taken(log: Array) -> void:
 	var seen := {}
 	var wrong: Array = []
+	var n := 0
 	for ev in log:
+		if ev[0] == "level.entered":
+			seen = {}
 		if ev[0] != "item.taken":
 			continue
 		var k: String = ev[1]["key"]
-		if seen.has(k) or k == "" or level.thing(k) != null:
+		if seen.has(k) or k == "":
 			wrong.append(k)
 		seen[k] = true
-	say(wrong.is_empty(), "everything announced as taken is gone (%d taken%s)" % [seen.size(), "" if wrong.is_empty() else "; not: %s" % ", ".join(wrong.slice(0, 5))])
+		n += 1
+	for k in seen:                                    # taken since the level was last made: gone from it
+		if level.thing(k) != null:
+			wrong.append(k)
+	say(wrong.is_empty(), "everything announced as taken is gone (%d taken%s)" % [n, "" if wrong.is_empty() else "; not: %s" % ", ".join(wrong.slice(0, 5))])
 
 
 ## A trigger that listens for an event and sets a flag: if that event came, the flag is set.

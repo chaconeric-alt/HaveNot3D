@@ -511,7 +511,7 @@
   "lamp": true,
   "level": 1
  },
- "carrying": {"slots": 2, "pack": 12, "ammo_start": 0.5, "ammo_free": 0.25},
+ "carrying": {"slots": 2, "pack": 12, "ammo_start": 0.5, "ammo_free": 0.25, "meds": 3},
  "words": {
   "carry_title": "WHAT YOU CARRY", "carry_button": "What you carry   (I)", "carry_hand": "IN HAND", "carry_worn": "WORN",
   "carry_pack": "PACK", "carry_keys": "KEYS AND PASSES FOR HERE", "carry_back": "Back   (I or Esc)",
@@ -521,6 +521,9 @@
   "too_much": "Too much to carry: %s. Your pack is full.",
   "stowed": "%s: your hands are full, so it goes in the pack.",
   "worn": "%s: you put it on.",
+  "kept": "%s: you are whole, so it goes in a med pouch for later (H).",
+  "med_used": "Med pack: +%d, over a second.",
+  "med_none": "No med packs left.",
   "unstuck": "Wedged in. You squeeze back the way you came.",
   "restocked": "Fresh scuffs on the floor. Something has been at work here since you left.",
   "death_title": "YOU BECAME SALVAGE",

@@ -12,6 +12,7 @@ extends Node
 ##   robot     the robot in the robot room has been repaired
 ##   keyring   the keys and passes found (items of kind "quest"): kept for good, never sold, never lost (Carrying.carries);
 ##             keyring_from: where each was found (Keyring, engine/keyring.gd)
+##   meds      the med packs kept, the health each puts back (med_store; HomeHealing sells them)
 ##   ammo      kind -> rounds kept: what comes home, and what is bought at the outfitter (ammo_store; HomeAmmo)
 ##   auto_heal the player's choice to have the bunker heal every wound with money as they come home (HomeHealing)
 ## The character's own record (record()) also keeps "wounds": the share of their health they came home without and have
@@ -203,7 +204,7 @@ func take_off(g: String) -> void:
 
 ## Leaving by the lift: the character's load, as far as the bunker has it and their hands hold it (with no weapon
 ## chosen, the game's own kit, the handgun); the gear they chose; the vest on the stand; and the bunker's ammunition for
-## every gun taken (out_ammo). `take`: they are leaving, and what goes out leaves the store; without it, what they would
+## every gun taken (out_ammo), and its med packs (out_meds). `take`: they are leaving, and what goes out leaves the store; without it, what they would
 ## take (the rack, the tests).
 func outfit(cfg: Dictionary, take := false) -> void:
 	var gear := worn()
@@ -218,6 +219,31 @@ func outfit(cfg: Dictionary, take := false) -> void:
 	cfg["gear"] = gear
 	cfg["armor"] = maxf(float(cfg.get("armor", 0.0)), float(d["armor"])) + float(Carrying.armour(gear).get("points", 0.0))      # (armour worn goes out whole)
 	cfg["ammo"] = out_ammo(ws, gear, cfg.get("ammo", {}), take)
+	cfg["meds"] = out_meds(gear, take)
+
+
+# ------------------------------------------------------------------ med packs kept at home (HomeHealing sells them)
+## The bunker's med packs, the health each puts back (PlayerMeds): what comes home, and what the station sells.
+func med_store() -> Array:
+	if not d.has("meds"):
+		d["meds"] = []
+	return d["meds"]
+
+
+## Home alive: the packs not used go back into the store.
+func bank_meds(packs: Array) -> void:
+	med_store().append_array(packs)
+	save()
+
+
+## The packs that go out with that gear worn: the store's, first first, as many as can be carried. `take`: they leave
+## the store.
+func out_meds(gear: Array, take: bool) -> Array:
+	var st := med_store()
+	var out: Array = st.slice(0, mini(st.size(), Carrying.med_packs(gear)))
+	if take:
+		d["meds"] = st.slice(out.size())
+	return out
 
 
 # ------------------------------------------------------------------ ammunition kept at home (HomeAmmo sells it)

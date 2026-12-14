@@ -114,6 +114,15 @@ static func ammo_max(kind: String, gear: Array) -> int:
 	return int(round(mx * (1.0 + more)))
 
 
+## Med packs carried at most with that gear worn: the game's carrying `meds` and the gear's `meds` (a med pouch). Not
+## lifted by carry_anything either.
+static func med_packs(gear: Array) -> int:
+	var n := int(LM.game.get("carrying", {}).get("meds", 0))
+	for g in Carrying.wearable(gear):
+		n += int(LM.defs.get("items", {}).get(g, {}).get("meds", 0))
+	return n
+
+
 static func _sum(gear: Array, key: String) -> int:
 	var n := 0
 	for g in Carrying.wearable(gear):

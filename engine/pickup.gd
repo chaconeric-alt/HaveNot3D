@@ -132,9 +132,12 @@ func _take() -> void:
 		"treasure":
 			_treasure(name)
 		"health":
-			if pl.hp >= pl.max_hp:
-				return
-			Game.say("%s  +%d" % [name, pl.heal(d.get("amount", 25))], "good")
+			if pl.hp >= pl.max_hp:                   # whole: kept as a med pack for later, if there is room (PlayerMeds)
+				if not pl.meds.add(int(d.get("amount", 25))):
+					return
+				Game.say(_words("kept", "%s: kept for later (H).") % name, "good")
+			else:
+				Game.say("%s  +%d" % [name, pl.heal(d.get("amount", 25))], "good")
 		"armor":
 			if pl.armor >= pl.max_armor:
 				return
