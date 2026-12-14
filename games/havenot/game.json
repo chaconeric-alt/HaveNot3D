@@ -43,7 +43,8 @@
   "clinic",
   "warbunker",
   "carbon",
-  "robotorium"
+  "robotorium",
+  "port_liberty"
  ],
  "defs": [
   "defs/arsenal.json",
@@ -59,7 +60,8 @@
   "defs/features.json",
   "defs/overlays.json",
   "defs/curios.json",
-  "defs/robotorium.json"
+  "defs/robotorium.json",
+  "defs/port_liberty.json"
  ],
  "levels": [
   "levels/home.json",
@@ -94,7 +96,8 @@
   "levels/robotorium_lz1.json",
   "levels/robotorium_a.json",
   "levels/robotorium_a_draft.json",
-  "levels/robotorium_a_wreck.json"
+  "levels/robotorium_a_wreck.json",
+  "levels/pl_concourse.json"
  ],
  "looks": {
   "exalted_cup": {
@@ -442,6 +445,7 @@
   "robotorium_a",
   "robotorium_a_draft",
   "robotorium_a_wreck",
+  "port_liberty",
   "anomalous",
   "deepworks",
   "menagerie",
@@ -492,7 +496,9 @@
    "eye": [0, 1.6, 0.4], "look": [0, 1.5, -2.0], "title": "@rt.bunker.ride.title",
    "lines": [[0.3, "@rt.bunker.ride.l1"], [2.0, "@rt.bunker.ride.l2"]], "min": 3, "first": 5},
   "rt_approach": {"picture": "pictures/rt_vista.png", "dim": 0.92, "title": "@rt.approach.title",
-   "lines": [[0.4, "@rt.approach.l1"], [3.0, "@rt.approach.l2"], [5.8, "@rt.approach.l3"]], "min": 4, "first": 8.5}
+   "lines": [[0.4, "@rt.approach.l1"], [3.0, "@rt.approach.l2"], [5.8, "@rt.approach.l3"]], "min": 4, "first": 8.5},
+  "pl_approach": {"picture": "pictures/pl_vista.jpg", "dim": 0.9, "title": "@pl.approach.title",
+   "lines": [[0.4, "@pl.approach.l1"], [2.8, "@pl.approach.l2"], [6.0, "@pl.approach.l3"]], "min": 4, "first": 9}
  },
  "broadcasts": {
   "rt_rewards": {"when": "char:rt_subscribed", "unless": "char:rt_unsubscribed", "every": [240, 480], "noise": 15,
@@ -1955,6 +1961,14 @@
    "resumed": {"name": "RESUMED", "say": "{name}: RESUMED.", "kind": "warn", "sound": "confirm"}}},
   "post": {"name": "Guard post", "states": {
    "on_duty": {"name": "ON DUTY", "refuse": "The {name} is on duty."},
-   "stand_by": {"name": "STANDING BY", "say": "{name}: ALL UNITS STANDING BY.", "kind": "good", "sound": "confirm"}}}
+   "stand_by": {"name": "STANDING BY", "say": "{name}: ALL UNITS STANDING BY.", "kind": "good", "sound": "confirm"}}},
+  "tier": {"name": "Account", "states": {
+   "unregistered": {"name": "UNREGISTERED"}, "guest": {"name": "GUEST"}, "valued": {"name": "VALUED CUSTOMER"},
+   "high_roller": {"name": "HIGH ROLLER"}}},
+  "staff": {"name": "Staff pass", "states": {
+   "none": {"name": "NONE"}, "employee": {"name": "EMPLOYEE"}, "management": {"name": "MANAGEMENT"}}},
+  "status": {"name": "Security status", "states": {
+   "clear": {"name": "CLEAR"}, "watched": {"name": "PERSON OF INTEREST"}, "delinquent": {"name": "DELINQUENT"},
+   "trespasser": {"name": "TRESPASSER", "lights": {"energy": 0.85, "color": [1.0, 0.3, 0.25]}}}}
  }
 }

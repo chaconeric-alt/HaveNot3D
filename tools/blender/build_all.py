@@ -107,6 +107,7 @@ def main():
     import kits_asylum2, actors_asylum, kits_cafe, kits_clinic, actors_clinic, kits_warbunker, actors_warbunker
     import actors_carbon, actors_carbon2
     import kits_robotorium, actors_robotorium
+    import kits_port_liberty
     later = dict(kits_works_bunker_crypt.KITS)
     later.update(kits_executive_megaplex_hospital_basilica.KITS)
     later.update(kits_robots_loot.KITS)
@@ -123,6 +124,7 @@ def main():
     later.update(kits_clinic.KITS)
     later.update(kits_warbunker.KITS)
     later.update(kits_robotorium.KITS)
+    later.update(kits_port_liberty.KITS)
     just = [k for k in os.environ.get('MZ_KITS', '').split(',') if k]        # MZ_KITS=hospital,basilica: only those kits, no actors
     acts = [k for k in os.environ.get('MZ_ACTORS', '').split(',') if k]     # MZ_ACTORS=heavy,emitter: only those actors, no kits
     if acts:

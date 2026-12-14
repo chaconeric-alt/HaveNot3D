@@ -4,9 +4,10 @@ extends Node
 ## seconds it looks: is the player within "range" metres, inside its "cone" (degrees across, about the way the prop
 ## faces), and in a clear line from its "eye" (metres above the prop's foot; LevelPerception)? From not seeing to
 ## seeing is a sighting: its "do" runs once, at the prop, and no other sighting counts for "again" seconds.
-## It looks only while it works: the systems its placement "needs" are right, its "when" flag is set and "unless" not,
-## and it is not "broken". A camera with no "watch" is scenery and costs nothing. Its model's "status" material shows
-## which it is: dark (not working), green (watching), red (it sees you). `sightings` counts them (the self-test).
+## It looks only while it works: the systems its placement "needs" are right and it is not "broken"; its "do" runs only
+## while its "when" flag is set and "unless" not (a camera that sees everyone but minds only the unregistered). A camera
+## with no "watch" is scenery and costs nothing. Its model's "status" material shows which it is: dark (not working),
+## green (watching), red (it sees you). `sightings` counts them (the self-test).
 ## SPEC.md 4.5.
 class_name PropWatch
 
@@ -54,11 +55,14 @@ func _dress_node(n: Node) -> void:
 		_dress_node(c)
 
 
-## Does it work now: its systems, its flags?
+## Does it work now: the systems it needs?
 func working() -> bool:
 	var needs: Variant = prop.e.get("needs")
-	if needs is Dictionary and not prop.level.systems.ok(needs):
-		return false
+	return not (needs is Dictionary and not prop.level.systems.ok(needs))
+
+
+## Does a sighting count now: its "when" flag set, its "unless" not?
+func minding() -> bool:
 	if spec.has("when") and not Game.has_flag(spec["when"]):
 		return false
 	return not (spec.has("unless") and Game.has_flag(spec["unless"]))
@@ -73,7 +77,7 @@ func _physics_process(dt: float) -> void:
 	var on := working()
 	var sees := on and looks()
 	_lamp.albedo_color = OFF if not on else (SEEN if sees else IDLE)
-	if sees and not seeing and _quiet <= 0.0:
+	if sees and not seeing and _quiet <= 0.0 and minding():
 		sightings += 1
 		_quiet = float(spec.get("again", 8.0))
 		Events.emit("camera.saw", {"key": str(prop.get_meta("key", "")), "tag": prop.tag})
@@ -86,11 +90,11 @@ func looks() -> bool:
 	var pl: Node3D = Game.player
 	if pl == null or not is_instance_valid(pl) or pl.get("dead"):
 		return false
-	var eye := prop.global_position + Vector3(0, float(spec.get("eye", 2.4)), 0)
+	var ahead := prop.global_transform.basis.z
+	var eye := prop.global_position + Vector3(0, float(spec.get("eye", 2.4)), 0) + ahead * 0.5      # (out from the wall it hangs on)
 	var to := pl.global_position + Vector3(0, 1.0, 0) - eye
 	if to.length() > float(spec.get("range", 14.0)):
 		return false
-	var ahead := prop.global_transform.basis.z
 	var flat := Vector3(to.x, 0, to.z)
 	if flat.length() > 0.5 and rad_to_deg(Vector3(ahead.x, 0, ahead.z).angle_to(flat)) > float(spec.get("cone", 80.0)) / 2.0:
 		return false

@@ -1,0 +1,14 @@
+{
+ "about": "How easy mode's P describes this kit to an image generator (engine/imageprompt.gd).",
+ "tag": "pl",
+ "tail": "Port Liberty, a fortified Age of War recreation centre for mercenaries: white distressed concrete with angular hot pink painted lines and circles, neon signs in invented glyphs, wet asphalt, brass and rose porcelain, a little shabby",
+ "styles": {
+  "pl_forecourt": "a fortified concrete forecourt at dusk, wet asphalt, neon billboards on a white concrete facade, camera clusters, barricades and litter",
+  "pl_concourse": "a security checkpoint hall, white concrete, a scanner arch, steel lockers, turrets on the walls",
+  "pl_lobby": "a reception lobby, polished white tiles, a pink porcelain desk, brass, pink neon rings in the ceiling",
+  "pl_lounge": "a lounge with rose carpet and overstuffed sofas",
+  "pl_culvert": "a dark drainage culvert, a channel of water, cable trays, failing lamps",
+  "pl_service": "a utility closet, bare concrete, pipes"
+ },
+ "looks": {}
+}

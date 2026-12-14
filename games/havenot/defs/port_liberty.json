@@ -1,0 +1,321 @@
+{
+ "actors": {
+  "pl_miss_peaches": {
+   "name": "Miss Peaches",
+   "robot": true,
+   "model": "kits/port_liberty/models/pl_hostess.glb",
+   "kit": "port_liberty",
+   "hp": 60,
+   "speed": 0,
+   "radius": 0.4,
+   "height": 1.85,
+   "eye": 1.62,
+   "sight": 8,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.75,
+    0.85
+   ],
+   "faction": "neutral",
+   "sounds": {
+    "alert": "confirm",
+    "die": "break"
+   },
+   "bark_color": [
+    1.0,
+    0.6,
+    0.8
+   ],
+   "talk": {
+    "kicker": "RECEPTION",
+    "greet": "@pl.gate.peaches.greet",
+    "idle": "@pl.gate.peaches.idle",
+    "hurt": "@pl.gate.peaches.hurt",
+    "open": "@pl.gate.peaches.open",
+    "options": []
+   }
+  },
+  "pl_valet": {
+   "name": "The Valet",
+   "robot": true,
+   "model": "kits/port_liberty/models/pl_valet.glb",
+   "kit": "port_liberty",
+   "hp": 50,
+   "speed": 0,
+   "radius": 0.35,
+   "height": 2.15,
+   "eye": 1.9,
+   "sight": 8,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.7,
+    0.4
+   ],
+   "faction": "neutral",
+   "sounds": {
+    "alert": "confirm",
+    "die": "break"
+   },
+   "bark_color": [
+    1.0,
+    0.8,
+    0.5
+   ],
+   "talk": {
+    "kicker": "VALET",
+    "greet": "@pl.gate.valet.greet",
+    "idle": "@pl.gate.valet.idle",
+    "hurt": "@pl.gate.valet.hurt",
+    "open": "@pl.gate.valet.open",
+    "options": []
+   }
+  },
+  "pl_credit_crab": {
+   "name": "Credit Crab",
+   "model": "actors/roach_tripo.glb",
+   "own_materials": true,
+   "scale": 0.5,
+   "hp": 12,
+   "speed": 6.5,
+   "accel": 40,
+   "radius": 0.35,
+   "height": 0.5,
+   "eye": 0.35,
+   "sight": 12,
+   "behavior": "chaser",
+   "blood": [
+    0.95,
+    0.4,
+    0.7
+   ],
+   "walk_rate": 1.6,
+   "flee_below": 0.5,
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 3,
+     "range": 1.2,
+     "windup": 0.3,
+     "recover": 0.3,
+     "cooldown": 0.9,
+     "knock": 0.5,
+     "sound": "bite"
+    }
+   ],
+   "sounds": {
+    "alert": "chitter",
+    "die": "squish"
+   },
+   "steals": {
+    "reach": 7,
+    "nest": "pl_crab_nest",
+    "kinds": [
+     "treasure"
+    ]
+   },
+   "drops": [
+    {
+     "item": "pl_tokens",
+     "chance": 0.5
+    }
+   ]
+  },
+  "pl_neon_leech": {
+   "name": "Neon Leech",
+   "model": "actors/rt_worm_tripo.glb",
+   "own_materials": true,
+   "scale": 1.0,
+   "hp": 10,
+   "speed": 4.5,
+   "accel": 30,
+   "radius": 0.3,
+   "height": 0.35,
+   "eye": 0.3,
+   "sight": 9,
+   "behavior": "chaser",
+   "blood": [
+    0.3,
+    0.7,
+    1.0
+   ],
+   "climb": {
+    "speed": 4.0,
+    "ceiling": true,
+    "perch": 0.7,
+    "chance": 0.7,
+    "min_dist": 4,
+    "drop_at": 1.5,
+    "drop_damage": 4
+   },
+   "attacks": [
+    {
+     "type": "pounce",
+     "range": 6.0,
+     "min_range": 2.0,
+     "windup": 0.6,
+     "speed": 12,
+     "damage": 4,
+     "knock": 1.0,
+     "recover": 0.3,
+     "recover_miss": 0.8,
+     "cooldown": 3.0,
+     "sound": "chitter",
+     "hit_sound": "bite",
+     "afflict": {
+      "stun": 0.4
+     }
+    },
+    {
+     "type": "melee",
+     "damage": 2,
+     "range": 1.2,
+     "windup": 0.35,
+     "recover": 0.35,
+     "cooldown": 1.0,
+     "sound": "bite"
+    }
+   ],
+   "sounds": {
+    "alert": "rt_rustle",
+    "die": "squish"
+   }
+  }
+ },
+ "items": {
+  "pl_guest_card": {
+   "name": "Guest Card",
+   "kind": "quest",
+   "model": "item_badge",
+   "kit": "anomalous",
+   "flag": "pl_guest_card",
+   "glow": [
+    1.0,
+    0.4,
+    0.75
+   ],
+   "scale": 2.2,
+   "text": "A pink Port Liberty guest card. The machines here like it."
+  },
+  "pl_payroll_card": {
+   "name": "Payroll Card",
+   "kind": "treasure",
+   "model": "item_badge",
+   "kit": "anomalous",
+   "glow": [
+    0.3,
+    1.0,
+    0.5
+   ],
+   "scale": 2.0,
+   "text": "An old payroll card with a mercenary company's insignia. A payroll kiosk would still cash it.",
+   "value": 0,
+   "bulk": 0
+  },
+  "pl_faction_id": {
+   "name": "Faction ID",
+   "kind": "quest",
+   "model": "item_badge",
+   "kit": "anomalous",
+   "flag": "pl_faction_id",
+   "glow": [
+    1.0,
+    0.8,
+    0.3
+   ],
+   "scale": 2.2,
+   "text": "A mercenary company's ID. Port Liberty honours the old contracts."
+  },
+  "pl_valet_ticket": {
+   "name": "Valet Claim Ticket",
+   "kind": "treasure",
+   "model": "rt_chit",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "scale": 1.6,
+   "text": "A valet's claim ticket, number 0001. Very old.",
+   "value": 0,
+   "bulk": 0
+  },
+  "pl_lost_key": {
+   "name": "Lost-Property Key",
+   "kind": "treasure",
+   "model": "rt_chit",
+   "kit": "robotorium",
+   "glow": [
+    0.6,
+    0.9,
+    1.0
+   ],
+   "scale": 1.4,
+   "text": "A key on a tag with a picture of a suitcase.",
+   "value": 0,
+   "bulk": 0
+  },
+  "pl_tokens": {
+   "name": "Loyalty Tokens",
+   "kind": "treasure",
+   "value": 6,
+   "model": "rt_coins",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.35,
+    0.7
+   ],
+   "bulk": 0,
+   "text": "@pl.gate.tokens",
+   "bait": {
+    "for": [
+     "pl_credit_crab"
+    ],
+    "secs": 8,
+    "reach": 14
+   }
+  },
+  "pl_glove_box": {
+   "name": "Rusted Glove Box",
+   "kind": "treasure",
+   "value": 60,
+   "model": "rt_toolbox",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.6,
+    0.3
+   ],
+   "bulk": 1
+  },
+  "pl_moon_lamp": {
+   "name": "Moon Lamp",
+   "kind": "treasure",
+   "value": 45,
+   "model": "rt_capsule",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.95,
+    0.8
+   ],
+   "bulk": 1
+  },
+  "pl_effects": {
+   "name": "Personal Effects",
+   "kind": "treasure",
+   "value": 20,
+   "model": "rt_locket",
+   "kit": "robotorium",
+   "glow": [
+    0.9,
+    0.8,
+    1.0
+   ],
+   "bulk": 1
+  }
+ }
+}

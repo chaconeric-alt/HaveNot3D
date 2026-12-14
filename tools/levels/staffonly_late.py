@@ -1,5 +1,5 @@
 """staffonly_late.py - the kits Staff Only took in last: the Exalted Cup's cafe, the Clinic, the War Bunker (Dec 2026)
-and the Robotorium (6 Dec). Each has a wing after everything before it, so adding one moved nothing already on the
+the Robotorium (6 Dec) and Port Liberty (14 Dec). Each has a wing after everything before it, so adding one moved nothing already on the
 floor: its rooms and furniture (staffonly.kit_wing), its monsters wandering its rooms, and, for a kit that brings its
 monsters and things in a defs file of its own (the Robotorium's defs/robotorium.json), those things on the floor of its
 rooms, three to a cell along the row under their north walls.
@@ -7,7 +7,8 @@ rooms, three to a cell along the row under their north walls.
 Given staffonly.py's helpers and lists (a namespace of its globals), as the other staffonly_ modules are.
 """
 
-KITS = ('cafe', 'clinic', 'warbunker', 'robotorium')
+KITS = ('cafe', 'clinic', 'warbunker', 'robotorium', 'port_liberty')
+NEWER = ('port_liberty',)       # taken in after the Robotorium's further wings were laid: their wings after those, so nothing moved
 # a late kit's wings after its first, after every other wing: the styles and the pieces each took in since its first
 # was laid, so the first moved nothing: the Robotorium's shop fixtures and shop styles (9 Dec), then the shops' wreckage
 # and the wrecked store (10 Dec); a wing holds about 39 pieces (staffonly.WING_HOLDS)
@@ -19,8 +20,14 @@ MORE = {'robotorium': [(('rt_store', 'rt_store_soft'), lambda n: n.startswith('r
 
 
 def more_wings(kits):
-    """The names of the late kits' further wings, in the order they are laid: 'robotorium+', 'robotorium++'."""
-    return [k + '+' * (i + 1) for k in MORE if k in kits for i in range(len(MORE[k]))]
+    """The names of the late kits' further wings, in the order they are laid ('robotorium+', 'robotorium++'), then the
+    kits taken in after them (NEWER)."""
+    return [k + '+' * (i + 1) for k in MORE if k in kits for i in range(len(MORE[k]))] + [k for k in NEWER if k in kits]
+
+
+def first_wings(kits):
+    """The late kits whose wings come before the further wings: all but NEWER."""
+    return [k for k in kits if k not in NEWER]
 
 
 def later_styles(k):
@@ -29,7 +36,7 @@ def later_styles(k):
 
 def in_later_wing(k, n):
     return any(takes(n) for (_, takes) in MORE.get(k, []))
-OWN_DEFS = {'robotorium': ('defs', 'robotorium.json')}       # kit -> its own defs file, under the game's folder
+OWN_DEFS = {'robotorium': ('defs', 'robotorium.json'), 'port_liberty': ('defs', 'port_liberty.json')}   # kit -> its own defs file
 
 
 def own_defs(load, game_dir, kits):
@@ -49,20 +56,27 @@ def own_defs(load, game_dir, kits):
 
 
 def lay(S):
-    """Each late kit's wing, its monsters, and its own things; then the second wings."""
-    for k in S.LATE_KITS:
-        later = later_styles(k)
-        rooms_of = [st for st in S.KITS[k]['styles'] if st != S.HALLS[k] and st not in later] or [S.HALLS[k]]
-        S.kit_wing(*S.later[k], k, styles=rooms_of if later else None,
-                   pieces=[n for n in S.kit_furniture(k) if not in_later_wing(k, n)] if later else None)
-        for i, aid in enumerate(a for a in S.LATE_ACTORS if S.KIT_OF.get(a, S.actors[a].get('kit')) == k):
-            S.put(aid, S.wander_spots[rooms_of[i % len(rooms_of)]].pop(-1))
-        _things(S, rooms_of, sorted((n for n in S.LATE_ITEMS if S.KIT_OF.get(n) == k), key=_brought))
+    """Each late kit's wing, its monsters, and its own things; then the second wings; then the kits taken in since."""
+    for k in first_wings(S.LATE_KITS):
+        _wing(S, k)
     for k, wings in MORE.items():
         if k in S.LATE_KITS:
             for i, (styles, takes) in enumerate(wings):
                 S.kit_wing(*S.later[k + '+' * (i + 1)], k, more=True, styles=list(styles),
                            pieces=[n for n in S.kit_furniture(k) if takes(n)])
+    for k in [k for k in NEWER if k in S.LATE_KITS]:
+        _wing(S, k)
+
+
+def _wing(S, k):
+    """A late kit's wing, its monsters wandering its rooms, and its own things along their north walls."""
+    later = later_styles(k)
+    rooms_of = [st for st in S.KITS[k]['styles'] if st != S.HALLS[k] and st not in later] or [S.HALLS[k]]
+    S.kit_wing(*S.later[k], k, styles=rooms_of if later else None,
+               pieces=[n for n in S.kit_furniture(k) if not in_later_wing(k, n)] if later else None)
+    for i, aid in enumerate(a for a in S.LATE_ACTORS if S.KIT_OF.get(a, S.actors[a].get('kit')) == k):
+        S.put(aid, S.wander_spots[rooms_of[i % len(rooms_of)]].pop(-1))
+    _things(S, rooms_of, sorted((n for n in S.LATE_ITEMS if S.KIT_OF.get(n) == k), key=_brought))
 
 
 LATER = ('rt_a_', 'rt_staff_badge')                         # Concourse A's things (10 Dec), after the ones before them

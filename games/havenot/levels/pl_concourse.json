@@ -1,0 +1,2022 @@
+{
+ "id": "pl_concourse",
+ "name": "Port Liberty: The Gate",
+ "kit": "port_liberty",
+ "style": "pl_concourse",
+ "intro": "@pl.gate.intro",
+ "threat": 2,
+ "ambient": [
+  0.6,
+  0.5,
+  0.62
+ ],
+ "ambient_energy": 0.42,
+ "exposure": 1.05,
+ "fog": {
+  "color": [
+   0.42,
+   0.3,
+   0.42
+  ],
+  "density": 0.005
+ },
+ "sky": {
+  "top": [
+   0.08,
+   0.05,
+   0.18
+  ],
+  "horizon": [
+   0.9,
+   0.45,
+   0.5
+  ],
+  "ground": [
+   0.06,
+   0.04,
+   0.07
+  ],
+  "energy": 1.0,
+  "fog": 0.15
+ },
+ "objectives": [
+  {
+   "text": "@pl.gate.objective.in",
+   "done": "pl_inside"
+  },
+  {
+   "text": "@pl.gate.objective.register",
+   "done": "pl_registered"
+  },
+  {
+   "text": "@pl.gate.objective.done"
+  }
+ ],
+ "systems": {
+  "tier": {
+   "kind": "tier",
+   "keep": "installation",
+   "start": "unregistered",
+   "rooms": [],
+   "do": {
+    "guest": [
+     {
+      "type": "message",
+      "text": "@pl.gate.tier.guest",
+      "kind": "good"
+     }
+    ],
+    "valued": [
+     {
+      "type": "message",
+      "text": "@pl.gate.tier.valued",
+      "kind": "good"
+     }
+    ]
+   }
+  },
+  "staff": {
+   "kind": "staff",
+   "keep": "installation",
+   "start": "none",
+   "rooms": []
+  },
+  "status": {
+   "kind": "status",
+   "keep": "installation",
+   "start": "clear",
+   "rooms": [
+    "The Checkpoint Concourse",
+    "The Scanner",
+    "The Weapons Check",
+    "The Security Booth"
+   ],
+   "do": {
+    "watched": [
+     {
+      "type": "message",
+      "text": "@pl.gate.status.watched",
+      "kind": "warn"
+     }
+    ],
+    "trespasser": [
+     {
+      "type": "message",
+      "text": "@pl.gate.status.trespasser",
+      "kind": "warn"
+     },
+     {
+      "type": "flag",
+      "name": "pl_trespassed"
+     },
+     {
+      "type": "war",
+      "side": "pl_security",
+      "on": "player"
+     },
+     {
+      "type": "alarm",
+      "radius": 30
+     }
+    ],
+    "clear": [
+     {
+      "type": "message",
+      "text": "@pl.gate.status.clear",
+      "kind": "good"
+     },
+     {
+      "type": "peace",
+      "side": "pl_security",
+      "on": "player"
+     }
+    ]
+   }
+  }
+ },
+ "tallies": {
+  "loyalty": {
+   "name": "Loyalty"
+  },
+  "debt": {
+   "name": "Medical debt",
+   "cross": [
+    {
+     "at": 0,
+     "up": [
+      {
+       "type": "system",
+       "system": "status",
+       "to": "delinquent"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "factions": {
+  "pl_security": {
+   "name": "Port Liberty Security",
+   "hostile": []
+  },
+  "neutral": {
+   "name": "Neutral",
+   "hostile": []
+  }
+ },
+ "legend": {
+  "A": {
+   "door": "door_pl_gate",
+   "flag": "pl_gate_open",
+   "needs": {
+    "status": [
+     "clear",
+     "watched",
+     "delinquent"
+    ]
+   },
+   "need": "@pl.gate.gate.need",
+   "tag": "pl_gate"
+  },
+  "B": {
+   "door": "door_ex_double"
+  },
+  "C": {
+   "door": "door_pl_grate",
+   "flag": "pl_grate_open",
+   "need": "@pl.gate.text.pry",
+   "tag": "pl_grate"
+  },
+  "D": {
+   "door": "door_split"
+  },
+  "E": {
+   "flag": "pl_closet_open",
+   "need": "@pl.gate.closet.need",
+   "tag": "pl_closet_door",
+   "door": "door_split"
+  }
+ },
+ "map": [
+  "#####################",
+  "####..............###",
+  "####..............###",
+  "####..............###",
+  "####..............###",
+  "####..............###",
+  "#..E..............###",
+  "#..#..............###",
+  "#D########A##########",
+  "#.##....##.##....####",
+  "#.##.............####",
+  "#.##.............####",
+  "#.########B##########",
+  "#.#................##",
+  "#.#................##",
+  "#.#................##",
+  "#.#................##",
+  "#.#................##",
+  "#.C................##",
+  "###................##",
+  "###................##",
+  "#####################",
+  "#####################"
+ ],
+ "rooms": [
+  {
+   "name": "The Lounge",
+   "rect": [
+    4,
+    1,
+    4,
+    4
+   ],
+   "style": "pl_lounge",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.94,
+     0.27,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "Reception",
+   "rect": [
+    8,
+    1,
+    10,
+    7
+   ],
+   "style": "pl_lobby",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.94,
+     0.27,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.25,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "Reception",
+   "rect": [
+    4,
+    5,
+    4,
+    3
+   ],
+   "style": "pl_lobby",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.94,
+     0.27,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.25,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Utility Closet",
+   "rect": [
+    1,
+    6,
+    2,
+    2
+   ],
+   "style": "pl_service",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Weapons Check",
+   "rect": [
+    4,
+    9,
+    4,
+    1
+   ],
+   "style": "pl_concourse",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.94,
+     0.27,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Scanner",
+   "rect": [
+    10,
+    9,
+    1,
+    1
+   ],
+   "style": "pl_concourse",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.94,
+     0.27,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Security Booth",
+   "rect": [
+    13,
+    9,
+    4,
+    1
+   ],
+   "style": "pl_concourse",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.94,
+     0.27,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Checkpoint Concourse",
+   "rect": [
+    4,
+    10,
+    13,
+    2
+   ],
+   "style": "pl_concourse",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.94,
+     0.27,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Culvert",
+   "rect": [
+    1,
+    9,
+    1,
+    10
+   ],
+   "style": "pl_culvert",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Forecourt",
+   "rect": [
+    3,
+    13,
+    16,
+    8
+   ],
+   "style": "pl_forecourt",
+   "height": 2,
+   "trim": {
+    "color": [
+     0.94,
+     0.27,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  }
+ ],
+ "tags": {
+  "pl_closet": [
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    2,
+    7
+   ]
+  ],
+  "pl_scanner_zone": [
+   [
+    9,
+    10
+   ],
+   [
+    10,
+    10
+   ],
+   [
+    11,
+    10
+   ]
+  ],
+  "pl_turret_post": [
+   [
+    8,
+    10
+   ],
+   [
+    12,
+    11
+   ]
+  ]
+ },
+ "things": [
+  {
+   "at": [
+    10,
+    19
+   ],
+   "start": true,
+   "face": "n"
+  },
+  {
+   "prop": "pl_marquee",
+   "at": [
+    10,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "sign": "pictures/pl_marquee.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    4,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_board_affections.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    6,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_board_chemical.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    8,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_board_bar.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    12,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_board_paycheck.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    14,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_board_cards.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    16,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_board_life.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    18,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_board_others.png"
+   }
+  },
+  {
+   "prop": "pl_banner",
+   "at": [
+    3,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "badge": "pictures/pl_em_badge_eagle.png"
+   }
+  },
+  {
+   "prop": "pl_banner",
+   "at": [
+    3,
+    17
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "badge": "pictures/pl_em_badge_mask.png"
+   }
+  },
+  {
+   "prop": "pl_banner",
+   "at": [
+    18,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "badge": "pictures/pl_em_badge_phoenix.png"
+   }
+  },
+  {
+   "prop": "pl_banner",
+   "at": [
+    18,
+    17
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "badge": "pictures/pl_em_badge_eye.png"
+   }
+  },
+  {
+   "prop": "pl_payroll_kiosk",
+   "at": [
+    4,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "broken": true,
+   "pictures": {
+    "screen": "pictures/pl_screen_dead.png",
+    "top": "pictures/pl_em_coin.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@pl.gate.prompt.kiosk_dead",
+    "kicker": "The Artilect Asylum",
+    "title": "@pl.gate.title.kiosk_dead",
+    "text": "@pl.gate.text.kiosk_dead"
+   }
+  },
+  {
+   "prop": "pl_payroll_kiosk",
+   "at": [
+    6,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "broken": true,
+   "pictures": {
+    "screen": "pictures/pl_screen_dead.png",
+    "top": "pictures/pl_em_coin.png"
+   },
+   "use": {
+    "type": "read",
+    "prompt": "@pl.gate.prompt.kiosk_dead",
+    "kicker": "The Artilect Asylum",
+    "title": "@pl.gate.title.kiosk_dead",
+    "text": "@pl.gate.text.kiosk_dead"
+   }
+  },
+  {
+   "prop": "pl_payroll_kiosk",
+   "at": [
+    5,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "pl_kiosk",
+   "pictures": {
+    "screen": "pictures/pl_screen_payroll.png",
+    "top": "pictures/pl_em_coin_green.png"
+   },
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.gate.prompt.kiosk",
+    "kicker": "@pl.gate.kicker",
+    "title": "@pl.gate.title.kiosk",
+    "text": "@pl.gate.text.kiosk",
+    "options": [
+     {
+      "label": "@pl.gate.kiosk.cash",
+      "effects": [
+       {
+        "type": "take",
+        "item": "pl_payroll_card"
+       },
+       {
+        "type": "credits",
+        "amount": 25
+       }
+      ],
+      "result": "@pl.gate.kiosk.cash_r",
+      "carrying": "pl_payroll_card",
+      "missing": "@pl.gate.kiosk.no_card"
+     },
+     {
+      "label": "@pl.gate.kiosk.reissue",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "pl_faction_id"
+        ]
+       },
+       {
+        "type": "flag",
+        "name": "pl_id_reissued"
+       }
+      ],
+      "result": "@pl.gate.kiosk.reissue_r",
+      "carrying": "pl_payroll_card",
+      "missing": "@pl.gate.kiosk.no_card",
+      "unless": "pl_id_reissued"
+     },
+     {
+      "label": "@pl.gate.kiosk.balance",
+      "result": "@pl.gate.kiosk.balance_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_camera_cluster",
+   "at": [
+    11,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "watch": {
+    "range": 16,
+    "cone": 110,
+    "eye": 3.0,
+    "do": [
+     {
+      "type": "message",
+      "text": "@pl.gate.welcome",
+      "kind": "info"
+     }
+    ],
+    "again": 60
+   }
+  },
+  {
+   "prop": "pl_camera_cluster",
+   "at": [
+    17,
+    13
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_camera_cluster",
+   "at": [
+    3,
+    19
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "pl_lamp_post",
+   "at": [
+    7,
+    17
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_lamp_post",
+   "at": [
+    13,
+    17
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_shuttle_post",
+   "at": [
+    10,
+    20
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.4
+   ],
+   "use": {
+    "type": "effects",
+    "prompt": "@pl.gate.prompt.post",
+    "sound": "door_heavy",
+    "effects": [
+     {
+      "type": "end",
+      "title": "@pl.gate.post.title",
+      "text": "@pl.gate.post.text"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_valet_stand",
+   "at": [
+    17,
+    14
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.35,
+    0,
+    0.0
+   ]
+  },
+  {
+   "actor": "pl_valet",
+   "at": [
+    16,
+    14
+   ],
+   "face": "e",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_valet",
+   "talk": {
+    "kicker": "VALET",
+    "greet": "@pl.gate.valet.greet",
+    "idle": "@pl.gate.valet.idle",
+    "hurt": "@pl.gate.valet.hurt",
+    "open": "@pl.gate.valet.open",
+    "options": [
+     {
+      "label": "@pl.gate.valet.ticket",
+      "effects": [
+       {
+        "type": "take",
+        "item": "pl_valet_ticket"
+       },
+       {
+        "type": "flag",
+        "name": "pl_valet_done"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "pl_glove_box",
+         "pl_payroll_card"
+        ],
+        "delay": 5.0
+       }
+      ],
+      "result": "@pl.gate.valet.ticket_r",
+      "carrying": "pl_valet_ticket",
+      "unless": "pl_valet_done"
+     },
+     {
+      "label": "@pl.gate.valet.where",
+      "result": "@pl.gate.valet.where_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_barrier",
+   "at": [
+    17,
+    18
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "pl_bollard",
+   "at": [
+    16,
+    19
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_bollard",
+   "at": [
+    18,
+    19
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_bollard",
+   "at": [
+    16,
+    17
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    14,
+    19
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ]
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    5,
+    20
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ]
+  },
+  {
+   "prop": "pl_trash_pile",
+   "at": [
+    3,
+    16
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -0.9,
+    0,
+    0.0
+   ],
+   "tag": "pl_crab_nest"
+  },
+  {
+   "item": "pl_tokens",
+   "at": [
+    4,
+    16
+   ]
+  },
+  {
+   "item": "pl_tokens",
+   "at": [
+    4,
+    15
+   ]
+  },
+  {
+   "item": "pl_payroll_card",
+   "at": [
+    4,
+    17
+   ]
+  },
+  {
+   "actor": "pl_credit_crab",
+   "at": [
+    5,
+    16
+   ]
+  },
+  {
+   "actor": "pl_credit_crab",
+   "at": [
+    6,
+    17
+   ]
+  },
+  {
+   "actor": "pl_credit_crab",
+   "at": [
+    5,
+    18
+   ]
+  },
+  {
+   "item": "pl_payroll_card",
+   "at": [
+    8,
+    16
+   ]
+  },
+  {
+   "item": "pl_tokens",
+   "at": [
+    12,
+    18
+   ]
+  },
+  {
+   "prop": "pl_hasp",
+   "at": [
+    3,
+    19
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "pl_hasp",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.gate.prompt.pry",
+    "kicker": "@pl.gate.kicker",
+    "title": "@pl.gate.title.pry",
+    "text": "@pl.gate.text.pry",
+    "options": [
+     {
+      "label": "@pl.gate.pry.skill",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_grate_open"
+       }
+      ],
+      "result": "@pl.gate.pry_r",
+      "skill": {
+       "mechanics": 1
+      },
+      "unless": "pl_grate_open",
+      "close": true
+     },
+     {
+      "label": "@pl.gate.pry.tool",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_grate_open"
+       }
+      ],
+      "result": "@pl.gate.pry_r",
+      "carrying": [
+       "aa_crowbar",
+       "rt_multitool"
+      ],
+      "unless": "pl_grate_open",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_check_counter",
+   "at": [
+    5,
+    9
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.1
+   ],
+   "tag": "pl_check",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.gate.prompt.check",
+    "kicker": "@pl.gate.kicker",
+    "title": "@pl.gate.title.check",
+    "text": "@pl.gate.text.check",
+    "options": [
+     {
+      "label": "@pl.gate.check.stow",
+      "effects": [
+       {
+        "type": "stow",
+        "locker": "front",
+        "empty": "@pl.gate.check.empty"
+       }
+      ],
+      "result": "@pl.gate.check.stow_r",
+      "unless": "stowed:front"
+     },
+     {
+      "label": "@pl.gate.check.back",
+      "effects": [
+       {
+        "type": "unstow",
+        "locker": "front"
+       }
+      ],
+      "result": "@pl.gate.check.back_r",
+      "when": "stowed:front"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    7,
+    9
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_check.png"
+   }
+  },
+  {
+   "prop": "pl_badge_reader",
+   "at": [
+    9,
+    10
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_reader",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.gate.prompt.reader",
+    "kicker": "@pl.gate.kicker",
+    "title": "@pl.gate.title.reader",
+    "text": "@pl.gate.text.reader",
+    "options": [
+     {
+      "label": "@pl.gate.reader.id",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_gate_open"
+       },
+       {
+        "type": "flag",
+        "name": "pl_screened"
+       },
+       {
+        "type": "flag",
+        "name": "pl_armed_ok"
+       }
+      ],
+      "result": "@pl.gate.reader.id_r",
+      "carrying": "pl_faction_id",
+      "needs": {
+       "status": [
+        "clear",
+        "watched",
+        "delinquent"
+       ]
+      },
+      "unless": "pl_gate_open"
+     },
+     {
+      "label": "@pl.gate.reader.guest",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_gate_open"
+       },
+       {
+        "type": "flag",
+        "name": "pl_screened"
+       }
+      ],
+      "result": "@pl.gate.reader.guest_r",
+      "when": "stowed:front",
+      "needs": {
+       "status": [
+        "clear",
+        "watched",
+        "delinquent"
+       ]
+      },
+      "unless": "pl_gate_open"
+     },
+     {
+      "label": "@pl.gate.reader.guest",
+      "result": "@pl.gate.reader.guest_no",
+      "unless": [
+       "stowed:front",
+       "pl_gate_open"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    10,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "pl_arch",
+   "walk": {
+    "need": "armed",
+    "once": false,
+    "cooldown": 4.0,
+    "unless": "pl_armed_ok",
+    "color": [
+     1.0,
+     0.25,
+     0.6
+    ],
+    "sound": "alarm",
+    "effects": [
+     {
+      "type": "system",
+      "system": "status",
+      "to": "trespasser"
+     }
+    ],
+    "idle_text": "@pl.gate.arch.idle"
+   }
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    14,
+    9
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "screen": "STATUS",
+   "tag": "pl_booth",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.gate.prompt.booth",
+    "kicker": "@pl.gate.kicker",
+    "title": "@pl.gate.title.booth",
+    "text": "@pl.gate.text.booth",
+    "options": [
+     {
+      "label": "@pl.gate.booth.reset",
+      "effects": [
+       {
+        "type": "system",
+        "system": "status",
+        "to": "clear"
+       }
+      ],
+      "result": "@pl.gate.booth.reset_r",
+      "hack": true,
+      "hard": 0.15,
+      "needs": {
+       "status": [
+        "watched",
+        "trespasser"
+       ]
+      },
+      "fail_result": "@pl.gate.booth.reset_fail"
+     },
+     {
+      "label": "@pl.gate.booth.footage",
+      "result": "@pl.gate.booth.footage_r"
+     },
+     {
+      "label": "@pl.gate.booth.key",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "pl_lost_key"
+        ]
+       },
+       {
+        "type": "flag",
+        "name": "pl_lost_key_taken"
+       }
+      ],
+      "result": "@pl.gate.booth.key_r",
+      "unless": "pl_lost_key_taken"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    16,
+    9
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_security.png"
+   }
+  },
+  {
+   "actor": "turret",
+   "at": [
+    8,
+    10
+   ],
+   "faction": "pl_security",
+   "tag": "pl_turrets"
+  },
+  {
+   "actor": "turret",
+   "at": [
+    12,
+    11
+   ],
+   "faction": "pl_security",
+   "tag": "pl_turrets"
+  },
+  {
+   "prop": "pl_camera_cluster",
+   "at": [
+    5,
+    11
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_camera_cluster",
+   "at": [
+    15,
+    11
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_desk",
+   "at": [
+    12,
+    4
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "actor": "pl_miss_peaches",
+   "at": [
+    12,
+    3
+   ],
+   "face": "s",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_peaches",
+   "talk": {
+    "kicker": "RECEPTION",
+    "greet": "@pl.gate.peaches.greet",
+    "idle": "@pl.gate.peaches.idle",
+    "hurt": "@pl.gate.peaches.hurt",
+    "open": "@pl.gate.peaches.open",
+    "options": [
+     {
+      "label": "@pl.gate.peaches.register",
+      "effects": [
+       {
+        "type": "system",
+        "system": "tier",
+        "to": "guest"
+       },
+       {
+        "type": "system",
+        "system": "status",
+        "to": "clear"
+       },
+       {
+        "type": "flag",
+        "name": "pl_registered"
+       },
+       {
+        "type": "tally",
+        "name": "loyalty",
+        "add": 5
+       },
+       {
+        "type": "drop",
+        "items": [
+         "pl_guest_card"
+        ]
+       }
+      ],
+      "result": "@pl.gate.peaches.register_r",
+      "unless": [
+       "pl_registered",
+       "pl_valued"
+      ],
+      "needs": {
+       "status": [
+        "clear",
+        "watched",
+        "delinquent"
+       ]
+      }
+     },
+     {
+      "label": "@pl.gate.peaches.show_id",
+      "effects": [
+       {
+        "type": "system",
+        "system": "tier",
+        "to": "valued"
+       },
+       {
+        "type": "system",
+        "system": "status",
+        "to": "clear"
+       },
+       {
+        "type": "flag",
+        "name": "pl_registered"
+       },
+       {
+        "type": "flag",
+        "name": "pl_valued"
+       },
+       {
+        "type": "tally",
+        "name": "loyalty",
+        "add": 10
+       }
+      ],
+      "result": "@pl.gate.peaches.show_id_r",
+      "carrying": "pl_faction_id",
+      "unless": "pl_valued",
+      "needs": {
+       "status": [
+        "clear",
+        "watched",
+        "delinquent"
+       ]
+      }
+     },
+     {
+      "label": "@pl.gate.peaches.comp",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "health"
+        ]
+       },
+       {
+        "type": "flag",
+        "name": "pl_comp_used"
+       }
+      ],
+      "result": "@pl.gate.peaches.comp_r",
+      "when": "pl_valued",
+      "unless": "pl_comp_used"
+     },
+     {
+      "label": "@pl.gate.peaches.status",
+      "go": "status"
+     },
+     {
+      "label": "@pl.gate.peaches.about",
+      "go": "about"
+     },
+     {
+      "label": "@pl.gate.peaches.her",
+      "go": "her"
+     }
+    ],
+    "pages": {
+     "status": {
+      "text": "@pl.gate.peaches.status_t",
+      "options": [
+       {
+        "label": "@pl.gate.peaches.back",
+        "go": "start"
+       }
+      ]
+     },
+     "about": {
+      "text": "@pl.gate.peaches.about_t",
+      "options": [
+       {
+        "label": "@pl.gate.peaches.back",
+        "go": "start"
+       }
+      ]
+     },
+     "her": {
+      "text": "@pl.gate.peaches.her_t",
+      "options": [
+       {
+        "label": "@pl.gate.peaches.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "prop": "pl_map_stand",
+   "at": [
+    8,
+    6
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "mark": "pictures/pl_em_corp.png"
+   },
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.gate.prompt.map",
+    "kicker": "@pl.gate.kicker",
+    "title": "@pl.gate.title.map",
+    "text": "@pl.gate.text.map",
+    "options": [],
+    "panel": "map_board",
+    "size": "wide",
+    "map": {
+     "storey": 0,
+     "layers": []
+    }
+   }
+  },
+  {
+   "prop": "pl_arcade_doors",
+   "at": [
+    12,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.gate.prompt.arcade",
+    "kicker": "@pl.gate.kicker",
+    "title": "@pl.gate.title.arcade",
+    "text": "@pl.gate.text.arcade",
+    "options": [
+     {
+      "label": "@pl.gate.arcade.knock",
+      "result": "@pl.gate.arcade.knock_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_vip_lift",
+   "at": [
+    15,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.gate.prompt.vip",
+    "kicker": "@pl.gate.kicker",
+    "title": "@pl.gate.title.vip",
+    "text": "@pl.gate.text.vip",
+    "options": []
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    16,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_vip.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    9,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_arcade.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    8,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "face": "pictures/pl_sign_reception.png"
+   }
+  },
+  {
+   "prop": "pl_hatch",
+   "at": [
+    5,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "pl_hatch",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.gate.prompt.hatch",
+    "kicker": "@pl.gate.kicker",
+    "title": "@pl.gate.title.hatch",
+    "text": "@pl.gate.text.hatch",
+    "options": [
+     {
+      "label": "@pl.gate.hatch.take",
+      "effects": [
+       {
+        "type": "unstow",
+        "locker": "front"
+       }
+      ],
+      "result": "@pl.gate.hatch.take_r",
+      "when": "stowed:front"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_lost_cage",
+   "at": [
+    17,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.2,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.gate.prompt.lost",
+    "kicker": "@pl.gate.kicker",
+    "title": "@pl.gate.title.lost",
+    "text": "@pl.gate.text.lost",
+    "options": [
+     {
+      "label": "@pl.gate.lost.browse",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "pl_effects"
+        ]
+       },
+       {
+        "type": "flag",
+        "name": "pl_lost_browsed"
+       }
+      ],
+      "result": "@pl.gate.lost.browse_r",
+      "unless": "pl_lost_browsed"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    17,
+    5
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_sign_lost.png"
+   }
+  },
+  {
+   "prop": "pl_luggage",
+   "at": [
+    16,
+    6
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "pl_luggage",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.gate.prompt.luggage",
+    "kicker": "@pl.gate.kicker",
+    "title": "@pl.gate.title.luggage",
+    "text": "@pl.gate.text.luggage",
+    "options": [
+     {
+      "label": "@pl.gate.luggage.pick",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "pl_faction_id",
+         "pl_valet_ticket",
+         "pl_moon_lamp"
+        ]
+       },
+       {
+        "type": "flag",
+        "name": "pl_luggage_open"
+       }
+      ],
+      "result": "@pl.gate.luggage_r",
+      "skill": {
+       "mechanics": 1
+      },
+      "unless": "pl_luggage_open"
+     },
+     {
+      "label": "@pl.gate.luggage.hack",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "pl_faction_id",
+         "pl_valet_ticket",
+         "pl_moon_lamp"
+        ]
+       },
+       {
+        "type": "flag",
+        "name": "pl_luggage_open"
+       }
+      ],
+      "result": "@pl.gate.luggage_r",
+      "hack": true,
+      "hard": 0.1,
+      "unless": "pl_luggage_open",
+      "fail_result": "@pl.gate.luggage.fail"
+     },
+     {
+      "label": "@pl.gate.luggage.key",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "pl_faction_id",
+         "pl_valet_ticket",
+         "pl_moon_lamp"
+        ]
+       },
+       {
+        "type": "flag",
+        "name": "pl_luggage_open"
+       }
+      ],
+      "result": "@pl.gate.luggage_r",
+      "carrying": "pl_lost_key",
+      "unless": "pl_luggage_open"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "cf_sofa",
+   "at": [
+    5,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.22
+   ]
+  },
+  {
+   "prop": "cf_sofa",
+   "at": [
+    4,
+    3
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.22,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "cf_table",
+   "at": [
+    6,
+    3
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_camera_cluster",
+   "at": [
+    6,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "watch": {
+    "range": 28,
+    "cone": 130,
+    "eye": 3.0,
+    "again": 12,
+    "do": [
+     {
+      "type": "system",
+      "system": "status",
+      "to": "watched"
+     }
+    ],
+    "unless": [
+     "pl_registered",
+     "pl_screened",
+     "pl_trespassed"
+    ]
+   }
+  },
+  {
+   "prop": "pl_camera_cluster",
+   "at": [
+    14,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "watch": {
+    "range": 28,
+    "cone": 130,
+    "eye": 3.0,
+    "again": 12,
+    "do": [
+     {
+      "type": "system",
+      "system": "status",
+      "to": "watched"
+     }
+    ],
+    "unless": [
+     "pl_registered",
+     "pl_screened",
+     "pl_trespassed"
+    ]
+   }
+  },
+  {
+   "prop": "an_body",
+   "at": [
+    1,
+    11
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "item": "pl_payroll_card",
+   "at": [
+    1,
+    11
+   ]
+  },
+  {
+   "item": "pl_tokens",
+   "at": [
+    1,
+    12
+   ]
+  },
+  {
+   "actor": "pl_neon_leech",
+   "at": [
+    1,
+    13
+   ]
+  },
+  {
+   "actor": "pl_neon_leech",
+   "at": [
+    1,
+    16
+   ]
+  }
+ ],
+ "triggers": [
+  {
+   "on": {
+    "type": "room",
+    "name": "Reception"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "pl_inside"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "pl_closet"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "pl_closet_open"
+    },
+    {
+     "type": "message",
+     "text": "@pl.gate.closet.out",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "pl_scanner_zone"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@pl.gate.scanner_warn",
+     "kind": "warn"
+    }
+   ],
+   "once": true,
+   "unless": [
+    "pl_screened",
+    "pl_trespassed"
+   ]
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "The Checkpoint Concourse"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@pl.gate.welcome",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  }
+ ]
+}

@@ -4,18 +4,19 @@ extends RefCounted
 ## rounds loaded in them go back into the pack first, so nothing is lost. `unstow` gives back what that locker holds.
 ## Lockers are the character's, kept for the place (Kept), so a death puts them back as the expedition found them; and
 ## an expedition's end brings home whatever is still checked anywhere (Main banks it with the weapons in hand), so
-## gear is never lost by leaving it. While a locker holds anything the level's flag "stowed:<locker>" is set, for a
-## panel option's "when" and "unless". SPEC.md 5.33.
+## gear is never lost by leaving it. From a stow (with or without guns to check) until the unstow, the level's flag
+## "stowed:<locker>" is set: the player has checked in there, for a panel option's "when" and "unless". SPEC.md 5.33.
 class_name WeaponCheck
 
 
 ## The `stow` effect.
 static func stow(ef: Dictionary, _c: Dictionary) -> void:
 	var pl: Player = Game.player
-	if pl == null or pl.weapons.is_empty():
-		Game.say(str(ef.get("empty", "Nothing to check.")), "info")
-		return
 	var locker := str(ef.get("locker", "check"))
+	if pl == null or pl.weapons.is_empty():          # nothing to check: checked in all the same
+		Game.say(str(ef.get("empty", "Nothing to check.")), "info")
+		Game.set_flag("stowed:" + locker)
+		return
 	var held: Array = WeaponCheck.locker(locker)
 	for w in pl.weapons:
 		if not held.has(w):

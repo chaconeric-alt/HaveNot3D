@@ -1,6 +1,8 @@
 extends RefCounted
 ## LevelEnvironment - the mood: background, ambient light, tone mapping, glow, fog. The level can set "ambient",
-## "ambient_energy", "exposure" and "fog": {"color", "density", "volumetric"}.
+## "ambient_energy", "exposure", "fog": {"color", "density", "volumetric"}, and "sky": {"top", "horizon", "ground"}:
+## a sky over the rooms with no ceiling (a style whose "ceiling" is empty: Port Liberty's forecourt at dusk), a gradient
+## from the horizon's colour up to the top's, drawn behind everything instead of the black.
 class_name LevelEnvironment
 
 
@@ -10,6 +12,8 @@ static func build(level: Node3D, ld: LevelData) -> Environment:
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color(0.005, 0.006, 0.008)
+	if data.get("sky") is Dictionary:
+		LevelEnvironment._sky(env, data["sky"])
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = LM.col(data.get("ambient"), Color(0.25, 0.3, 0.38))
 	env.ambient_light_energy = data.get("ambient_energy", 0.35)
@@ -43,3 +47,19 @@ static func build(level: Node3D, ld: LevelData) -> Environment:
 	we.environment = env
 	level.add_child(we)
 	return env
+
+
+## A sky: the top's colour overhead, fading to the horizon's, and the ground's below it.
+static func _sky(env: Environment, sky: Dictionary) -> void:
+	var mat := ProceduralSkyMaterial.new()
+	mat.sky_top_color = LM.col(sky.get("top"), Color(0.12, 0.08, 0.22))
+	mat.sky_horizon_color = LM.col(sky.get("horizon"), Color(0.75, 0.38, 0.5))
+	mat.ground_horizon_color = LM.col(sky.get("horizon"), Color(0.75, 0.38, 0.5))
+	mat.ground_bottom_color = LM.col(sky.get("ground"), Color(0.05, 0.04, 0.06))
+	mat.sun_angle_max = 0.0
+	mat.sky_energy_multiplier = float(sky.get("energy", 1.0))
+	var s := Sky.new()
+	s.sky_material = mat
+	env.background_mode = Environment.BG_SKY
+	env.sky = s
+	env.fog_sky_affect = float(sky.get("fog", 0.25))       # the fog thins over the sky, so its colours show

@@ -3,7 +3,7 @@ extends Node
 ##   {"kicker": "OFF DUTY", "open": [what the panel says, one picked], "greet": [..], "idle": [..], "hurt": [..],
 ##    "options": [{"label": "..", "result": ".." or "results": [one picked], "effects": [..]}],
 ##    "riddles": [{"q": "..", "answers": ["..", ".."], "right": 0, "yes": "..", "no": ".."}], "prize": credits (once),
-##    "drill_label": "..", "reach": 9, "drill_time": 8, "color": [r, g, b], "prompt": ".."}
+##    "drill_label": "..", "reach": 9, "drill_time": 8, "color": [r, g, b], "prompt": "..", "pages": {name: {...}}}
 ## The level may give one its own ("talk" on the thing), and "after": [{"when": flag, ...}] blocks lay changes over it
 ## once their flag is set. Anything with attacks gets a last option that sends it to show what it does (drill_ask).
 class_name ActorConversation
@@ -67,6 +67,8 @@ func use() -> void:
 	var spec := {"kicker": t.get("kicker", "OFF DUTY"), "title": d.get("name", ""), "text": opens[a.rng.randi() % opens.size()], "options": []}
 	if t.has("picture"):                            # a badge, a face on its screen (PanelPicture)
 		spec["picture"] = t["picture"]
+	if t.has("pages"):                              # pages its options go to (Interaction.page_spec, SPEC 4.12)
+		spec["pages"] = t["pages"]
 	Game.interaction.forget_used(a)                 # a new conversation: every option is on offer again
 	if t.has("riddles"):
 		_riddle(t, spec)

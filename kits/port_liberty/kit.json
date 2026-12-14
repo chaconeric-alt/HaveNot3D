@@ -1,0 +1,248 @@
+{
+ "name": "Port Liberty",
+ "about": "Port Liberty, the Sultan's fortified recreation centre for rival mercenary factions (the design doc \"Port Liberty: level spec\", 14 Dec 2026, from a play-tester's brief): Age of War institutional concrete outside, Age of Wonders consumer technology in it. One white distressed concrete for every zone, told apart by its trim's painted lines and circles (TrimDeco); wet asphalt outside, polished tiles and rose carpet in, gray industrial walls for the culvert. Its own pieces are tools/blender/kits_port_liberty.py and kits_port_liberty_gate.py; it borrows furniture and debris.",
+ "uses": [
+  "hightech",
+  "fittings",
+  "curios",
+  "bunker",
+  "cafe",
+  "executive",
+  "megaplex",
+  "robotorium",
+  "loot",
+  "robots",
+  "arms",
+  "anomalous"
+ ],
+ "cell": 4.0,
+ "height": 4.0,
+ "grime": 1.0,
+ "styles": {
+  "pl_forecourt": {
+   "floor": [
+    [
+     "floor_pl_asphalt",
+     3
+    ],
+    [
+     "floor_pl_asphalt2",
+     2
+    ],
+    [
+     "floor_pl_asphalt3",
+     2
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_concrete",
+     4
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ],
+    [
+     "wall_pl_cracked",
+     1
+    ],
+    [
+     "wall_pl_lamp",
+     2
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_pl_concrete",
+     3
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ],
+    [
+     "wall_pl_cracked",
+     1
+    ]
+   ],
+   "ceiling": [],
+   "wall_plain": "wall_pl_concrete"
+  },
+  "pl_concourse": {
+   "floor": [
+    [
+     "floor_pl_slab",
+     3
+    ],
+    [
+     "floor_pl_slab2",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_concrete",
+     4
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ],
+    [
+     "wall_pl_cables",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_slab",
+     3
+    ],
+    [
+     "ceil_pl_pipes",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_light",
+    "every": 2,
+    "flicker": 0.15,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_concrete"
+  },
+  "pl_lobby": {
+   "floor": [
+    [
+     "floor_pl_tile",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_concrete",
+     4
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_slab",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_neon",
+    "every": 2,
+    "flicker": 0.05,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_concrete"
+  },
+  "pl_lounge": {
+   "floor": [
+    [
+     "floor_pl_carpet",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_concrete",
+     4
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_slab",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_neon",
+    "every": 2,
+    "flicker": 0.05,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_concrete"
+  },
+  "pl_culvert": {
+   "floor": [
+    [
+     "floor_pl_drain",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_cables",
+     3
+    ],
+    [
+     "wall_pl_cracked",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_pipes",
+     2
+    ],
+    [
+     "ceil_pl_slab",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_light",
+    "every": 3,
+    "flicker": 0.5,
+    "dead": 0.5,
+    "energy": 0.5,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_cables"
+  },
+  "pl_service": {
+   "floor": [
+    [
+     "floor_pl_slab",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_cables",
+     2
+    ],
+    [
+     "wall_pl_concrete",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_pipes",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_light",
+    "every": 2,
+    "flicker": 0.3,
+    "energy": 0.6,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_concrete"
+  }
+ },
+ "models": {}
+}

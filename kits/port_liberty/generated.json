@@ -1,0 +1,587 @@
+{
+ "models": {
+  "door_pl_gate": {
+   "model": "models/door_pl_gate.glb",
+   "parts": {
+    "leaf": {
+     "move": [
+      2.4,
+      0,
+      0
+     ]
+    }
+   },
+   "sound": "door_heavy",
+   "time": 1.2,
+   "type": "door"
+  },
+  "door_pl_grate": {
+   "model": "models/door_pl_grate.glb",
+   "parts": {
+    "leaf": {
+     "move": [
+      0,
+      1.9,
+      0
+     ]
+    }
+   },
+   "sound": "door_heavy",
+   "time": 1.6,
+   "type": "door"
+  },
+  "pl_arcade_doors": {
+   "light": {
+    "at": [
+     0,
+     3.4,
+     0.8
+    ],
+    "color": [
+     1.0,
+     0.35,
+     0.75
+    ],
+    "energy": 0.8,
+    "range": 6.0
+   },
+   "model": "models/pl_arcade_doors.glb",
+   "mount": "wall",
+   "name": "Grand Arcade Doors",
+   "solid": [
+    3.5,
+    3.9,
+    0.35
+   ],
+   "type": "prop"
+  },
+  "pl_badge_reader": {
+   "blocks": false,
+   "dark": [
+    "screen"
+   ],
+   "model": "models/pl_badge_reader.glb",
+   "mount": "wall",
+   "name": "Badge Reader",
+   "solid": [
+    0.4,
+    0.6,
+    0.14
+   ],
+   "type": "prop"
+  },
+  "pl_banner": {
+   "blocks": false,
+   "model": "models/pl_banner.glb",
+   "mount": "wall",
+   "name": "Banner",
+   "pictures": {
+    "badge": {
+     "at": [
+      0,
+      6.15,
+      0.37
+     ],
+     "size": [
+      0.9,
+      0.9
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    1.2,
+    1.0,
+    0.4
+   ],
+   "type": "prop"
+  },
+  "pl_barrier": {
+   "blocks": false,
+   "model": "models/pl_barrier.glb",
+   "name": "Vehicle Barrier",
+   "solid": [
+    3.8,
+    1.2,
+    0.5
+   ],
+   "type": "prop"
+  },
+  "pl_billboard": {
+   "blocks": false,
+   "model": "models/pl_billboard.glb",
+   "mount": "wall",
+   "name": "Billboard",
+   "pictures": {
+    "face": {
+     "at": [
+      0,
+      5.8,
+      0.17
+     ],
+     "glow": 1.2,
+     "size": [
+      2.4,
+      3.6
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    2.6999999999999997,
+    2.0,
+    0.22
+   ],
+   "type": "prop"
+  },
+  "pl_bollard": {
+   "model": "models/pl_bollard.glb",
+   "name": "Bollard",
+   "solid": [
+    0.4,
+    1.1,
+    0.4
+   ],
+   "type": "prop"
+  },
+  "pl_camera_cluster": {
+   "blocks": false,
+   "model": "models/pl_camera_cluster.glb",
+   "mount": "wall",
+   "name": "Camera Cluster",
+   "solid": [
+    0.9,
+    0.6,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "pl_check_counter": {
+   "model": "models/pl_check_counter.glb",
+   "name": "Weapons Check",
+   "solid": [
+    3.4,
+    2.7,
+    1.2
+   ],
+   "type": "prop"
+  },
+  "pl_desk": {
+   "light": {
+    "at": [
+     0,
+     1.8,
+     0.6
+    ],
+    "color": [
+     1.0,
+     0.35,
+     0.75
+    ],
+    "energy": 0.6,
+    "range": 5.0
+   },
+   "model": "models/pl_desk.glb",
+   "name": "Guest Desk",
+   "solid": [
+    3.4,
+    1.2,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "pl_hasp": {
+   "blocks": false,
+   "model": "models/pl_hasp.glb",
+   "mount": "wall",
+   "name": "Hasp",
+   "solid": [
+    0.4,
+    0.6,
+    0.12
+   ],
+   "type": "prop"
+  },
+  "pl_hatch": {
+   "blocks": false,
+   "model": "models/pl_hatch.glb",
+   "mount": "wall",
+   "name": "Armed Guest Hatch",
+   "solid": [
+    1.4,
+    1.6,
+    0.26
+   ],
+   "type": "prop"
+  },
+  "pl_hostess": {
+   "model": "models/pl_hostess.glb",
+   "name": "Miss Peaches",
+   "type": "prop"
+  },
+  "pl_lamp_post": {
+   "light": {
+    "at": [
+     0,
+     5.3,
+     1.15
+    ],
+    "color": [
+     1.0,
+     0.75,
+     0.55
+    ],
+    "energy": 2.4,
+    "range": 16.0
+   },
+   "model": "models/pl_lamp_post.glb",
+   "name": "Lamp Post",
+   "solid": [
+    0.4,
+    6.0,
+    0.4
+   ],
+   "type": "prop"
+  },
+  "pl_lost_cage": {
+   "model": "models/pl_lost_cage.glb",
+   "name": "Lost Property",
+   "solid": [
+    3.4,
+    2.7,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "pl_luggage": {
+   "model": "models/pl_luggage.glb",
+   "name": "Mercenary Luggage",
+   "solid": [
+    1.0,
+    0.65,
+    0.62
+   ],
+   "type": "prop"
+  },
+  "pl_map_stand": {
+   "dark": [
+    "screen"
+   ],
+   "model": "models/pl_map_stand.glb",
+   "name": "Map Board",
+   "pictures": {
+    "mark": {
+     "at": [
+      0,
+      0.7,
+      0.13
+     ],
+     "glow": 0.8,
+     "size": [
+      0.26,
+      0.26
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    0.9,
+    1.6,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "pl_marquee": {
+   "blocks": false,
+   "light": {
+    "at": [
+     0,
+     3.8,
+     0.2
+    ],
+    "color": [
+     1.0,
+     0.78,
+     0.5
+    ],
+    "energy": 2.2,
+    "range": 13.0
+   },
+   "model": "models/pl_marquee.glb",
+   "name": "The Marquee",
+   "pictures": {
+    "sign": {
+     "at": [
+      0,
+      5.7,
+      1.42
+     ],
+     "glow": 1.3,
+     "size": [
+      8.7,
+      2.1
+     ],
+     "tilt": 0
+    }
+   },
+   "type": "prop"
+  },
+  "pl_payroll_kiosk": {
+   "dark": [
+    "screen",
+    "glow_green",
+    "picture_lit"
+   ],
+   "light": {
+    "at": [
+     0,
+     1.6,
+     0.8
+    ],
+    "color": [
+     0.3,
+     1.0,
+     0.5
+    ],
+    "energy": 0.3,
+    "range": 2.8
+   },
+   "model": "models/pl_payroll_kiosk.glb",
+   "name": "Payroll Kiosk",
+   "pictures": {
+    "screen": {
+     "at": [
+      0,
+      1.475,
+      0.43
+     ],
+     "glow": 1.0,
+     "size": [
+      0.68,
+      0.51
+     ],
+     "tilt": -12
+    },
+    "top": {
+     "at": [
+      0,
+      2.35,
+      -0.145
+     ],
+     "glow": 1.0,
+     "size": [
+      0.54,
+      0.54
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    1.2,
+    2.6,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "pl_shuttle_post": {
+   "light": {
+    "at": [
+     0,
+     2.5,
+     0.6
+    ],
+    "color": [
+     1.0,
+     0.7,
+     0.3
+    ],
+    "energy": 0.8,
+    "range": 6.0
+   },
+   "model": "models/pl_shuttle_post.glb",
+   "name": "Transit Post",
+   "solid": [
+    0.6,
+    2.5,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "pl_sign": {
+   "blocks": false,
+   "model": "models/pl_sign.glb",
+   "mount": "wall",
+   "name": "Sign",
+   "pictures": {
+    "face": {
+     "at": [
+      0,
+      3.25,
+      0.145
+     ],
+     "glow": 1.1,
+     "size": [
+      2.5,
+      0.94
+     ],
+     "tilt": 0
+    }
+   },
+   "solid": [
+    2.5,
+    1.0,
+    0.16
+   ],
+   "type": "prop"
+  },
+  "pl_trash_pile": {
+   "blocks": false,
+   "model": "models/pl_trash_pile.glb",
+   "name": "Trash Pile",
+   "solid": [
+    2.6,
+    0.9,
+    1.6
+   ],
+   "type": "prop"
+  },
+  "pl_valet": {
+   "model": "models/pl_valet.glb",
+   "name": "The Valet",
+   "type": "prop"
+  },
+  "pl_valet_stand": {
+   "model": "models/pl_valet_stand.glb",
+   "name": "Valet Stand",
+   "solid": [
+    1.4,
+    1.6,
+    0.7
+   ],
+   "type": "prop"
+  },
+  "pl_vip_lift": {
+   "model": "models/pl_vip_lift.glb",
+   "mount": "wall",
+   "name": "VIP Lift",
+   "solid": [
+    2.8,
+    3.3,
+    0.3
+   ],
+   "type": "prop"
+  }
+ },
+ "tiles": {
+  "ceil_pl_light": {
+   "kind": "ceiling",
+   "light": {
+    "at": [
+     0,
+     -0.5,
+     0
+    ],
+    "color": [
+     1.0,
+     0.9,
+     0.8
+    ],
+    "energy": 2.2,
+    "range": 11
+   },
+   "model": "models/ceil_pl_light.glb"
+  },
+  "ceil_pl_neon": {
+   "kind": "ceiling",
+   "light": {
+    "at": [
+     0,
+     -0.5,
+     0
+    ],
+    "color": [
+     1.0,
+     0.78,
+     0.82
+    ],
+    "energy": 1.2,
+    "range": 10
+   },
+   "model": "models/ceil_pl_neon.glb"
+  },
+  "ceil_pl_pipes": {
+   "kind": "ceiling",
+   "model": "models/ceil_pl_pipes.glb"
+  },
+  "ceil_pl_slab": {
+   "kind": "ceiling",
+   "model": "models/ceil_pl_slab.glb"
+  },
+  "floor_pl_asphalt": {
+   "kind": "floor",
+   "model": "models/floor_pl_asphalt.glb"
+  },
+  "floor_pl_asphalt2": {
+   "kind": "floor",
+   "model": "models/floor_pl_asphalt2.glb"
+  },
+  "floor_pl_asphalt3": {
+   "kind": "floor",
+   "model": "models/floor_pl_asphalt3.glb"
+  },
+  "floor_pl_carpet": {
+   "kind": "floor",
+   "model": "models/floor_pl_carpet.glb"
+  },
+  "floor_pl_drain": {
+   "kind": "floor",
+   "model": "models/floor_pl_drain.glb"
+  },
+  "floor_pl_slab": {
+   "kind": "floor",
+   "model": "models/floor_pl_slab.glb"
+  },
+  "floor_pl_slab2": {
+   "kind": "floor",
+   "model": "models/floor_pl_slab2.glb"
+  },
+  "floor_pl_tile": {
+   "kind": "floor",
+   "model": "models/floor_pl_tile.glb"
+  },
+  "wall_pl_cables": {
+   "kind": "wall",
+   "model": "models/wall_pl_cables.glb"
+  },
+  "wall_pl_concrete": {
+   "kind": "wall",
+   "model": "models/wall_pl_concrete.glb"
+  },
+  "wall_pl_concrete2": {
+   "kind": "wall",
+   "model": "models/wall_pl_concrete2.glb"
+  },
+  "wall_pl_cracked": {
+   "kind": "wall",
+   "model": "models/wall_pl_cracked.glb"
+  },
+  "wall_pl_lamp": {
+   "kind": "wall",
+   "light": {
+    "at": [
+     0,
+     3.0,
+     0.4
+    ],
+    "color": [
+     1.0,
+     0.78,
+     0.5
+    ],
+    "energy": 1.2,
+    "range": 8
+   },
+   "model": "models/wall_pl_lamp.glb"
+  }
+ }
+}

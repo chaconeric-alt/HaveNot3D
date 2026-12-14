@@ -13,8 +13,8 @@ const HIGH := 2.15
 const LINE := 0.14              # its thickness
 const DISC := 0.62              # a disc's radius
 const RUN := 3                  # cells at one height before it changes
-const STRIPE_DEPTH := 0.05
-const DISC_DEPTH := 0.03
+const STRIPE_DEPTH := 0.13           # out from the wall's face, past its panels' relief (a kit's walls stand up to 0.1 proud)
+const DISC_DEPTH := 0.1
 
 var ld: LevelData
 var by: Dictionary = {}         # colour and glow -> [colour, glow, stripes, discs]

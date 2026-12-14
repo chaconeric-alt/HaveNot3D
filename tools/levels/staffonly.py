@@ -136,7 +136,7 @@ WING_HOLDS = 39                 # pieces a wing of three rooms has places for: i
 for k in [k for k in kit_wings if len(kit_furniture(k)) > WING_HOLDS]:
     kit_wings.insert(kit_wings.index(k) + 1, k + '+')       # a second wing for the rest
 # west and east of the spine, north to south. The break room and the range are in the middle.
-order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT'] + LATER + LATE_KITS
+order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT'] + LATER + staffonly_late.first_wings(LATE_KITS)
 order += staffonly_late.more_wings(LATE_KITS)      # a late kit's further wings (the shop fixtures; their wreckage)
 if len(order) % 2:
     order.append('SPARE')
