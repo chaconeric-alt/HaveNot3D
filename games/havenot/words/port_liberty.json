@@ -148,5 +148,39 @@
  "pl.gate.valet.where_r": "\"In the lot, sir or madam. Under the lot, in some cases. I keep the keys.\" It shows you a cabinet of keys to vehicles that are now mostly rust.",
  "pl.gate.valet.done": "\"Do come again. Bring a ticket.\"",
  "pl.gate.sign.check": "Weapons check",
- "pl.gate.tokens": "Loyalty tokens: plastic, pink, worth a little. Something in the trash pile wants them back."
+ "pl.gate.tokens": "Loyalty tokens: plastic, pink, worth a little. Something in the trash pile wants them back.",
+ "pl.off.crab.greet": [
+  "*click click*",
+  "*it holds up a token and will not let go*"
+ ],
+ "pl.off.crab.idle": [
+  "*it counts its tokens, loses count, starts again*",
+  "*click*"
+ ],
+ "pl.off.crab.hurt": [
+  "*SKREE*",
+  "*it drops a token and goes back for it*"
+ ],
+ "pl.off.crab.open": [
+  "A crab the size of a dinner plate, its shell stamped with a loyalty logo. It is guarding a pile of pink tokens as if they were worth something."
+ ],
+ "pl.off.crab.ask": "Offer it a token",
+ "pl.off.crab.ask_r": "It takes the token, inspects both sides, and adds it to the pile. It does not give you anything back. That is the loyalty scheme.",
+ "pl.off.leech.greet": [
+  "*a soft hum, like a sign warming up*",
+  "*it brightens*"
+ ],
+ "pl.off.leech.idle": [
+  "*it flickers pink, then blue, then pink*",
+  "*hmmmm*"
+ ],
+ "pl.off.leech.hurt": [
+  "*it fizzes and goes dark for a moment*",
+  "*bzzt*"
+ ],
+ "pl.off.leech.open": [
+  "A leech as long as your arm, its body lit from inside like a neon tube. It is hanging from a cable tray, drinking the current."
+ ],
+ "pl.off.leech.ask": "Watch it feed",
+ "pl.off.leech.ask_r": "It latches onto the cable and the lamp down the culvert dims. When it lets go, it glows bright enough to read by. It would do the same to you."
 }

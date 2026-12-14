@@ -10,5 +10,32 @@
   "pl_culvert": "a dark drainage culvert, a channel of water, cable trays, failing lamps",
   "pl_service": "a utility closet, bare concrete, pipes"
  },
- "looks": {}
+ "looks": {
+  "pl_marquee": {"name": "The Port Liberty Marquee", "look": "a long white concrete canopy over a pair of doors, a neon sign along its front in invented pink glyphs, brass edging, cable runs and a camera at each end", "class": "wall"},
+  "pl_billboard": {"name": "Billboard", "look": "a tall steel-framed billboard on a concrete wall, a backlit poster panel in neon colours, rust streaks under the frame", "class": "wall"},
+  "pl_sign": {"name": "Wall Sign", "look": "a long rectangular neon sign box on a wall, glowing pink glyphs on a dark panel, a brass trim and a cable hanging from one end", "class": "wall"},
+  "pl_banner": {"name": "Faction Banner", "look": "a tall cloth banner hung from a steel rod on a concrete wall, an emblem in pink and violet in its middle, frayed hem, weighted at the bottom", "class": "wall"},
+  "pl_payroll_kiosk": {"name": "Payroll Kiosk", "look": "a freestanding cash kiosk of white enamel and brass, a slanted screen showing a pink payroll menu, a card slot and a cash drawer, a lit crest on top", "class": "floor"},
+  "pl_bollard": {"name": "Bollard", "look": "a squat concrete bollard with a hot pink painted band and a steel cap, chipped and stained", "class": "floor"},
+  "pl_barrier": {"name": "Vehicle Barrier", "look": "a striped steel boom barrier on a concrete post with a motor box, pink and white stripes, a red lamp on the tip", "class": "floor"},
+  "pl_lamp_post": {"name": "Lamp Post", "look": "a tall steel lamp post on a concrete base, a curved arm with a pink-tinted lamp, a camera clamped halfway up, posters peeling off the post", "class": "floor"},
+  "pl_trash_pile": {"name": "Trash Pile", "look": "a heap of split bin bags, crushed cans, flyers and pink plastic tokens against a wall, a broken neon tube sticking out", "class": "corner"},
+  "pl_valet_stand": {"name": "Valet Stand", "look": "a small brass and white enamel podium with a lamp, a key cabinet on the wall behind it with numbered hooks, a little awning in pink", "class": "floor"},
+  "pl_camera_cluster": {"name": "Camera Cluster", "look": "three security cameras on one steel bracket on a wall, each with a small status lamp under its lens, cables bundled down the wall", "class": "mounted"},
+  "pl_badge_reader": {"name": "Badge Reader", "look": "a steel post with a slanted card reader, a green and red lamp, a little screen and a brass bezel", "class": "floor"},
+  "pl_check_counter": {"name": "Weapons Check Counter", "look": "a long steel counter with a pass-through hatch, a wall of numbered steel lockers behind it, a pink sign over it, a ticket printer", "class": "wall"},
+  "pl_hatch": {"name": "Armed Guest Hatch", "look": "a steel hatch in a concrete wall with a sliding shutter and a little counter, a pink lit sign over it, a bell push", "class": "wall"},
+  "pl_desk": {"name": "Guest Desk", "look": "a curved reception desk of rose porcelain with a brass top rail, a screen and a bell on it, pink neon under its lip", "class": "centrepiece"},
+  "pl_arcade_doors": {"name": "Grand Arcade Doors", "look": "a tall pair of brass-framed glass doors with pink neon outlines, the glass etched with glyphs, a velvet rope in front of them", "class": "wall"},
+  "pl_vip_lift": {"name": "VIP Lift", "look": "a lift door in polished brass with a velvet rope and a call panel with a card slot, a lit VIP glyph over it", "class": "wall"},
+  "pl_map_stand": {"name": "Map Stand", "look": "a freestanding lit map board of the resort on a steel stand, a pink you-are-here marker, a brass frame", "class": "floor"},
+  "pl_lost_cage": {"name": "Lost Property", "look": "a steel mesh cage against a wall with a padlocked door, shelves of tagged bags, helmets and boots inside, a tired sign", "class": "wall"},
+  "pl_luggage": {"name": "Mercenary Luggage", "look": "a stack of battered military duffels and a steel trunk with a padlock, stencilled faction marks, luggage tags", "class": "floor"},
+  "pl_shuttle_post": {"name": "Transit Post", "look": "a steel bus-stop post with a lit timetable panel and a pink glyph sign on top, a bench seat bolted to it", "class": "floor"},
+  "pl_hasp": {"name": "Grate Hasp", "look": "a heavy rusted hasp and padlock on a steel plate bolted to concrete beside a drain grate", "class": "mounted"},
+  "pl_hostess": {"name": "Miss Peaches", "look": "a slender hostess robot in rose enamel and white porcelain, a cheerful oval face screen with pink lashes, a brass name badge, hands folded", "class": "floor"},
+  "pl_valet": {"name": "The Valet", "look": "a short tidy valet robot in white enamel with a pink waistcoat panel, a peaked cap, a brass key ring on one hand, rolling on a single wheel", "class": "floor"},
+  "door_pl_gate": {"name": "Checkpoint Gate", "look": "a heavy steel grille gate in a concrete frame that slides aside, a status lamp over it, hazard stripes on its edges"},
+  "door_pl_grate": {"name": "Culvert Grate", "look": "a rusted steel drain grate set upright in a concrete arch, hinged at the top to lift, water stains under it"}
+ }
 }

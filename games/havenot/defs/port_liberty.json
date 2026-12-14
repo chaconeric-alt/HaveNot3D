@@ -74,6 +74,7 @@
   },
   "pl_credit_crab": {
    "name": "Credit Crab",
+   "talk": {"greet": "@pl.off.crab.greet", "idle": "@pl.off.crab.idle", "hurt": "@pl.off.crab.hurt", "open": "@pl.off.crab.open", "options": [{"label": "@pl.off.crab.ask", "result": "@pl.off.crab.ask_r"}]},
    "model": "actors/roach_tripo.glb",
    "own_materials": true,
    "scale": 0.5,
@@ -124,6 +125,7 @@
   },
   "pl_neon_leech": {
    "name": "Neon Leech",
+   "talk": {"greet": "@pl.off.leech.greet", "idle": "@pl.off.leech.idle", "hurt": "@pl.off.leech.hurt", "open": "@pl.off.leech.open", "options": [{"label": "@pl.off.leech.ask", "result": "@pl.off.leech.ask_r"}]},
    "model": "actors/rt_worm_tripo.glb",
    "own_materials": true,
    "scale": 1.0,
