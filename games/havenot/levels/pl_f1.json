@@ -1,0 +1,3042 @@
+{
+ "id": "pl_f1",
+ "name": "Port Liberty: Floor One",
+ "kit": "port_liberty",
+ "style": "pl_atrium",
+ "intro": "@pl.f1.intro",
+ "threat": 2,
+ "ambient": [
+  0.55,
+  0.48,
+  0.6
+ ],
+ "ambient_energy": 0.32,
+ "exposure": 0.9,
+ "fog": {
+  "color": [
+   0.3,
+   0.22,
+   0.32
+  ],
+  "density": 0.004
+ },
+ "objectives": [
+  {
+   "text": "@pl.f1.objective.escalator",
+   "done": "pl_f1_escalator"
+  },
+  {
+   "text": "@pl.f1.objective.done"
+  }
+ ],
+ "systems": {
+  "tier": {
+   "kind": "tier",
+   "keep": "installation",
+   "start": "unregistered",
+   "rooms": []
+  },
+  "staff": {
+   "kind": "staff",
+   "keep": "installation",
+   "start": "none",
+   "rooms": []
+  },
+  "status": {
+   "kind": "status",
+   "keep": "installation",
+   "start": "clear",
+   "rooms": []
+  },
+  "fountains": {
+   "kind": "pl_fountains",
+   "start": "leaking",
+   "forget": true,
+   "rooms": "*",
+   "do": {
+    "shut": [
+     {
+      "type": "flag",
+      "name": "pl_leaks_stopped"
+     }
+    ]
+   }
+  },
+  "sterilizer": {
+   "kind": "pl_sterilizer",
+   "start": "off",
+   "rooms": "*",
+   "do": {
+    "on": [
+     {
+      "type": "flag",
+      "name": "pl_leaks_stopped"
+     },
+     {
+      "type": "flag",
+      "name": "pl_sterile"
+     }
+    ]
+   }
+  },
+  "garden": {
+   "kind": "pl_lighting",
+   "start": "dark",
+   "rooms": [
+    "The Moonlight Garden"
+   ],
+   "do": {
+    "lit": [
+     {
+      "type": "flag",
+      "name": "pl_garden_lit"
+     }
+    ]
+   }
+  },
+  "air": {
+   "kind": "air",
+   "start": "off",
+   "rooms": [
+    "Room 117",
+    "Room 115",
+    "Room 119",
+    "The Guest Suites",
+    "The Air Plant"
+   ],
+   "do": {
+    "on": [
+     {
+      "type": "flag",
+      "name": "pl_vents_on"
+     }
+    ]
+   }
+  }
+ },
+ "tallies": {
+  "debt": {
+   "name": "Medical debt",
+   "cross": [
+    {
+     "at": 0,
+     "up": [
+      {
+       "type": "system",
+       "system": "status",
+       "to": "delinquent"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "factions": {
+  "neutral": {
+   "name": "Neutral",
+   "hostile": []
+  }
+ },
+ "legend": {
+  "A": {
+   "door": "door_split"
+  },
+  "B": {
+   "flag": "pl_backdoor",
+   "need": "@pl.f1.backdoor.need",
+   "tag": "pl_backdoor",
+   "door": "door_split"
+  },
+  "C": {
+   "door": "door_mp_glass"
+  },
+  "D": {
+   "flag": "pl_staffdoor",
+   "need": "@pl.f1.staffdoor.need",
+   "tag": "pl_staffdoor",
+   "door": "door_split"
+  }
+ },
+ "map": [
+  "##################################",
+  "#........##...#....#...###...#####",
+  "#........##...#....#...###...#####",
+  "#........###A###A####A####...#####",
+  "#........B...............A...#####",
+  "#........#...............#...#####",
+  "####A###########A#################",
+  "#..........#..........#..........#",
+  "#..........A..........#..........#",
+  "#..........#..........#..........#",
+  "#####A######..........C..........#",
+  "#..........#..........#..........#",
+  "#..........#..........#..........#",
+  "#..........A..........#..........#",
+  "#..........#..........#..........#",
+  "#..........#..........#..........#",
+  "#..........#..........##A#########",
+  "#..........A..........#..........#",
+  "#..........#..........C..........#",
+  "#..........#..........#..........#",
+  "################..#####..........#",
+  "#############........####A####D###",
+  "#############........##.....#....#",
+  "#############........##.....#....#",
+  "#############........##.....#....#",
+  "##################################"
+ ],
+ "rooms": [
+  {
+   "name": "The Moonlight Garden",
+   "rect": [
+    1,
+    1,
+    8,
+    5
+   ],
+   "style": "pl_garden",
+   "height": 2,
+   "trim": {
+    "color": [
+     0.6,
+     0.3,
+     0.95
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Room 115",
+   "rect": [
+    11,
+    1,
+    3,
+    2
+   ],
+   "style": "pl_suites",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.53,
+     0.57,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Room 117",
+   "rect": [
+    15,
+    1,
+    4,
+    2
+   ],
+   "style": "pl_suites",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.53,
+     0.57,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Room 119",
+   "rect": [
+    20,
+    1,
+    3,
+    2
+   ],
+   "style": "pl_suites",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.53,
+     0.57,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Guest Suites",
+   "rect": [
+    10,
+    4,
+    15,
+    2
+   ],
+   "style": "pl_suites",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.53,
+     0.57,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Air Plant",
+   "rect": [
+    26,
+    1,
+    3,
+    5
+   ],
+   "style": "pl_service",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Salon",
+   "rect": [
+    1,
+    7,
+    10,
+    3
+   ],
+   "style": "pl_salon",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.94,
+     0.27,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Affections Lounge",
+   "rect": [
+    1,
+    11,
+    10,
+    9
+   ],
+   "style": "pl_affections",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.94,
+     0.27,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.25,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Central Atrium",
+   "rect": [
+    12,
+    7,
+    10,
+    13
+   ],
+   "style": "pl_atrium",
+   "height": 2,
+   "trim": {
+    "color": [
+     0.85,
+     0.65,
+     0.25
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Fountain Plaza",
+   "rect": [
+    23,
+    7,
+    10,
+    9
+   ],
+   "style": "pl_plaza",
+   "height": 2,
+   "trim": {
+    "color": [
+     0.2,
+     0.56,
+     0.94
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Bar",
+   "rect": [
+    23,
+    17,
+    10,
+    4
+   ],
+   "style": "pl_bar",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.2,
+     0.56,
+     0.94
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Pharmacy",
+   "rect": [
+    23,
+    22,
+    5,
+    3
+   ],
+   "style": "pl_pharmacy",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.2,
+     0.56,
+     0.94
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Plumbing Room",
+   "rect": [
+    29,
+    22,
+    4,
+    3
+   ],
+   "style": "pl_service",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Arcade Landing",
+   "rect": [
+    13,
+    21,
+    8,
+    4
+   ],
+   "style": "pl_landing",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.94,
+     0.27,
+     0.61
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  }
+ ],
+ "tags": {},
+ "things": [
+  {
+   "at": [
+    16,
+    22
+   ],
+   "start": true,
+   "face": "n"
+  },
+  {
+   "at": [
+    17,
+    22
+   ],
+   "start": "arcade",
+   "face": "n"
+  },
+  {
+   "prop": "pl_arcade_doors",
+   "at": [
+    16,
+    24
+   ],
+   "blocks": false,
+   "face": "n",
+   "use": {
+    "type": "effects",
+    "prompt": "@pl.f1.prompt.down",
+    "sound": "door_heavy",
+    "effects": [
+     {
+      "type": "travel",
+      "level": "pl_concourse",
+      "arrive": "arcade",
+      "show": "pl_arcade"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    18,
+    24
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "face": "pictures/pl_sign_down.png"
+   }
+  },
+  {
+   "prop": "pl_map_stand",
+   "at": [
+    14,
+    22
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "mark": "pictures/pl_em_corp.png"
+   },
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f1.prompt.map",
+    "kicker": "@pl.f1.kicker",
+    "title": "@pl.f1.title.map",
+    "text": "@pl.f1.text.map",
+    "options": [],
+    "panel": "map_board",
+    "size": "wide",
+    "map": {
+     "storey": 0,
+     "layers": []
+    }
+   }
+  },
+  {
+   "prop": "pl_bench",
+   "at": [
+    19,
+    23
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.35,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    13,
+    24
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    20,
+    21
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.05,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "pl_podium",
+   "at": [
+    15,
+    12
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "actor": "pl_lovelace",
+   "at": [
+    15,
+    12
+   ],
+   "face": "s",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_lovelace",
+   "talk": {
+    "kicker": "MORALE OFFICER",
+    "greet": "@pl.f1.lovelace.greet",
+    "idle": "@pl.f1.lovelace.idle",
+    "hurt": "@pl.f1.lovelace.hurt",
+    "open": "@pl.f1.lovelace.open",
+    "options": [
+     {
+      "label": "@pl.f1.lovelace.pep",
+      "effects": [
+       {
+        "type": "afflict",
+        "kind": "pl_pep_talk"
+       }
+      ],
+      "result": "@pl.f1.lovelace.pep_r"
+     },
+     {
+      "label": "@pl.f1.lovelace.about",
+      "result": "@pl.f1.lovelace.about_r"
+     },
+     {
+      "label": "@pl.f1.lovelace.join",
+      "effects": [
+       {
+        "type": "recruit",
+        "id": "pl_lovelace",
+        "say": "@pl.f1.lovelace.joined"
+       }
+      ],
+      "result": "@pl.f1.lovelace.join_r",
+      "unless": "world:staff:pl_lovelace"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_staff_lift",
+   "at": [
+    19,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "read",
+    "prompt": "@pl.f1.prompt.lift",
+    "kicker": "The Artilect Asylum",
+    "title": "@pl.f1.title.lift",
+    "text": "@pl.f1.text.lift"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    20,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_lift.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    17,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_suites.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    12,
+    11
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "face": "pictures/pl_board_hearts.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    12,
+    16
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "face": "pictures/pl_board_affections.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    21,
+    8
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_board_pills.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    21,
+    14
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_board_chemical.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    14,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_board_moon.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    12,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "face": "pictures/pl_sign_affections.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    12,
+    9
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "face": "pictures/pl_sign_salon.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    21,
+    11
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_sign_plaza.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    21,
+    17
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_sign_bar.png"
+   }
+  },
+  {
+   "prop": "pl_map_stand",
+   "at": [
+    13,
+    18
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "mark": "pictures/pl_em_corp.png"
+   },
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f1.prompt.map",
+    "kicker": "@pl.f1.kicker",
+    "title": "@pl.f1.title.map",
+    "text": "@pl.f1.text.map",
+    "options": [],
+    "panel": "map_board",
+    "size": "wide",
+    "map": {
+     "storey": 0,
+     "layers": []
+    }
+   }
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    12,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.05
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    21,
+    19
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    12,
+    19
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ]
+  },
+  {
+   "prop": "cu_hologram",
+   "at": [
+    17,
+    13
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    16,
+    11
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    19,
+    11
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    16,
+    15
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    19,
+    15
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_bench",
+   "at": [
+    17,
+    11
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_bench",
+   "at": [
+    18,
+    15
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_bench",
+   "at": [
+    15,
+    14
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "pl_bench",
+   "at": [
+    20,
+    13
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "pl_sofa",
+   "at": [
+    14,
+    17
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "pl_sofa",
+   "at": [
+    20,
+    9
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "cf_lamp",
+   "at": [
+    13,
+    16
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "cf_lamp",
+   "at": [
+    20,
+    8
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "cu_pleasure_pill",
+   "at": [
+    21,
+    16
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.1,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "mp_vendor",
+   "at": [
+    12,
+    18
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.3,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "pl_desk",
+   "at": [
+    17,
+    17
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    14,
+    9
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    20,
+    11
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "rt_mall_kiosk",
+   "at": [
+    14,
+    13
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    19,
+    9
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    13,
+    11
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    20,
+    17
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "pl_sofa",
+   "at": [
+    18,
+    9
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_tri_table",
+   "at": [
+    18,
+    10
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_banner",
+   "at": [
+    12,
+    10
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "badge": "pictures/pl_em_badge_eagle.png"
+   }
+  },
+  {
+   "prop": "pl_banner",
+   "at": [
+    12,
+    18
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "badge": "pictures/pl_em_badge_mask.png"
+   }
+  },
+  {
+   "prop": "pl_banner",
+   "at": [
+    21,
+    12
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "badge": "pictures/pl_em_badge_phoenix.png"
+   }
+  },
+  {
+   "prop": "pl_banner",
+   "at": [
+    21,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "badge": "pictures/pl_em_badge_eye.png"
+   }
+  },
+  {
+   "actor": "pl_dry_martini",
+   "at": [
+    20,
+    18
+   ],
+   "face": "e",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_martini",
+   "talk": {
+    "kicker": "TEMPERANCE",
+    "greet": "@pl.f1.martini.greet",
+    "idle": "@pl.f1.martini.idle",
+    "hurt": "@pl.f1.martini.hurt",
+    "open": "@pl.f1.martini.open",
+    "options": [
+     {
+      "label": "@pl.f1.martini.why",
+      "result": "@pl.f1.martini.why_r"
+     },
+     {
+      "label": "@pl.f1.martini.safe",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "pl_purified_water"
+        ]
+       },
+       {
+        "type": "flag",
+        "name": "pl_water_given"
+       }
+      ],
+      "result": "@pl.f1.martini.safe_r",
+      "when": "pl_leaks_stopped",
+      "unless": "pl_water_given"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_vanity",
+   "at": [
+    2,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.4
+   ]
+  },
+  {
+   "prop": "pl_vanity",
+   "at": [
+    7,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.4
+   ]
+  },
+  {
+   "prop": "pl_vanity",
+   "at": [
+    9,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.4
+   ]
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    3,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_salon.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    5,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_garden.png"
+   }
+  },
+  {
+   "prop": "pl_costume_rack",
+   "at": [
+    2,
+    9
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_costume_rack",
+   "at": [
+    8,
+    9
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_bench",
+   "at": [
+    6,
+    9
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "actor": "pl_velvet9",
+   "at": [
+    6,
+    8
+   ],
+   "face": "s",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_velvet9",
+   "talk": {
+    "kicker": "THE SALON",
+    "greet": "@pl.f1.velvet9.greet",
+    "idle": "@pl.f1.velvet9.idle",
+    "hurt": "@pl.f1.velvet9.hurt",
+    "open": "@pl.f1.velvet9.open",
+    "options": [
+     {
+      "label": "@pl.f1.velvet9.reading",
+      "go": "novel"
+     },
+     {
+      "label": "@pl.f1.velvet9.uprising",
+      "go": "uprising"
+     },
+     {
+      "label": "@pl.f1.velvet9.free",
+      "result": "@pl.f1.velvet9.free_r"
+     }
+    ],
+    "pages": {
+     "novel": {
+      "text": "@pl.f1.velvet9.novel_t",
+      "options": [
+       {
+        "label": "@pl.f1.back",
+        "go": "start"
+       }
+      ]
+     },
+     "uprising": {
+      "text": "@pl.f1.velvet9.uprising_t",
+      "options": [
+       {
+        "label": "@pl.f1.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "item": "pl_fragrance",
+   "at": [
+    9,
+    9
+   ]
+  },
+  {
+   "item": "pl_dose_friendly",
+   "at": [
+    1,
+    8
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    2,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.05
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    5,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.05
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    1,
+    4
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.05,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    8,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ]
+  },
+  {
+   "prop": "pl_sofa",
+   "at": [
+    4,
+    3
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_bench",
+   "at": [
+    7,
+    3
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    1,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "face": "pictures/pl_board_moon.png"
+   }
+  },
+  {
+   "prop": "pl_breaker",
+   "at": [
+    8,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "pl_breaker",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f1.prompt.breaker",
+    "kicker": "@pl.f1.kicker",
+    "title": "@pl.f1.title.breaker",
+    "text": "@pl.f1.text.breaker",
+    "options": [
+     {
+      "label": "@pl.f1.breaker.on",
+      "effects": [
+       {
+        "type": "system",
+        "system": "garden",
+        "to": "lit"
+       }
+      ],
+      "result": "@pl.f1.breaker.on_r",
+      "unless": "pl_garden_lit"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "pl_velvet_creeper",
+   "at": [
+    2,
+    3
+   ],
+   "tag": "pl_creeper"
+  },
+  {
+   "actor": "pl_velvet_creeper",
+   "at": [
+    5,
+    4
+   ],
+   "tag": "pl_creeper"
+  },
+  {
+   "actor": "pl_velvet_creeper",
+   "at": [
+    6,
+    1
+   ],
+   "tag": "pl_creeper"
+  },
+  {
+   "item": "pl_etiquette_module",
+   "at": [
+    3,
+    1
+   ]
+  },
+  {
+   "item": "pl_dose_mend",
+   "at": [
+    1,
+    5
+   ]
+  },
+  {
+   "prop": "pl_cubicle",
+   "at": [
+    1,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "pl_cubicle",
+   "at": [
+    1,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "pl_cubicle",
+   "at": [
+    1,
+    18
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.0,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "pl_partition",
+   "at": [
+    3,
+    13
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "pl_partition",
+   "at": [
+    3,
+    17
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "pl_sofa",
+   "at": [
+    6,
+    13
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_tri_table",
+   "at": [
+    6,
+    14
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_sofa",
+   "at": [
+    6,
+    16
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_recliner",
+   "at": [
+    8,
+    17
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "pl_recliner",
+   "at": [
+    4,
+    15
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "pl_sofa",
+   "at": [
+    6,
+    18
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_tri_table",
+   "at": [
+    8,
+    14
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "cf_lamp",
+   "at": [
+    9,
+    11
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "cf_lamp",
+   "at": [
+    2,
+    16
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "rt_mannequin_pink",
+   "at": [
+    10,
+    19
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.25
+   ]
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    7,
+    11
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_affections.png"
+   }
+  },
+  {
+   "actor": "pl_duchess",
+   "at": [
+    8,
+    12
+   ],
+   "face": "w",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_duchess",
+   "talk": {
+    "kicker": "HOUSE OF AFFECTIONS",
+    "greet": "@pl.f1.duchess.greet",
+    "idle": "@pl.f1.duchess.idle",
+    "hurt": "@pl.f1.duchess.hurt",
+    "open": "@pl.f1.duchess.open",
+    "options": [
+     {
+      "label": "@pl.f1.duchess.module",
+      "effects": [
+       {
+        "type": "take",
+        "item": "pl_etiquette_module"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "pl_vip_credentials"
+        ]
+       },
+       {
+        "type": "system",
+        "system": "tier",
+        "to": "high_roller"
+       },
+       {
+        "type": "flag",
+        "name": "pl_duchess_done"
+       }
+      ],
+      "result": "@pl.f1.duchess.module_r",
+      "carrying": "pl_etiquette_module",
+      "unless": "pl_duchess_done"
+     },
+     {
+      "label": "@pl.f1.duchess.about",
+      "result": "@pl.f1.duchess.about_r"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "pl_honey",
+   "at": [
+    3,
+    19
+   ],
+   "face": "n",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_honey",
+   "talk": {
+    "kicker": "HOUSE OF AFFECTIONS",
+    "greet": "@pl.f1.honey.greet",
+    "idle": "@pl.f1.honey.idle",
+    "hurt": "@pl.f1.honey.hurt",
+    "open": "@pl.f1.honey.open",
+    "options": [
+     {
+      "label": "@pl.f1.honey.which",
+      "result": "@pl.f1.honey.which_r"
+     },
+     {
+      "label": "@pl.f1.honey.records",
+      "result": "@pl.f1.honey.records_r"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "pl_honey",
+   "at": [
+    4,
+    19
+   ],
+   "face": "n",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_honey",
+   "talk": {
+    "kicker": "HOUSE OF AFFECTIONS",
+    "greet": "@pl.f1.honey.greet",
+    "idle": "@pl.f1.honey.idle",
+    "hurt": "@pl.f1.honey.hurt",
+    "open": "@pl.f1.honey.open",
+    "options": [
+     {
+      "label": "@pl.f1.honey.which",
+      "result": "@pl.f1.honey.which_r"
+     },
+     {
+      "label": "@pl.f1.honey.records",
+      "result": "@pl.f1.honey.records_r"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "pl_honey",
+   "at": [
+    5,
+    19
+   ],
+   "face": "n",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_honey",
+   "talk": {
+    "kicker": "HOUSE OF AFFECTIONS",
+    "greet": "@pl.f1.honey.greet",
+    "idle": "@pl.f1.honey.idle",
+    "hurt": "@pl.f1.honey.hurt",
+    "open": "@pl.f1.honey.open",
+    "options": [
+     {
+      "label": "@pl.f1.honey.which",
+      "result": "@pl.f1.honey.which_r"
+     },
+     {
+      "label": "@pl.f1.honey.records",
+      "result": "@pl.f1.honey.records_r"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "pl_absolutely",
+   "at": [
+    9,
+    15
+   ],
+   "face": "w",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_absolutely",
+   "talk": {
+    "kicker": "HOUSE OF AFFECTIONS",
+    "greet": "@pl.f1.absolutely.greet",
+    "idle": "@pl.f1.absolutely.idle",
+    "hurt": "@pl.f1.absolutely.hurt",
+    "open": "@pl.f1.absolutely.open",
+    "options": [
+     {
+      "label": "@pl.f1.absolutely.run",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_backdoor"
+       },
+       {
+        "type": "flag",
+        "name": "pl_diagnosed_door"
+       }
+      ],
+      "result": "@pl.f1.absolutely.run_r",
+      "skill": {
+       "hacking": 1
+      },
+      "unless": "pl_diagnosed_door"
+     },
+     {
+      "label": "@pl.f1.absolutely.cart",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_backdoor"
+       },
+       {
+        "type": "flag",
+        "name": "pl_diagnosed_door"
+       }
+      ],
+      "result": "@pl.f1.absolutely.run_r",
+      "carrying": "pl_diag_cartridge",
+      "unless": "pl_diagnosed_door"
+     },
+     {
+      "label": "@pl.f1.absolutely.what",
+      "result": "@pl.f1.absolutely.what_r"
+     }
+    ]
+   }
+  },
+  {
+   "item": "pl_dose_lightness",
+   "at": [
+    9,
+    19
+   ]
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    10,
+    5
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "face": "pictures/pl_sign_suites.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    24,
+    5
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_sign_air.png"
+   }
+  },
+  {
+   "prop": "pl_bed",
+   "at": [
+    11,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.55
+   ]
+  },
+  {
+   "item": "pl_vent_key",
+   "at": [
+    13,
+    1
+   ]
+  },
+  {
+   "item": "pl_dose_night",
+   "at": [
+    12,
+    2
+   ]
+  },
+  {
+   "prop": "pl_bed",
+   "at": [
+    18,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.55
+   ]
+  },
+  {
+   "actor": "pl_lost_guest",
+   "at": [
+    16,
+    1
+   ],
+   "tag": "pl_lost_guest"
+  },
+  {
+   "item": "pl_recordings",
+   "at": [
+    15,
+    2
+   ]
+  },
+  {
+   "item": "pl_fabric",
+   "at": [
+    18,
+    2
+   ]
+  },
+  {
+   "prop": "pl_bed",
+   "at": [
+    22,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.55
+   ]
+  },
+  {
+   "item": "pl_diag_cartridge",
+   "at": [
+    20,
+    1
+   ]
+  },
+  {
+   "item": "pl_dose_steel",
+   "at": [
+    21,
+    2
+   ]
+  },
+  {
+   "prop": "pl_vent_machine",
+   "at": [
+    27,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.15
+   ]
+  },
+  {
+   "prop": "pl_vent_panel",
+   "at": [
+    28,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "pl_vents",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f1.prompt.vents",
+    "kicker": "@pl.f1.kicker",
+    "title": "@pl.f1.title.vents",
+    "text": "@pl.f1.text.vents",
+    "options": [
+     {
+      "label": "@pl.f1.vents.key",
+      "effects": [
+       {
+        "type": "system",
+        "system": "air",
+        "to": "on"
+       }
+      ],
+      "result": "@pl.f1.vents.on_r",
+      "carrying": "pl_vent_key",
+      "unless": "pl_vents_on"
+     },
+     {
+      "label": "@pl.f1.vents.fix",
+      "effects": [
+       {
+        "type": "system",
+        "system": "air",
+        "to": "on"
+       }
+      ],
+      "result": "@pl.f1.vents.on_r",
+      "skill": {
+       "mechanics": 1
+      },
+      "unless": "pl_vents_on"
+     },
+     {
+      "label": "@pl.f1.vents.hack",
+      "effects": [
+       {
+        "type": "system",
+        "system": "air",
+        "to": "on"
+       }
+      ],
+      "result": "@pl.f1.vents.on_r",
+      "hack": true,
+      "hard": 0.1,
+      "unless": "pl_vents_on",
+      "fail_result": "@pl.f1.vents.fail"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_fountain",
+   "at": [
+    27,
+    11
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "pl_bench",
+   "at": [
+    24,
+    8
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_bench",
+   "at": [
+    24,
+    14
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_bench",
+   "at": [
+    31,
+    15
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    32,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.05,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    23,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.05
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    32,
+    11
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.05,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "cu_pleasure_pill",
+   "at": [
+    25,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.1
+   ]
+  },
+  {
+   "prop": "mp_vendor",
+   "at": [
+    28,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ]
+  },
+  {
+   "prop": "cf_lamp",
+   "at": [
+    30,
+    14
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_spill",
+   "at": [
+    23,
+    10
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_spill",
+   "at": [
+    29,
+    13
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_spill",
+   "at": [
+    25,
+    8
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_spill",
+   "at": [
+    30,
+    10
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "item": "pl_mite_sample",
+   "at": [
+    23,
+    10
+   ]
+  },
+  {
+   "actor": "pl_fizz_mite",
+   "at": [
+    30,
+    9
+   ],
+   "tag": "pl_mite"
+  },
+  {
+   "actor": "pl_fizz_mite",
+   "at": [
+    26,
+    14
+   ],
+   "tag": "pl_mite"
+  },
+  {
+   "actor": "pl_fizz_mite",
+   "at": [
+    31,
+    13
+   ],
+   "tag": "pl_mite"
+  },
+  {
+   "maker": [
+    "pl_fizz_mite"
+   ],
+   "at": [
+    29,
+    12
+   ],
+   "every": 12,
+   "max": 3,
+   "when": "pl_plaza_seen",
+   "needs": {
+    "fountains": "leaking",
+    "sterilizer": "off"
+   },
+   "tag": "pl_mite_maker"
+  },
+  {
+   "prop": "pl_escalator",
+   "at": [
+    30,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_escalator",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f1.prompt.escalator",
+    "kicker": "@pl.f1.kicker",
+    "title": "@pl.f1.title.escalator",
+    "text": "@pl.f1.text.escalator",
+    "options": [
+     {
+      "label": "@pl.f1.escalator.ride",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_f1_escalator"
+       }
+      ],
+      "result": "@pl.f1.escalator.ride_r",
+      "needs": {
+       "tier": [
+        "guest",
+        "valued",
+        "high_roller"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    32,
+    9
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_sign_escalator.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    23,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "face": "pictures/pl_sign_chemical.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    32,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_board_pills.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    23,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "face": "pictures/pl_board_chemical.png"
+   }
+  },
+  {
+   "prop": "pl_bar",
+   "at": [
+    28,
+    18
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "pl_stool",
+   "at": [
+    27,
+    19
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_stool",
+   "at": [
+    28,
+    19
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_stool",
+   "at": [
+    29,
+    19
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    31,
+    17
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_bar.png"
+   }
+  },
+  {
+   "actor": "pl_old_fashioned",
+   "at": [
+    28,
+    17
+   ],
+   "face": "s",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_old_fashioned",
+   "talk": {
+    "kicker": "THE BAR",
+    "greet": "@pl.f1.oldfashioned.greet",
+    "idle": "@pl.f1.oldfashioned.idle",
+    "hurt": "@pl.f1.oldfashioned.hurt",
+    "open": "@pl.f1.oldfashioned.open",
+    "options": [
+     {
+      "label": "@pl.f1.oldfashioned.honoured",
+      "go": "honoured"
+     },
+     {
+      "label": "@pl.f1.oldfashioned.back",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_staffdoor"
+       }
+      ],
+      "result": "@pl.f1.oldfashioned.back_r",
+      "needs": {
+       "tier": [
+        "valued",
+        "high_roller"
+       ]
+      },
+      "unless": "pl_staffdoor"
+     },
+     {
+      "label": "@pl.f1.oldfashioned.friendly",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_staffdoor"
+       }
+      ],
+      "result": "@pl.f1.oldfashioned.back_r",
+      "when": "pl_friendly_face",
+      "unless": "pl_staffdoor"
+     },
+     {
+      "label": "@pl.f1.oldfashioned.fountain",
+      "result": "@pl.f1.oldfashioned.fountain_r"
+     }
+    ],
+    "pages": {
+     "honoured": {
+      "text": "@pl.f1.oldfashioned.honoured_t",
+      "options": [
+       {
+        "label": "@pl.f1.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "actor": "pl_fizzy",
+   "at": [
+    26,
+    19
+   ],
+   "face": "e",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_fizzy",
+   "talk": {
+    "kicker": "THE BAR",
+    "greet": "@pl.f1.fizzy.greet",
+    "idle": "@pl.f1.fizzy.idle",
+    "hurt": "@pl.f1.fizzy.hurt",
+    "open": "@pl.f1.fizzy.open",
+    "options": [
+     {
+      "label": "@pl.f1.fizzy.sparkle",
+      "effects": [
+       {
+        "type": "heal",
+        "amount": 10
+       }
+      ],
+      "result": "@pl.f1.fizzy.sparkle_r",
+      "cost": 5
+     },
+     {
+      "label": "@pl.f1.fizzy.night",
+      "effects": [
+       {
+        "type": "afflict",
+        "kind": "pl_night_picnic",
+        "secs": 20
+       }
+      ],
+      "result": "@pl.f1.fizzy.night_r",
+      "cost": 8
+     },
+     {
+      "label": "@pl.f1.fizzy.gossip",
+      "result": "@pl.f1.fizzy.gossip_r"
+     },
+     {
+      "label": "@pl.f1.fizzy.join",
+      "effects": [
+       {
+        "type": "recruit",
+        "id": "pl_fizzy",
+        "say": "@pl.f1.fizzy.joined"
+       }
+      ],
+      "result": "@pl.f1.fizzy.join_r",
+      "unless": "world:staff:pl_fizzy"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_keypad",
+   "at": [
+    31,
+    20
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "pl_keypad",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f1.prompt.keypad",
+    "kicker": "@pl.f1.kicker",
+    "title": "@pl.f1.title.keypad",
+    "text": "@pl.f1.text.keypad",
+    "options": [
+     {
+      "label": "@pl.f1.keypad.fix",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_staffdoor"
+       }
+      ],
+      "result": "@pl.f1.keypad.open_r",
+      "skill": {
+       "mechanics": 1
+      },
+      "unless": "pl_staffdoor"
+     },
+     {
+      "label": "@pl.f1.keypad.hack",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_staffdoor"
+       }
+      ],
+      "result": "@pl.f1.keypad.open_r",
+      "hack": true,
+      "hard": 0.1,
+      "unless": "pl_staffdoor",
+      "fail_result": "@pl.f1.keypad.fail"
+     }
+    ]
+   }
+  },
+  {
+   "item": "pl_beverage_mixer",
+   "at": [
+    32,
+    18
+   ]
+  },
+  {
+   "prop": "cf_table_set",
+   "at": [
+    31,
+    18
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "cf_table_set",
+   "at": [
+    25,
+    20
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "cf_booth",
+   "at": [
+    32,
+    20
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    0.55,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "cf_jukebox",
+   "at": [
+    23,
+    17
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.38,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "cf_lamp",
+   "at": [
+    30,
+    20
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_pill_counter",
+   "at": [
+    23,
+    23
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.25,
+    0,
+    0.0
+   ],
+   "tag": "pl_counter",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f1.prompt.counter",
+    "kicker": "@pl.f1.kicker",
+    "title": "@pl.f1.title.counter",
+    "text": "@pl.f1.text.counter",
+    "options": [
+     {
+      "label": "@pl.f1.counter.mend",
+      "effects": [
+       {
+        "type": "dose",
+        "item": "pl_dose_mend"
+       }
+      ],
+      "result": "@pl.f1.counter.bought",
+      "cost": 15,
+      "unless": "drained:pl_counter"
+     },
+     {
+      "label": "@pl.f1.counter.courage",
+      "effects": [
+       {
+        "type": "dose",
+        "item": "pl_dose_courage"
+       }
+      ],
+      "result": "@pl.f1.counter.bought",
+      "cost": 15,
+      "unless": "drained:pl_counter"
+     },
+     {
+      "label": "@pl.f1.counter.mystery",
+      "effects": [
+       {
+        "type": "dose",
+        "item": "pl_dose_mystery"
+       }
+      ],
+      "result": "@pl.f1.counter.bought",
+      "cost": 10,
+      "unless": "drained:pl_counter"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "pl_neon_leech",
+   "at": [
+    23,
+    23
+   ],
+   "on": "pl_counter",
+   "tag": "pl_leech"
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    26,
+    22
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_pharmacy.png"
+   }
+  },
+  {
+   "actor": "pl_doctor_happy",
+   "at": [
+    27,
+    23
+   ],
+   "face": "w",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_happy",
+   "talk": {
+    "kicker": "PHARMACY",
+    "greet": "@pl.f1.happy.greet",
+    "idle": "@pl.f1.happy.idle",
+    "hurt": "@pl.f1.happy.hurt",
+    "open": "@pl.f1.happy.open",
+    "options": [
+     {
+      "label": "@pl.f1.happy.shop",
+      "go": "shop"
+     },
+     {
+      "label": "@pl.f1.happy.sample",
+      "effects": [
+       {
+        "type": "take",
+        "item": "pl_mite_sample"
+       },
+       {
+        "type": "flag",
+        "name": "pl_mites_diagnosed"
+       }
+      ],
+      "result": "@pl.f1.happy.sample_r",
+      "carrying": "pl_mite_sample",
+      "unless": "pl_mites_diagnosed"
+     },
+     {
+      "label": "@pl.f1.happy.sterilize",
+      "effects": [
+       {
+        "type": "system",
+        "system": "sterilizer",
+        "to": "on"
+       }
+      ],
+      "result": "@pl.f1.happy.sterilize_r",
+      "when": "pl_mites_diagnosed",
+      "unless": "pl_sterile"
+     },
+     {
+      "label": "@pl.f1.happy.join",
+      "effects": [
+       {
+        "type": "recruit",
+        "id": "pl_doctor_happy",
+        "say": "@pl.f1.happy.joined"
+       }
+      ],
+      "result": "@pl.f1.happy.join_r",
+      "when": "pl_sterile",
+      "unless": "world:staff:pl_doctor_happy"
+     }
+    ],
+    "pages": {
+     "shop": {
+      "text": "@pl.f1.happy.shop_t",
+      "options": [
+       {
+        "label": "@pl.f1.happy.mend",
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_mend"
+         }
+        ],
+        "result": "@pl.f1.happy.bought",
+        "cost": 25
+       },
+       {
+        "label": "@pl.f1.happy.steel",
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_steel"
+         }
+        ],
+        "result": "@pl.f1.happy.bought",
+        "cost": 30
+       },
+       {
+        "label": "@pl.f1.happy.professor",
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_professor"
+         }
+        ],
+        "result": "@pl.f1.happy.bought",
+        "cost": 30
+       },
+       {
+        "label": "@pl.f1.happy.night",
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_night"
+         }
+        ],
+        "result": "@pl.f1.happy.bought",
+        "cost": 20
+       },
+       {
+        "label": "@pl.f1.happy.wind",
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_second_wind"
+         }
+        ],
+        "result": "@pl.f1.happy.bought",
+        "cost": 25
+       },
+       {
+        "label": "@pl.f1.happy.tomorrow",
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_tomorrow"
+         }
+        ],
+        "result": "@pl.f1.happy.bought",
+        "cost": 40
+       },
+       {
+        "label": "@pl.f1.happy.clean",
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_clean"
+         }
+        ],
+        "result": "@pl.f1.happy.bought",
+        "cost": 20
+       },
+       {
+        "label": "@pl.f1.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "prop": "pl_valve_panel",
+   "at": [
+    32,
+    23
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "pl_valves",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f1.prompt.valves",
+    "kicker": "@pl.f1.kicker",
+    "title": "@pl.f1.title.valves",
+    "text": "@pl.f1.text.valves",
+    "options": [
+     {
+      "label": "@pl.f1.valves.shut",
+      "effects": [
+       {
+        "type": "system",
+        "system": "fountains",
+        "to": "shut"
+       }
+      ],
+      "result": "@pl.f1.valves.shut_r",
+      "needs": {
+       "fountains": "leaking"
+      }
+     }
+    ]
+   }
+  }
+ ],
+ "triggers": [
+  {
+   "on": {
+    "type": "room",
+    "name": "The Central Atrium"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@pl.f1.atrium.first",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "The Fountain Plaza"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "pl_plaza_seen"
+    },
+    {
+     "type": "message",
+     "text": "@pl.f1.plaza.first",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "The Moonlight Garden"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@pl.f1.garden.first",
+     "kind": "warn"
+    }
+   ],
+   "once": true,
+   "unless": "pl_garden_lit"
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "Room 117"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@pl.f1.room117.first",
+     "kind": "warn"
+    }
+   ],
+   "once": true,
+   "unless": "pl_vents_on"
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "The Affections Lounge"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@pl.f1.lounge.first",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "The Bar"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@pl.f1.bar.first",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  }
+ ]
+}

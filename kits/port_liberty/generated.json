@@ -30,6 +30,11 @@
    "time": 1.6,
    "type": "door"
   },
+  "pl_absolutely": {
+   "model": "models/pl_absolutely.glb",
+   "name": "Miss Absolutely",
+   "type": "prop"
+  },
   "pl_arcade_doors": {
    "light": {
     "at": [
@@ -96,6 +101,30 @@
    ],
    "type": "prop"
   },
+  "pl_bar": {
+   "light": {
+    "at": [
+     0,
+     1.2,
+     0.6
+    ],
+    "color": [
+     0.25,
+     0.6,
+     1.0
+    ],
+    "energy": 0.5,
+    "range": 4.0
+   },
+   "model": "models/pl_bar.glb",
+   "name": "Bar Counter",
+   "solid": [
+    4.3,
+    1.15,
+    0.9
+   ],
+   "type": "prop"
+  },
   "pl_barrier": {
    "blocks": false,
    "model": "models/pl_barrier.glb",
@@ -104,6 +133,31 @@
     3.8,
     1.2,
     0.5
+   ],
+   "type": "prop"
+  },
+  "pl_bartender": {
+   "model": "models/pl_bartender.glb",
+   "name": "Old Fashioned",
+   "type": "prop"
+  },
+  "pl_bed": {
+   "model": "models/pl_bed.glb",
+   "name": "Guest Bed",
+   "solid": [
+    2.1,
+    1.3,
+    2.3
+   ],
+   "type": "prop"
+  },
+  "pl_bench": {
+   "model": "models/pl_bench.glb",
+   "name": "Bench",
+   "solid": [
+    1.9,
+    0.6,
+    0.7
    ],
    "type": "prop"
   },
@@ -144,6 +198,18 @@
    ],
    "type": "prop"
   },
+  "pl_breaker": {
+   "blocks": false,
+   "model": "models/pl_breaker.glb",
+   "mount": "wall",
+   "name": "Garden Lighting",
+   "solid": [
+    0.9,
+    1.4,
+    0.2
+   ],
+   "type": "prop"
+  },
   "pl_camera_cluster": {
    "blocks": false,
    "model": "models/pl_camera_cluster.glb",
@@ -163,6 +229,40 @@
     3.4,
     2.7,
     1.2
+   ],
+   "type": "prop"
+  },
+  "pl_costume_rack": {
+   "model": "models/pl_costume_rack.glb",
+   "name": "Costume Rack",
+   "solid": [
+    1.8,
+    1.8,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "pl_cubicle": {
+   "light": {
+    "at": [
+     0,
+     2.6,
+     0.4
+    ],
+    "color": [
+     1.0,
+     0.3,
+     0.4
+    ],
+    "energy": 0.6,
+    "range": 4.5
+   },
+   "model": "models/pl_cubicle.glb",
+   "name": "Neon Cubicle",
+   "solid": [
+    2.5,
+    3.2,
+    1.4
    ],
    "type": "prop"
   },
@@ -190,6 +290,51 @@
    ],
    "type": "prop"
   },
+  "pl_drink_server": {
+   "model": "models/pl_drink_server.glb",
+   "name": "Fizzy",
+   "type": "prop"
+  },
+  "pl_duchess": {
+   "model": "models/pl_duchess.glb",
+   "name": "Duchess",
+   "type": "prop"
+  },
+  "pl_escalator": {
+   "model": "models/pl_escalator.glb",
+   "mount": "wall",
+   "name": "Guest Escalator",
+   "solid": [
+    7.0,
+    5.0,
+    2.0
+   ],
+   "type": "prop"
+  },
+  "pl_fountain": {
+   "light": {
+    "at": [
+     0,
+     4.2,
+     0
+    ],
+    "color": [
+     0.25,
+     0.6,
+     1.0
+    ],
+    "energy": 3.5,
+    "range": 18.0
+   },
+   "model": "models/pl_fountain.glb",
+   "name": "Chemical Fountain",
+   "solid": [
+    6.8,
+    6.0,
+    6.8
+   ],
+   "type": "prop"
+  },
   "pl_hasp": {
    "blocks": false,
    "model": "models/pl_hasp.glb",
@@ -214,9 +359,50 @@
    ],
    "type": "prop"
   },
+  "pl_honey": {
+   "model": "models/pl_honey.glb",
+   "name": "Honey",
+   "type": "prop"
+  },
   "pl_hostess": {
    "model": "models/pl_hostess.glb",
    "name": "Miss Peaches",
+   "type": "prop"
+  },
+  "pl_item_module": {
+   "model": "models/pl_item_module.glb",
+   "type": "item"
+  },
+  "pl_item_pills": {
+   "model": "models/pl_item_pills.glb",
+   "type": "item"
+  },
+  "pl_item_pills_gold": {
+   "model": "models/pl_item_pills_gold.glb",
+   "type": "item"
+  },
+  "pl_item_pills_pink": {
+   "model": "models/pl_item_pills_pink.glb",
+   "type": "item"
+  },
+  "pl_item_tape": {
+   "model": "models/pl_item_tape.glb",
+   "type": "item"
+  },
+  "pl_item_vial": {
+   "model": "models/pl_item_vial.glb",
+   "type": "item"
+  },
+  "pl_keypad": {
+   "blocks": false,
+   "model": "models/pl_keypad.glb",
+   "mount": "wall",
+   "name": "Staff Door Keypad",
+   "solid": [
+    0.9,
+    1.4,
+    0.2
+   ],
    "type": "prop"
   },
   "pl_lamp_post": {
@@ -251,6 +437,11 @@
     2.7,
     1.0
    ],
+   "type": "prop"
+  },
+  "pl_lovelace": {
+   "model": "models/pl_lovelace.glb",
+   "name": "Lieutenant Lovelace",
    "type": "prop"
   },
   "pl_luggage": {
@@ -326,6 +517,22 @@
    },
    "type": "prop"
   },
+  "pl_martini": {
+   "model": "models/pl_martini.glb",
+   "name": "Dry Martini",
+   "type": "prop"
+  },
+  "pl_partition": {
+   "blocks": false,
+   "model": "models/pl_partition.glb",
+   "name": "Privacy Partition",
+   "solid": [
+    2.2,
+    2.1,
+    0.5
+   ],
+   "type": "prop"
+  },
   "pl_payroll_kiosk": {
    "dark": [
     "screen",
@@ -383,6 +590,69 @@
    ],
    "type": "prop"
   },
+  "pl_pharmabot": {
+   "model": "models/pl_pharmabot.glb",
+   "name": "Doctor Happy",
+   "type": "prop"
+  },
+  "pl_pill_counter": {
+   "dark": [
+    "screen"
+   ],
+   "light": {
+    "at": [
+     0,
+     1.6,
+     0.5
+    ],
+    "color": [
+     0.25,
+     0.6,
+     1.0
+    ],
+    "energy": 0.5,
+    "range": 4.0
+   },
+   "model": "models/pl_pill_counter.glb",
+   "name": "Pill Counter",
+   "solid": [
+    2.1,
+    2.7,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "pl_planter": {
+   "model": "models/pl_planter.glb",
+   "name": "Planter",
+   "solid": [
+    1.3,
+    1.4,
+    1.3
+   ],
+   "type": "prop"
+  },
+  "pl_podium": {
+   "blocks": false,
+   "model": "models/pl_podium.glb",
+   "name": "Podium",
+   "solid": [
+    1.4,
+    0.4,
+    1.4
+   ],
+   "type": "prop"
+  },
+  "pl_recliner": {
+   "model": "models/pl_recliner.glb",
+   "name": "Recliner",
+   "solid": [
+    1.1,
+    1.2,
+    1.4
+   ],
+   "type": "prop"
+  },
   "pl_shuttle_post": {
    "light": {
     "at": [
@@ -434,6 +704,49 @@
    ],
    "type": "prop"
   },
+  "pl_sofa": {
+   "model": "models/pl_sofa.glb",
+   "name": "Overstuffed Sofa",
+   "solid": [
+    2.3,
+    1.1,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "pl_spill": {
+   "blocks": false,
+   "model": "models/pl_spill.glb",
+   "name": "Chemical Spill",
+   "solid": [
+    2.0,
+    0.02,
+    2.0
+   ],
+   "type": "prop"
+  },
+  "pl_staff_lift": {
+   "model": "models/pl_staff_lift.glb",
+   "mount": "wall",
+   "name": "Staff Lift",
+   "solid": [
+    3.1,
+    3.0,
+    0.3
+   ],
+   "type": "prop"
+  },
+  "pl_stool": {
+   "blocks": false,
+   "model": "models/pl_stool.glb",
+   "name": "Bar Stool",
+   "solid": [
+    0.5,
+    0.85,
+    0.5
+   ],
+   "type": "prop"
+  },
   "pl_trash_pile": {
    "blocks": false,
    "model": "models/pl_trash_pile.glb",
@@ -442,6 +755,16 @@
     2.6,
     0.9,
     1.6
+   ],
+   "type": "prop"
+  },
+  "pl_tri_table": {
+   "model": "models/pl_tri_table.glb",
+   "name": "Triangular Table",
+   "solid": [
+    1.2,
+    0.8,
+    1.0
    ],
    "type": "prop"
   },
@@ -457,6 +780,69 @@
     1.4,
     1.6,
     0.7
+   ],
+   "type": "prop"
+  },
+  "pl_valve_panel": {
+   "blocks": false,
+   "model": "models/pl_valve_panel.glb",
+   "mount": "wall",
+   "name": "Fountain Valves",
+   "solid": [
+    1.8,
+    2.9,
+    0.4
+   ],
+   "type": "prop"
+  },
+  "pl_vanity": {
+   "light": {
+    "at": [
+     0,
+     1.6,
+     0.3
+    ],
+    "color": [
+     1.0,
+     0.75,
+     0.4
+    ],
+    "energy": 0.5,
+    "range": 4.0
+   },
+   "model": "models/pl_vanity.glb",
+   "name": "Vanity",
+   "solid": [
+    1.5,
+    2.2,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "pl_velvet9": {
+   "model": "models/pl_velvet9.glb",
+   "name": "Velvet-9",
+   "type": "prop"
+  },
+  "pl_vent_machine": {
+   "model": "models/pl_vent_machine.glb",
+   "name": "Air Plant Fan",
+   "solid": [
+    2.3,
+    2.3,
+    1.1
+   ],
+   "type": "prop"
+  },
+  "pl_vent_panel": {
+   "blocks": false,
+   "model": "models/pl_vent_panel.glb",
+   "mount": "wall",
+   "name": "Vent Controls",
+   "solid": [
+    0.9,
+    1.4,
+    0.2
    ],
    "type": "prop"
   },
@@ -491,6 +877,24 @@
    },
    "model": "models/ceil_pl_light.glb"
   },
+  "ceil_pl_moon": {
+   "kind": "ceiling",
+   "light": {
+    "at": [
+     0,
+     -0.6,
+     0
+    ],
+    "color": [
+     0.75,
+     0.82,
+     1.0
+    ],
+    "energy": 1.4,
+    "range": 11
+   },
+   "model": "models/ceil_pl_moon.glb"
+  },
   "ceil_pl_neon": {
    "kind": "ceiling",
    "light": {
@@ -508,6 +912,24 @@
     "range": 10
    },
    "model": "models/ceil_pl_neon.glb"
+  },
+  "ceil_pl_neon_blue": {
+   "kind": "ceiling",
+   "light": {
+    "at": [
+     0,
+     -0.5,
+     0
+    ],
+    "color": [
+     0.7,
+     0.85,
+     1.0
+    ],
+    "energy": 1.2,
+    "range": 10
+   },
+   "model": "models/ceil_pl_neon_blue.glb"
   },
   "ceil_pl_pipes": {
    "kind": "ceiling",
@@ -529,6 +951,10 @@
    "kind": "floor",
    "model": "models/floor_pl_asphalt3.glb"
   },
+  "floor_pl_blue": {
+   "kind": "floor",
+   "model": "models/floor_pl_blue.glb"
+  },
   "floor_pl_carpet": {
    "kind": "floor",
    "model": "models/floor_pl_carpet.glb"
@@ -548,6 +974,14 @@
   "floor_pl_tile": {
    "kind": "floor",
    "model": "models/floor_pl_tile.glb"
+  },
+  "floor_pl_turf": {
+   "kind": "floor",
+   "model": "models/floor_pl_turf.glb"
+  },
+  "floor_pl_turf2": {
+   "kind": "floor",
+   "model": "models/floor_pl_turf2.glb"
   },
   "wall_pl_cables": {
    "kind": "wall",

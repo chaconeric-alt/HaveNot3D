@@ -2,6 +2,173 @@
  "home": {
   "home": {
    "robot": "custodian",
+   "staff_most": 32,
+   "staff": {
+    "pl_doctor_happy": {
+     "actor": "pl_doctor_happy",
+     "at": [
+      12,
+      5
+     ],
+     "face": "n",
+     "talk": {
+      "kicker": "PHARMACY",
+      "greet": "@pl.staff.happy.greet",
+      "idle": "@pl.staff.happy.idle",
+      "hurt": "@pl.staff.happy.hurt",
+      "open": "@pl.staff.happy.open",
+      "options": [
+       {
+        "label": "@pl.staff.happy.mend",
+        "cost": 25,
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_mend"
+         }
+        ],
+        "result": "@pl.staff.happy.bought"
+       },
+       {
+        "label": "@pl.staff.happy.steel",
+        "cost": 30,
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_steel"
+         }
+        ],
+        "result": "@pl.staff.happy.bought"
+       },
+       {
+        "label": "@pl.staff.happy.professor",
+        "cost": 30,
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_professor"
+         }
+        ],
+        "result": "@pl.staff.happy.bought"
+       },
+       {
+        "label": "@pl.staff.happy.night",
+        "cost": 20,
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_night"
+         }
+        ],
+        "result": "@pl.staff.happy.bought"
+       },
+       {
+        "label": "@pl.staff.happy.wind",
+        "cost": 25,
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_second_wind"
+         }
+        ],
+        "result": "@pl.staff.happy.bought"
+       },
+       {
+        "label": "@pl.staff.happy.tomorrow",
+        "cost": 40,
+        "effects": [
+         {
+          "type": "dose",
+          "item": "pl_dose_tomorrow"
+         }
+        ],
+        "result": "@pl.staff.happy.bought"
+       }
+      ]
+     }
+    },
+    "pl_lovelace": {
+     "actor": "pl_lovelace",
+     "at": [
+      13,
+      5
+     ],
+     "face": "n",
+     "talk": {
+      "kicker": "MORALE OFFICER",
+      "greet": "@pl.staff.lovelace.greet",
+      "idle": "@pl.staff.lovelace.idle",
+      "hurt": "@pl.staff.lovelace.hurt",
+      "open": "@pl.staff.lovelace.open",
+      "options": [
+       {
+        "label": "@pl.staff.lovelace.pep",
+        "effects": [
+         {
+          "type": "afflict",
+          "kind": "pl_pep_talk"
+         }
+        ],
+        "result": "@pl.staff.lovelace.pep_r"
+       }
+      ]
+     }
+    },
+    "pl_fizzy": {
+     "actor": "pl_fizzy",
+     "at": [
+      14,
+      5
+     ],
+     "face": "w",
+     "talk": {
+      "kicker": "HOSPITALITY",
+      "greet": "@pl.staff.fizzy.greet",
+      "idle": "@pl.staff.fizzy.idle",
+      "hurt": "@pl.staff.fizzy.hurt",
+      "open": "@pl.staff.fizzy.open",
+      "options": [
+       {
+        "label": "@pl.staff.fizzy.tonic",
+        "effects": [
+         {
+          "type": "afflict",
+          "kind": "pl_fizz_tonic"
+         }
+        ],
+        "result": "@pl.staff.fizzy.tonic_r"
+       }
+      ]
+     }
+    },
+    "pl_miss_peaches": {
+     "actor": "pl_miss_peaches",
+     "at": [
+      14,
+      3
+     ],
+     "face": "w",
+     "talk": {
+      "kicker": "HOSPITALITY",
+      "greet": "@pl.staff.peaches.greet",
+      "idle": "@pl.staff.peaches.idle",
+      "hurt": "@pl.staff.peaches.hurt",
+      "open": "@pl.staff.peaches.open",
+      "options": [
+       {
+        "label": "@pl.staff.peaches.welcome",
+        "effects": [
+         {
+          "type": "afflict",
+          "kind": "pl_high_spirits"
+         }
+        ],
+        "result": "@pl.staff.peaches.welcome_r"
+       }
+      ]
+     }
+    }
+   },
    "lift_show": "bunker_ride",
    "healing": {"rest_day": 0.1, "per_credit": 1.0, "pack": 40},
    "repair": {

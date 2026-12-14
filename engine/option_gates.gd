@@ -90,10 +90,15 @@ func cost_check(o: Dictionary, s: Object) -> bool:
 	return true
 
 
+## Paid out of the credits held; at home those are the bunker's banked credits, so they come out of those too (a staff
+## robot's service: HomeStaff).
 func cost_pay(o: Dictionary, _s: Object) -> bool:
 	var cost: int = int(o.get("cost", 0))
 	if cost > 0:
 		Game.add_credits(-cost)
+		if Game.player != null and Game.player.safe():
+			Profile.d["credits"] = int(Profile.d["credits"]) - cost
+			Profile.save()
 	return true
 
 

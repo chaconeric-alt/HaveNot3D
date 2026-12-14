@@ -9,6 +9,17 @@ Given staffonly.py's helpers and lists (a namespace of its globals), as the othe
 
 KITS = ('cafe', 'clinic', 'warbunker', 'robotorium', 'port_liberty')
 NEWER = ('port_liberty',)       # taken in after the Robotorium's further wings were laid: their wings after those, so nothing moved
+# a NEWER kit's further wings, after its first: their styles, the pieces they took in, and the defs file whose monsters
+# and things stand in them (or None); Port Liberty's Floor One (14 Dec): the House of Affections and the suites, then
+# the Chemical Republic with the cast and the creatures (a wing of four or five rooms, so each has three places apart)
+F1_PINK = ('pl_sofa', 'pl_recliner', 'pl_tri_table', 'pl_cubicle', 'pl_partition', 'pl_vanity', 'pl_costume_rack',
+           'pl_planter', 'pl_bench', 'pl_podium', 'pl_staff_lift', 'pl_breaker', 'pl_vent_panel', 'pl_vent_machine', 'pl_bed',
+           'pl_lovelace', 'pl_duchess', 'pl_honey', 'pl_velvet9', 'pl_absolutely', 'pl_martini')
+F1_BLUE = ('pl_fountain', 'pl_spill', 'pl_bar', 'pl_stool', 'pl_pill_counter', 'pl_escalator', 'pl_keypad', 'pl_valve_panel',
+           'pl_bartender', 'pl_drink_server', 'pl_pharmabot')
+NEWER_MORE = {'port_liberty': [(('pl_atrium', 'pl_affections', 'pl_salon', 'pl_garden', 'pl_suites'), lambda n: n in F1_PINK, None),
+                               (('pl_bar', 'pl_pharmacy', 'pl_plaza', 'pl_landing'), lambda n: n in F1_BLUE, 'port_liberty_f1.json')]}
+WING_OF = {}                    # a monster's or thing's id -> the further wing it stands in (from NEWER_MORE's defs files)
 # a late kit's wings after its first, after every other wing: the styles and the pieces each took in since its first
 # was laid, so the first moved nothing: the Robotorium's shop fixtures and shop styles (9 Dec), then the shops' wreckage
 # and the wrecked store (10 Dec); a wing holds about 39 pieces (staffonly.WING_HOLDS)
@@ -21,8 +32,9 @@ MORE = {'robotorium': [(('rt_store', 'rt_store_soft'), lambda n: n.startswith('r
 
 def more_wings(kits):
     """The names of the late kits' further wings, in the order they are laid ('robotorium+', 'robotorium++'), then the
-    kits taken in after them (NEWER)."""
-    return [k + '+' * (i + 1) for k in MORE if k in kits for i in range(len(MORE[k]))] + [k for k in NEWER if k in kits]
+    kits taken in after them (NEWER), then those kits' further wings (NEWER_MORE: 'port_liberty+')."""
+    return [k + '+' * (i + 1) for k in MORE if k in kits for i in range(len(MORE[k]))] + [k for k in NEWER if k in kits] + \
+        [k + '+' * (i + 1) for k in NEWER_MORE if k in kits for i in range(len(NEWER_MORE[k]))]
 
 
 def first_wings(kits):
@@ -31,27 +43,32 @@ def first_wings(kits):
 
 
 def later_styles(k):
-    return [st for (styles, _) in MORE.get(k, []) for st in styles]
+    return [st for (styles, _) in MORE.get(k, []) for st in styles] + [st for (styles, _, _) in NEWER_MORE.get(k, []) for st in styles]
 
 
 def in_later_wing(k, n):
-    return any(takes(n) for (_, takes) in MORE.get(k, []))
-OWN_DEFS = {'robotorium': ('defs', 'robotorium.json'), 'port_liberty': ('defs', 'port_liberty.json')}   # kit -> its own defs file
+    return any(takes(n) for (_, takes) in MORE.get(k, [])) or any(takes(n) for (_, takes, _) in NEWER_MORE.get(k, []))
+OWN_DEFS = {'robotorium': [('defs', 'robotorium.json')],                  # kit -> its own defs files
+            'port_liberty': [('defs', 'port_liberty.json'), ('defs', 'port_liberty_f1.json')]}
 
 
 def own_defs(load, game_dir, kits):
     """The monsters and things the late kits bring in defs files of their own: (actors, items, kit of each id)."""
     actors, items, kit_of = {}, {}, {}
-    for kid, path in OWN_DEFS.items():
+    for kid, paths in OWN_DEFS.items():
         if kid not in kits:
             continue
-        d = load(game_dir, *path)
-        for aid, a in d.get('actors', {}).items():
-            actors[aid] = a
-            kit_of[aid] = kid
-        for iid, it in d.get('items', {}).items():
-            items[iid] = it
-            kit_of[iid] = kid
+        for path in paths:
+            d = load(game_dir, *path)
+            wing = next((kid + '+' * (i + 1) for i, w in enumerate(NEWER_MORE.get(kid, [])) if w[2] == path[-1]), None)
+            for aid, a in d.get('actors', {}).items():
+                actors[aid] = a
+                kit_of[aid] = kid
+            for iid, it in d.get('items', {}).items():
+                items[iid] = it
+                kit_of[iid] = kid
+            if wing:
+                WING_OF.update({i: wing for i in list(d.get('actors', {})) + list(d.get('items', {}))})
     return actors, items, kit_of
 
 
@@ -66,17 +83,27 @@ def lay(S):
                            pieces=[n for n in S.kit_furniture(k) if takes(n)])
     for k in [k for k in NEWER if k in S.LATE_KITS]:
         _wing(S, k)
+    for k, wings in NEWER_MORE.items():
+        if k in S.LATE_KITS:
+            for i, (styles, takes, _) in enumerate(wings):
+                _wing(S, k, k + '+' * (i + 1), list(styles), takes)
 
 
-def _wing(S, k):
-    """A late kit's wing, its monsters wandering its rooms, and its own things along their north walls."""
-    later = later_styles(k)
-    rooms_of = [st for st in S.KITS[k]['styles'] if st != S.HALLS[k] and st not in later] or [S.HALLS[k]]
-    S.kit_wing(*S.later[k], k, styles=rooms_of if later else None,
-               pieces=[n for n in S.kit_furniture(k) if not in_later_wing(k, n)] if later else None)
-    for i, aid in enumerate(a for a in S.LATE_ACTORS if S.KIT_OF.get(a, S.actors[a].get('kit')) == k):
+def _wing(S, k, name=None, styles=None, takes=None):
+    """A late kit's wing (or its further wing `name`, of those `styles` and the pieces it `takes`), its monsters
+    wandering its rooms, and its own things along their north walls."""
+    if name:
+        rooms_of = styles
+        S.kit_wing(*S.later[name], k, more=True, styles=styles, pieces=[n for n in S.kit_furniture(k) if takes(n)])
+    else:
+        later = later_styles(k)
+        rooms_of = [st for st in S.KITS[k]['styles'] if st != S.HALLS[k] and st not in later] or [S.HALLS[k]]
+        S.kit_wing(*S.later[k], k, styles=rooms_of if later else None,
+                   pieces=[n for n in S.kit_furniture(k) if not in_later_wing(k, n)] if later else None)
+    mine = lambda i: S.KIT_OF.get(i, S.actors[i].get('kit') if i in S.actors else None) == k and WING_OF.get(i) == name
+    for i, aid in enumerate(a for a in S.LATE_ACTORS if mine(a)):
         S.put(aid, S.wander_spots[rooms_of[i % len(rooms_of)]].pop(-1))
-    _things(S, rooms_of, sorted((n for n in S.LATE_ITEMS if S.KIT_OF.get(n) == k), key=_brought))
+    _things(S, rooms_of, sorted((n for n in S.LATE_ITEMS if mine(n)), key=_brought))
 
 
 LATER = ('rt_a_', 'rt_staff_badge')                         # Concourse A's things (10 Dec), after the ones before them
@@ -101,7 +128,7 @@ def _things(S, rooms_of, ids):
     per, gap = (3, 1.2) if len(ids) <= 3 * len(cells) else (4, 0.9)
     cells += more + third
     if len(ids) > per * len(cells):
-        raise SystemExit("staffonly_late.py: more things than the wing's rooms have floor for")
+        raise SystemExit("staffonly_late.py: more things than the wing's rooms have floor for (%d things, %d cells, %d a cell)" % (len(ids), len(cells), per))
     for j, n in enumerate(ids):
         cx, cy = cells[j // per]
         S.item(n, cx, cy, offset=[round((j % per - (per - 1) / 2) * gap, 2), 0, 0])

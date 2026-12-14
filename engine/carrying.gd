@@ -116,6 +116,8 @@ static func ammo_max(kind: String, gear: Array) -> int:
 
 ## Doses carried at most with that gear worn: the game's carrying `doses` and the gear's `doses` (PlayerDoses).
 static func doses(gear: Array) -> int:
+	if Debug.carry_anything:                         # (the self-test walks into every pickup there is)
+		return 999
 	var n := int(LM.game.get("carrying", {}).get("doses", 0))
 	for g in Carrying.wearable(gear):
 		n += int(LM.defs.get("items", {}).get(g, {}).get("doses", 0))

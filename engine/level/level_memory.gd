@@ -100,7 +100,7 @@ static func lay(level: Level, mem: Dictionary) -> void:
 			n.recall(things[k])
 	if level.triggers:
 		level.triggers.recall(mem.get("triggers", {}))
-	level.systems.recall(mem.get("systems", {}))
+	level.systems.recall(mem.get("systems", {}), State.day() - int(mem.get("left", State.day())))
 	if not (mem.get("wars", []) as Array).is_empty():  # the wars made here in play (the "war" effect)
 		Factions.recall_wars(mem["wars"])
 		ActorFoes.refresh(level)

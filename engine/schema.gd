@@ -47,7 +47,7 @@ const PROG_RELEASE := ["side", "thing"]
 # decides what to make), except that a "trap": "pit" is a pit.
 const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "find", "curio"]     # (find: a place's gear of its threat
 	# level; curio: one of the very Have-Not things; both for the test)
-const LEVEL_SYSTEM := ["start", "rooms", "do", "kind", "name", "requires", "trip", "trip_sound", "names", "keep"]           # a level's systems (SPEC.md 5.25)
+const LEVEL_SYSTEM := ["start", "rooms", "do", "kind", "name", "requires", "trip", "trip_sound", "names", "keep", "forget"]           # a level's systems (SPEC.md 5.25)
 const LEVEL_TALLY := ["name", "cross"]                           # a level's tallies (SPEC.md 5.33)
 const TALLY_CROSS := ["at", "up", "down"]
 const SYSTEM := ["name", "states"]                               # the game's systems

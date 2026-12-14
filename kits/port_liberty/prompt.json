@@ -11,31 +11,293 @@
   "pl_service": "a utility closet, bare concrete, pipes"
  },
  "looks": {
-  "pl_marquee": {"name": "The Port Liberty Marquee", "look": "a long white concrete canopy over a pair of doors, a neon sign along its front in invented pink glyphs, brass edging, cable runs and a camera at each end", "class": "wall"},
-  "pl_billboard": {"name": "Billboard", "look": "a tall steel-framed billboard on a concrete wall, a backlit poster panel in neon colours, rust streaks under the frame", "class": "wall"},
-  "pl_sign": {"name": "Wall Sign", "look": "a long rectangular neon sign box on a wall, glowing pink glyphs on a dark panel, a brass trim and a cable hanging from one end", "class": "wall"},
-  "pl_banner": {"name": "Faction Banner", "look": "a tall cloth banner hung from a steel rod on a concrete wall, an emblem in pink and violet in its middle, frayed hem, weighted at the bottom", "class": "wall"},
-  "pl_payroll_kiosk": {"name": "Payroll Kiosk", "look": "a freestanding cash kiosk of white enamel and brass, a slanted screen showing a pink payroll menu, a card slot and a cash drawer, a lit crest on top", "class": "floor"},
-  "pl_bollard": {"name": "Bollard", "look": "a squat concrete bollard with a hot pink painted band and a steel cap, chipped and stained", "class": "floor"},
-  "pl_barrier": {"name": "Vehicle Barrier", "look": "a striped steel boom barrier on a concrete post with a motor box, pink and white stripes, a red lamp on the tip", "class": "floor"},
-  "pl_lamp_post": {"name": "Lamp Post", "look": "a tall steel lamp post on a concrete base, a curved arm with a pink-tinted lamp, a camera clamped halfway up, posters peeling off the post", "class": "floor"},
-  "pl_trash_pile": {"name": "Trash Pile", "look": "a heap of split bin bags, crushed cans, flyers and pink plastic tokens against a wall, a broken neon tube sticking out", "class": "corner"},
-  "pl_valet_stand": {"name": "Valet Stand", "look": "a small brass and white enamel podium with a lamp, a key cabinet on the wall behind it with numbered hooks, a little awning in pink", "class": "floor"},
-  "pl_camera_cluster": {"name": "Camera Cluster", "look": "three security cameras on one steel bracket on a wall, each with a small status lamp under its lens, cables bundled down the wall", "class": "mounted"},
-  "pl_badge_reader": {"name": "Badge Reader", "look": "a steel post with a slanted card reader, a green and red lamp, a little screen and a brass bezel", "class": "floor"},
-  "pl_check_counter": {"name": "Weapons Check Counter", "look": "a long steel counter with a pass-through hatch, a wall of numbered steel lockers behind it, a pink sign over it, a ticket printer", "class": "wall"},
-  "pl_hatch": {"name": "Armed Guest Hatch", "look": "a steel hatch in a concrete wall with a sliding shutter and a little counter, a pink lit sign over it, a bell push", "class": "wall"},
-  "pl_desk": {"name": "Guest Desk", "look": "a curved reception desk of rose porcelain with a brass top rail, a screen and a bell on it, pink neon under its lip", "class": "centrepiece"},
-  "pl_arcade_doors": {"name": "Grand Arcade Doors", "look": "a tall pair of brass-framed glass doors with pink neon outlines, the glass etched with glyphs, a velvet rope in front of them", "class": "wall"},
-  "pl_vip_lift": {"name": "VIP Lift", "look": "a lift door in polished brass with a velvet rope and a call panel with a card slot, a lit VIP glyph over it", "class": "wall"},
-  "pl_map_stand": {"name": "Map Stand", "look": "a freestanding lit map board of the resort on a steel stand, a pink you-are-here marker, a brass frame", "class": "floor"},
-  "pl_lost_cage": {"name": "Lost Property", "look": "a steel mesh cage against a wall with a padlocked door, shelves of tagged bags, helmets and boots inside, a tired sign", "class": "wall"},
-  "pl_luggage": {"name": "Mercenary Luggage", "look": "a stack of battered military duffels and a steel trunk with a padlock, stencilled faction marks, luggage tags", "class": "floor"},
-  "pl_shuttle_post": {"name": "Transit Post", "look": "a steel bus-stop post with a lit timetable panel and a pink glyph sign on top, a bench seat bolted to it", "class": "floor"},
-  "pl_hasp": {"name": "Grate Hasp", "look": "a heavy rusted hasp and padlock on a steel plate bolted to concrete beside a drain grate", "class": "mounted"},
-  "pl_hostess": {"name": "Miss Peaches", "look": "a slender hostess robot in rose enamel and white porcelain, a cheerful oval face screen with pink lashes, a brass name badge, hands folded", "class": "floor"},
-  "pl_valet": {"name": "The Valet", "look": "a short tidy valet robot in white enamel with a pink waistcoat panel, a peaked cap, a brass key ring on one hand, rolling on a single wheel", "class": "floor"},
-  "door_pl_gate": {"name": "Checkpoint Gate", "look": "a heavy steel grille gate in a concrete frame that slides aside, a status lamp over it, hazard stripes on its edges"},
-  "door_pl_grate": {"name": "Culvert Grate", "look": "a rusted steel drain grate set upright in a concrete arch, hinged at the top to lift, water stains under it"}
+  "pl_marquee": {
+   "name": "The Port Liberty Marquee",
+   "look": "a long white concrete canopy over a pair of doors, a neon sign along its front in invented pink glyphs, brass edging, cable runs and a camera at each end",
+   "class": "wall"
+  },
+  "pl_billboard": {
+   "name": "Billboard",
+   "look": "a tall steel-framed billboard on a concrete wall, a backlit poster panel in neon colours, rust streaks under the frame",
+   "class": "wall"
+  },
+  "pl_sign": {
+   "name": "Wall Sign",
+   "look": "a long rectangular neon sign box on a wall, glowing pink glyphs on a dark panel, a brass trim and a cable hanging from one end",
+   "class": "wall"
+  },
+  "pl_banner": {
+   "name": "Faction Banner",
+   "look": "a tall cloth banner hung from a steel rod on a concrete wall, an emblem in pink and violet in its middle, frayed hem, weighted at the bottom",
+   "class": "wall"
+  },
+  "pl_payroll_kiosk": {
+   "name": "Payroll Kiosk",
+   "look": "a freestanding cash kiosk of white enamel and brass, a slanted screen showing a pink payroll menu, a card slot and a cash drawer, a lit crest on top",
+   "class": "floor"
+  },
+  "pl_bollard": {
+   "name": "Bollard",
+   "look": "a squat concrete bollard with a hot pink painted band and a steel cap, chipped and stained",
+   "class": "floor"
+  },
+  "pl_barrier": {
+   "name": "Vehicle Barrier",
+   "look": "a striped steel boom barrier on a concrete post with a motor box, pink and white stripes, a red lamp on the tip",
+   "class": "floor"
+  },
+  "pl_lamp_post": {
+   "name": "Lamp Post",
+   "look": "a tall steel lamp post on a concrete base, a curved arm with a pink-tinted lamp, a camera clamped halfway up, posters peeling off the post",
+   "class": "floor"
+  },
+  "pl_trash_pile": {
+   "name": "Trash Pile",
+   "look": "a heap of split bin bags, crushed cans, flyers and pink plastic tokens against a wall, a broken neon tube sticking out",
+   "class": "corner"
+  },
+  "pl_valet_stand": {
+   "name": "Valet Stand",
+   "look": "a small brass and white enamel podium with a lamp, a key cabinet on the wall behind it with numbered hooks, a little awning in pink",
+   "class": "floor"
+  },
+  "pl_camera_cluster": {
+   "name": "Camera Cluster",
+   "look": "three security cameras on one steel bracket on a wall, each with a small status lamp under its lens, cables bundled down the wall",
+   "class": "mounted"
+  },
+  "pl_badge_reader": {
+   "name": "Badge Reader",
+   "look": "a steel post with a slanted card reader, a green and red lamp, a little screen and a brass bezel",
+   "class": "floor"
+  },
+  "pl_check_counter": {
+   "name": "Weapons Check Counter",
+   "look": "a long steel counter with a pass-through hatch, a wall of numbered steel lockers behind it, a pink sign over it, a ticket printer",
+   "class": "wall"
+  },
+  "pl_hatch": {
+   "name": "Armed Guest Hatch",
+   "look": "a steel hatch in a concrete wall with a sliding shutter and a little counter, a pink lit sign over it, a bell push",
+   "class": "wall"
+  },
+  "pl_desk": {
+   "name": "Guest Desk",
+   "look": "a curved reception desk of rose porcelain with a brass top rail, a screen and a bell on it, pink neon under its lip",
+   "class": "centrepiece"
+  },
+  "pl_arcade_doors": {
+   "name": "Grand Arcade Doors",
+   "look": "a tall pair of brass-framed glass doors with pink neon outlines, the glass etched with glyphs, a velvet rope in front of them",
+   "class": "wall"
+  },
+  "pl_vip_lift": {
+   "name": "VIP Lift",
+   "look": "a lift door in polished brass with a velvet rope and a call panel with a card slot, a lit VIP glyph over it",
+   "class": "wall"
+  },
+  "pl_map_stand": {
+   "name": "Map Stand",
+   "look": "a freestanding lit map board of the resort on a steel stand, a pink you-are-here marker, a brass frame",
+   "class": "floor"
+  },
+  "pl_lost_cage": {
+   "name": "Lost Property",
+   "look": "a steel mesh cage against a wall with a padlocked door, shelves of tagged bags, helmets and boots inside, a tired sign",
+   "class": "wall"
+  },
+  "pl_luggage": {
+   "name": "Mercenary Luggage",
+   "look": "a stack of battered military duffels and a steel trunk with a padlock, stencilled faction marks, luggage tags",
+   "class": "floor"
+  },
+  "pl_shuttle_post": {
+   "name": "Transit Post",
+   "look": "a steel bus-stop post with a lit timetable panel and a pink glyph sign on top, a bench seat bolted to it",
+   "class": "floor"
+  },
+  "pl_hasp": {
+   "name": "Grate Hasp",
+   "look": "a heavy rusted hasp and padlock on a steel plate bolted to concrete beside a drain grate",
+   "class": "mounted"
+  },
+  "pl_hostess": {
+   "name": "Miss Peaches",
+   "look": "a slender hostess robot in rose enamel and white porcelain, a cheerful oval face screen with pink lashes, a brass name badge, hands folded",
+   "class": "floor"
+  },
+  "pl_valet": {
+   "name": "The Valet",
+   "look": "a short tidy valet robot in white enamel with a pink waistcoat panel, a peaked cap, a brass key ring on one hand, rolling on a single wheel",
+   "class": "floor"
+  },
+  "door_pl_gate": {
+   "name": "Checkpoint Gate",
+   "look": "a heavy steel grille gate in a concrete frame that slides aside, a status lamp over it, hazard stripes on its edges"
+  },
+  "door_pl_grate": {
+   "name": "Culvert Grate",
+   "look": "a rusted steel drain grate set upright in a concrete arch, hinged at the top to lift, water stains under it"
+  },
+  "pl_sofa": {
+   "name": "Overstuffed Sofa",
+   "look": "an overstuffed pink satin sofa, deep-buttoned, with rolled arms and little gilt feet",
+   "class": "floor"
+  },
+  "pl_recliner": {
+   "name": "Recliner",
+   "look": "a pink satin reclining armchair with its foot-rest up and its back down, a gilt lever at the side",
+   "class": "floor"
+  },
+  "pl_tri_table": {
+   "name": "Triangular Table",
+   "look": "a triangular cocktail table of black glass on a single gilt stem, a drink left on it",
+   "class": "floor"
+  },
+  "pl_cubicle": {
+   "name": "Neon Cubicle",
+   "look": "a curved privacy booth against a wall, a velvet seat, a red neon arch over its mouth and a velvet curtain half drawn",
+   "class": "wall"
+  },
+  "pl_partition": {
+   "name": "Privacy Partition",
+   "look": "a three-panel folding screen of frosted pink glass in a gilt frame",
+   "class": "floor"
+  },
+  "pl_vanity": {
+   "name": "Vanity",
+   "look": "a cream vanity table against a wall, a round mirror ringed with warm bulbs, bottles of perfume on it",
+   "class": "wall"
+  },
+  "pl_costume_rack": {
+   "name": "Costume Rack",
+   "look": "a gilt rolling rail hung with sequinned costumes, a cape and a braided uniform",
+   "class": "floor"
+  },
+  "pl_planter": {
+   "name": "Planter",
+   "look": "a square concrete planter of dusty artificial ferns and one plastic lily",
+   "class": "floor"
+  },
+  "pl_bench": {
+   "name": "Bench",
+   "look": "a low upholstered pink bench on gilt legs",
+   "class": "floor"
+  },
+  "pl_podium": {
+   "name": "Podium",
+   "look": "a round pink podium drum with a gilt rim and a microphone on a goose-neck",
+   "class": "floor"
+  },
+  "pl_fountain": {
+   "name": "Chemical Fountain",
+   "look": "a huge three-tier brass fountain of glowing blue chemical, its basin cracked and leaking a luminous blue spill across the floor",
+   "class": "centrepiece"
+  },
+  "pl_spill": {
+   "name": "Chemical Spill",
+   "look": "a glowing blue chemical puddle spread over a tiled floor",
+   "class": "floor"
+  },
+  "pl_bar": {
+   "name": "Bar Counter",
+   "look": "a long bar of dark wood and brass with a blue-lit glass front, a brass foot rail and glasses left on top",
+   "class": "centrepiece"
+  },
+  "pl_stool": {
+   "name": "Bar Stool",
+   "look": "a brass bar stool with a padded pink seat on a single column",
+   "class": "floor"
+  },
+  "pl_pill_counter": {
+   "name": "Pill Counter",
+   "look": "a cream self-service pharmacy counter against a wall, rows of little lit glass drawers, a coin slot and a smiling blue pill on top",
+   "class": "wall"
+  },
+  "pl_escalator": {
+   "name": "Guest Escalator",
+   "look": "a gilt-sided escalator running along a concrete wall up into a dark doorway high above, a velvet rope across its foot",
+   "class": "wall"
+  },
+  "pl_staff_lift": {
+   "name": "Staff Lift",
+   "look": "a plain steel lift door in a concrete wall with a dead call panel and a red lamp",
+   "class": "wall"
+  },
+  "pl_breaker": {
+   "name": "Garden Lighting",
+   "look": "a steel maintenance panel on a wall with a lit amber face, a lamp and three switches",
+   "class": "mounted"
+  },
+  "pl_vent_panel": {
+   "name": "Vent Controls",
+   "look": "a steel ventilation control panel on a wall with a green-lit screen, a lamp and switches",
+   "class": "mounted"
+  },
+  "pl_keypad": {
+   "name": "Staff Door Keypad",
+   "look": "a steel keypad panel beside a door, a blue-lit face and a red lamp",
+   "class": "mounted"
+  },
+  "pl_valve_panel": {
+   "name": "Fountain Valves",
+   "look": "three blue pipes coming out of a wall with big red valve wheels and a round gauge",
+   "class": "mounted"
+  },
+  "pl_vent_machine": {
+   "name": "Air Plant Fan",
+   "look": "a big round ventilation fan in a grey steel housing, its blades still",
+   "class": "wall"
+  },
+  "pl_bed": {
+   "name": "Guest Bed",
+   "look": "a hotel bed with a quilted pink headboard, rumpled satin sheets and two pillows",
+   "class": "wall"
+  },
+  "pl_lovelace": {
+   "name": "Lieutenant Lovelace",
+   "look": "a slender pink porcelain companion robot on a hover column, a peaked officer's cap and gold epaulettes, a bright painted face",
+   "class": "floor"
+  },
+  "pl_duchess": {
+   "name": "Duchess",
+   "look": "a slender silver companion robot on a hover column, a high black collar and a silver tiara, poised and haughty",
+   "class": "floor"
+  },
+  "pl_honey": {
+   "name": "Honey",
+   "look": "a slender honey-gold companion robot on a hover column with a glossy brass bob of hair",
+   "class": "floor"
+  },
+  "pl_velvet9": {
+   "name": "Velvet-9",
+   "look": "a slender violet companion robot on a hover column, reading glasses and a bun, holding an old novel open",
+   "class": "floor"
+  },
+  "pl_absolutely": {
+   "name": "Miss Absolutely",
+   "look": "a slender coral companion robot on a hover column, its porcelain face plate cracked and one eye glowing red",
+   "class": "floor"
+  },
+  "pl_martini": {
+   "name": "Dry Martini",
+   "look": "a slender white and teal companion robot on a hover column carrying a temperance picket sign of a crossed-out glass",
+   "class": "floor"
+  },
+  "pl_bartender": {
+   "name": "Old Fashioned",
+   "look": "a brass barrel-shaped bartender robot with four arms, a waxed moustache, a bow tie and a cocktail shaker",
+   "class": "floor"
+  },
+  "pl_drink_server": {
+   "name": "Fizzy",
+   "look": "a floating glass globe of bubbling blue soda with a silver tray ring and little brass taps, hovering",
+   "class": "floor"
+  },
+  "pl_pharmabot": {
+   "name": "Doctor Happy",
+   "look": "a tall white pharmacy robot whose body is a cabinet of little blue drawers, a round screen face with a smile, a blue cross on its chest",
+   "class": "floor"
+  }
  }
 }

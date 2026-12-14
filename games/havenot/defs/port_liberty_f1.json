@@ -1,0 +1,897 @@
+{
+ "actors": {
+  "pl_lovelace": {
+   "name": "Lieutenant Lovelace",
+   "robot": true,
+   "model": "kits/port_liberty/models/pl_lovelace.glb",
+   "kit": "port_liberty",
+   "hp": 60,
+   "speed": 0,
+   "radius": 0.4,
+   "height": 1.9,
+   "eye": 1.65,
+   "sight": 8,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.75,
+    0.85
+   ],
+   "faction": "neutral",
+   "sounds": {
+    "alert": "confirm",
+    "die": "break"
+   },
+   "bark_color": [
+    1.0,
+    0.45,
+    0.6
+   ],
+   "talk": {
+    "kicker": "MORALE OFFICER",
+    "greet": "@pl.f1.lovelace.greet",
+    "idle": "@pl.f1.lovelace.idle",
+    "hurt": "@pl.f1.lovelace.hurt",
+    "open": "@pl.f1.lovelace.open",
+    "options": []
+   }
+  },
+  "pl_duchess": {
+   "name": "Duchess",
+   "robot": true,
+   "model": "kits/port_liberty/models/pl_duchess.glb",
+   "kit": "port_liberty",
+   "hp": 60,
+   "speed": 0,
+   "radius": 0.4,
+   "height": 1.9,
+   "eye": 1.65,
+   "sight": 8,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.75,
+    0.85
+   ],
+   "faction": "neutral",
+   "sounds": {
+    "alert": "confirm",
+    "die": "break"
+   },
+   "bark_color": [
+    0.85,
+    0.85,
+    0.95
+   ],
+   "talk": {
+    "kicker": "HOUSE OF AFFECTIONS",
+    "greet": "@pl.f1.duchess.greet",
+    "idle": "@pl.f1.duchess.idle",
+    "hurt": "@pl.f1.duchess.hurt",
+    "open": "@pl.f1.duchess.open",
+    "options": []
+   }
+  },
+  "pl_honey": {
+   "name": "Honey",
+   "robot": true,
+   "model": "kits/port_liberty/models/pl_honey.glb",
+   "kit": "port_liberty",
+   "hp": 60,
+   "speed": 0,
+   "radius": 0.4,
+   "height": 1.9,
+   "eye": 1.65,
+   "sight": 8,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.75,
+    0.85
+   ],
+   "faction": "neutral",
+   "sounds": {
+    "alert": "confirm",
+    "die": "break"
+   },
+   "bark_color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "talk": {
+    "kicker": "HOUSE OF AFFECTIONS",
+    "greet": "@pl.f1.honey.greet",
+    "idle": "@pl.f1.honey.idle",
+    "hurt": "@pl.f1.honey.hurt",
+    "open": "@pl.f1.honey.open",
+    "options": []
+   }
+  },
+  "pl_velvet9": {
+   "name": "Velvet-9",
+   "robot": true,
+   "model": "kits/port_liberty/models/pl_velvet9.glb",
+   "kit": "port_liberty",
+   "hp": 60,
+   "speed": 0,
+   "radius": 0.4,
+   "height": 1.9,
+   "eye": 1.65,
+   "sight": 8,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.75,
+    0.85
+   ],
+   "faction": "neutral",
+   "sounds": {
+    "alert": "confirm",
+    "die": "break"
+   },
+   "bark_color": [
+    0.75,
+    0.4,
+    0.9
+   ],
+   "talk": {
+    "kicker": "THE SALON",
+    "greet": "@pl.f1.velvet9.greet",
+    "idle": "@pl.f1.velvet9.idle",
+    "hurt": "@pl.f1.velvet9.hurt",
+    "open": "@pl.f1.velvet9.open",
+    "options": []
+   }
+  },
+  "pl_absolutely": {
+   "name": "Miss Absolutely",
+   "robot": true,
+   "model": "kits/port_liberty/models/pl_absolutely.glb",
+   "kit": "port_liberty",
+   "hp": 60,
+   "speed": 0,
+   "radius": 0.4,
+   "height": 1.9,
+   "eye": 1.65,
+   "sight": 8,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.75,
+    0.85
+   ],
+   "faction": "neutral",
+   "sounds": {
+    "alert": "confirm",
+    "die": "break"
+   },
+   "bark_color": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "talk": {
+    "kicker": "HOUSE OF AFFECTIONS",
+    "greet": "@pl.f1.absolutely.greet",
+    "idle": "@pl.f1.absolutely.idle",
+    "hurt": "@pl.f1.absolutely.hurt",
+    "open": "@pl.f1.absolutely.open",
+    "options": []
+   }
+  },
+  "pl_old_fashioned": {
+   "name": "Old Fashioned",
+   "robot": true,
+   "model": "kits/port_liberty/models/pl_bartender.glb",
+   "kit": "port_liberty",
+   "hp": 80,
+   "speed": 0,
+   "radius": 0.4,
+   "height": 1.9,
+   "eye": 1.65,
+   "sight": 8,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.75,
+    0.85
+   ],
+   "faction": "neutral",
+   "sounds": {
+    "alert": "confirm",
+    "die": "break"
+   },
+   "bark_color": [
+    1.0,
+    0.75,
+    0.35
+   ],
+   "talk": {
+    "kicker": "THE BAR",
+    "greet": "@pl.f1.oldfashioned.greet",
+    "idle": "@pl.f1.oldfashioned.idle",
+    "hurt": "@pl.f1.oldfashioned.hurt",
+    "open": "@pl.f1.oldfashioned.open",
+    "options": []
+   }
+  },
+  "pl_fizzy": {
+   "name": "Fizzy",
+   "robot": true,
+   "model": "kits/port_liberty/models/pl_drink_server.glb",
+   "kit": "port_liberty",
+   "hp": 30,
+   "speed": 0,
+   "radius": 0.4,
+   "height": 1.6,
+   "eye": 1.35,
+   "sight": 8,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.75,
+    0.85
+   ],
+   "faction": "neutral",
+   "sounds": {
+    "alert": "confirm",
+    "die": "break"
+   },
+   "bark_color": [
+    0.4,
+    0.85,
+    1.0
+   ],
+   "talk": {
+    "kicker": "THE BAR",
+    "greet": "@pl.f1.fizzy.greet",
+    "idle": "@pl.f1.fizzy.idle",
+    "hurt": "@pl.f1.fizzy.hurt",
+    "open": "@pl.f1.fizzy.open",
+    "options": []
+   },
+   "bob": {
+    "height": 0.08,
+    "rate": 1.6
+   }
+  },
+  "pl_dry_martini": {
+   "name": "Dry Martini",
+   "robot": true,
+   "model": "kits/port_liberty/models/pl_martini.glb",
+   "kit": "port_liberty",
+   "hp": 60,
+   "speed": 0,
+   "radius": 0.4,
+   "height": 1.9,
+   "eye": 1.65,
+   "sight": 8,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.75,
+    0.85
+   ],
+   "faction": "neutral",
+   "sounds": {
+    "alert": "confirm",
+    "die": "break"
+   },
+   "bark_color": [
+    0.8,
+    0.95,
+    1.0
+   ],
+   "talk": {
+    "kicker": "TEMPERANCE",
+    "greet": "@pl.f1.martini.greet",
+    "idle": "@pl.f1.martini.idle",
+    "hurt": "@pl.f1.martini.hurt",
+    "open": "@pl.f1.martini.open",
+    "options": []
+   }
+  },
+  "pl_doctor_happy": {
+   "name": "Doctor Happy",
+   "robot": true,
+   "model": "kits/port_liberty/models/pl_pharmabot.glb",
+   "kit": "port_liberty",
+   "hp": 70,
+   "speed": 0,
+   "radius": 0.4,
+   "height": 2.0,
+   "eye": 1.75,
+   "sight": 8,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.75,
+    0.85
+   ],
+   "faction": "neutral",
+   "sounds": {
+    "alert": "confirm",
+    "die": "break"
+   },
+   "bark_color": [
+    0.4,
+    0.75,
+    1.0
+   ],
+   "talk": {
+    "kicker": "PHARMACY",
+    "greet": "@pl.f1.happy.greet",
+    "idle": "@pl.f1.happy.idle",
+    "hurt": "@pl.f1.happy.hurt",
+    "open": "@pl.f1.happy.open",
+    "options": []
+   }
+  },
+  "pl_fizz_mite": {
+   "name": "Fizz Mite",
+   "talk": {
+    "greet": "@pl.off.mite.greet",
+    "idle": "@pl.off.mite.idle",
+    "hurt": "@pl.off.mite.hurt",
+    "open": "@pl.off.mite.open",
+    "options": [
+     {
+      "label": "@pl.off.mite.ask",
+      "result": "@pl.off.mite.ask_r"
+     }
+    ]
+   },
+   "model": "actors/pl_fizz_mite.glb",
+   "kit": "port_liberty",
+   "hp": 8,
+   "speed": 6.5,
+   "accel": 60,
+   "radius": 0.3,
+   "height": 0.45,
+   "eye": 0.3,
+   "sight": 14,
+   "hearing": 12,
+   "behavior": "chaser",
+   "blood": [
+    0.35,
+    0.8,
+    1.0
+   ],
+   "walk_rate": 1.4,
+   "bob": {
+    "height": 0.06,
+    "rate": 7.0
+   },
+   "gait": {
+    "burst": [
+     0.25,
+     0.6
+    ],
+    "pause": [
+     0.08,
+     0.25
+    ],
+    "fast": 1.35,
+    "weave": 0.4,
+    "weave_rate": 9
+   },
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 3,
+     "range": 1.3,
+     "windup": 0.18,
+     "recover": 0.2,
+     "cooldown": 0.7,
+     "knock": 0.5,
+     "sound": "squish",
+     "afflict": {
+      "poison": 1.5
+     }
+    }
+   ],
+   "fears": {
+    "fountains": "shut",
+    "sterilizer": "on",
+    "dps": 12
+   },
+   "sounds": {
+    "alert": "squish",
+    "die": "squish"
+   },
+   "drops": [
+    {
+     "item": "pl_mite_sample",
+     "chance": 0.25
+    }
+   ]
+  },
+  "pl_velvet_creeper": {
+   "name": "Velvet Creeper",
+   "talk": {
+    "greet": "@pl.off.creeper.greet",
+    "idle": "@pl.off.creeper.idle",
+    "hurt": "@pl.off.creeper.hurt",
+    "open": "@pl.off.creeper.open",
+    "options": [
+     {
+      "label": "@pl.off.creeper.ask",
+      "result": "@pl.off.creeper.ask_r"
+     }
+    ]
+   },
+   "model": "actors/pl_velvet_creeper.glb",
+   "kit": "port_liberty",
+   "hp": 34,
+   "speed": 4.8,
+   "accel": 30,
+   "radius": 0.5,
+   "height": 1.2,
+   "eye": 1.0,
+   "sight": 4,
+   "hearing": 5,
+   "behavior": "chaser",
+   "blood": [
+    1.0,
+    0.35,
+    0.65
+   ],
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 7,
+     "range": 2.0,
+     "windup": 0.35,
+     "recover": 0.4,
+     "cooldown": 1.0,
+     "knock": 1.5,
+     "sound": "swing"
+    }
+   ],
+   "fears_light": {
+    "reach": 8,
+    "for": 1.5
+   },
+   "fears": {
+    "garden": "lit",
+    "dps": 10
+   },
+   "sounds": {
+    "alert": "rt_rustle",
+    "die": "squish"
+   },
+   "drops": [
+    {
+     "item": "pl_fabric",
+     "chance": 0.3
+    }
+   ]
+  },
+  "pl_lost_guest": {
+   "name": "The Lost Guest",
+   "talk": {
+    "greet": "@pl.off.guest.greet",
+    "idle": "@pl.off.guest.idle",
+    "hurt": "@pl.off.guest.hurt",
+    "open": "@pl.off.guest.open",
+    "options": [
+     {
+      "label": "@pl.off.guest.ask",
+      "result": "@pl.off.guest.ask_r"
+     }
+    ]
+   },
+   "model": "actors/pl_lost_guest.glb",
+   "kit": "port_liberty",
+   "hp": 120,
+   "speed": 1.4,
+   "accel": 6,
+   "radius": 0.8,
+   "height": 1.7,
+   "eye": 1.4,
+   "sight": 8,
+   "behavior": "chaser",
+   "mass": 20,
+   "blood": [
+    0.7,
+    0.75,
+    0.5
+   ],
+   "takes": {
+    "fire": 2.0
+   },
+   "seals_doors": true,
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 11,
+     "range": 2.2,
+     "windup": 0.6,
+     "recover": 0.6,
+     "cooldown": 1.6,
+     "knock": 3.0,
+     "sound": "swing",
+     "afflict": {
+      "poison": 3
+     }
+    }
+   ],
+   "fears": {
+    "air": "on",
+    "dps": 30
+   },
+   "sounds": {
+    "alert": "growl",
+    "die": "squish"
+   }
+  }
+ },
+ "items": {
+  "pl_dose_mend": {
+   "name": "Marrow-Mend",
+   "kind": "dose",
+   "model": "pl_item_pills_pink",
+   "kit": "port_liberty",
+   "verb": "Take",
+   "use": [
+    {
+     "type": "afflict",
+     "kind": "pl_marrow_mend"
+    }
+   ],
+   "glow": [
+    1.0,
+    0.45,
+    0.75
+   ],
+   "scale": 1.0,
+   "sound": "heal"
+  },
+  "pl_dose_courage": {
+   "name": "Courage Deluxe",
+   "kind": "dose",
+   "model": "pl_item_pills_gold",
+   "kit": "port_liberty",
+   "verb": "Take",
+   "use": [
+    {
+     "type": "afflict",
+     "kind": "pl_courage"
+    }
+   ],
+   "glow": [
+    1.0,
+    0.8,
+    0.3
+   ],
+   "scale": 1.0,
+   "sound": "heal"
+  },
+  "pl_dose_night": {
+   "name": "Night Picnic",
+   "kind": "dose",
+   "model": "pl_item_pills",
+   "kit": "port_liberty",
+   "verb": "Take",
+   "use": [
+    {
+     "type": "afflict",
+     "kind": "pl_night_picnic"
+    }
+   ],
+   "glow": [
+    0.4,
+    0.75,
+    1.0
+   ],
+   "scale": 1.0,
+   "sound": "heal"
+  },
+  "pl_dose_lightness": {
+   "name": "Unbearable Lightness",
+   "kind": "dose",
+   "model": "pl_item_pills_pink",
+   "kit": "port_liberty",
+   "verb": "Take",
+   "use": [
+    {
+     "type": "afflict",
+     "kind": "pl_lightness"
+    }
+   ],
+   "glow": [
+    1.0,
+    0.45,
+    0.75
+   ],
+   "scale": 1.0,
+   "sound": "heal"
+  },
+  "pl_dose_professor": {
+   "name": "Professor Brain",
+   "kind": "dose",
+   "model": "pl_item_pills",
+   "kit": "port_liberty",
+   "verb": "Take",
+   "use": [
+    {
+     "type": "afflict",
+     "kind": "pl_professor"
+    }
+   ],
+   "glow": [
+    0.4,
+    0.75,
+    1.0
+   ],
+   "scale": 1.0,
+   "sound": "heal"
+  },
+  "pl_dose_second_wind": {
+   "name": "Second Wind",
+   "kind": "dose",
+   "model": "pl_item_pills_gold",
+   "kit": "port_liberty",
+   "verb": "Take",
+   "use": [
+    {
+     "type": "afflict",
+     "kind": "pl_second_wind"
+    }
+   ],
+   "glow": [
+    1.0,
+    0.8,
+    0.3
+   ],
+   "scale": 1.0,
+   "sound": "heal"
+  },
+  "pl_dose_steel": {
+   "name": "Skin of Steel",
+   "kind": "dose",
+   "model": "pl_item_pills",
+   "kit": "port_liberty",
+   "verb": "Take",
+   "use": [
+    {
+     "type": "afflict",
+     "kind": "pl_skin_of_steel"
+    }
+   ],
+   "glow": [
+    0.4,
+    0.75,
+    1.0
+   ],
+   "scale": 1.0,
+   "sound": "heal"
+  },
+  "pl_dose_friendly": {
+   "name": "Friendly Face",
+   "kind": "dose",
+   "model": "pl_item_pills_pink",
+   "kit": "port_liberty",
+   "verb": "Take",
+   "use": [
+    {
+     "type": "afflict",
+     "kind": "pl_friendly_face"
+    }
+   ],
+   "glow": [
+    1.0,
+    0.45,
+    0.75
+   ],
+   "scale": 1.0,
+   "sound": "heal"
+  },
+  "pl_dose_tomorrow": {
+   "name": "Tomorrow's Health",
+   "kind": "dose",
+   "model": "pl_item_pills_gold",
+   "kit": "port_liberty",
+   "verb": "Take",
+   "use": [
+    {
+     "type": "heal",
+     "amount": 40
+    },
+    {
+     "type": "afflict",
+     "kind": "pl_tomorrow"
+    }
+   ],
+   "glow": [
+    1.0,
+    0.8,
+    0.3
+   ],
+   "scale": 1.0,
+   "sound": "heal"
+  },
+  "pl_dose_clean": {
+   "name": "Clean Slate",
+   "kind": "dose",
+   "model": "pl_item_pills",
+   "kit": "port_liberty",
+   "verb": "Take",
+   "use": [
+    {
+     "type": "clear"
+    }
+   ],
+   "glow": [
+    0.4,
+    0.75,
+    1.0
+   ],
+   "scale": 1.0,
+   "sound": "heal"
+  },
+  "pl_dose_mystery": {
+   "name": "Mystery Flavor",
+   "kind": "dose",
+   "model": "pl_item_pills_gold",
+   "kit": "port_liberty",
+   "verb": "Take",
+   "use": [
+    {
+     "type": "afflict",
+     "kind": "",
+     "one_of": [
+      "pl_marrow_mend",
+      "pl_courage",
+      "pl_night_picnic",
+      "pl_lightness",
+      "pl_second_wind",
+      "pl_skin_of_steel"
+     ]
+    }
+   ],
+   "glow": [
+    1.0,
+    0.8,
+    0.3
+   ],
+   "scale": 1.0,
+   "sound": "heal"
+  },
+  "pl_mite_sample": {
+   "name": "Fizz Mite Sample",
+   "kind": "treasure",
+   "value": 0,
+   "bulk": 0,
+   "model": "pl_item_vial",
+   "kit": "port_liberty",
+   "glow": [
+    0.35,
+    0.85,
+    1.0
+   ],
+   "text": "@pl.f1.item.sample"
+  },
+  "pl_etiquette_module": {
+   "name": "Duchess's Etiquette Module",
+   "kind": "treasure",
+   "value": 0,
+   "bulk": 0,
+   "model": "pl_item_module",
+   "kit": "port_liberty",
+   "glow": [
+    0.85,
+    0.85,
+    1.0
+   ],
+   "text": "@pl.f1.item.module"
+  },
+  "pl_recordings": {
+   "name": "Miss Peaches' Customer Recordings",
+   "kind": "treasure",
+   "value": 0,
+   "bulk": 0,
+   "model": "pl_item_tape",
+   "kit": "port_liberty",
+   "glow": [
+    1.0,
+    0.6,
+    0.8
+   ],
+   "text": "@pl.f1.item.recordings"
+  },
+  "pl_vent_key": {
+   "name": "Air Plant Key",
+   "kind": "treasure",
+   "value": 0,
+   "bulk": 0,
+   "model": "rt_chit",
+   "kit": "robotorium",
+   "glow": [
+    0.6,
+    1.0,
+    0.8
+   ],
+   "text": "@pl.f1.item.vent_key"
+  },
+  "pl_diag_cartridge": {
+   "name": "Diagnostic Cartridge",
+   "kind": "treasure",
+   "value": 0,
+   "bulk": 0,
+   "model": "pl_item_module",
+   "kit": "port_liberty",
+   "glow": [
+    1.0,
+    0.5,
+    0.5
+   ],
+   "text": "@pl.f1.item.cartridge"
+  },
+  "pl_vip_credentials": {
+   "name": "VIP Credentials",
+   "kind": "quest",
+   "model": "item_badge",
+   "kit": "anomalous",
+   "scale": 2.2,
+   "glow": [
+    1.0,
+    0.85,
+    0.3
+   ],
+   "text": "@pl.f1.item.vip"
+  },
+  "pl_beverage_mixer": {
+   "name": "Portable Beverage Mixer",
+   "kind": "treasure",
+   "value": 40,
+   "bulk": 1,
+   "model": "rt_capsule",
+   "kit": "robotorium",
+   "glow": [
+    0.4,
+    0.8,
+    1.0
+   ]
+  },
+  "pl_fabric": {
+   "name": "Self-Cleaning Fabric",
+   "kind": "treasure",
+   "value": 15,
+   "bulk": 1,
+   "model": "rt_locket",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.5,
+    0.8
+   ]
+  },
+  "pl_fragrance": {
+   "name": "Fragrance Projector",
+   "kind": "treasure",
+   "value": 35,
+   "bulk": 1,
+   "model": "rt_capsule",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.7,
+    0.9
+   ]
+  },
+  "pl_purified_water": {
+   "name": "Purified Water",
+   "kind": "health",
+   "amount": 30,
+   "model": "pl_item_vial",
+   "kit": "port_liberty",
+   "glow": [
+    0.8,
+    0.95,
+    1.0
+   ]
+  }
+ }
+}

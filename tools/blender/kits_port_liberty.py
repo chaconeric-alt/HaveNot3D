@@ -2,7 +2,8 @@
 play-tester's brief): Age of War institutional concrete outside, Age of Wonders consumer technology in it. The shell is
 one white distressed concrete, whatever the zone (the zones are told apart by their trim, TrimDeco); gray industrial
 walls for the culvert; wet asphalt outside, polished tiles and rose carpet in. The Gate's pieces (Section 1) are in
-kits_port_liberty_gate.py.
+kits_port_liberty_gate.py; Floor One's (Section 2) in kits_port_liberty_f1.py, its cast and creatures in
+kits_port_liberty_cast.py.
 
 A piece stands on the floor (z = 0) centred on its cell and faces -Y; one that stands against a wall has its back at
 +Y. Shapes come from fixed numbers and seeds, so a rebuild makes the same model. Built with build_all.py
@@ -15,6 +16,8 @@ from mz import Mesh
 from tiles import C, H
 import palette
 import kits_port_liberty_gate as GATE
+import kits_port_liberty_f1 as F1
+import kits_port_liberty_cast as CAST
 
 MATS = {k: palette.MATERIALS[k] for k in ('hull', 'hull_dark', 'trim', 'hazard', 'rubber', 'chrome', 'glass', 'pane',
                                           'screen', 'glow_red', 'glow_green', 'glow_amber', 'glow_cyan', 'gold', 'lock')}
@@ -211,5 +214,9 @@ TILE_META = {
     'ceil_pl_neon': dict(light=dict(color=[1.0, 0.78, 0.82], energy=1.2, range=10, at=[0, -0.5, 0])),
 }
 
+TILES.update(F1.TILES)
+TILE_META.update(F1.TILE_META)
 MATS.update(GATE.MATS)
-KITS = {'port_liberty': dict(mats=MATS, tiles=TILES, meta=TILE_META, props=GATE.PROPS)}
+MATS.update(F1.MATS)
+MATS.update(CAST.MATS)
+KITS = {'port_liberty': dict(mats=MATS, tiles=TILES, meta=TILE_META, props={**GATE.PROPS, **F1.PROPS, **CAST.PROPS})}

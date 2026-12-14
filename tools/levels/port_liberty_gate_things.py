@@ -9,6 +9,7 @@ from port_liberty_kit import (W, msg, flag, fx, opt, read, terminal, system, tal
 BOARDS = [((4, 13), 'affections'), ((6, 13), 'chemical'), ((8, 13), 'bar'), ((12, 13), 'paycheck'),
           ((14, 13), 'cards'), ((16, 13), 'life'), ((18, 13), 'others')]
 STOW = 'stowed:front'
+GUEST = {'tier': ['guest', 'valued', 'high_roller']}                  # registered: the Grand Arcade is open to them
 
 
 def place(F):
@@ -104,12 +105,17 @@ def _reception(F):
     peaches = dict(kicker='RECEPTION', greet=W('peaches.greet'), idle=W('peaches.idle'), hurt=W('peaches.hurt'),
                    open=W('peaches.open'), options=[
         opt(W('peaches.register'), [system('tier', 'guest'), system('status', 'clear'), flag('pl_registered'),
-                                    tally('loyalty', add=5), drop('pl_guest_card')], W('peaches.register_r'),
+                                    fx('points', amount=5), drop('pl_guest_card')], W('peaches.register_r'),
             unless=['pl_registered', 'pl_valued'], needs=OK_STATUS),
         opt(W('peaches.show_id'), [system('tier', 'valued'), system('status', 'clear'), flag('pl_registered'), flag('pl_valued'),
-                                   tally('loyalty', add=10)], W('peaches.show_id_r'),
+                                   fx('points', amount=10)], W('peaches.show_id_r'),
             carrying='pl_faction_id', unless='pl_valued', needs=OK_STATUS),
         opt(W('peaches.comp'), [drop('health'), flag('pl_comp_used')], W('peaches.comp_r'), when='pl_valued', unless='pl_comp_used'),
+        opt(W('peaches.recordings'), [fx('take', item='pl_recordings'), fx('afflict', kind='pl_high_spirits'),
+                                      flag('pl_recordings_back')], W('peaches.recordings_r'),
+            carrying='pl_recordings', unless='pl_recordings_back'),
+        opt(W('peaches.join'), [fx('recruit', id='pl_miss_peaches', say=W('peaches.joined'))], W('peaches.join_r'),
+            when='pl_recordings_back', unless='world:staff:pl_miss_peaches'),
         opt(W('peaches.status'), go='status'),
         opt(W('peaches.about'), go='about'),
         opt(W('peaches.her'), go='her')],
@@ -119,7 +125,9 @@ def _reception(F):
     F.actor('pl_miss_peaches', (12, 3), face='s', still=True, off_duty=True, tag='pl_peaches', talk=peaches)
     F.put('pl_map_stand', (8, 6), face='e', pictures={'mark': pic('pl_em_corp')},
           use=terminal('map', 'map', W('text.map'), [], panel='map_board', size='wide', map=dict(storey=0, layers=[])))
+    F.T.add(dict(at=[12, 2], start='arcade', face='s'))                # where Floor One's way down brings the player
     F.put('pl_arcade_doors', (12, 1), 'n', use=terminal('arcade', 'arcade', W('text.arcade'), [
+        opt(W('arcade.up'), [fx('travel', level='pl_f1', arrive='arcade', show='pl_arcade')], needs=GUEST),
         opt(W('arcade.knock'), result=W('arcade.knock_r'))]))
     F.put('pl_vip_lift', (15, 1), 'n', use=terminal('vip', 'vip', W('text.vip')))
     F.put('pl_sign', (16, 1), 'n', pictures={'face': pic('pl_sign_vip')})

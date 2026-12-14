@@ -135,9 +135,6 @@
   }
  },
  "tallies": {
-  "loyalty": {
-   "name": "Loyalty"
-  },
   "debt": {
    "name": "Medical debt",
    "cross": [
@@ -1435,9 +1432,8 @@
         "name": "pl_registered"
        },
        {
-        "type": "tally",
-        "name": "loyalty",
-        "add": 5
+        "type": "points",
+        "amount": 5
        },
        {
         "type": "drop",
@@ -1481,9 +1477,8 @@
         "name": "pl_valued"
        },
        {
-        "type": "tally",
-        "name": "loyalty",
-        "add": 10
+        "type": "points",
+        "amount": 10
        }
       ],
       "result": "@pl.gate.peaches.show_id_r",
@@ -1514,6 +1509,39 @@
       "result": "@pl.gate.peaches.comp_r",
       "when": "pl_valued",
       "unless": "pl_comp_used"
+     },
+     {
+      "label": "@pl.gate.peaches.recordings",
+      "effects": [
+       {
+        "type": "take",
+        "item": "pl_recordings"
+       },
+       {
+        "type": "afflict",
+        "kind": "pl_high_spirits"
+       },
+       {
+        "type": "flag",
+        "name": "pl_recordings_back"
+       }
+      ],
+      "result": "@pl.gate.peaches.recordings_r",
+      "carrying": "pl_recordings",
+      "unless": "pl_recordings_back"
+     },
+     {
+      "label": "@pl.gate.peaches.join",
+      "effects": [
+       {
+        "type": "recruit",
+        "id": "pl_miss_peaches",
+        "say": "@pl.gate.peaches.joined"
+       }
+      ],
+      "result": "@pl.gate.peaches.join_r",
+      "when": "pl_recordings_back",
+      "unless": "world:staff:pl_miss_peaches"
      },
      {
       "label": "@pl.gate.peaches.status",
@@ -1586,6 +1614,14 @@
    }
   },
   {
+   "at": [
+    12,
+    2
+   ],
+   "start": "arcade",
+   "face": "s"
+  },
+  {
    "prop": "pl_arcade_doors",
    "at": [
     12,
@@ -1600,6 +1636,24 @@
     "title": "@pl.gate.title.arcade",
     "text": "@pl.gate.text.arcade",
     "options": [
+     {
+      "label": "@pl.gate.arcade.up",
+      "effects": [
+       {
+        "type": "travel",
+        "level": "pl_f1",
+        "arrive": "arcade",
+        "show": "pl_arcade"
+       }
+      ],
+      "needs": {
+       "tier": [
+        "guest",
+        "valued",
+        "high_roller"
+       ]
+      }
+     },
      {
       "label": "@pl.gate.arcade.knock",
       "result": "@pl.gate.arcade.knock_r"

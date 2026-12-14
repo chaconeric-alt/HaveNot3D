@@ -41,14 +41,15 @@
    "show": "rt_approach"
   },
   "port_liberty": {
-   "name": "Port Liberty (The Gate)",
-   "text": "The Sultan's fortified recreation centre for rival mercenary companies: neutral ground where they drank, healed, gambled and were paid. Centuries after the uprising the machines are still open for business. The Gate is open: the forecourt, the checkpoint and reception. The floors above are being made ready.",
+   "name": "Port Liberty",
+   "text": "The Sultan's fortified recreation centre for rival mercenary companies: neutral ground where they drank, healed, gambled and were paid. Centuries after the uprising the machines are still open for business. The Gate and Floor One are open: the forecourt, the checkpoint and reception, then the Grand Arcade, the House of Affections and the Chemical Republic. The floors above are being made ready.",
    "blurb": "Recreation, replenishment and financial liquidation. Everything here wants something from you.",
-   "levels": ["pl_concourse"],
+   "levels": ["pl_concourse", "pl_f1"],
    "entrances": [
     {"name": "The Forecourt", "level": "pl_concourse"}
    ],
-   "regrow": {"returns": ["pl_credit_crab"], "chance": 0.3},
+   "regrow": {"returns": ["pl_credit_crab", "pl_fizz_mite"], "chance": 0.3},
+   "points": true,
    "show": "pl_approach"
   },
   "artilect_asylum": {

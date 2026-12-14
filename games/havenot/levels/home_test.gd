@@ -8,7 +8,8 @@ extends SelfTestPart
 ## hurt the bunker asks which (home_healing.gd); ammunition comes home, goes out with the guns and is bought at the
 ## outfitter (home_ammo.gd); med packs are bought at the medical station, go out and come back, and heal on H
 ## (home_meds.gd); the trophy case opens the vault, a list to take things along from (home_vault.gd); box magazines
-## and pairs at the rack and the outfitter (home_fittings.gd). (Profile is memory-only in a self-test; the carrying limits, lifted for the rest
+## and pairs at the rack and the outfitter (home_fittings.gd); staff recruited out in the world stand at their places
+## and serve (home_staff.gd). (Profile is memory-only in a self-test; the carrying limits, lifted for the rest
 ## of the self-test, are on for the armoury.)
 
 
@@ -17,6 +18,7 @@ const Ammo := preload("res://games/havenot/levels/home_ammo.gd")           # amm
 const Meds := preload("res://games/havenot/levels/home_meds.gd")           # med packs, bought, taken along and used
 const Vault := preload("res://games/havenot/levels/home_vault.gd")         # everything kept, to take along
 const Fittings := preload("res://games/havenot/levels/home_fittings.gd")   # box magazines and pairs at the rack and outfitter
+const Staff := preload("res://games/havenot/levels/home_staff.gd")         # robots recruited out in the world, at their places
 
 
 func replaces_standard() -> bool:
@@ -32,6 +34,7 @@ func run() -> void:
 	await Meds.new(self).run()
 	await Vault.new(self).run()
 	Fittings.new(self).run()
+	await Staff.new(self).run()
 	var saved: Array = await _furnishing()
 	await _vault_and_lift()
 	await _making()

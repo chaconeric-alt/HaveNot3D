@@ -6,7 +6,7 @@ extends SelfTestPart
 ##   Walk in armed: through the scanner arch with two guns, a Trespasser: the gate stays shut and the checkpoint's turrets
 ##     go to war; the security console's reset puts it right, and they make peace.
 ##   The culvert: the grate levered open, up into the closet and out into reception; the cameras see an unregistered
-##     guest, a Person of Interest; Miss Peaches registers them, a Guest, status clear, loyalty 5, a guest card.
+##     guest, a Person of Interest; Miss Peaches registers them, a Guest, status clear, 5 Reward Points, a guest card.
 ##   Show credentials: payroll cards found and cashed (25 credits), a faction ID reissued from one; shown to Miss
 ##     Peaches, a Valued Customer with a complimentary service; shown at the reader, the gate opens to an armed
 ##     contractor, and the arch lets them by.
@@ -22,7 +22,11 @@ func replaces_standard() -> bool:
 	return true
 
 
+var _points := 0                 # the character's Reward Points as the test began: Miss Peaches' loyalty adds to them
+
+
 func run() -> void:
+	_points = Points.held()
 	pl.max_hp = 100000.0
 	pl.hp = pl.max_hp
 	Debug.carry_anything = true
@@ -128,8 +132,8 @@ func _culvert() -> void:
 	await talk("pl_peaches", w("peaches.register"))
 	var cards := await grab("pl_guest_card")
 	say(ok and grate and closet and seen and _tier() == "guest" and _status() == "clear" and Game.has_flag("pl_registered")
-		and int(Kept.tally("loyalty")) == 5 and cards == 1,
-		"the culvert: the grate levered, out through the closet, a Person of Interest until Miss Peaches registers a Guest (loyalty %d)" % int(Kept.tally("loyalty")))
+		and Points.held() - _points == 5 and cards == 1,
+		"the culvert: the grate levered, out through the closet, a Person of Interest until Miss Peaches registers a Guest (%d Reward Points)" % (Points.held() - _points))
 
 
 # ---------------------------------------------------------------- credentials
@@ -141,7 +145,7 @@ func _credentials() -> void:
 	await pick(thing("pl_kiosk"), w("kiosk.reissue"))
 	var ids := await grab("pl_faction_id")
 	await talk("pl_peaches", w("peaches.show_id"))
-	var valued := _tier() == "valued" and int(Kept.tally("loyalty")) == 15
+	var valued := _tier() == "valued" and Points.held() - _points == 15
 	pl.hp = pl.max_hp - 100.0                        # (so a health pak is taken, not kept)
 	await talk("pl_peaches", w("peaches.comp"))
 	var given := kinds_lying("health")
@@ -180,7 +184,7 @@ func _lost_and_valet() -> void:
 # ---------------------------------------------------------------- the account is the character's
 func _kept_and_saved() -> void:
 	var rec: Dictionary = State.character().get("kept", {}).get(PLACE, {})
-	var kept_ok: bool = rec.get("systems", {}).get("tier", "") == "valued" and int(rec.get("tallies", {}).get("loyalty", 0)) == 15
+	var kept_ok: bool = rec.get("systems", {}).get("tier", "") == "valued" and Points.held() - _points == 15
 	var saved: String = main.save_game(true)
 	var back: bool = main.restore_game()
 	await arrived()

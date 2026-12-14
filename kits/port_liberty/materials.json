@@ -153,6 +153,37 @@
   "rough": 0.3,
   "shader": "worn"
  },
+ "pl_black": {
+  "color": [
+   0.04,
+   0.04,
+   0.05
+  ],
+  "metal": 0.3,
+  "rough": 0.25
+ },
+ "pl_blue": {
+  "color": [
+   0.2,
+   0.45,
+   0.85
+  ],
+  "grime": 0.3,
+  "metal": 0.1,
+  "rough": 0.4,
+  "shader": "worn"
+ },
+ "pl_blue_tile": {
+  "color": [
+   0.55,
+   0.72,
+   0.92
+  ],
+  "grime": 0.3,
+  "metal": 0.1,
+  "rough": 0.15,
+  "shader": "worn"
+ },
  "pl_brass": {
   "color": [
    0.75,
@@ -170,6 +201,31 @@
   ],
   "metal": 0.0,
   "rough": 1.0
+ },
+ "pl_chem": {
+  "alpha": 0.55,
+  "color": [
+   0.25,
+   0.75,
+   1.0
+  ],
+  "metal": 0.0,
+  "rough": 0.05,
+  "shader": "glass"
+ },
+ "pl_chem_glow": {
+  "color": [
+   0.35,
+   0.9,
+   1.0
+  ],
+  "emit": [
+   0.3,
+   0.85,
+   1.0
+  ],
+  "energy": 2.2,
+  "shader": "glow"
  },
  "pl_concrete": {
   "color": [
@@ -192,6 +248,15 @@
   "metal": 0.0,
   "rough": 0.92,
   "shader": "worn"
+ },
+ "pl_coral": {
+  "color": [
+   0.95,
+   0.42,
+   0.38
+  ],
+  "metal": 0.05,
+  "rough": 0.3
  },
  "pl_cream": {
   "color": [
@@ -220,6 +285,27 @@
   "metal": 0.0,
   "rough": 0.9
  },
+ "pl_fungus": {
+  "color": [
+   0.72,
+   0.7,
+   0.55
+  ],
+  "metal": 0.0,
+  "rough": 0.7,
+  "shader": "flesh"
+ },
+ "pl_gilt": {
+  "color": [
+   0.85,
+   0.62,
+   0.25
+  ],
+  "grime": 0.3,
+  "metal": 0.9,
+  "rough": 0.25,
+  "shader": "worn"
+ },
  "pl_gray": {
   "color": [
    0.36,
@@ -231,6 +317,24 @@
   "rough": 0.85,
   "shader": "worn"
  },
+ "pl_honey": {
+  "color": [
+   0.95,
+   0.68,
+   0.22
+  ],
+  "metal": 0.3,
+  "rough": 0.3
+ },
+ "pl_leaf": {
+  "color": [
+   0.2,
+   0.55,
+   0.3
+  ],
+  "metal": 0.1,
+  "rough": 0.45
+ },
  "pl_leather": {
   "color": [
    0.2,
@@ -239,6 +343,29 @@
   ],
   "metal": 0.0,
   "rough": 0.6
+ },
+ "pl_mirror": {
+  "color": [
+   0.75,
+   0.8,
+   0.85
+  ],
+  "metal": 1.0,
+  "rough": 0.04
+ },
+ "pl_neon_blue": {
+  "color": [
+   0.3,
+   0.65,
+   1.0
+  ],
+  "emit": [
+   0.25,
+   0.6,
+   1.0
+  ],
+  "energy": 4.0,
+  "shader": "glow"
  },
  "pl_neon_pink": {
   "color": [
@@ -299,6 +426,20 @@
   "metal": 0.6,
   "rough": 0.04
  },
+ "pl_red_neon": {
+  "color": [
+   1.0,
+   0.2,
+   0.3
+  ],
+  "emit": [
+   1.0,
+   0.15,
+   0.25
+  ],
+  "energy": 3.5,
+  "shader": "glow"
+ },
  "pl_rose": {
   "color": [
    0.98,
@@ -319,6 +460,49 @@
   "rough": 0.85,
   "shader": "worn"
  },
+ "pl_sac": {
+  "alpha": 0.5,
+  "color": [
+   0.45,
+   0.85,
+   1.0
+  ],
+  "metal": 0.0,
+  "rough": 0.1,
+  "shader": "glass"
+ },
+ "pl_satin": {
+  "color": [
+   0.75,
+   0.35,
+   0.55
+  ],
+  "metal": 0.05,
+  "rough": 0.55
+ },
+ "pl_silver": {
+  "color": [
+   0.78,
+   0.8,
+   0.84
+  ],
+  "metal": 0.9,
+  "rough": 0.2
+ },
+ "pl_spore": {
+  "color": [
+   0.75,
+   0.85,
+   0.4
+  ],
+  "emit": [
+   0.6,
+   0.8,
+   0.3
+  ],
+  "energy": 1.5,
+  "shader": "glow"
+ },
  "pl_steel": {
   "color": [
    0.46,
@@ -329,6 +513,25 @@
   "metal": 0.85,
   "rough": 0.35,
   "shader": "worn"
+ },
+ "pl_teal": {
+  "color": [
+   0.2,
+   0.62,
+   0.62
+  ],
+  "metal": 0.1,
+  "rough": 0.35
+ },
+ "pl_tendril": {
+  "color": [
+   0.72,
+   0.12,
+   0.38
+  ],
+  "metal": 0.0,
+  "rough": 0.9,
+  "shader": "flesh"
  },
  "pl_tile": {
   "color": [
@@ -359,6 +562,17 @@
   "metal": 0.0,
   "rough": 0.7
  },
+ "pl_turf": {
+  "color": [
+   0.12,
+   0.3,
+   0.16
+  ],
+  "grime": 0.4,
+  "metal": 0.0,
+  "rough": 0.95,
+  "shader": "worn"
+ },
  "pl_velvet": {
   "color": [
    0.42,
@@ -367,6 +581,24 @@
   ],
   "metal": 0.0,
   "rough": 0.95
+ },
+ "pl_violet": {
+  "color": [
+   0.45,
+   0.22,
+   0.62
+  ],
+  "metal": 0.1,
+  "rough": 0.35
+ },
+ "pl_wood": {
+  "color": [
+   0.22,
+   0.11,
+   0.06
+  ],
+  "metal": 0.0,
+  "rough": 0.45
  },
  "rubber": {
   "color": [

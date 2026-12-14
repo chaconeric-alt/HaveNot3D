@@ -241,6 +241,7 @@ func _register_effects() -> void:
 	_prop_uses.register(effects)
 	_gates.register(effects)
 	Conditions.register(effects)                      # afflict, clear: the player's conditions (Port Liberty's chemicals)
+	HomeStaff.register(effects)                       # recruit, dose: the bunker's staff, and doses given
 
 
 ## {"text", "kind"}; or "pick": a list of lines (or "@key" to one), one drawn from the "message" stream, never the one

@@ -125,6 +125,7 @@
   },
   "pl_neon_leech": {
    "name": "Neon Leech",
+   "drains": {"reach": 3.0},
    "talk": {"greet": "@pl.off.leech.greet", "idle": "@pl.off.leech.idle", "hurt": "@pl.off.leech.hurt", "open": "@pl.off.leech.open", "options": [{"label": "@pl.off.leech.ask", "result": "@pl.off.leech.ask_r"}]},
    "model": "actors/rt_worm_tripo.glb",
    "own_materials": true,

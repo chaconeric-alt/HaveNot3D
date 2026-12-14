@@ -12,6 +12,7 @@ extends Node3D
 ##
 ## What this bunker offers and says comes from the game's defs (games/<game>/defs/home.json, "home": {<level id>: {...}}):
 ##   "robot"      the actor that lies broken in the cradle until it is repaired
+##   "staff"      robots recruited out in the world, each at its place with its service (HomeStaff, engine/home/staff.gd)
 ##   "repair"     item -> how many of it, out of the salvage brought home, the repair takes
 ##   "catalogue"  [[model (kits/home), price in credits], ..]; the names come from the models
 ##   "broadcasts" what the video radio always has on; "broadcasts_sometimes": one of these as well
@@ -30,6 +31,7 @@ var vault: HomeVault                     # the trophy case: everything kept, to 
 var creation: HomeCreation               # making a new scavenger (engine/home/creation.gd)
 var lift: HomeLift                       # where the lift goes, and at what threat level (engine/home/lift.gd)
 var healing: HomeHealing                 # the bed and the medical station: getting well for time or money (engine/home/healing.gd)
+var staff: HomeStaff                     # the robots recruited out in the world, at their places (engine/home/staff.gd)
 var _shown: Array = []                   # what is on the rack, the stand and in the trophy case
 var decorating: bool:
 	get:
@@ -51,8 +53,10 @@ func setup(lv: Level) -> void:
 	creation = HomeCreation.new(self)
 	lift = HomeLift.new(self)
 	healing = HomeHealing.new(self)
+	staff = HomeStaff.new(self)
 	show_off()
 	_robot()
+	staff.place()
 	Game.changed.emit()
 	if creation.wanted():                            # a new scavenger: the ledger asks who they are
 		Game.say(word("make_say"), "info")

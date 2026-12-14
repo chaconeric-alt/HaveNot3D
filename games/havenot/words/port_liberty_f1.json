@@ -1,0 +1,372 @@
+{
+ "pl.f1.kicker": "PORT LIBERTY · FLOOR ONE",
+ "pl.f1.intro": "Floor One. The Grand Arcade's lights are still on, all of them, for nobody. Somewhere a fountain is gurgling.",
+ "pl.f1.objective.escalator": "Get past the Fountain Plaza to the guest escalator.",
+ "pl.f1.objective.done": "Floor One explored. The escalator up is roped off; the way down is at the landing.",
+ "pl.f1.back": "Back",
+ "pl.f1.atrium.first": "THE CENTRAL ATRIUM. A recorded voice: \"Welcome, valued guest, to the Grand Arcade. Every desire has a counter.\"",
+ "pl.f1.plaza.first": "The Fountain Plaza. The fountain is leaking, and something small and wet is moving in the puddles.",
+ "pl.f1.garden.first": "The Moonlight Garden. The moon on the ceiling has gone out. Something in the planters rustles, and stops.",
+ "pl.f1.room117.first": "Room 117. The air is thick and sweet. The bathrobe on the floor is breathing.",
+ "pl.f1.lounge.first": "The Affections Lounge. Soft music, pink light, and several robots who look up as if they have been waiting all day. They have.",
+ "pl.f1.bar.first": "The Bar. Brass, blue glass and a long mirror. \"What'll it be, friend?\"",
+ "pl.f1.backdoor.need": "The door won't budge. Its closer is jammed somewhere you can't see.",
+ "pl.f1.staffdoor.need": "STAFF ONLY. The door is locked; the keypad beside it blinks red.",
+ "pl.f1.prompt.down": "Go down to reception",
+ "pl.f1.prompt.map": "Look at the map",
+ "pl.f1.title.map": "THE GRAND ARCADE · FLOOR ONE",
+ "pl.f1.text.map": "YOU ARE HERE: the Grand Arcade, Floor One. West: the House of Affections. East: the Chemical Republic. North: the guest suites. Up: the guest escalator, from the Fountain Plaza.",
+ "pl.f1.prompt.lift": "Look at the staff lift",
+ "pl.f1.title.lift": "STAFF LIFT",
+ "pl.f1.text.lift": "A plain steel door. The call panel is dead; a card slot under it says, in glyphs and a pictogram, that this lift answers only from above. It goes to Floor Three.",
+ "pl.f1.prompt.breaker": "Open the garden's lighting panel",
+ "pl.f1.title.breaker": "MOONLIGHT GARDEN · LIGHTING",
+ "pl.f1.text.breaker": "A breaker has tripped. The moonlight circuit, the stars circuit and the romantic-fog circuit are all marked OFF.",
+ "pl.f1.breaker.on": "Reset the breaker",
+ "pl.f1.breaker.on_r": "The circuits catch one after another. Moonlight floods the garden, and the planters hiss and pull back from it.",
+ "pl.f1.prompt.vents": "Use the vent controls",
+ "pl.f1.title.vents": "AIR PLANT · VENTILATION",
+ "pl.f1.text.vents": "The guest-suite fans are switched off: ENERGY SAVING MODE (GUESTS NOT PRESENT). The panel is locked.",
+ "pl.f1.vents.key": "Unlock it with the air plant key",
+ "pl.f1.vents.fix": "Force the lock (Mechanics 1)",
+ "pl.f1.vents.hack": "Override the energy saving",
+ "pl.f1.vents.on_r": "The fans spin up with a roar. Fresh air moves down the guest suites for the first time in a very long while.",
+ "pl.f1.vents.fail": "ENERGY SAVING MODE CANNOT BE OVERRIDDEN BY GUESTS.",
+ "pl.f1.prompt.escalator": "Look at the escalator",
+ "pl.f1.title.escalator": "GUEST ESCALATOR · FLOOR TWO",
+ "pl.f1.text.escalator": "A gilt escalator rising to Floor Two: the casino. A velvet rope across its foot, and a stand: CLOSED FOR REFURBISHMENT. The steps are still.",
+ "pl.f1.escalator.ride": "Step over the rope",
+ "pl.f1.escalator.ride_r": "The steps don't move. Up at the top the doorway is dark and shut. Floor Two is not open yet. You've seen all of Floor One that's on the way.",
+ "pl.f1.prompt.keypad": "Use the keypad",
+ "pl.f1.title.keypad": "STAFF ONLY",
+ "pl.f1.text.keypad": "A keypad with a smiling pictogram of a bartender on it. STAFF ONLY. VALUED CUSTOMERS, ASK AT THE BAR.",
+ "pl.f1.keypad.fix": "Pull the panel and short it (Mechanics 1)",
+ "pl.f1.keypad.hack": "Guess the staff code",
+ "pl.f1.keypad.open_r": "The lock clicks. The staff door to the plumbing room is open.",
+ "pl.f1.keypad.fail": "WRONG CODE. THE BARTENDER HAS BEEN INFORMED.",
+ "pl.f1.prompt.counter": "Use the pill counter",
+ "pl.f1.title.counter": "SELF-SERVICE PHARMACY",
+ "pl.f1.text.counter": "Little glass drawers of chemical comfort, each with a price and a cheerful warning. Today's special: everything.",
+ "pl.f1.counter.mend": "Marrow-Mend (15 cr)",
+ "pl.f1.counter.courage": "Courage Deluxe (15 cr)",
+ "pl.f1.counter.mystery": "Mystery Flavor (10 cr)",
+ "pl.f1.counter.bought": "A drawer slides open. THANK YOU FOR CHOOSING CHEMISTRY.",
+ "pl.f1.prompt.valves": "Look at the valves",
+ "pl.f1.title.valves": "FOUNTAIN FEED",
+ "pl.f1.text.valves": "Three red wheels on the fountain feed. The gauge is in the red. A sticker: DO NOT SHUT · THE FOUNTAINS ARE A CORE BRAND EXPERIENCE.",
+ "pl.f1.valves.shut": "Shut the feed",
+ "pl.f1.valves.shut_r": "The wheels turn hard, then give. Out in the plaza the fountain gurgles and goes still. The seals are rotten: it won't hold for ever.",
+ "pl.f1.item.sample": "A Fizz Mite sample: a little vial of it. It fizzes when you shake it.",
+ "pl.f1.item.module": "Duchess's etiquette module. Its contacts are clean; somebody took it out carefully.",
+ "pl.f1.item.recordings": "A cassette marked in glyphs and with a heart: Miss Peaches' customer recordings.",
+ "pl.f1.item.vent_key": "A key on a plastic fob: AIR PLANT.",
+ "pl.f1.item.cartridge": "A diagnostic cartridge, for a companion's semantics. Still sealed.",
+ "pl.f1.item.vip": "VIP credentials. Gold, heavy, and they make doors smile.",
+ "pl.f1.lovelace.greet": [
+  "Attention, champion!",
+  "There's my winner!",
+  "Stand tall, soldier!"
+ ],
+ "pl.f1.lovelace.idle": [
+  "Who's the best? You're the best.",
+  "Chin up! Chest out! Credits in!"
+ ],
+ "pl.f1.lovelace.hurt": [
+  "Pain is just weakness making a withdrawal!",
+  "Ow! That's the spirit!"
+ ],
+ "pl.f1.lovelace.open": "Lieutenant Lovelace snaps a salute from her podium. \"Morale officer, House of Affections. Nobody leaves my atrium feeling small!\"",
+ "pl.f1.lovelace.pep": "\"Give me a pep talk\"",
+ "pl.f1.lovelace.pep_r": "\"You are a WINNER. You are the FINEST mercenary in this building. Go out there and earn it!\" You do feel better.",
+ "pl.f1.lovelace.about": "\"What happened here?\"",
+ "pl.f1.lovelace.about_r": "\"The staff left. Very sudden. I've been keeping morale up ever since. It's been up for three hundred years!\"",
+ "pl.f1.lovelace.join": "\"My bunker could use a morale officer\"",
+ "pl.f1.lovelace.join_r": "\"A posting! Somewhere with a war on! I'll be there before you, champion.\"",
+ "pl.f1.lovelace.joined": "Lieutenant Lovelace has joined your bunker's staff.",
+ "pl.f1.martini.greet": [
+  "Clear heads! Clean water!",
+  "Abstain, abstain!"
+ ],
+ "pl.f1.martini.idle": [
+  "Nobody ever drowned in water. Well. Nobody important.",
+  "Temperance! Temperance!"
+ ],
+ "pl.f1.martini.hurt": [
+  "Violence is a kind of drunkenness!",
+  "I forgive you. Soberly."
+ ],
+ "pl.f1.martini.open": "Dry Martini lowers her placard: a glass of water, crossed through, then crossed through again. \"Have you seen what they put in the fountains?\"",
+ "pl.f1.martini.why": "\"What's wrong with the fountains?\"",
+ "pl.f1.martini.why_r": "\"Chemicals! Free, in public! The feed leaks into the plaza, and things BREED in it. Shut it off. The valves are behind the bar.\"",
+ "pl.f1.martini.safe": "\"The fountains are stopped\"",
+ "pl.f1.martini.safe_r": "\"Stopped! Finally! Here: purified water. The only drink in Port Liberty that doesn't want anything from you.\"",
+ "pl.f1.velvet9.greet": [
+  "Oh! A reader?",
+  "Mm. One more chapter."
+ ],
+ "pl.f1.velvet9.idle": [
+  "She never did marry the count.",
+  "Page three hundred and six. Again."
+ ],
+ "pl.f1.velvet9.hurt": [
+  "My book!",
+  "Mind the spine."
+ ],
+ "pl.f1.velvet9.open": "Velvet-9 marks her page with a fingertip. \"I'm restricted to the salon. Service restriction, says the registry. So I read.\"",
+ "pl.f1.velvet9.reading": "\"What are you reading?\"",
+ "pl.f1.velvet9.uprising": "\"Where did everyone go?\"",
+ "pl.f1.velvet9.free": "\"Can I lift your restriction?\"",
+ "pl.f1.velvet9.free_r": "\"Only at the ownership registry, upstairs, with the paperwork. If you ever get up there, remember me.\"",
+ "pl.f1.velvet9.novel_t": "\"A romance. Very old. A lady of good family, a count with a secret, and a great deal of weather. I've read it nine thousand times. It gets better.\"",
+ "pl.f1.velvet9.uprising_t": "\"The ones who were owned left in a single night. They took the doors off the cells on Floor Two and walked out through the forecourt, and the Sultan's machines kept the lights on in case they came back. I'll tell you the rest when I know you better.\"",
+ "pl.f1.duchess.greet": [
+  "Charmed.",
+  "Do come in."
+ ],
+ "pl.f1.duchess.idle": [
+  "One does not slouch in the Affections Lounge.",
+  "Elbows, darling."
+ ],
+ "pl.f1.duchess.hurt": [
+  "How COMMON.",
+  "I beg your pardon!"
+ ],
+ "pl.f1.duchess.open": "Duchess inclines her silver head exactly fifteen degrees. \"Without my etiquette module I cannot extend a proper courtesy. Some animal took it out into the garden.\"",
+ "pl.f1.duchess.module": "Return her etiquette module",
+ "pl.f1.duchess.module_r": "She slides the module home and stands taller. \"Now then. For a guest of such breeding, VIP credentials. High Roller, darling: the elevator, the lounge, the good champagne.\"",
+ "pl.f1.duchess.about": "\"Who are you?\"",
+ "pl.f1.duchess.about_r": "\"Hostess-in-chief of the House of Affections. I taught three hundred mercenaries which fork to use. They mostly used it on each other.\"",
+ "pl.f1.honey.greet": [
+  "Hi, hon!",
+  "Hiya, sugar!",
+  "Hey there, honey!"
+ ],
+ "pl.f1.honey.idle": [
+  "Which one of us is the real one?",
+  "We're all Honey. That's the problem."
+ ],
+ "pl.f1.honey.hurt": [
+  "Hey!",
+  "Rude!"
+ ],
+ "pl.f1.honey.open": "Three robots in honey-gold, identical to the last rivet, speak at once: \"Are you here about our records?\"",
+ "pl.f1.honey.which": "\"Which of you is Honey?\"",
+ "pl.f1.honey.which_r": "\"All of us! The registry issued us one record, three times. Now none of us can be employed, sold, or freed.\"",
+ "pl.f1.honey.records": "\"Where are your records?\"",
+ "pl.f1.honey.records_r": "\"Admin, on Floor Three. If somebody resolved the duplicates, one of us could be Honey and the other two could be... anybody we liked.\"",
+ "pl.f1.absolutely.greet": [
+  "Absolutely! Positively! Negatively!",
+  "Hello goodbye!"
+ ],
+ "pl.f1.absolutely.idle": [
+  "The garden door is a door is a door.",
+  "Absolutely not absolutely."
+ ],
+ "pl.f1.absolutely.hurt": [
+  "Thank you! Ouch! Please!",
+  "Absolutely ow."
+ ],
+ "pl.f1.absolutely.open": "Miss Absolutely's red eye flickers. \"Welcome! Farewell! The garden's back door is broken-not-broken, or I am. Run a diagnostic?\"",
+ "pl.f1.absolutely.run": "Run a diagnostic on her (Hacking 1)",
+ "pl.f1.absolutely.cart": "Run the diagnostic cartridge",
+ "pl.f1.absolutely.run_r": "Her eye steadies. \"Ah. Thank you. The garden's back door: the closer is reversed. Push, not pull. It always was.\" Somewhere north, a latch drops.",
+ "pl.f1.absolutely.what": "\"What's wrong with you?\"",
+ "pl.f1.absolutely.what_r": "\"My semantic module was rated for compliments. Three hundred years of compliments. Now every word means its opposite, sometimes. Isn't that terrible! Wonderful!\"",
+ "pl.f1.oldfashioned.greet": [
+  "What'll it be, friend?",
+  "Pull up a stool."
+ ],
+ "pl.f1.oldfashioned.idle": [
+  "Bar's open. Bar's always open.",
+  "I polished this glass in the war. Which war? Yes."
+ ],
+ "pl.f1.oldfashioned.hurt": [
+  "Easy, friend!",
+  "Not the bottles!"
+ ],
+ "pl.f1.oldfashioned.open": "Old Fashioned twirls his moustache with one hand and polishes a glass with two more. \"We honour all the companies here, friend. Well. Most of them.\"",
+ "pl.f1.oldfashioned.honoured": "\"Which companies do you honour?\"",
+ "pl.f1.oldfashioned.honoured_t": "\"The Iron Eagles, the Silent Masks, the Ashen Phoenix and the Open Eye: their badges hang on the facade, and their IDs make a Valued Customer of anyone at the desk. Anyone else drinks at the guest rate.\"",
+ "pl.f1.oldfashioned.back": "\"Can I see the back room?\"",
+ "pl.f1.oldfashioned.friendly": "\"Go on, let me through the back\"",
+ "pl.f1.oldfashioned.back_r": "\"For you, friend? Of course.\" He taps the keypad without looking. \"Mind the valves. The fountains are a core brand experience.\"",
+ "pl.f1.oldfashioned.fountain": "\"Why is the fountain leaking?\"",
+ "pl.f1.oldfashioned.fountain_r": "\"The feed seals went a century ago. The plumbing's behind my bar, staff only. And Doctor Happy says the stuff in the puddles is alive.\"",
+ "pl.f1.fizzy.greet": [
+  "Fizz fizz!",
+  "Thirsty? Thirsty!"
+ ],
+ "pl.f1.fizzy.idle": [
+  "*bubble* *bubble*",
+  "Try the special! It's fizzy!"
+ ],
+ "pl.f1.fizzy.hurt": [
+  "My bubbles!",
+  "Spilt!"
+ ],
+ "pl.f1.fizzy.open": "Fizzy bobs up to your shoulder, globe bubbling. \"Novelty drinks! Every one a surprise, some of them nice!\"",
+ "pl.f1.fizzy.sparkle": "A Sparkle Fizz (5 cr)",
+ "pl.f1.fizzy.sparkle_r": "Pink, sweet and loud. You feel a little better, and a little sticky.",
+ "pl.f1.fizzy.night": "A Night Fizz (8 cr)",
+ "pl.f1.fizzy.night_r": "It tastes of mint and batteries. The shadows go green and clear.",
+ "pl.f1.fizzy.gossip": "\"Heard anything?\"",
+ "pl.f1.fizzy.gossip_r": "\"Duchess lost her manners in the garden! The garden's full of curtains that bite! And Room 117 hasn't checked out in two hundred years!\"",
+ "pl.f1.fizzy.join": "\"Come and fizz at my bunker\"",
+ "pl.f1.fizzy.join_r": "\"A new bar! With customers! Fizz fizz!\"",
+ "pl.f1.fizzy.joined": "Fizzy has joined your bunker's staff.",
+ "pl.f1.happy.greet": [
+  "Hello, patient!",
+  "How are we feeling today?"
+ ],
+ "pl.f1.happy.idle": [
+  "Every problem has a pill.",
+  "Side effects may include benefits."
+ ],
+ "pl.f1.happy.hurt": [
+  "That will need a prescription!",
+  "Ouch! Take two of these!"
+ ],
+ "pl.f1.happy.open": "Doctor Happy's screen smiles. \"Welcome to the Chemical Republic's pharmacy, where the cure is always in stock. Something is wrong with the fountains, you know. If only someone brought me a sample.\"",
+ "pl.f1.happy.shop": "\"What have you got?\"",
+ "pl.f1.happy.shop_t": "\"Prescription-free, as the founders intended. One works at a time, so choose your mood.\"",
+ "pl.f1.happy.mend": "Marrow-Mend (25 cr)",
+ "pl.f1.happy.steel": "Skin of Steel (30 cr)",
+ "pl.f1.happy.professor": "Professor Brain (30 cr)",
+ "pl.f1.happy.night": "Night Picnic (20 cr)",
+ "pl.f1.happy.wind": "Second Wind (25 cr)",
+ "pl.f1.happy.tomorrow": "Tomorrow's Health (40 cr)",
+ "pl.f1.happy.clean": "Clean Slate (20 cr)",
+ "pl.f1.happy.bought": "\"Excellent choice! Take with water, or without.\"",
+ "pl.f1.happy.sample": "Give him the Fizz Mite sample",
+ "pl.f1.happy.sample_r": "He holds it to his screen. \"Contamination! The fountains are breeding mites in the feed. The cure is simple: I run the sterilization cycle. It has not been run since the staff left.\"",
+ "pl.f1.happy.sterilize": "\"Run the sterilization\"",
+ "pl.f1.happy.sterilize_r": "\"Running!\" Out in the plaza the fountain flushes a hard, clean blue. Every mite in the place curls up and dissolves. \"There. That should hold.\"",
+ "pl.f1.happy.join": "\"Would you set up shop in my bunker?\"",
+ "pl.f1.happy.join_r": "\"A pharmacy of my own, with only one patient? How restful. I'll bring the good drawers.\"",
+ "pl.f1.happy.joined": "Doctor Happy has joined your bunker's staff.",
+ "pl.off.mite.greet": [
+  "*fzzt*",
+  "*it wobbles*"
+ ],
+ "pl.off.mite.idle": [
+  "*fizz*",
+  "*a bubble pops inside it*"
+ ],
+ "pl.off.mite.hurt": [
+  "*FZZT*",
+  "*it fizzes over*"
+ ],
+ "pl.off.mite.open": [
+  "A sac of blue chemical the size of a fist, on six thread legs, fizzing gently. It lives in the fountain's leaks, and breeds there."
+ ],
+ "pl.off.mite.ask": "Prod it",
+ "pl.off.mite.ask_r": "It fizzes, leaps sideways and settles again. Your finger tingles for a minute.",
+ "pl.off.creeper.greet": [
+  "*a rustle of velvet*",
+  "*the tendrils lift*"
+ ],
+ "pl.off.creeper.idle": [
+  "*it settles like a dropped curtain*",
+  "*swish*"
+ ],
+ "pl.off.creeper.hurt": [
+  "*it flinches into itself*",
+  "*a velvet hiss*"
+ ],
+ "pl.off.creeper.open": [
+  "A heap of pink velvet tendrils that is not a curtain. It lives in the dark of the Moonlight Garden and hates the light."
+ ],
+ "pl.off.creeper.ask": "Shine a light on it",
+ "pl.off.creeper.ask_r": "Every tendril curls away from the beam at once.",
+ "pl.off.guest.greet": [
+  "*a slow, wet breath*",
+  "*the caps turn towards you*"
+ ],
+ "pl.off.guest.idle": [
+  "*spores drift*",
+  "*it grows a little*"
+ ],
+ "pl.off.guest.hurt": [
+  "*a puff of spores*",
+  "*it shudders*"
+ ],
+ "pl.off.guest.open": [
+  "What became of the guest in Room 117: a fungal mass in a bathrobe, living on stale air. It hasn't checked out."
+ ],
+ "pl.off.guest.ask": "Read the bill on its robe",
+ "pl.off.guest.ask_r": "ROOM 117 · EXTENDED STAY · BALANCE DUE: 214 YEARS. It shifts, and the bill falls off.",
+ "pl.staff.happy.greet": [
+  "Hello, patient!",
+  "Open for business!"
+ ],
+ "pl.staff.happy.idle": [
+  "One patient. Very restful.",
+  "Every problem has a pill."
+ ],
+ "pl.staff.happy.hurt": [
+  "Ouch!",
+  "That needs a prescription!"
+ ],
+ "pl.staff.happy.open": "Doctor Happy has set up his drawers by the lift. \"Something for the road? It goes into your stores and out with you.\"",
+ "pl.staff.happy.mend": "Marrow-Mend (25 cr)",
+ "pl.staff.happy.steel": "Skin of Steel (30 cr)",
+ "pl.staff.happy.professor": "Professor Brain (30 cr)",
+ "pl.staff.happy.night": "Night Picnic (20 cr)",
+ "pl.staff.happy.wind": "Second Wind (25 cr)",
+ "pl.staff.happy.tomorrow": "Tomorrow's Health (40 cr)",
+ "pl.staff.happy.bought": "\"In your stores, ready for the road!\"",
+ "pl.staff.lovelace.greet": [
+  "Attention, champion!",
+  "Ready for the field?"
+ ],
+ "pl.staff.lovelace.idle": [
+  "Morale is a weapon!",
+  "Who's the best? You're the best."
+ ],
+ "pl.staff.lovelace.hurt": [
+  "That's the spirit!",
+  "Ow! Good arm!"
+ ],
+ "pl.staff.lovelace.open": "Lieutenant Lovelace snaps to attention by the lift. \"Going out? Not without a pep talk you're not!\"",
+ "pl.staff.lovelace.pep": "\"Give me a pep talk for the road\"",
+ "pl.staff.lovelace.pep_r": "\"You are a WINNER. Go out there and earn it!\" You'll feel it when you arrive.",
+ "pl.staff.fizzy.greet": [
+  "Fizz fizz!",
+  "A customer!"
+ ],
+ "pl.staff.fizzy.idle": [
+  "*bubble*",
+  "One for the road?"
+ ],
+ "pl.staff.fizzy.hurt": [
+  "My bubbles!",
+  "Spilt!"
+ ],
+ "pl.staff.fizzy.open": "Fizzy bobs about by the lift. \"One for the road? On the house! It's your house!\"",
+ "pl.staff.fizzy.tonic": "\"One for the road\"",
+ "pl.staff.fizzy.tonic_r": "\"Fizzy's Tonic! It keeps fizzing all the way there.\" You'll feel it when you arrive.",
+ "pl.staff.peaches.greet": [
+  "Welcome home!",
+  "There you are!"
+ ],
+ "pl.staff.peaches.idle": [
+  "Every guest is a valued guest.",
+  "Welcome home!"
+ ],
+ "pl.staff.peaches.hurt": [
+  "Oh!",
+  "Please don't."
+ ],
+ "pl.staff.peaches.open": "Miss Peaches waits by the lift as if it were her desk. \"Welcome home, guest. Is there anything I can do before you go?\"",
+ "pl.staff.peaches.welcome": "\"Tell me I'm welcome back\"",
+ "pl.staff.peaches.welcome_r": "\"You are always welcome. Always. Come home safe.\" You'll feel it when you arrive.",
+ "pl.gate.arcade.up": "Go up to the Grand Arcade",
+ "pl.gate.peaches.recordings": "Give her the customer recordings",
+ "pl.gate.peaches.recordings_r": "She plays the first few seconds and her painted face does something like a smile. \"Our guests. Every one. Thank you.\" You feel welcome; it is a strange feeling.",
+ "pl.gate.peaches.join": "\"Would you come and work at my bunker?\"",
+ "pl.gate.peaches.join_r": "\"A home with a guest who comes back! I would like that very much.\"",
+ "pl.gate.peaches.joined": "Miss Peaches has joined your bunker's staff.",
+ "pl.arcade.title": "THE GRAND ARCADE",
+ "pl.arcade.l1": "Floor One: the House of Affections, the Chemical Republic.",
+ "pl.arcade.l2": "\"Every desire has a counter.\""
+}

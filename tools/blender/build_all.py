@@ -104,7 +104,7 @@ def main():
     mz.define_materials(agency.MATERIALS)
     import kits_works_bunker_crypt, kits_executive_megaplex_hospital_basilica, kits_robots_loot, kits_drowned_dust, kits_home, kits_anomalous, actors2
     import actors_collections, actors_overgrowth, kits_fittings2, kits_grand2, kits_aftermath, kits_arms, kits_curios3, actors_havenot
-    import kits_asylum2, actors_asylum, kits_cafe, kits_clinic, actors_clinic, kits_warbunker, actors_warbunker
+    import kits_asylum2, actors_asylum, kits_cafe, kits_clinic, actors_clinic, kits_warbunker, actors_warbunker, actors_port_liberty
     import actors_carbon, actors_carbon2
     import kits_robotorium, actors_robotorium
     import kits_port_liberty
@@ -150,6 +150,7 @@ def main():
     actors.ACTORS.update(actors_asylum.ACTORS_ASYLUM)
     actors.ACTORS.update(actors_clinic.ACTORS_CLINIC)
     actors.ACTORS.update(actors_warbunker.ACTORS_WARBUNKER)
+    actors.ACTORS.update(actors_port_liberty.ACTORS_PORT_LIBERTY)
     actors.ACTORS.update(actors_carbon.ACTORS_CARBON)
     actors.ACTORS.update(actors_carbon2.ACTORS_CARBON2)
     actors.ACTORS.update(actors_robotorium.ACTORS_ROBOTORIUM)

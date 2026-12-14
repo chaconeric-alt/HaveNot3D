@@ -8,8 +8,8 @@ reception's utility closet. Four ways past the checkpoint, none of them a fight 
 collect them at reception's Armed Guest hatch), show a faction ID at the badge reader (an armed contractor), come up
 through the culvert (and be a Person of Interest until registered), or walk through the scanner arch armed (and be a
 Trespasser: the gate locks, the checkpoint's turrets go to war, and the security console's reset puts it right).
-Miss Peaches registers guests at the desk: the account (the kept systems tier and status, the tally loyalty) is the
-character's, and carries to the floors above when they are built.
+Miss Peaches registers guests at the desk: the account (the kept systems tier and status, the tally debt, and the
+character's Reward Points for loyalty, as Eric chose on 14 Dec) is the character's, and carries to the floors above when they are built.
 
 The map is laid a cell of wall between rooms (the engine's walls are cells). Its things are port_liberty_gate_things.py;
 its words are games/havenot/words/port_liberty.json.
@@ -63,8 +63,7 @@ L["systems"] = {
                                      fx('war', side='pl_security', on='player'), fx('alarm', radius=30)],
                       "clear": [msg(W('status.clear'), 'good'), fx('peace', side='pl_security', on='player')]}},
 }
-L["tallies"] = {"loyalty": {"name": "Loyalty"},
-                "debt": {"name": "Medical debt", "cross": [{"at": 0, "up": [system('status', 'delinquent')]}]}}
+L["tallies"] = {"debt": {"name": "Medical debt", "cross": [{"at": 0, "up": [system('status', 'delinquent')]}]}}
 L["factions"] = {"pl_security": {"name": "Port Liberty Security", "hostile": []},
                  "neutral": {"name": "Neutral", "hostile": []}}
 

@@ -61,7 +61,7 @@
   "defs/overlays.json",
   "defs/curios.json",
   "defs/robotorium.json",
-  "defs/port_liberty.json"
+  "defs/port_liberty.json", "defs/port_liberty_f1.json"
  ],
  "levels": [
   "levels/home.json",
@@ -97,7 +97,7 @@
   "levels/robotorium_a.json",
   "levels/robotorium_a_draft.json",
   "levels/robotorium_a_wreck.json",
-  "levels/pl_concourse.json"
+  "levels/pl_concourse.json", "levels/pl_f1.json"
  ],
  "looks": {
   "exalted_cup": {
@@ -192,7 +192,8 @@
   "pl_friendly_face": {"name": "Friendly Face", "slot": "chemical", "secs": 60, "flag": "pl_friendly_face", "mods": {}, "text": "Friendly Face: you mean well, and it shows."},
   "pl_tomorrow": {"name": "Tomorrow's Health", "slot": "chemical", "secs": 60, "lock": 60, "mods": {}, "text": "Tomorrow's Health: borrowed today. Nothing else will take for a minute."},
   "pl_pep_talk": {"name": "Pep Talk", "slot": "morale", "secs": 90, "mods": {"dealt": 1.15, "drift": 0.85}, "text": "You are a winner. Lieutenant Lovelace said so."},
-  "pl_high_spirits": {"name": "High Spirits", "slot": "morale", "secs": 300, "mods": {"taken": 0.9, "speed": 1.05}, "text": "High spirits: somebody is glad you came."}
+  "pl_high_spirits": {"name": "High Spirits", "slot": "morale", "secs": 300, "mods": {"taken": 0.9, "speed": 1.05}, "text": "High spirits: somebody is glad you came."},
+  "pl_fizz_tonic": {"name": "Fizzy's Tonic", "slot": "drink", "secs": 120, "mods": {"regen": 0.5}, "text": "Fizzy's Tonic: bubbles all the way down."}
  },
  "generators": [
   "rooms",
@@ -509,6 +510,7 @@
    "lines": [[0.3, "@rt.bunker.ride.l1"], [2.0, "@rt.bunker.ride.l2"]], "min": 3, "first": 5},
   "rt_approach": {"picture": "pictures/rt_vista.png", "dim": 0.92, "title": "@rt.approach.title",
    "lines": [[0.4, "@rt.approach.l1"], [3.0, "@rt.approach.l2"], [5.8, "@rt.approach.l3"]], "min": 4, "first": 8.5},
+  "pl_arcade": {"picture": "pictures/pl_atrium.jpg", "dim": 0.85, "title": "@pl.arcade.title", "lines": [[0.4, "@pl.arcade.l1"], [2.2, "@pl.arcade.l2"]], "min": 3, "first": 5},
   "pl_approach": {"picture": "pictures/pl_vista.jpg", "dim": 0.9, "title": "@pl.approach.title",
    "lines": [[0.4, "@pl.approach.l1"], [2.8, "@pl.approach.l2"], [6.0, "@pl.approach.l3"]], "min": 4, "first": 9}
  },
@@ -1981,6 +1983,12 @@
    "none": {"name": "NONE"}, "employee": {"name": "EMPLOYEE"}, "management": {"name": "MANAGEMENT"}}},
   "status": {"name": "Security status", "states": {
    "clear": {"name": "CLEAR"}, "watched": {"name": "PERSON OF INTEREST"}, "delinquent": {"name": "DELINQUENT"},
-   "trespasser": {"name": "TRESPASSER", "lights": {"energy": 0.85, "color": [1.0, 0.3, 0.25]}}}}
+   "trespasser": {"name": "TRESPASSER", "lights": {"energy": 0.85, "color": [1.0, 0.3, 0.25]}}}},
+  "pl_fountains": {"name": "Fountain feed", "states": {
+   "leaking": {"name": "LEAKING"}, "shut": {"name": "SHUT", "say": "The fountain feed: shut. The fountains gurgle and go still.", "kind": "good", "sound": "locker"}}},
+  "pl_sterilizer": {"name": "Sterilization", "states": {
+   "off": {"name": "OFFLINE"}, "on": {"name": "RUNNING", "say": "Sterilization: running. The fountains glow a cleaner blue.", "kind": "good", "sound": "confirm"}}},
+  "pl_lighting": {"name": "Garden lighting", "states": {
+   "dark": {"name": "OUT", "lights": {"energy": 0.04}}, "lit": {"name": "ON", "say": "The garden lights come up, moon-white.", "kind": "good", "sound": "confirm"}}}
  }
 }

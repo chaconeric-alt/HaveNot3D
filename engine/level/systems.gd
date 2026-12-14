@@ -214,9 +214,13 @@ func remember() -> Dictionary:
 
 ## Back as it was left: the states, the things and the lights as they say, quietly (what came of a change then has
 ## been remembered with what it changed). A kept system stays as the character keeps it: it may have changed on
-## another level of the installation since.
-func recall(r: Dictionary) -> void:
+## another level of the installation since. One written "forget": true, `days` after it was left (a day or more: not a
+## save come back to), starts as its level says instead (a valve shut by hand that does not hold: Port Liberty's
+## leaking fountains).
+func recall(r: Dictionary, days := 0) -> void:
 	for n in r:
+		if days > 0 and spec.get(n, {}).get("forget", false):
+			continue
 		if state.has(n) and not kept(n) and states(n).has(str(r[n])):
 			state[n] = str(r[n])
 	_apply()
