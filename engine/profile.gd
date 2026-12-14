@@ -140,7 +140,7 @@ func bank(credits: int, weapons: Array, armor: float, haul: Dictionary, gear: Ar
 						d["trophies"].append(id)
 	for g in gear:
 		_keep("gear", g)
-	r["load"] = {"weapons": weapons.duplicate(), "gear": gear.duplicate()}
+	r["load"] = {"weapons": weapons.duplicate(), "gear": gear.duplicate(), "vest": wears_vest()}
 	save()
 
 
@@ -165,6 +165,16 @@ func load_of() -> Dictionary:
 ## The gear in the load that the bunker has, one a place: what they will wear.
 func worn() -> Array:
 	return Carrying.wearable(load_of()["gear"].filter(func(g: String) -> bool: return d.get("gear", []).has(g)))
+
+
+## They wear the vest on the stand (unless they chose to leave it there: the stand, HomeArmoury.stand).
+func wears_vest() -> bool:
+	return bool(load_of().get("vest", true))
+
+
+func set_vest(on: bool) -> void:
+	load_of()["vest"] = on
+	save()
 
 
 ## Take that weapon when leaving: false if their hands are full.
@@ -217,7 +227,8 @@ func outfit(cfg: Dictionary, take := false) -> void:
 		ws = kit.slice(0, Carrying.slots(gear))
 	cfg["weapons"] = ws
 	cfg["gear"] = gear
-	cfg["armor"] = maxf(float(cfg.get("armor", 0.0)), float(d["armor"])) + float(Carrying.armour(gear).get("points", 0.0))      # (armour worn goes out whole)
+	var vest := float(d["armor"]) if wears_vest() else 0.0
+	cfg["armor"] = maxf(float(cfg.get("armor", 0.0)), vest) + float(Carrying.armour(gear).get("points", 0.0))      # (armour worn goes out whole)
 	cfg["ammo"] = out_ammo(ws, gear, cfg.get("ammo", {}), take)
 	cfg["meds"] = out_meds(gear, take)
 

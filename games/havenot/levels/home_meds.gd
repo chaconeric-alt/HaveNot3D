@@ -3,7 +3,7 @@ extends RefCounted
 ## Eric's testers, 13 Dec: "portable healing packages with a key to use them for in-combat healing"):
 ##   - the medical station sells them at its price (40 cr for 40), into the store, three at most (what can be carried);
 ##   - setting out takes them; home alive, those not used come back;
-##   - H heals 40 over a second, not at once; not when whole; with none left, it says so;
+##   - H heals 40 over a second, not at once; not when whole; with none left, it says so; never in the bunker (safe);
 ##   - a Health Pak walked into at full health is kept as a pack while there is room, and left lying when there is not;
 ##   - a med pouch carries three more.
 ## The credits, the store, the gear and the player's health and packs are put back as they were.
@@ -61,6 +61,9 @@ func _out_and_home() -> void:
 func _using() -> void:
 	var m: PlayerMeds = t.pl.meds
 	m.packs = [40]
+	t.pl.hp = 30.0
+	t.say(t.pl.safe() and not m.use() and m.packs.size() == 1, "in the bunker H does nothing: its bed and station heal")
+	t.pl.cfg["safe"] = false                       # the rest as in a level
 	t.pl.hp = t.pl.max_hp
 	t.say(not m.use() and m.packs.size() == 1, "H does nothing when you are whole")
 	t.pl.hp = 30.0
@@ -71,6 +74,7 @@ func _using() -> void:
 	t.say(used and early < 40.0 and absf(t.pl.hp - 70.0) < 0.01 and m.packs.is_empty(),
 		"  hurt (30), it heals 40 over a second, not at once (%.0f after two frames, %.0f after a second)" % [early, t.pl.hp])
 	t.say(not m.use(), "  with none left, nothing")
+	t.pl.cfg["safe"] = true
 
 
 func _found() -> void:

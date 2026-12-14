@@ -175,6 +175,7 @@ func _paid() -> void:
 
 func _pack_bought() -> void:
 	if buy_pack():
+		home.dress()
 		Game.say(home.word("medic_pack_said") % Profile.med_store().size(), "good")
 		LM.sound("pickup")
 	medic()

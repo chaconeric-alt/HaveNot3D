@@ -4,6 +4,7 @@ extends RefCounted
 ##   travelling              from another level of the expedition: what they carried, as they were, at a named way in
 ##                           of this one (the travel effect; SPEC.md 5.19)
 ##   by the bunker's lift    with the armoury's outfit (Profile.outfit)
+##   at the bunker           wearing that outfit, as they would leave with it (the level's player `safe`: not fired)
 ##   otherwise               with the game's and the level's settings, at the level's start
 ## Arriving afresh (by the lift, at the bunker, from the title), the character is as hurt as they are (Profile.wounds):
 ## wounds not healed at home go out with them.
@@ -28,6 +29,8 @@ static func make(level: Level, data: Dictionary, back: Dictionary, carry: Dictio
 		SavePoint.fit(cfg, carry)                    # travelling: what they carried, not the armoury's outfit
 	elif Profile.sortie and not data.get("home", false):      # they came by the bunker's lift: the armoury comes too
 		Profile.outfit(cfg, true)
+	elif data.get("home", false):                    # at home they wear what they will take (Eric's testers, 13 Dec)
+		Profile.outfit(cfg)
 	Profile.sortie = false
 	pl.setup(level, cfg)
 	if back.has("player"):

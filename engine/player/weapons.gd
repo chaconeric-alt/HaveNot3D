@@ -33,6 +33,23 @@ func setup(player: Player) -> void:
 	equip(0)
 
 
+## Carry these weapons, with this much of each ammunition, in place of what was carried (the bunker's rack changed):
+## the magazines empty again, and the first is drawn; with none, the hand is empty.
+func carry(ws: Array, am: Dictionary) -> void:
+	weapons = ws.duplicate()
+	for k in am:
+		ammo[k] = int(am[k])
+	mags.loaded = {}
+	current = 0
+	if weapons.is_empty():
+		if _vm:
+			_vm.queue_free()
+			_vm = null
+		Game.changed.emit()
+	else:
+		equip(0)
+
+
 func weapon() -> Dictionary:
 	if weapons.is_empty():
 		return {}
@@ -200,7 +217,7 @@ func step(dt: float, zoom: float, bob: float, pressing: bool) -> void:
 	pl.hold.visible = zoom < 0.85
 	pl.hold.rotation = Vector3(0.05 + recoil * 0.22 - _switch * 0.8 - r * 0.55, 0.06 - _sway.x * 1.5, r * 0.45)
 	_cool -= dt
-	if pressing and cooled() and not w.is_empty() and (w.get("auto", true) or not _fire_held):
+	if pressing and cooled() and not w.is_empty() and (w.get("auto", true) or not _fire_held) and not pl.safe():
 		fire(w)
 	_fire_held = pressing
 

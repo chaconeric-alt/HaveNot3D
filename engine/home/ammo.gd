@@ -113,8 +113,9 @@ func _used_by(ws: Array) -> Array:
 	return LM.defs.get("ammo", {}).keys().filter(func(k: String) -> bool: return used.has(k) and price(k) > 0.0)
 
 
-## Say how it went: nothing wanted, nothing paid for, or `done`.
+## Say how it went: nothing wanted, nothing paid for, or `done`; what the player carries here shows what was bought.
 func _said(n: int, want: int, done: String) -> void:
+	home.dress()
 	if want <= 0:
 		Game.say(home.word("ammo_full"), "info")
 	elif n <= 0:

@@ -22,8 +22,8 @@
   "density": 0.004
  },
  "player": {
-  "weapons": [],
-  "lamp": false
+  "lamp": false,
+  "safe": true
  },
  "legend": {
   "g": {

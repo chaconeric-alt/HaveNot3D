@@ -163,6 +163,21 @@ func apply_character(c: Dictionary) -> void:
 	lamp.spot_range = eye.lamp_reach() * (1.0 + CharacterSheet.gives(c, "lamp"))
 
 
+## A safe place (a level's player `safe`: the bunker): the guns carried are not fired, med packs are not used.
+func safe() -> bool:
+	return bool(cfg.get("safe", false))
+
+
+## Dressed again as those settings say (the bunker's rack or its counters changed): the weapons in hand, the gear worn,
+## the armour, the ammunition and the med packs. Health stays as it is.
+func put_on(c: Dictionary) -> void:
+	gear = c.get("gear", []).duplicate()
+	armor = float(c.get("armor", 0.0))
+	arms.carry(c.get("weapons", []), c.get("ammo", {}))
+	meds.packs = c.get("meds", []).duplicate()
+	Game.changed.emit()
+
+
 func shake(s: float) -> void:
 	eye.shake(s)
 

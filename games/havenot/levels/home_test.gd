@@ -41,7 +41,8 @@ func _rooms() -> void:
 	var want := ["Bedroom", "Bathroom", "Den", "Living Room", "Communications", "Armoury", "Robot Room", "Security"]
 	var missing: Array = want.filter(func(r): return not names.has(r))
 	say(missing.is_empty(), "the bunker has all eight rooms %s" % [missing])
-	say(level.actors.is_empty() and pl.weapons.is_empty(), "nothing in it fights, and you carry nothing")
+	say(level.actors.is_empty() and pl.weapons == LM.game["player"]["weapons"] and pl.safe(),
+		"nothing in it fights, and you carry what you would take (a new scavenger: the game's own kit, %s), safe" % [pl.weapons])
 	var unreachable := 0
 	var start := level.center(level.start_cell, 0.0)
 	for dp in level.doors:
@@ -247,6 +248,7 @@ func _loadout() -> void:
 	await frames(2)
 	say(Game.hud.in_panel(), "  the rack shows it, with a line to change each")
 	Game.hud.close_panel()
+	_worn_here(hm)
 	var sling := -1
 	for i in hm.armoury.goods().size():
 		if hm.armoury.goods()[i][0] == "sling":
@@ -263,6 +265,25 @@ func _loadout() -> void:
 	Profile.take_off("sling")
 	say(Profile.load_of()["weapons"] == ["handgun", "plasma"], "  without the sling, the gun chosen last stays behind")
 	_armourer(hm)
+
+
+## Worn here as chosen (Home.dress; Eric's testers, 13 Dec): in hand what will be taken, the trigger safe; the vest
+## comes off at the stand, and goes out or stays as chosen.
+func _worn_here(hm: Home) -> void:
+	var loaded: int = pl.arms.in_magazine()
+	for i in 10:
+		pl.arms.step(1.0 / 60.0, 0.0, 0.0, true)       # the trigger held for a sixth of a second
+	say(pl.weapons == ["handgun", "plasma"] and pl.arms.in_magazine() == loaded and loaded > 0,
+		"  in the bunker you hold what the rack says (%s), and the trigger does nothing here (%d loaded)" % [pl.weapons, pl.arms.in_magazine()])
+	var with_vest: float = _outfit()["armor"]
+	hm.use_prop(null, "armor")
+	Profile.set_vest(false)
+	hm.armoury.stand()
+	var without: float = _outfit()["armor"]
+	say(with_vest == 50.0 and without == 0.0 and pl.armor == 0.0, "  the vest comes off at the stand: out with %.0f, without it %.0f (wearing %.0f)" % [with_vest, without, pl.armor])
+	Profile.set_vest(true)
+	hm.armoury.stand()
+	Game.hud.close_panel()
 
 
 ## The outfitter as an armourer (the Carbon House, 4 Dec): its guns and suits come in with the threat levels the world

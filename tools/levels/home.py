@@ -107,7 +107,7 @@ level = dict(
     id='home', name='Home (your bunker)', kit='home', style='hm_hall', home=True, off_duty=True,
     intro='Home. The door seals, the kettle works, and nothing in here wants you dead. B: decorate.',
     ambient=[0.42, 0.33, 0.24], ambient_energy=0.6, exposure=1.0, fog=dict(color=[0.16, 0.11, 0.07], density=0.004),
-    player=dict(weapons=[], lamp=False),
+    player=dict(lamp=False, safe=True),         # the rack's load is worn (Arrival), and never fired here
     legend={'g': {'door': 'door_hm_gear'}, 'V': {'door': 'door_hm_vault'}},
     map=MAP, rooms=ROOMS, things=things,
     objectives=[dict(text='Home. The lift out is behind the vault door, at the east end of the hall.')], triggers=[])

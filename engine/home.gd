@@ -207,6 +207,18 @@ func _robot() -> void:
 
 # ------------------------------------------------------------------ using the furniture
 ## A panel at this furniture (HomeArmoury uses it too).
+## The player as the rack says, here and now: what they will take in hand, the gear they will wear, the armour, the
+## ammunition and the med packs they would go out with (Profile.outfit; Eric's testers, 13 Dec: players wanted to see
+## their armour and guns in the bunker). Called as the rack or a counter changes any of it.
+func dress() -> void:
+	var pl := Game.player as Player
+	if pl == null or not is_instance_valid(pl):
+		return
+	var c := {"weapons": LM.game.get("player", {}).get("weapons", []).duplicate(), "ammo": LM.game.get("player", {}).get("ammo", {}).duplicate()}
+	Profile.outfit(c)
+	pl.put_on(c)
+
+
 func panel(kicker: String, title: String, text: String, options: Array = []) -> void:
 	Game.hud.repanel(self, {"kicker": kicker, "title": title, "text": text, "options": options})
 
@@ -243,7 +255,7 @@ func use_prop(_prop: Node, what: String) -> void:
 		"rack":
 			armoury.rack()
 		"armor":
-			say_panel("armor", (word("armor_text") % int(p["armor"])) if int(p["armor"]) > 0 else word("armor_bare"))
+			armoury.stand()
 		"locker", "security":
 			say_panel(what, word(what + "_text"))
 		"medic":

@@ -42,6 +42,8 @@ func mending() -> bool:
 
 ## H: use the next pack, if there is one, they are hurt and none is being used already. False if not (said).
 func use() -> bool:
+	if pl.safe():                                  # the bunker: its bed and its medical station heal wounds
+		return false
 	if packs.is_empty():
 		Game.say(_word("med_none", "No med packs."), "warn")
 		return false

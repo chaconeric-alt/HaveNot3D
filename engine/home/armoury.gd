@@ -16,6 +16,7 @@ func _init(h: Home) -> void:
 
 ## The rack's panel: what they will take and wear, what else there is, and a line for each to change it.
 func rack() -> void:
+	home.dress()                                     # worn here as chosen (Home.dress)
 	var ld := Profile.load_of()
 	var worn := Profile.worn()
 	var hands := "%d of %d" % [ld["weapons"].size(), Carrying.slots(worn)] if Carrying.limited() else "%d" % ld["weapons"].size()
@@ -28,6 +29,23 @@ func rack() -> void:
 		opts.append({"label": home.word("gear_off" if worn.has(g) else "gear_wear") % _name(g, "items"), "do": _toggle_gear.bind(g)})
 	opts.append({"label": home.word("outfitter_open"), "do": outfitter})
 	home.say_panel("rack", text, opts)
+
+
+## The armour stand: the best vest brought home, worn here and out of the lift unless it is left on the stand.
+func stand() -> void:
+	var good := int(Profile.d["armor"])
+	if good <= 0:
+		home.say_panel("armor", home.word("armor_bare"))
+		return
+	home.dress()
+	var on := Profile.wears_vest()
+	var text: String = home.word("armor_text") % good + "\n\n" + home.word("armor_on" if on else "armor_off")
+	home.say_panel("armor", text, [{"label": home.word("armor_take_off" if on else "armor_put_on"), "do": _toggle_vest}])
+
+
+func _toggle_vest() -> void:
+	Profile.set_vest(not Profile.wears_vest())
+	stand()
 
 
 ## What can be taken: the game's own kit, then what is on the rack.
@@ -126,6 +144,7 @@ func sell(id: String) -> bool:
 	Game.credits = int(Profile.d["credits"])
 	Game.changed.emit()
 	Game.say(home.word("outfitter_sold") % [_name(id, "items"), paid], "good")
+	home.dress()
 	if Game.hud and Game.hud.in_panel():
 		if sellable().is_empty():
 			outfitter()
