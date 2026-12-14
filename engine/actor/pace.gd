@@ -11,6 +11,8 @@ extends RefCounted
 class_name ActorPace
 
 const DEFAULTS := {"near": 20.0, "far": 40.0, "mid_every": 2, "far_every": 4}
+const FOOTING := 12              # physics ticks off the floor that still count as on its feet: a robot riding over a step
+                                 # or a plate loses the floor for a tick or two, and should not take that for a fall
 
 var a: ActorCore
 var steps := 1.0                 # ticks of time this thought carries: slide moves it that far
@@ -18,6 +20,7 @@ var _held := 0.0                 # time since its last thought
 var _phase := -1                 # its own place in the cycle, from its key's seed: the far ones do not all think at once
 var _manual := false             # its animation is advanced with its thoughts, not by Godot every frame
 var _mode := AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
+var _floor_at := -1000           # the physics tick it last stood on the floor
 
 static var _spec := {}
 
@@ -81,7 +84,15 @@ func calm() -> bool:
 		return false
 	if a.target() != Game.player:                   # fighting another faction's
 		return false
-	return a.fixed or a.is_on_floor() or (a.move != null and a.move.fly)
+	return a.fixed or on_feet() or (a.move != null and a.move.fly)
+
+
+## On the floor now, or a moment ago (FOOTING): a tick or two off it, riding over a step, is not a fall.
+func on_feet() -> bool:
+	var now := Engine.get_physics_frames()
+	if a.is_on_floor():
+		_floor_at = now
+	return now - _floor_at <= FOOTING
 
 
 ## move_and_slide over the time this thought carries: as far as it would have gone, tick by tick.
