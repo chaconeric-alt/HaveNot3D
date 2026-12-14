@@ -92,11 +92,12 @@ static func _around(sp: Spawner, e: Dictionary, pr: Prop, meta: Dictionary) -> v
 		_part(sp, e["around"], e["at"], pos, atan2(to.x, to.z), "/around.%d" % k)
 
 
-## A container: what it holds sits in its places, to be taken. "find:weapon" and "find:armor" are the place's find
+## A container: what it holds sits in its places, to be taken (a claw machine's, caged behind its glass until won). "find:weapon" and "find:armor" are the place's find
 ## (Threat.find_item): a weapon or a suit of its threat level (its room's, if the room has one: Threat.at), the same in a
 ## world every visit.
 static func _holds(sp: Spawner, e: Dictionary, pr: Prop, meta: Dictionary) -> void:
 	var slots: Array = meta.get("slots", [])
+	var claw := ClawCabinet.is_claw(e)
 	var hi := 0
 	for held in e.get("holds", []):
 		if hi >= slots.size():
@@ -114,9 +115,12 @@ static func _holds(sp: Spawner, e: Dictionary, pr: Prop, meta: Dictionary) -> vo
 				continue
 		var ie: Dictionary = (held if held is Dictionary else {"item": held}).duplicate()
 		ie["rest"] = true
+		var out := claw and ClawCabinet.won_key(sp.making(), ".%d" % hi)     # a claw's prize won on an earlier visit
+		if claw and not out:
+			ie["caged"] = true                          # behind a claw machine's glass until won (ClawCabinet)
 		var pk := Pickup.new()
 		sp.level.add_child(pk)
-		pk.position = pr.transform * LM.vec(slots[hi])
+		pk.position = ClawCabinet.hatch_at(pr, hi) if out else pr.transform * LM.vec(slots[hi])
 		pk.setup(sp.level, ie, sp.ld.kit_id)
 		sp.key_part(pk, "/holds.%d" % hi)
 		hi += 1

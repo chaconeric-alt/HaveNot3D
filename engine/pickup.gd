@@ -100,9 +100,20 @@ func _process(dt: float) -> void:
 
 
 func _on_body(b: Node) -> void:
-	if b != Game.player or _armed > 0.0 or is_queued_for_deletion() or d.get("placed", false):
+	if b != Game.player or _armed > 0.0 or is_queued_for_deletion() or d.get("placed", false) or caged():
 		return
 	_take()
+
+
+## Behind a claw machine's glass (ClawCabinet): not taken by touch or by E until it is won.
+func caged() -> bool:
+	return bool(d.get("caged", false))
+
+
+## Out of its cabinet: it can be taken, in a moment.
+func uncage() -> void:
+	d.erase("caged")
+	_armed = 0.5
 
 
 ## A thing set down to stay ("placed"): what E says, and taking it up again.
@@ -111,7 +122,7 @@ func prompt() -> String:
 
 
 func use(_player: Node) -> void:
-	if not is_queued_for_deletion():
+	if not is_queued_for_deletion() and not caged():
 		_take()
 
 

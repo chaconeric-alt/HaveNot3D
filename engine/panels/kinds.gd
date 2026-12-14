@@ -4,7 +4,8 @@ extends RefCounted
 ## is today's list of options, which HudPanels draws itself.
 class_name PanelKinds
 
-static var _kinds: Dictionary = {"map_board": "res://engine/panels/map_board.gd"}
+static var _kinds: Dictionary = {"map_board": "res://engine/panels/map_board.gd", "reels": "res://engine/panels/reels.gd",
+	"claw": "res://engine/panels/claw.gd"}
 
 
 ## A kind of panel and the script of its module (a PanelModule).

@@ -180,7 +180,7 @@ func _process(_dt: float) -> void:
 func open_panel(prop: Node, spec: Dictionary) -> void:
 	if _state == "panel":
 		return
-	spec = Words.fill(spec)                              # its words from the game's words files (Words)
+	spec = Interaction.said(Words.fill(spec))           # its words from the game's words files (Words), as its flags call for
 	Game.interaction.open(prop, spec)
 	Game.run_log.said(str(spec.get("title", "")), str(spec.get("text", "")))     # what it says, in the run's log (L)
 	_state = "panel"
@@ -194,7 +194,7 @@ func open_panel(prop: Node, spec: Dictionary) -> void:
 
 ## A panel whose options carry "do": a Callable. Opens it, or swaps what an open panel shows (engine/home.gd).
 func repanel(prop: Node, spec: Dictionary) -> void:
-	spec = Words.fill(spec)
+	spec = Interaction.said(Words.fill(spec))
 	if _state != "panel":
 		open_panel(prop, spec)
 		return

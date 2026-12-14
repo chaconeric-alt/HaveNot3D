@@ -100,3 +100,14 @@ func used(id: String) -> bool:
 
 func close() -> void:
 	_host.close_requested()
+
+
+## Put up another page of the open panel in place ("start": the panel as it opened).
+func go(page_name: String) -> void:
+	var ia: Interaction = Game.interaction
+	Game.hud.repanel(ia.thing, ia.page_spec(page_name))
+
+
+## The thing the open panel belongs to (a claw machine's cabinet).
+func thing() -> Node:
+	return Game.interaction.thing

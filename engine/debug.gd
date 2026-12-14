@@ -6,6 +6,7 @@ class_name Debug
 
 static var sure_rolls := false          # every hack comes off and nothing risky goes wrong (the self-test measures the content, not luck)
 static var quick_hacks := false         # a hack takes a moment instead of 1.2 seconds
+static var next_odds := -1              # the next draw of an option's odds is this outcome (its index; the table's size, a loss): the self-test (Wagers)
 static var hold_zoom := false           # sniper mode stays on without a mouse button (--zoom: the self-test and screenshots)
 static var memory_profile := false      # the bunker is never read from or written to disk (--noprofile, the self-test)
 static var fixed_settings := false      # remembered settings (easy mode) are not loaded: the game as designed

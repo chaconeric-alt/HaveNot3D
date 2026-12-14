@@ -346,6 +346,11 @@ func _prop(e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Node3D:
 	return pr
 
 
+## The key of the thing being made now ("" between things): its parts' keys start with it.
+func making() -> String:
+	return _making
+
+
 ## A part of the thing being made (a desk's chair, a container's goods) is known by the thing's key and `suffix`.
 func key_part(n: Node, suffix: String) -> void:
 	_key(n, _making + suffix)

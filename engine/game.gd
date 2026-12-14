@@ -242,6 +242,8 @@ func _register_effects() -> void:
 	_gates.register(effects)
 	Conditions.register(effects)                      # afflict, clear: the player's conditions (Port Liberty's chemicals)
 	HomeStaff.register(effects)                       # recruit, dose: the bunker's staff, and doses given
+	Wagers.register(effects)                          # wager (a gate), health: games of chance (Port Liberty's casino)
+	ClawCabinet.register(effects)                     # claw, release: a claw machine's prizes
 
 
 ## {"text", "kind"}; or "pick": a list of lines (or "@key" to one), one drawn from the "message" stream, never the one

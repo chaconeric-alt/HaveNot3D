@@ -6,8 +6,9 @@ extends RefCounted
 ##
 ## A panel may have pages ("pages": {name: {"text", "options", "title", "picture"}}): an option's "go" puts the page of
 ## that name up in place, and "go": "start" the panel as it opened. With "when", "unless", "once" and the level's flags,
-## that is a bounded dialogue tree (Port Liberty's machines). An option's "tally" ({"debt": [1, null]}) offers it only
-## while the tallies it names are in range (Tallies).
+## that is a bounded dialogue tree (Port Liberty's machines); a panel's "says" opens it with the words its flags call
+## for (said). An option's "tally" ({"debt": [1, null]}) offers it only while the tallies it names are in range
+## (Tallies). An option's "odds" and "wager" make it a game of chance (Wagers).
 ##
 ## What has been used is kept by the thing's key (key_of: the same on every load of its level) in the level's memory
 ## (State), not written into the level's dictionaries, so level data stays as it was loaded, and a terminal used on an
@@ -57,6 +58,27 @@ func open(t: Node, s: Dictionary) -> void:
 		root = s
 
 
+## The panel as it says it now: a panel (or page) with "says", [{"text", "when", "unless", "tally"}, ...], opens with the
+## first of them whose flags and tallies hold (a machine that remembers being played, won at or refused), else its
+## "text". A copy: level data stays as it was loaded.
+static func said(s: Dictionary) -> Dictionary:
+	if not (s.get("says") is Array):
+		return s
+	for e in s["says"]:
+		if not (e is Dictionary):
+			continue
+		if e.has("when") and not Game.has_flag(str(e["when"])):
+			continue
+		if e.has("unless") and Game.has_flag(str(e["unless"])):
+			continue
+		if e.get("tally") is Dictionary and not Tallies.in_range(e["tally"]):
+			continue
+		var out := s.duplicate()
+		out["text"] = e.get("text", s.get("text", ""))
+		return out
+	return s
+
+
 ## The panel as its page `name` shows it: the panel as it opened, with the page's words and options laid over it.
 ## "start" (unless the panel has a page of that name) is the panel as it opened.
 func page_spec(name: String) -> Dictionary:
@@ -64,6 +86,8 @@ func page_spec(name: String) -> Dictionary:
 	if not pages.has(name):
 		return root
 	var out := root.duplicate()
+	if not (pages[name] as Dictionary).has("says"):     # the page's own words, not the panel's opening ones
+		out.erase("says")
 	out.merge(pages[name], true)
 	out["_page"] = name
 	return out
@@ -120,6 +144,8 @@ func offered(final := false) -> Array:
 			lab += "   [needs %s]" % Carrying.names(OptionGates.needs(o))
 		if o.has("skill"):                               # and one that needs a skill, how much
 			lab += "   [%s]" % OptionGates.skill_names(o)
+		if o.get("odds") is Array or Wagers.wager_hp(o) > 0.0:     # and a wager its price and its chance, before it is made
+			lab += "   [%s]" % Wagers.label(o)
 		if o.get("needs") is Dictionary and Game.level is Level and not (Game.level as Level).systems.ok(o["needs"]):
 			lab += "   [needs %s]" % (Game.level as Level).systems.wanted(o["needs"])      # and one the systems stop
 		out.append([i, lab, str(o.get("hint", ""))])   # "hint": what the button says when the mouse is over it
@@ -174,13 +200,19 @@ func run(o: Dictionary, key: String) -> Dictionary:
 			return {"done": false}
 	LM.sound("confirm")
 	Game.run_effects(o.get("effects"), ctx)
+	var drawn := {}
+	if o.get("odds") is Array:                       # a game of chance: one outcome drawn, or the rest, a loss (Wagers)
+		drawn = Wagers.draw(o)
+		Game.run_effects(o.get("lose") if drawn.is_empty() else drawn.get("effects"), ctx)
 	if o.has("do"):                                  # the panel's owner does something, and may put up another panel or close this one
 		var was := spec
 		(o["do"] as Callable).call()
 		if not in_panel() or not is_same(was, spec):
 			return {"done": false}
 	var result: String = o.get("result", spec.get("text", ""))
-	if o.has("results"):                             # one of several things it might say
+	if drawn.has("result"):                          # what a win says
+		result = str(drawn["result"])
+	elif o.has("results"):                           # one of several things it might say
 		result = Dice.pick(OptionGates.rolls(), o["results"])
 	return {"done": true, "text": result}
 

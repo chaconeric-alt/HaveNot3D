@@ -19,7 +19,7 @@ const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale",
 	"aloof", "run", "spine", "fears", "drains"]
 const ITEM := ["name", "kind", "value", "amount", "ammo", "color", "weapon", "model", "kit", "scale", "glow", "sound",
 	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier", "resist", "points", "place", "bait", "ammo_more", "meds", "fits", "mag",
-	"use", "verb", "doses"]
+	"use", "verb", "doses", "grip"]
 const ITEM_ARMOR := ["points", "soak"]                            # worn armour (gear): SPEC.md 5.17
 const INSTALLATION := ["name", "text", "blurb", "levels", "entrances", "regrow", "points", "show"]
 const ENTRANCE := ["name", "level", "arrive"]
