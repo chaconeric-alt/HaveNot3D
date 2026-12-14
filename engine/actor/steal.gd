@@ -9,12 +9,16 @@ extends Node
 ## "near" metres, stops and plays that clip, and takes the thing "at" seconds into it (the Mall Rat rears up on its hind
 ## legs for it: Eric, 7 Dec); with "carry" ({"bone": "head", "at": [x, y, z]}) what it carries rides on that bone of its
 ## model, at that place in the model's rest pose, rather than in front of its body.
+## What it cannot get to it gives up (Eric, 13 Dec: a mall rat went back and forth between the caved-in drop-off and a
+## wall): a thing in a cell shut for walking it never goes for, and one it comes no metre nearer to in GIVE_UP seconds
+## it leaves where it lies and never goes for again; a nest it cannot get home to, it leaves what it carries where it is.
 ## Added when the def has "steals"; one of its activities, before it hunts (ActorActivities).
 class_name ActorSteal
 
 const LOOK := 0.5                  # seconds between looks
 const GRAB := 1.0                  # metres from a thing it takes it at
 const HOME := 1.6                  # metres from its nest it leaves it at
+const GIVE_UP := 4.0               # seconds without coming a metre nearer: it cannot get there
 
 var a: Actor
 var cfg: Dictionary = {}
@@ -23,6 +27,9 @@ var _aim: Node3D = null            # the pickup it is after
 var _t := 0.0
 var _shown: Node3D = null          # what it carries, in its mouth
 var _grab := -1.0                  # seconds into its grab, or below 0 when it is not grabbing
+var _nearest := INF                # the nearest it has come to where it is going, since it set off
+var _stalled := 0.0                # seconds since it last came a metre nearer
+var _out_of_reach: Dictionary = {} # pickups it could not get to (instance id -> true): never gone for again
 
 
 func setup(actor: Actor) -> void:
@@ -49,10 +56,16 @@ func holds(dt: float) -> bool:
 		_aim = _find()
 		if _aim == null:
 			return false
+		_set_off()
 	var at := _aim.global_position
 	a.state = ActorCore.State.ALERT
 	var g: Dictionary = cfg.get("grab", {}) if cfg.get("grab") is Dictionary else {}
-	if _grab < 0.0 and Vector2(at.x - a.global_position.x, at.z - a.global_position.z).length() > float(g.get("near", GRAB)):
+	var far := Vector2(at.x - a.global_position.x, at.z - a.global_position.z).length()
+	if _grab < 0.0 and far > float(g.get("near", GRAB)):
+		if not _nearer(dt, far):                     # it cannot get to it: left where it lies
+			_out_of_reach[_aim.get_instance_id()] = true
+			_aim = null
+			return false
 		a.move.go(dt, at, 1.0)
 		return true
 	if g.is_empty():
@@ -78,7 +91,29 @@ func _grabbing(dt: float, g: Dictionary, at: Vector3) -> bool:
 	return true
 
 
-## The nearest thing of its kinds within reach, on its floor, that it can walk to; null for none.
+## What it is going for now (null for nothing).
+func after() -> Node3D:
+	return _aim if _aim != null and is_instance_valid(_aim) else null
+
+
+## Setting off somewhere: the count of how near it has come starts again.
+func _set_off() -> void:
+	_nearest = INF
+	_stalled = 0.0
+
+
+## Still getting nearer (`far` metres off now): a metre nearer than it has been within GIVE_UP seconds. False: stuck.
+func _nearer(dt: float, far: float) -> bool:
+	if far < _nearest - 1.0:
+		_nearest = far
+		_stalled = 0.0
+	else:
+		_stalled += dt
+	return _stalled < GIVE_UP
+
+
+## The nearest thing of its kinds within reach, on its floor, that it can walk to (not in a cell shut for walking, not
+## one it has given up on); null for none.
 func _find() -> Node3D:
 	var reach := float(cfg.get("reach", 6.0))
 	var kinds: Array = cfg.get("kinds", ["treasure"])
@@ -90,8 +125,10 @@ func _find() -> Node3D:
 			continue
 		if nest != null and n.global_position.distance_to(nest.global_position) < HOME + 1.0:
 			continue                                 # its hoard
-		if not kinds.has(str(n.d.get("kind", "treasure"))):
+		if not kinds.has(str(n.d.get("kind", "treasure"))) or _out_of_reach.has(n.get_instance_id()):
 			continue
+		if a.level.is_blocked(a.level.cell_of(n.global_position), a.level.floor_of(n.global_position)):
+			continue                                 # in rubble, under a machine: nothing walks there
 		var dd: float = n.global_position.distance_to(a.global_position)
 		if dd < bd and dd <= reach and a.level.floor_of(n.global_position) == a.level.floor_of(a.global_position) \
 				and a.level.reach(a.global_position, n.global_position):
@@ -106,6 +143,7 @@ func _take(p: Node3D) -> void:
 	Events.emit("item.stolen", {"by": a.level.key_of(a), "key": a.level.key_of(p), "item": str(carrying.get("item", ""))})
 	p.queue_free()
 	_show()
+	_set_off()                                       # home now
 
 
 ## Its nest: the first thing there now with its "nest" tag; null for none.
@@ -126,6 +164,11 @@ func _home(dt: float) -> bool:
 	var flat := Vector3(at.x - a.global_position.x, 0, at.z - a.global_position.z)
 	a.state = ActorCore.State.ALERT
 	if flat.length() > HOME:
+		if not _nearer(dt, flat.length()):          # it cannot get home: it leaves it here, for good
+			var n := _leave(a.global_position)
+			if n != null:
+				_out_of_reach[n.get_instance_id()] = true
+			return false
 		a.move.go(dt, at, 1.0)
 		return true
 	_leave(a.global_position + flat * 0.5)
@@ -133,7 +176,7 @@ func _home(dt: float) -> bool:
 
 
 ## Put down what it carries, lying there (a pickup made in play: the level remembers it).
-func _leave(at: Vector3) -> void:
+func _leave(at: Vector3) -> Node3D:
 	var e := carrying.duplicate()
 	carrying = {}
 	if is_instance_valid(_shown):
@@ -143,6 +186,7 @@ func _leave(at: Vector3) -> void:
 	if n != null:
 		n.global_position = Vector3(at.x, a.level.floor_y(at), at.z)
 	Events.emit("item.hoarded", {"by": a.level.key_of(a), "item": str(e.get("item", ""))})
+	return n
 
 
 ## Killed: what it carried falls where it does.

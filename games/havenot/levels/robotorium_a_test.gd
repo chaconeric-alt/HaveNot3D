@@ -31,6 +31,7 @@ func replaces_standard() -> bool:
 func run() -> void:
 	await frames(20)
 	_storeys()
+	await runner.part("signs_clear").run()           # no sign cut by what hangs on its wall
 	_shops()
 	_nothing_inside()
 	_bricked()

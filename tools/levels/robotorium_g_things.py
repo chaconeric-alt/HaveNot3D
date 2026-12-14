@@ -56,7 +56,8 @@ def dock(F):
     F.put('crate', (17, 31), None, tag='belt_crate', glide={"route": "belt_loop", "speed": 1.8, "needs": BELT},
           use=dict(type='read', prompt=W('prompt.crate'), kicker=KICK, title=W('title.crate'), text=W('story.crate')))
     F.cache('dead_scavenger', (20, 30), None, 'courier', 'courier', ['rt_reward_card', 'rt_float', 'rt_scanner'], face='w', tag='courier')
-    F.put('rt_collapse', (15, 29), None, blocks=True)                     # the old drop-off, caved in: the feed runs out of it
+    F.put('rt_collapse', (15, 28), None, blocks=True)                     # the old drop-off, caved in: the feed runs out of it
+                                                                          # (three cells long, from the wall: (15, 29) and (15, 30))
     F.put('lt_shelf_bk', (14, 35), 'w', holds=['ch_watch'])
     F.put('lt_shelf_bk', (23, 33), 'e', holds=['fuel_cell', 'rt_bolts'])
     F.put('typewriter_desk', (23, 29), 'e', tag='belt_switch', use=panel(

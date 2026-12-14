@@ -138,7 +138,8 @@ def east(F):
     F.put('rt_mall_kiosk', (33, 10), None, face='w', tip=[10, 85], solid=False)
     F.put('debris', (34, 8), None)
     F.put('debris', (34, 10), None)
-    sign(F, 'sign.footfall', (34, 8), 'w', 24, 3.2, RED, count={"from": 41227918, "per_sec": 3})
+    sign(F, 'sign.footfall', (34, 8), 's', 24, 3.2, RED, count={"from": 41227918, "per_sec": 3})      # (on the bay's north wall: the
+                                                                                                     # shutter's housing fills the east)
     F.put('shutter_roller', (34, 9), 'e', tag='into_a', use=A.from_lz1())
     F.T.add({"start": "a", "at": [33, 9], "face": "w"})
     F.item('fuel_cell', (33, 9))

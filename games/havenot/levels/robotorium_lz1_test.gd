@@ -23,6 +23,7 @@ func run() -> void:
 	await frames(20)
 	await load("res://games/havenot/levels/robotorium_lz1_more.gd").new(runner).run()      # SVELTE and its Monoids
 	await load("res://games/havenot/levels/robotorium_lz1_windows.gd").new(runner).run()   # ... and its windows
+	await runner.part("signs_clear").run()                                                # no sign cut by what hangs on its wall
 	await load("res://games/havenot/levels/robotorium_showcases.gd").new(runner, 3).run()  # the mall's showcases
 	await load("res://games/havenot/levels/robotorium_lz1_people.gd").new(runner).run()
 	await load("res://games/havenot/levels/robotorium_lz1_halls.gd").new(runner).run()

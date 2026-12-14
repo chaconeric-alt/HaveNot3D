@@ -185,6 +185,10 @@
    "type": "item"
   },
   "rt_collapse": {
+   "cells": [
+    1,
+    3
+   ],
    "light": {
     "at": [
      0.6,

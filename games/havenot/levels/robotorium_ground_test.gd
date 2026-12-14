@@ -26,6 +26,8 @@ func run() -> void:
 	_tough()
 	await frames(20)
 	_shape()
+	await runner.part("signs_clear").run()           # no sign cut by what hangs on its wall
+	await runner.part("footprints").run()            # no cell left open inside what blocks (the rat and the rubble)
 	await _brace()
 	await _quiet_way()
 	await _detention()

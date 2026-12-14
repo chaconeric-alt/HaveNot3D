@@ -154,7 +154,8 @@ def collapse():
     for k in range(6):                                                           # dust over the floor at its foot
         m.box((rnd.uniform(0.6, 1.2), rnd.uniform(0.8, 1.6), 0.02), at=(rnd.uniform(1.4, 1.9), rnd.uniform(-5, 5), 0.01),
               rot=(0, 0, rnd.uniform(0, 90)), mat='rt_concrete')
-    return P(m, 'Caved-in Drop-off', (4.0, 3.6, 12.0), light=LAMP((0.6, 0.0, 3.5), 0.9, 7.0, (1.0, 0.85, 0.62)))
+    return P(m, 'Caved-in Drop-off', (4.0, 3.6, 12.0), cells=[1, 3],          # it shuts all three cells it lies on
+             light=LAMP((0.6, 0.0, 3.5), 0.9, 7.0, (1.0, 0.85, 0.62)))
 
 
 def broken_door():
