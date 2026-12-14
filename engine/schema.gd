@@ -46,7 +46,9 @@ const PROG_RELEASE := ["side", "thing"]
 # decides what to make), except that a "trap": "pit" is a pit.
 const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "find", "curio"]     # (find: a place's gear of its threat
 	# level; curio: one of the very Have-Not things; both for the test)
-const LEVEL_SYSTEM := ["start", "rooms", "do", "kind", "name", "requires", "trip", "trip_sound", "names"]                   # a level's systems (SPEC.md 5.25)
+const LEVEL_SYSTEM := ["start", "rooms", "do", "kind", "name", "requires", "trip", "trip_sound", "names", "keep"]           # a level's systems (SPEC.md 5.25)
+const LEVEL_TALLY := ["name", "cross"]                           # a level's tallies (SPEC.md 5.33)
+const TALLY_CROSS := ["at", "up", "down"]
 const SYSTEM := ["name", "states"]                               # the game's systems
 const LEVEL_THREAT := ["level", "cleared"]                        # a level's threat level (SPEC.md 5.26)
 const CULLING := ["per_metre", "least", "most", "pickups", "actors", "margin", "occlusion"]     # what is not drawn (5.31)
@@ -63,7 +65,7 @@ const THING_KINDS := {
 		"roam", "greet", "faction", "patrol", "keep_to", "hail"],
 	"prop": ["prop", "use", "hp", "loot", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
 		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip", "broken",
-		"breaks", "unstable", "glide", "pictures", "remake", "scheme"],
+		"breaks", "unstable", "glide", "pictures", "remake", "scheme", "watch"],
 	"item": ["item", "y", "rest", "placed"],           # and any item def key, to override it for this one
 	"rebuild": ["rebuild", "as"],
 	"trap": ["trap", "off", "phase", "ignore", "cycle", "heights", "damage", "axis", "period", "on", "color", "hear", "quiet",
@@ -115,6 +117,21 @@ static func check_defs(defs: Dictionary) -> Array:
 
 
 ## Problems with one level's things (and its objectLegend entries).
+## A level's tallies (Tallies): what each is called and the lines it crosses.
+static func _check_tallies(lv: Dictionary) -> Array:
+	var out: Array = []
+	var tallies: Dictionary = lv.get("tallies", {})
+	for n in tallies:
+		for k in tallies[n]:
+			if not k in LEVEL_TALLY:
+				out.append("level '%s', tally %s: %s" % [lv.get("id", "?"), n, unknown(k, LEVEL_TALLY)])
+		for line in tallies[n].get("cross", []):
+			for k in line:
+				if not k in TALLY_CROSS:
+					out.append("level '%s', tally %s's line: %s" % [lv.get("id", "?"), n, unknown(k, TALLY_CROSS)])
+	return out
+
+
 static func check_level(lv: Dictionary) -> Array:
 	var out: Array = []
 	var entries: Array = lv.get("things", []).duplicate()
@@ -128,6 +145,7 @@ static func check_level(lv: Dictionary) -> Array:
 			for k in systems[n]:
 				if not k in LEVEL_SYSTEM:
 					out.append("level '%s', system %s: %s" % [lv.get("id", "?"), n, unknown(k, LEVEL_SYSTEM)])
+	out += Schema._check_tallies(lv)
 	out += Schema.check_culling("level '%s'" % lv.get("id", "?"), lv.get("culling", {}))
 	for k in (lv["threat"] if lv.get("threat") is Dictionary else {}):
 		if not k in LEVEL_THREAT:
@@ -229,7 +247,7 @@ static func undocumented(spec_text: String) -> Array:
 			said[w.get_string()] = true
 	var all: Array = WEAPON + ACTOR + ITEM + INSTALLATION + ENTRANCE + REGROW + THING + PIT + COLLAPSE + STAT + SKILL + ORIGIN + MUTATION + GIVES \
 		+ PROGRAMME + PROG_SPINE + PROG_ROOM + PROG_WING + PROG_LOCK + PURPOSE + PIECE + PROG_LIFTS + DANGER + LEVEL_SYSTEM + SYSTEM + SYSTEM_STATE \
-		+ PROG_LINK + PROG_RELEASE + LEVEL_THREAT + LEVEL_WEAR + ITEM_ARMOR + CULLING + SchemaSettings.KEYS
+		+ PROG_LINK + PROG_RELEASE + LEVEL_TALLY + TALLY_CROSS + LEVEL_THREAT + LEVEL_WEAR + ITEM_ARMOR + CULLING + SchemaSettings.KEYS
 	for kind in THING_KINDS:
 		all += THING_KINDS[kind]
 	var out: Array = []

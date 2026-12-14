@@ -218,6 +218,9 @@ func _run(ef: Dictionary, ctx: Dictionary) -> void:
 # ------------------------------------------------------------------ the run's own effects
 func _register_effects() -> void:
 	effects.register("points", func(ef: Dictionary, _c: Dictionary) -> void: Points.add(int(ef.get("amount", 0)), bool(ef.get("quiet", false))))
+	effects.register("tally", Tallies.fx)
+	effects.register("stow", WeaponCheck.stow)
+	effects.register("unstow", WeaponCheck.unstow)
 	effects.register("message", _fx_message)
 	effects.register("flag", func(ef: Dictionary, _c: Dictionary) -> void: set_flag(ef.get("name", "")))
 	effects.register("sound", func(ef: Dictionary, _c: Dictionary) -> void: LM.sound(ef.get("id", "")))

@@ -4,7 +4,7 @@ extends RefCounted
 ## sectors: Eric's playtesters, 5 Dec, could not tell which sector they were in or where it began). The bands follow
 ## every wall of the room, a thin wall's face too, and stop at its doorways, windows and openings. Plain paint by
 ## default (Eric, 5 Dec: visible enough without glowing); a trim's `glow` makes them glow. Boxes, batched one draw per
-## colour; no collision, no shadows.
+## colour; no collision, no shadows. A trim's "pattern": "deco" adds painted stripes and discs (TrimDeco).
 class_name LevelTrim
 
 const DEPTH := 0.12             # how far a band stands out from the wall's face
@@ -13,10 +13,12 @@ const TOP := 0.2                # the band under the ceiling
 const GLOW := 0.0               # plain, unless the trim asks to glow
 
 var ld: LevelData
+var deco: TrimDeco               # the painted stripes and discs of the trims that have the pattern
 
 
 func _init(data: LevelData) -> void:
 	ld = data
+	deco = TrimDeco.new(data)
 
 
 ## The bands of every room that has a trim, as children of `holder`. Nothing when no room has one.
@@ -37,6 +39,7 @@ func build(holder: Node3D) -> void:
 		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mmi.name = "Trim"
 		holder.add_child(mmi)
+	deco.build(holder)
 
 
 func _cell(by: Dictionary, t: Dictionary, c: Dictionary, p: Vector2i, f: int) -> void:
@@ -57,6 +60,8 @@ func _cell(by: Dictionary, t: Dictionary, c: Dictionary, p: Vector2i, f: int) ->
 			by[key][2].append(_band(p, f, d, c, base, base / 2.0))
 		if top > 0.0 and _wall(c, p, f, d, top_lv):
 			by[key][2].append(_band(p, f, d, c, top, ceil - top / 2.0))
+		if str(t.get("pattern", "")) == "deco" and _wall(c, p, f, d, 0):
+			deco.add(t, Color(col.r, col.g, col.b), glow, c, p, f, d)
 
 
 ## Is there a wall on side d of the cell at storey lv over its floor (the builder's own rule, LevelBuilder._walls)?

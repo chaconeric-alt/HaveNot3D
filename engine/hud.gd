@@ -229,7 +229,7 @@ func paused() -> bool:
 
 ## Draw the open panel again: `text` as its body, then what it offers (or `working` while a hack runs).
 func draw_panel(text: String, working := "", final := false) -> void:
-	var t := Points.fill(Words.text(text))           # "{points}", "{name}": as they are now
+	var t := Tallies.fill(Points.fill(Words.text(text)))      # "{points}", "{name}", "{tally:...}": as they are now
 	if t.contains("{sys:") and Game.level is Level:  # ... and the level's systems' states, in an option's result too
 		t = (Game.level as Level).systems.fill(t)
 	_panels.fill(t, working, final)

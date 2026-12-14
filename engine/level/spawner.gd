@@ -342,6 +342,7 @@ func _prop(e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Node3D:
 		for q in LevelData.footprint(p, meta, e.get("face", "s")):
 			level.block(q, true, s)
 	PropParts.make(self, e, pr, meta)                   # its chair, chairs round it, footlocker, the goods it holds
+	PropWatch.attach(pr)                                # a camera that watches ("watch")
 	return pr
 
 

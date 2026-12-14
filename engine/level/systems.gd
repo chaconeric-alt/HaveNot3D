@@ -11,7 +11,8 @@ extends RefCounted
 ## A thing whose entry `needs` systems in states ({"power": "on"}, {"security": ["normal", "alert"]}) works only while
 ## they are: a door opens, a lift runs, a trap fires, a station lets its robot out, a maker makes, a terminal answers
 ## (set_working, else set_enabled); a monster that needs them powers down for good when they go. A panel option that needs them says so and is refused without them. The `system`
-## effect changes a state; `system.changed` says it did; the level's memory keeps the states. Every change shows: the
+## effect changes a state; `system.changed` says it did; the level's memory keeps the states, except a kept system's
+## ("keep": "installation"), whose one state for the whole installation the character keeps (Kept). Every change shows: the
 ## lights of the rooms it serves, a line on the screen, a sound, and "{sys:<name>}" in a terminal's words.
 class_name LevelSystems
 
@@ -20,6 +21,7 @@ var kinds: Dictionary = {}        # the game's: name -> {"name", "states": {stat
 var spec: Dictionary = {}         # the level's: name -> {"start", "rooms", "do", "kind", "name"}
 var state: Dictionary = {}        # name -> its state now
 var _watch: Array = []            # [node, needs]: everything whose entry needs a system
+var place := ""                  # what a kept system's state is kept for (Kept.place_of): its installation
 var changing := false             # telling the things that need a system of a change made in play (set_state), not of
                                   # the level being laid out or laid back as it was: a trap's "pulse" fires only then
 
@@ -27,11 +29,26 @@ var changing := false             # telling the things that need a system of a c
 func _init(lv: Level) -> void:
 	level = lv
 	kinds = LM.game.get("systems", {})
+	place = Kept.place_of(str(lv.data.get("id", "")))
 	var given: Dictionary = lv.data.get("systems", {})
 	for n in given:
 		spec[n] = given[n] if given[n] is Dictionary else {"start": str(given[n])}
 		var all := states(n)
 		state[n] = str(spec[n].get("start", all[0] if not all.is_empty() else ""))
+		var held := Kept.system(n, place) if kept(n) else ""
+		if all.has(held):
+			state[n] = held
+
+
+## Is it kept for the whole installation ("keep": "installation"), not by this level alone?
+func kept(name: String) -> bool:
+	return str(spec.get(name, {}).get("keep", "")) != ""
+
+
+## A kept system's state, written where the character keeps it.
+func _keep(name: String) -> void:
+	if kept(name):
+		Kept.set_system(name, state[name], place)
 
 
 ## Does the level have this system?
@@ -103,6 +120,7 @@ func set_state(name: String, to: String) -> void:
 		return
 	var was: String = state[name]
 	state[name] = to
+	_keep(name)
 	changing = true
 	_apply()
 	changing = false
@@ -146,6 +164,7 @@ func _recheck() -> void:
 				var was: String = state[n]
 				_trip(n, was)
 				state[n] = first
+				_keep(n)
 				changing = true
 				_apply()
 				changing = false
@@ -184,10 +203,11 @@ func remember() -> Dictionary:
 
 
 ## Back as it was left: the states, the things and the lights as they say, quietly (what came of a change then has
-## been remembered with what it changed).
+## been remembered with what it changed). A kept system stays as the character keeps it: it may have changed on
+## another level of the installation since.
 func recall(r: Dictionary) -> void:
 	for n in r:
-		if state.has(n) and states(n).has(str(r[n])):
+		if state.has(n) and not kept(n) and states(n).has(str(r[n])):
 			state[n] = str(r[n])
 	_apply()
 

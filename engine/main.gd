@@ -320,7 +320,7 @@ func _on_ended(info: Dictionary) -> void:
 		_settle()
 		State.pass_days(1)                           # home alive: a day goes by, and the places left behind catch up (Restock)
 		if player:
-			Profile.bank(Game.credits, player.weapons, player.armor, Game.haul, player.gear)
+			Profile.bank(Game.credits, player.weapons + WeaponCheck.collect_all(), player.armor, Game.haul, player.gear)      # and what was left checked
 			Profile.bank_ammo(player.arms.rounds_held())         # every round held goes back into the bunker's store
 			Profile.bank_meds(player.meds.packs)                 # and every med pack not used
 			Profile.bank_fittings(player.arms.fit.fitted, player.arms.fit.pairs.keys())      # box magazines fitted, pairs made

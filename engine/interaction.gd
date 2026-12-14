@@ -4,6 +4,11 @@ extends RefCounted
 ## and callbacks. One per run (Game.interaction). The HUD only draws: it shows what offered() lists and hands the
 ## choice to choose(). SPEC.md, "Terminals".
 ##
+## A panel may have pages ("pages": {name: {"text", "options", "title", "picture"}}): an option's "go" puts the page of
+## that name up in place, and "go": "start" the panel as it opened. With "when", "unless", "once" and the level's flags,
+## that is a bounded dialogue tree (Port Liberty's machines). An option's "tally" ({"debt": [1, null]}) offers it only
+## while the tallies it names are in range (Tallies).
+##
 ## What has been used is kept by the thing's key (key_of: the same on every load of its level) in the level's memory
 ## (State), not written into the level's dictionaries, so level data stays as it was loaded, and a terminal used on an
 ## earlier visit is still used on the next.
@@ -14,6 +19,8 @@ var thing: Node = null           # what the open panel belongs to
 var spec: Dictionary = {}        # what it says and offers: {"kicker", "title", "text", "picture", "options": [...]}
 var answer_picture: Variant = null      # the chosen option's own picture, shown with its answer (PanelPicture)
 var _choosing := ""              # the option being worked through: its key (a list's index, a module's action id)
+var page := ""                   # the page up ("": the panel as it opened); its options' used marks are "<page>/<i>"
+var root: Dictionary = {}        # the panel as it opened, which its pages are laid over
 var _used: Dictionary:          # thing key -> {option key (a list's index as a string, a module's action id): true}; in the level's memory
 	get:
 		return State.memory()["used"]
@@ -36,6 +43,8 @@ func reset() -> void:
 	thing = null
 	spec = {}
 	answer_picture = null
+	page = ""
+	root = {}
 
 
 ## A panel is up for `t`, saying and offering what `s` says (the HUD calls this from open_panel and repanel).
@@ -43,6 +52,26 @@ func open(t: Node, s: Dictionary) -> void:
 	thing = t
 	spec = s
 	answer_picture = null
+	page = str(s.get("_page", ""))
+	if page == "":
+		root = s
+
+
+## The panel as its page `name` shows it: the panel as it opened, with the page's words and options laid over it.
+## "start" (unless the panel has a page of that name) is the panel as it opened.
+func page_spec(name: String) -> Dictionary:
+	var pages: Dictionary = root.get("pages", {})
+	if not pages.has(name):
+		return root
+	var out := root.duplicate()
+	out.merge(pages[name], true)
+	out["_page"] = name
+	return out
+
+
+## What an option's used mark is kept under: its index, on a page "<page>/<index>".
+func option_key(i: int) -> String:
+	return str(i) if page == "" else "%s/%d" % [page, i]
 
 
 # ------------------------------------------------------------------ marks
@@ -76,7 +105,9 @@ func offered(final := false) -> Array:
 			continue
 		if o.has("unless") and Game.has_flag(o["unless"]):
 			continue
-		if o.get("once", false) and thing != null and is_used(thing, i):
+		if o.get("once", false) and thing != null and is_used(thing, option_key(i)):
+			continue
+		if o.get("tally") is Dictionary and not Tallies.in_range(o["tally"]):
 			continue
 		if final and not o.get("after", false):
 			continue
@@ -100,7 +131,7 @@ func offered(final := false) -> Array:
 func choose(i: int) -> void:
 	var o: Dictionary = spec["options"][i]
 	var who: Node = thing
-	var r := await run(o, str(i))
+	var r := await run(o, option_key(i))
 	if not r["done"]:
 		return
 	Game.run_log.add("you", "You", str(o.get("label", "")))          # the run's log (L): what was chosen, and the answer
@@ -109,6 +140,8 @@ func choose(i: int) -> void:
 	answer_picture = o.get("picture")                # what it shows with what it says: a camera still, a schematic
 	if o.get("close", false):
 		close_panel()
+	elif o.has("go") and view.has_method("repanel"):          # another page of the panel, in place
+		view.repanel(who, page_spec(str(o["go"])))
 	else:
 		view.draw_panel(r["text"], "", o.get("final", false))
 	if o.has("call") and who != null and is_instance_valid(who) and who.has_method(o["call"]):      # something the thing itself does
