@@ -35,7 +35,7 @@ func setup(player: Player) -> void:
 
 ## The gun's drift, in radians, as the character's Firearms skill leaves it.
 func drift(w: Dictionary) -> float:
-	return PlayerSights.drift_for(w, CharacterSheet.current())
+	return PlayerSights.drift_for(w, CharacterSheet.current()) * Conditions.mul(pl, "drift")
 
 
 ## A gun's drift in a character's hands: its `drift`, less a share for what they have that gives `aim` (Firearms).

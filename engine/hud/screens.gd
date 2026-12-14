@@ -276,6 +276,8 @@ func inventory() -> void:
 	_carry_part(str(w.get("carry_pack", "PACK")) + room, pack)
 	for b in PlayerTools.buttons(pl, style, hud.begin_play):      # set down or throw a tool or bait carried
 		box.add_child(b)
+	for b in PlayerDoses.buttons(pl, style, hud.begin_play):      # take a dose carried
+		box.add_child(b)
 	_carry_part(str(w.get("carry_keys", "KEYS AND PASSES FOR HERE")), Keyring.here())
 	if LM.game.has("points"):                       # the character's points (Points), wherever they are
 		_carry_part(Points.title().to_upper(), ["%d" % Points.held()])

@@ -3,7 +3,7 @@ extends RefCounted
 ## this is the part of it that says where, kept in the run as "where": the level being played (its id, and the seed a
 ## generated one was made from), whether an expedition was under way, and the player as they stood (place, facing,
 ## health, armour, the weapons and ammo carried, what is loaded in their magazines, the one in hand, the gear worn, the
-## med packs). The level itself comes back from its memory
+## med packs, the doses, and the conditions on them with the time each has left). The level itself comes back from its memory
 ## (LevelMemory), which Main takes into the world before saving. Main saves (F9, the pause screen's Save, arriving in
 ## a level, leaving for the title, quitting) and comes back (F10, the title screen's Restore from save). SPEC.md 5.15.
 class_name SavePoint
@@ -20,7 +20,8 @@ static func player_of(pl: Player) -> Dictionary:
 	return {"at": [p.x, p.y, p.z], "yaw": pl.rotation.y, "pitch": pl.pitch, "hp": pl.hp, "max_hp": pl.max_hp,
 		"armor": pl.armor, "weapons": pl.weapons.duplicate(), "ammo": pl.ammo.duplicate(), "current": pl.current,
 		"gear": pl.gear.duplicate(), "mags": pl.arms.mags.loaded.duplicate(), "meds": pl.meds.packs.duplicate(),
-		"fitted": pl.arms.fit.fitted.duplicate(), "pairs": pl.arms.fit.pairs.keys()}
+		"fitted": pl.arms.fit.fitted.duplicate(), "pairs": pl.arms.fit.pairs.keys(), "doses": pl.doses.carried.duplicate(),
+		"conditions": Conditions.carried(pl)}
 
 
 ## What they carried, into the settings the player is made from (in place of the armoury's outfit, which is for
@@ -32,6 +33,7 @@ static func fit(cfg: Dictionary, p: Dictionary) -> void:
 	cfg["mags"] = p.get("mags", {}).duplicate()
 	cfg["gear"] = p.get("gear", []).duplicate()
 	cfg["meds"] = p.get("meds", []).duplicate()
+	cfg["doses"] = p.get("doses", []).duplicate()
 	cfg["fitted"] = p.get("fitted", {}).duplicate()
 	cfg["pairs"] = p.get("pairs", []).duplicate()
 
@@ -47,5 +49,6 @@ static func put_back(pl: Player, p: Dictionary, where := true) -> void:
 		pl.pitch = float(p.get("pitch", 0.0))
 	pl.max_hp = float(p.get("max_hp", pl.max_hp))   # as saved: not through the settings, where the character's Physical would be added again
 	pl.hp = float(p.get("hp", pl.hp))
+	Conditions.put_back(pl, p.get("conditions", {}))       # the chemicals working, as long again as they had left
 	if not pl.weapons.is_empty():
 		pl.equip(int(p.get("current", 0)))

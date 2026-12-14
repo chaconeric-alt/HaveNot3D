@@ -323,6 +323,7 @@ func _on_ended(info: Dictionary) -> void:
 			Profile.bank(Game.credits, player.weapons + WeaponCheck.collect_all(), player.armor, Game.haul, player.gear)      # and what was left checked
 			Profile.bank_ammo(player.arms.rounds_held())         # every round held goes back into the bunker's store
 			Profile.bank_meds(player.meds.packs)                 # and every med pack not used
+			PlayerDoses.bank(player.doses.carried)               # and every dose not taken
 			Profile.bank_fittings(player.arms.fit.fitted, player.arms.fit.pairs.keys())      # box magazines fitted, pairs made
 			Profile.come_home(player.hp, player.max_hp)      # wounds are kept, and the bunker asks how to heal them
 	if was_run:

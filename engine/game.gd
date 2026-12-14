@@ -121,12 +121,14 @@ func set_look(id: String, on: bool) -> void:
 
 
 ## What the player's weapons deal, and what the player takes, are multiplied by these.
+## What the player's shots deal, times: easy mode's, and the player's conditions' `dealt` (Conditions).
 func deal_scale() -> float:
-	return float(LM.game.get("easy", {}).get("deal", 3.0)) if easy else 1.0
+	return (float(LM.game.get("easy", {}).get("deal", 3.0)) if easy else 1.0) * Conditions.mul(player, "dealt")
 
 
+## What the player takes, times: easy mode's, and the player's conditions' `taken`.
 func take_scale() -> float:
-	return 1.0 / maxf(0.01, float(LM.game.get("easy", {}).get("take", 3.0))) if easy else 1.0
+	return (1.0 / maxf(0.01, float(LM.game.get("easy", {}).get("take", 3.0))) if easy else 1.0) * Conditions.mul(player, "taken")
 
 
 func reset(keep_run := false) -> void:
@@ -238,6 +240,7 @@ func _register_effects() -> void:
 	effects.register("pass_time", func(ef: Dictionary, _c: Dictionary) -> void: State.pass_days(int(ef.get("days", 1))))
 	_prop_uses.register(effects)
 	_gates.register(effects)
+	Conditions.register(effects)                      # afflict, clear: the player's conditions (Port Liberty's chemicals)
 
 
 ## {"text", "kind"}; or "pick": a list of lines (or "@key" to one), one drawn from the "message" stream, never the one

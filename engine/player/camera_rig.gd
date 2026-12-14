@@ -1,7 +1,8 @@
 extends Node3D
 ## PlayerCamera - the player's eye. This node is the head (at Player.EYE); under it the camera, and under the camera
 ## the lamp, the hand that holds the gun (PlayerWeapons fills it) and a small light that only lights what is held.
-## It keeps the pitch (the body keeps the yaw), sniper zoom, shake, the bob and lean of walking, and the slump when you die.
+## It keeps the pitch (the body keeps the yaw), sniper zoom, shake, the bob and lean of walking, and the slump when you die,
+## and sees in the dark while a condition on the player has `dark` (Conditions: Night Picnic), lit things blazing.
 class_name PlayerCamera
 
 const PITCH_LIMIT := 1.5          # radians (86°) up or down: the mouse cannot tilt the head past this
@@ -15,6 +16,7 @@ var pitch := 0.0
 var zooming := false              # the right mouse button is held: sniper mode
 var zoom := 0.0                   # 0..1, how far in
 var _shake := 0.0
+var _night := false               # seeing in the dark: the camera's own copy of the level's environment, brightened
 
 
 func setup(player: Player) -> void:
@@ -84,6 +86,26 @@ func step(dt: float, side: float, bob: float, kick: float, dashing: bool) -> voi
 	cam.position = Vector3(randf_range(-1, 1), randf_range(-1, 1), 0) * _shake * 0.08 + Vector3(0, sin(bob * 2.0) * 0.035, 0)
 	cam.rotation.z = -side * 0.025 + randf_range(-1, 1) * _shake * 0.02
 	cam.fov = lerp(cam.fov, lerpf(cfg.get("fov", 84.0), cfg.get("zoom_fov", 20.0), zoom) + (10.0 if dashing else 0.0), 14 * dt)
+	if Conditions.any(pl, "dark") != _night:
+		night(not _night)
+
+
+## Seeing in the dark, or not: the level's environment, copied for this camera only, with the ambient light raised and
+## turned green-white, the fog thinned, and the glow of anything lit made dazzling.
+func night(on: bool) -> void:
+	_night = on
+	var base: Environment = cam.get_world_3d().environment if cam.get_world_3d() != null else null
+	if not on or base == null:
+		cam.environment = null
+		return
+	var e: Environment = base.duplicate()
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	e.ambient_light_color = Color(0.75, 1.0, 0.8)
+	e.ambient_light_energy = maxf(1.2, base.ambient_light_energy * 4.0)
+	e.fog_density = base.fog_density * 0.3
+	e.glow_intensity = base.glow_intensity * 2.5
+	e.glow_bloom = 0.35
+	cam.environment = e
 
 
 ## Dead: the view sinks to the floor and rolls over.

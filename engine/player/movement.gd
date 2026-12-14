@@ -35,11 +35,11 @@ func step(dt: float, inp: Vector2, free: bool, held: bool) -> void:
 	speed *= lerpf(1.0, cfg.get("zoom_speed", 0.22), pl.zoom)
 	if pl.level and pl.level.fluid_at(pl.global_position):      # wading
 		speed *= 0.62
-	if pl.afflictions != null:                                   # held in restraint foam (a "slow" affliction)
+	if pl.afflictions != null:                                   # held in restraint foam (a "slow" affliction), a chemical
 		speed *= pl.afflictions.speed_factor()
 	var gun: Dictionary = pl.arms.weapon() if pl.arms != null else {}
 	speed *= PlayerMovement.heavy_share(gun, inp)                # a heavy gun in hand: slower, slower still backing away
-	_dash_cool -= dt
+	_dash_cool -= dt / maxf(0.05, Conditions.mul(pl, "dash"))     # a condition's `dash`: the dash comes back faster
 	if free and pl.controls.dash_pressed() and _dash_cool <= 0.0 and PlayerMovement.can_dash(gun):
 		_dash_dir = dir if dir != Vector3.ZERO else -pl.global_transform.basis.z
 		_dash_t = DASH_TIME
@@ -55,7 +55,7 @@ func step(dt: float, inp: Vector2, free: bool, held: bool) -> void:
 		pl.velocity.z = move_toward(pl.velocity.z, dir.z * speed, acc * dt)
 	if pl.is_on_floor():
 		if free and pl.controls.jump_pressed():
-			pl.velocity.y = cfg.get("jump", 7.6)
+			pl.velocity.y = cfg.get("jump", 7.6) * Conditions.mul(pl, "jump")
 	else:
 		pl.velocity.y -= GRAVITY * dt
 	if held:

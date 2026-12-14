@@ -38,6 +38,7 @@ var movement: PlayerMovement
 var eye: PlayerCamera
 var arms: PlayerWeapons
 var meds: PlayerMeds             # the med packs carried, and using one (H)
+var doses: PlayerDoses           # the doses carried (chemicals), taken from the inventory screen
 var sights: PlayerSights         # drift, a laser scope, a smart sight's lock (T)
 # the eye's nodes, here as well because the HUD, the self-test and the actors look through them
 var head: Node3D
@@ -105,6 +106,7 @@ func setup(lv: Level, config: Dictionary) -> void:
 	add_child(arms)
 	arms.setup(self)
 	meds = PlayerMeds.new(self, config.get("meds", []))
+	doses = PlayerDoses.new(self, config.get("doses", []))
 	sights = PlayerSights.new()
 	sights.name = "Sights"
 	add_child(sights)
@@ -180,6 +182,7 @@ func put_on(c: Dictionary) -> void:
 	armor = float(c.get("armor", 0.0))
 	arms.carry(c.get("weapons", []), c.get("ammo", {}))
 	meds.packs = c.get("meds", []).duplicate()
+	doses.carried = c.get("doses", []).duplicate()
 	Game.changed.emit()
 
 
@@ -208,7 +211,7 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 		last_hit_dir = (info["from"] - global_position).normalized()
 		var k: Vector3 = global_position - info["from"]
 		k.y = 0
-		velocity += k.normalized() * info.get("knock", 2.0)
+		velocity += k.normalized() * info.get("knock", 2.0) * Conditions.mul(self, "knock")
 		velocity.y += float(info.get("lift", 0.0))     # a blast's (SPEC.md 5.21): thrown up as well as back
 	LM.sound("hurt")
 	Game.changed.emit()

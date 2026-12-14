@@ -43,10 +43,12 @@ static func stats(c: Dictionary) -> Dictionary:
 	return out
 
 
-## Its rank in a skill (0 without it), never over the skill's max.
+## Its rank in a skill (0 without it), never over the skill's max; the character being played has what a condition on
+## them adds (Conditions: Professor Brain's Hacking and Mechanics), past the max.
 static func rank(c: Dictionary, skill: String) -> int:
 	var mx := int(LM.defs.get("skills", {}).get(skill, {}).get("max", 5))
-	return clampi(int(c.get("skills", {}).get(skill, 0)), 0, mx)
+	var boost := Conditions.skill(skill) if is_same(c, State.character()) and Game.player != null else 0
+	return clampi(int(c.get("skills", {}).get(skill, 0)), 0, mx) + boost
 
 
 ## Everything that gives `what`, added up: each stat's per point over the base (less under it), each skill's per rank,

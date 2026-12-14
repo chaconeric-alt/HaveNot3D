@@ -264,6 +264,7 @@ func outfit(cfg: Dictionary, take := false) -> void:
 	cfg["armor"] = maxf(float(cfg.get("armor", 0.0)), vest) + float(Carrying.armour(gear).get("points", 0.0))      # (armour worn goes out whole)
 	cfg["ammo"] = out_ammo(ws, gear, cfg.get("ammo", {}), take)
 	cfg["meds"] = out_meds(gear, take)
+	cfg["doses"] = PlayerDoses.out(gear, take)
 	cfg["fitted"] = {}
 	for w in ws:                                     # each gun goes out as the bunker has it: its box magazine, a pair
 		if fitted().has(w):

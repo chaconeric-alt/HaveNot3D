@@ -149,6 +149,11 @@ func _take() -> void:
 			if not pl.add_ammo(d.get("ammo", "bullets"), int(d.get("amount", 10))):
 				return
 			Game.say("%s  +%d" % [name, d.get("amount", 10)], "loot")
+		"dose":                                      # carried, to be taken when the player chooses (PlayerDoses)
+			if not pl.doses.add(str(d.get("item", ""))):
+				Game.say(_words("dose_full", "No room for another dose: %s.") % name, "warn")
+				return
+			Game.say(_words("dose_kept", "%s: carried (I to take it).") % name, "loot")
 		"quest":                                     # something the story wants: it sets its "flag", and says what it is
 			Profile.add_to_keyring(str(d.get("item", "")))      # ... and stays on the keyring for good
 			Game.say(d.get("text", name), "key")

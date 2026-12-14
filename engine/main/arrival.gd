@@ -23,11 +23,13 @@ static func make(level: Level, data: Dictionary, back: Dictionary, carry: Dictio
 	var cfg: Dictionary = LM.game.get("player", {}).duplicate(true)
 	for k in data.get("player", {}):
 		cfg[k] = data["player"][k]
+	var set_off := false                             # came by the bunker's lift: what its staff gave them starts as they arrive
 	if back.has("player"):
 		SavePoint.fit(cfg, back["player"])
 	elif not carry.is_empty():
 		SavePoint.fit(cfg, carry)                    # travelling: what they carried, not the armoury's outfit
 	elif Profile.sortie and not data.get("home", false):      # they came by the bunker's lift: the armoury comes too
+		set_off = true
 		Profile.outfit(cfg, true)
 		Profile.pack_out()                           # and what they chose from the vault, in the pack
 	elif data.get("home", false):                    # at home they wear what they will take (Eric's testers, 13 Dec)
@@ -40,6 +42,8 @@ static func make(level: Level, data: Dictionary, back: Dictionary, carry: Dictio
 		SavePoint.put_back(pl, carry, false)         # as they were (health, the weapon in hand), but here
 	else:
 		pl.hp = maxf(1.0, pl.max_hp * (1.0 - Profile.wounds()))      # the wounds not healed come too (HomeHealing)
+	if set_off:
+		Conditions.set_off(pl)                       # what the bunker's staff gave them starts now (Conditions.send_off)
 	return pl
 
 
