@@ -17,8 +17,15 @@ F1_PINK = ('pl_sofa', 'pl_recliner', 'pl_tri_table', 'pl_cubicle', 'pl_partition
            'pl_lovelace', 'pl_duchess', 'pl_honey', 'pl_velvet9', 'pl_absolutely', 'pl_martini')
 F1_BLUE = ('pl_fountain', 'pl_spill', 'pl_bar', 'pl_stool', 'pl_pill_counter', 'pl_escalator', 'pl_keypad', 'pl_valve_panel',
            'pl_bartender', 'pl_drink_server', 'pl_pharmabot')
+F2_GREEN = ('pl_slot_cabinet', 'pl_deco_cabinet', 'pl_card_table', 'pl_roulette', 'pl_wheel', 'pl_oracle', 'pl_claw_cabinet',
+            'pl_cashier_cage', 'pl_velvet_rope', 'pl_dealer', 'pl_pit_boss')
+F2_RED = ('pl_hp_machine', 'pl_iv_couch', 'pl_autodoc', 'pl_waste_vat', 'pl_collector_dock', 'door_pl_cell', 'pl_dispenser',
+          'pl_intake_tube', 'pl_auction_display', 'pl_registry', 'pl_scrawl', 'pl_service_hatch', 'pl_node_rack',
+          'pl_service_stair', 'pl_custodian')
 NEWER_MORE = {'port_liberty': [(('pl_atrium', 'pl_affections', 'pl_salon', 'pl_garden', 'pl_suites'), lambda n: n in F1_PINK, None),
-                               (('pl_bar', 'pl_pharmacy', 'pl_plaza', 'pl_landing'), lambda n: n in F1_BLUE, 'port_liberty_f1.json')]}
+                               (('pl_bar', 'pl_pharmacy', 'pl_plaza', 'pl_landing'), lambda n: n in F1_BLUE, 'port_liberty_f1.json'),
+                               (('pl_casino', 'pl_arcade', 'pl_vip'), lambda n: n in F2_GREEN, None),
+                               (('pl_life', 'pl_iv', 'pl_waste', 'pl_cells', 'pl_auction'), lambda n: n in F2_RED, 'port_liberty_f2.json')]}
 WING_OF = {}                    # a monster's or thing's id -> the further wing it stands in (from NEWER_MORE's defs files)
 # a late kit's wings after its first, after every other wing: the styles and the pieces each took in since its first
 # was laid, so the first moved nothing: the Robotorium's shop fixtures and shop styles (9 Dec), then the shops' wreckage
@@ -49,7 +56,7 @@ def later_styles(k):
 def in_later_wing(k, n):
     return any(takes(n) for (_, takes) in MORE.get(k, [])) or any(takes(n) for (_, takes, _) in NEWER_MORE.get(k, []))
 OWN_DEFS = {'robotorium': [('defs', 'robotorium.json')],                  # kit -> its own defs files
-            'port_liberty': [('defs', 'port_liberty.json'), ('defs', 'port_liberty_f1.json')]}
+            'port_liberty': [('defs', 'port_liberty.json'), ('defs', 'port_liberty_f1.json'), ('defs', 'port_liberty_f2.json')]}
 
 
 def own_defs(load, game_dir, kits):

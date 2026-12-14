@@ -142,6 +142,17 @@
   "rough": 0.08,
   "shader": "glass"
  },
+ "pl_amber": {
+  "color": [
+   0.85,
+   0.55,
+   0.12
+  ],
+  "grime": 0.45,
+  "metal": 0.1,
+  "rough": 0.5,
+  "shader": "worn"
+ },
  "pl_asphalt": {
   "color": [
    0.06,
@@ -184,6 +195,17 @@
   "rough": 0.15,
   "shader": "worn"
  },
+ "pl_bone": {
+  "color": [
+   0.88,
+   0.85,
+   0.76
+  ],
+  "grime": 0.4,
+  "metal": 0.05,
+  "rough": 0.4,
+  "shader": "worn"
+ },
  "pl_brass": {
   "color": [
    0.75,
@@ -193,11 +215,34 @@
   "metal": 0.9,
   "rough": 0.3
  },
+ "pl_bulb": {
+  "color": [
+   1.0,
+   0.85,
+   0.5
+  ],
+  "emit": [
+   1.0,
+   0.8,
+   0.45
+  ],
+  "energy": 6.0,
+  "shader": "glow"
+ },
  "pl_carpet": {
   "color": [
    0.3,
    0.05,
    0.14
+  ],
+  "metal": 0.0,
+  "rough": 1.0
+ },
+ "pl_casino_carpet": {
+  "color": [
+   0.08,
+   0.2,
+   0.12
   ],
   "metal": 0.0,
   "rough": 1.0
@@ -226,6 +271,24 @@
   ],
   "energy": 2.2,
   "shader": "glow"
+ },
+ "pl_chip_blue": {
+  "color": [
+   0.1,
+   0.2,
+   0.7
+  ],
+  "metal": 0.1,
+  "rough": 0.4
+ },
+ "pl_chip_red": {
+  "color": [
+   0.75,
+   0.1,
+   0.12
+  ],
+  "metal": 0.1,
+  "rough": 0.4
  },
  "pl_concrete": {
   "color": [
@@ -276,6 +339,15 @@
   "metal": 0.4,
   "rough": 0.4
  },
+ "pl_emerald": {
+  "color": [
+   0.05,
+   0.45,
+   0.25
+  ],
+  "metal": 0.3,
+  "rough": 0.15
+ },
  "pl_fabric": {
   "color": [
    0.5,
@@ -284,6 +356,15 @@
   ],
   "metal": 0.0,
   "rough": 0.9
+ },
+ "pl_felt": {
+  "color": [
+   0.05,
+   0.32,
+   0.16
+  ],
+  "metal": 0.0,
+  "rough": 1.0
  },
  "pl_fungus": {
   "color": [
@@ -317,6 +398,39 @@
   "rough": 0.85,
   "shader": "worn"
  },
+ "pl_green": {
+  "color": [
+   0.12,
+   0.55,
+   0.3
+  ],
+  "grime": 0.3,
+  "metal": 0.1,
+  "rough": 0.45,
+  "shader": "worn"
+ },
+ "pl_green_tile": {
+  "color": [
+   0.6,
+   0.78,
+   0.66
+  ],
+  "grime": 0.3,
+  "metal": 0.1,
+  "rough": 0.15,
+  "shader": "worn"
+ },
+ "pl_gunmetal": {
+  "color": [
+   0.2,
+   0.21,
+   0.23
+  ],
+  "grime": 0.4,
+  "metal": 0.8,
+  "rough": 0.35,
+  "shader": "worn"
+ },
  "pl_honey": {
   "color": [
    0.95,
@@ -325,6 +439,35 @@
   ],
   "metal": 0.3,
   "rough": 0.3
+ },
+ "pl_iv": {
+  "alpha": 0.6,
+  "color": [
+   0.8,
+   0.15,
+   0.2
+  ],
+  "metal": 0.0,
+  "rough": 0.1,
+  "shader": "glass"
+ },
+ "pl_ivory": {
+  "color": [
+   0.93,
+   0.9,
+   0.8
+  ],
+  "metal": 0.05,
+  "rough": 0.3
+ },
+ "pl_kibble": {
+  "color": [
+   0.5,
+   0.33,
+   0.15
+  ],
+  "metal": 0.0,
+  "rough": 0.9
  },
  "pl_leaf": {
   "color": [
@@ -353,6 +496,20 @@
   "metal": 1.0,
   "rough": 0.04
  },
+ "pl_neon_amber": {
+  "color": [
+   1.0,
+   0.65,
+   0.2
+  ],
+  "emit": [
+   1.0,
+   0.6,
+   0.15
+  ],
+  "energy": 3.5,
+  "shader": "glow"
+ },
  "pl_neon_blue": {
   "color": [
    0.3,
@@ -363,6 +520,20 @@
    0.25,
    0.6,
    1.0
+  ],
+  "energy": 4.0,
+  "shader": "glow"
+ },
+ "pl_neon_green": {
+  "color": [
+   0.3,
+   1.0,
+   0.5
+  ],
+  "emit": [
+   0.2,
+   1.0,
+   0.45
   ],
   "energy": 4.0,
   "shader": "glow"
@@ -381,6 +552,20 @@
   "energy": 4.0,
   "shader": "glow"
  },
+ "pl_neon_red": {
+  "color": [
+   1.0,
+   0.2,
+   0.2
+  ],
+  "emit": [
+   1.0,
+   0.15,
+   0.15
+  ],
+  "energy": 4.0,
+  "shader": "glow"
+ },
  "pl_neon_warm": {
   "color": [
    1.0,
@@ -395,6 +580,17 @@
   "energy": 3.5,
   "shader": "glow"
  },
+ "pl_ochre": {
+  "color": [
+   0.55,
+   0.38,
+   0.15
+  ],
+  "grime": 0.6,
+  "metal": 0.0,
+  "rough": 0.9,
+  "shader": "worn"
+ },
  "pl_paint": {
   "color": [
    0.85,
@@ -405,6 +601,15 @@
   "metal": 0.0,
   "rough": 0.7,
   "shader": "worn"
+ },
+ "pl_paper": {
+  "color": [
+   0.9,
+   0.87,
+   0.78
+  ],
+  "metal": 0.0,
+  "rough": 0.9
  },
  "pl_pink": {
   "color": [
@@ -425,6 +630,17 @@
   ],
   "metal": 0.6,
   "rough": 0.04
+ },
+ "pl_red": {
+  "color": [
+   0.6,
+   0.1,
+   0.12
+  ],
+  "grime": 0.35,
+  "metal": 0.1,
+  "rough": 0.45,
+  "shader": "worn"
  },
  "pl_red_neon": {
   "color": [
@@ -590,6 +806,17 @@
   ],
   "metal": 0.1,
   "rough": 0.35
+ },
+ "pl_waste": {
+  "alpha": 0.85,
+  "color": [
+   0.35,
+   0.4,
+   0.2
+  ],
+  "metal": 0.2,
+  "rough": 0.1,
+  "shader": "glass"
  },
  "pl_wood": {
   "color": [

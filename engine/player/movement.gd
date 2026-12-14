@@ -37,6 +37,7 @@ func step(dt: float, inp: Vector2, free: bool, held: bool) -> void:
 		speed *= 0.62
 	if pl.afflictions != null:                                   # held in restraint foam (a "slow" affliction), a chemical
 		speed *= pl.afflictions.speed_factor()
+	speed /= maxf(0.1, Engine.time_scale)                        # the world slowed round the player (a "time" condition): not the player
 	var gun: Dictionary = pl.arms.weapon() if pl.arms != null else {}
 	speed *= PlayerMovement.heavy_share(gun, inp)                # a heavy gun in hand: slower, slower still backing away
 	_dash_cool -= dt / maxf(0.05, Conditions.mul(pl, "dash"))     # a condition's `dash`: the dash comes back faster

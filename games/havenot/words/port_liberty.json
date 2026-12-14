@@ -93,6 +93,8 @@
  "pl.gate.prompt.vip": "Call the VIP lift",
  "pl.gate.title.vip": "HIGH ROLLERS",
  "pl.gate.text.vip": "Gold doors with a diamond on them. The call plate wants a High Roller's credentials. ACCOUNT: {sys:tier}.",
+ "pl.gate.vip.up": "Ride up to the High Rollers' Lounge",
+ "pl.gate.vip.up_r": "The gold doors close on soft music.",
  "pl.gate.prompt.post": "Ride home",
  "pl.gate.post.title": "Out of Port Liberty",
  "pl.gate.post.text": "The runner takes you back across the wastes. Behind you the neon keeps selling to nobody.",

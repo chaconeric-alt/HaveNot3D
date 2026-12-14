@@ -298,6 +298,136 @@
    "name": "Doctor Happy",
    "look": "a tall white pharmacy robot whose body is a cabinet of little blue drawers, a round screen face with a smile, a blue cross on its chest",
    "class": "floor"
+  },
+  "pl_slot_cabinet": {
+   "name": "Slot Machine",
+   "look": "a gold slot cabinet with a rounded marquee, a neon face behind glass, a button deck, a coin tray and a lever with a red ball",
+   "class": "wall"
+  },
+  "pl_deco_cabinet": {
+   "name": "Art Deco Cabinet",
+   "look": "a tall art deco gambling cabinet in emerald and gold, its top stepped like a skyscraper, a lit jackpot display",
+   "class": "wall"
+  },
+  "pl_card_table": {
+   "name": "Card Table",
+   "look": "a half-moon card table in green felt with a padded leather rail, chip stacks and a dealing shoe",
+   "class": "floor"
+  },
+  "pl_roulette": {
+   "name": "Roulette Table",
+   "look": "a long roulette table, a spinning wheel in a wooden bowl at one end, a red and black betting layout on green felt",
+   "class": "floor"
+  },
+  "pl_wheel": {
+   "name": "Wheel of Misfortune",
+   "look": "a great prize wheel on the wall, gold and green wedges with coins, skulls and stars, bulbs round its rim, a red pointer",
+   "class": "wall"
+  },
+  "pl_oracle": {
+   "name": "Fortune Booth",
+   "look": "a midnight blue fortune teller booth, a porcelain oracle head under glass with a glowing crystal ball and gold stars",
+   "class": "wall"
+  },
+  "pl_claw_cabinet": {
+   "name": "Claw Machine",
+   "look": "a claw machine, a glass case on a gilt base, prizes on a felt floor inside, a steel claw on a gantry, a neon marquee on top",
+   "class": "wall"
+  },
+  "pl_cashier_cage": {
+   "name": "Cashier's Cage",
+   "look": "a cashier counter of dark wood under brass bars with a window cut in them, a brass bell",
+   "class": "wall"
+  },
+  "pl_velvet_rope": {
+   "name": "Velvet Rope",
+   "look": "two brass stanchions with a red velvet rope slung between them",
+   "class": "floor"
+  },
+  "pl_hp_machine": {
+   "name": "HP Machine",
+   "look": "a bone-white gambling cabinet, a red neon skull marquee, a medical monitor, two bone handles and a blood pressure cuff",
+   "class": "wall"
+  },
+  "pl_iv_couch": {
+   "name": "IV Couch",
+   "look": "a reclining medical couch in red vinyl, an IV drip stand with a bag of red fluid, a monitor on an arm",
+   "class": "floor"
+  },
+  "pl_autodoc": {
+   "name": "Auto-Treatment Module",
+   "look": "a wheeled medical cart with a monitor, a drip and two jointed robotic arms folded over it, a red cross on its side",
+   "class": "floor"
+  },
+  "pl_waste_vat": {
+   "name": "Medical Waste Vat",
+   "look": "a squat gunmetal tank with a hazard stripe, murky green fluid in its porthole, a rusty pipe",
+   "class": "floor"
+  },
+  "pl_collector_dock": {
+   "name": "Collectors' Dock",
+   "look": "three round charging cradles on a wall rail, amber lamps over them",
+   "class": "wall"
+  },
+  "door_pl_cell": {
+   "name": "Cell Door",
+   "look": "a hexagonal amber steel frame round a gate of bars, a red-handled release lever beside it",
+   "class": "wall"
+  },
+  "pl_dispenser": {
+   "name": "Kibble Dispenser",
+   "look": "a wall food dispenser in amber steel, a sight glass of brown pellets, a chute and a bowl",
+   "class": "wall"
+  },
+  "pl_intake_tube": {
+   "name": "Intake Tube",
+   "look": "a ribbed glass tube a person wide from floor to ceiling, amber collars top and bottom, fogged inside",
+   "class": "floor"
+  },
+  "pl_auction_display": {
+   "name": "Auction Display",
+   "look": "a huge wall screen in a gilt frame showing an auction lot, a wooden gavel stand under it",
+   "class": "wall"
+  },
+  "pl_registry": {
+   "name": "Ownership Registry",
+   "look": "a tall amber steel cabinet of card drawers with a screen in the middle printing certificates",
+   "class": "wall"
+  },
+  "pl_scrawl": {
+   "name": "Scratched Drawings",
+   "look": "a panel prised off a concrete wall, chalk drawings of people and tallies of days behind it",
+   "class": "wall"
+  },
+  "pl_service_hatch": {
+   "name": "Service Hatch",
+   "look": "a square grille hatch low on a wall in a hazard-striped frame",
+   "class": "wall"
+  },
+  "pl_node_rack": {
+   "name": "Security Node",
+   "look": "a wall rack of servers with chasing coloured lights, a keyboard shelf",
+   "class": "wall"
+  },
+  "pl_service_stair": {
+   "name": "Service Stair",
+   "look": "concrete stairs climbing into a dark doorway, steel handrails, a chain across with a hazard sign",
+   "class": "wall"
+  },
+  "pl_dealer": {
+   "name": "Card Dealer Robot",
+   "look": "a slender emerald porcelain robot in a green eyeshade with sleeve garters, a fan of cards in hand",
+   "class": "floor"
+  },
+  "pl_pit_boss": {
+   "name": "Pit Boss Robot",
+   "look": "a broad black robot in a tailored shell, a green slit of light for eyes, a gold tie pin, arms folded",
+   "class": "floor"
+  },
+  "pl_custodian": {
+   "name": "Custodial Robot",
+   "look": "a battered boxy custodial robot on treads, one eye lamp out, a mop arm and a bucket, a scraped hazard stencil",
+   "class": "floor"
   }
  }
 }

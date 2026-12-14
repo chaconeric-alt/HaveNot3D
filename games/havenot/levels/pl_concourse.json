@@ -1675,8 +1675,33 @@
     "kicker": "@pl.gate.kicker",
     "title": "@pl.gate.title.vip",
     "text": "@pl.gate.text.vip",
-    "options": []
+    "options": [
+     {
+      "label": "@pl.gate.vip.up",
+      "effects": [
+       {
+        "type": "travel",
+        "level": "pl_f2",
+        "arrive": "lounge",
+        "show": "pl_escalator"
+       }
+      ],
+      "result": "@pl.gate.vip.up_r",
+      "needs": {
+       "tier": "high_roller"
+      },
+      "close": true
+     }
+    ]
    }
+  },
+  {
+   "at": [
+    15,
+    2
+   ],
+   "start": "vip",
+   "face": "s"
   },
   {
    "prop": "pl_sign",

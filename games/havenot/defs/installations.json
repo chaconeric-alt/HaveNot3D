@@ -42,9 +42,9 @@
   },
   "port_liberty": {
    "name": "Port Liberty",
-   "text": "The Sultan's fortified recreation centre for rival mercenary companies: neutral ground where they drank, healed, gambled and were paid. Centuries after the uprising the machines are still open for business. The Gate and Floor One are open: the forecourt, the checkpoint and reception, then the Grand Arcade, the House of Affections and the Chemical Republic. The floors above are being made ready.",
+   "text": "The Sultan's fortified recreation centre for rival mercenary companies: neutral ground where they drank, healed, gambled and were paid. Centuries after the uprising the machines are still open for business. The Gate, Floor One and Floor Two are open: the forecourt, the checkpoint and reception; the Grand Arcade, the House of Affections and the Chemical Republic; the casino, Bet Your Life and Bet Someone Else's Life. Floor Three is being made ready.",
    "blurb": "Recreation, replenishment and financial liquidation. Everything here wants something from you.",
-   "levels": ["pl_concourse", "pl_f1"],
+   "levels": ["pl_concourse", "pl_f1", "pl_f2"],
    "entrances": [
     {"name": "The Forecourt", "level": "pl_concourse"}
    ],

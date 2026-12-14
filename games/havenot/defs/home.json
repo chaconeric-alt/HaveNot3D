@@ -167,7 +167,10 @@
        }
       ]
      }
-    }
+    },
+    "pl_autodoc": {"actor": "pl_autodoc", "at": [12, 3], "face": "e", "talk": {"kicker": "HOME MEDICAL", "greet": "@pl.staff.autodoc.greet", "idle": "@pl.staff.autodoc.idle", "hurt": "@pl.staff.autodoc.hurt", "open": "@pl.staff.autodoc.open", "options": [{"label": "@pl.staff.autodoc.treat", "effects": [{"type": "heal", "amount": 500}, {"type": "clear"}], "result": "@pl.staff.autodoc.treat_r"}]}},
+    "pl_custodian": {"actor": "pl_custodian", "at": [10, 6], "face": "w", "talk": {"kicker": "CUSTODIAL", "greet": "@pl.staff.asset.greet", "idle": "@pl.staff.asset.idle", "hurt": "@pl.staff.asset.hurt", "open": "@pl.staff.asset.open", "options": [{"label": "@pl.staff.asset.slate", "cost": 5, "effects": [{"type": "dose", "item": "pl_dose_clean"}], "result": "@pl.staff.asset.slate_r"}]}},
+    "pl_velvet9": {"actor": "pl_velvet9", "at": [3, 6], "face": "w", "talk": {"kicker": "THE SALON", "greet": "@pl.staff.velvet9.greet", "idle": "@pl.staff.velvet9.idle", "hurt": "@pl.staff.velvet9.hurt", "open": "@pl.staff.velvet9.open", "options": [{"label": "@pl.staff.velvet9.look", "cost": 10, "effects": [{"type": "afflict", "kind": "pl_friendly_face"}], "result": "@pl.staff.velvet9.look_r"}]}}
    },
    "lift_show": "bunker_ride",
    "healing": {"rest_day": 0.1, "per_credit": 1.0, "pack": 40},

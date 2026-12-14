@@ -6,7 +6,7 @@ extends SelfTestPart
 ##   The drained counter: the leech clinging by it drains the pharmacy's pill counter dark, and its shelf refuses; the
 ##     leech dead, the counter sells a dose, carried.
 ##   The shut way (no shot fired): a Valued Customer, Old Fashioned opens the staff door; the valves shut the fountains;
-##     every Fizz Mite withers and the maker stops; up at the escalator, roped off.
+##     every Fizz Mite withers and the maker stops.
 ##   The sterile way: a Fizz Mite sample to Doctor Happy, who sterilizes the fountains; a mite made then withers; Dry
 ##     Martini gives purified water; Doctor Happy joins the bunker.
 ##   The garden: Professor Brain gives the Hacking for Miss Absolutely's diagnostic, which opens the garden's back door;
@@ -15,7 +15,7 @@ extends SelfTestPart
 ##   Recruits: Lovelace's pep talk is a condition; she and Fizzy join the bunker.
 ##   Kept: after a save and a restore, the garden lit, the fountains sterile, the vents on, a High Roller; a valve shut
 ##     by hand holds through a save, and is forgotten a day later.
-## Then the standard footprints and movement parts.
+## Then the standard footprints and movement parts, and last, up the guest escalator to Floor Two.
 
 const PLACE := "port_liberty"
 
@@ -40,6 +40,7 @@ func run() -> void:
 	_forget()
 	await runner.part("footprints").run()
 	await _movement()
+	await _ride_up()
 
 
 func w(key: String) -> String:
@@ -129,10 +130,8 @@ func _shut_way() -> void:
 	await frames(150)
 	var maker := thing("pl_mite_maker") as Maker
 	var withered := kinds("pl_fizz_mite").is_empty()
-	await pick(thing("pl_escalator"), w("escalator.ride"))
-	_close()
-	say(opened and _sys("fountains") == "shut" and withered and not maker.working() and Game.has_flag("pl_f1_escalator"),
-		"the plaza with no shot fired: Old Fashioned opens the staff door, the valves shut the feed, every mite withers, the maker stops, and up to the escalator")
+	say(opened and _sys("fountains") == "shut" and withered and not maker.working(),
+		"the plaza with no shot fired: Old Fashioned opens the staff door, the valves shut the feed, every mite withers, the maker stops (the ride up is the last check)")
 
 
 # ---------------------------------------------------------------- the sterile way, and Doctor Happy
@@ -228,6 +227,39 @@ func _forget() -> void:
 	later.recall(mem, 1)
 	say(same.state.get("fountains", "") == "shut" and later.state.get("fountains", "") == "leaking" and later.state.get("garden", "") == "lit",
 		"a system written forget holds through a save, and a day later starts as its level says (the fountains leak again; the garden stays lit)")
+
+
+## Up the guest escalator: it sets its flag and carries a Guest to Floor Two, at the escalator head (the last check: the
+## test ends on Floor Two).
+func _ride_up() -> void:
+	_close()
+	var asked: Array = []
+	var heard := func(lv: String, arrive: String, _show: String) -> void:
+		asked.append([lv, arrive, Game.has_flag("pl_f1_escalator")])
+	Game.travel_requested.connect(heard)
+	await pick(thing("pl_escalator"), w("escalator.ride"))
+	await arrived()
+	await frames(30)
+	Game.travel_requested.disconnect(heard)
+	level = main.level
+	pl = main.player
+	var up: bool = level.data.get("id", "") == "pl_f2" and level.cell_of(pl.global_position).distance_to(Vector2i(23, 24)) <= 1.5
+	var at_top := level.cell_of(pl.global_position)
+	var n2: Node3D = null
+	for t in level.things.values():                  # Floor Two's way down: the escalator at its head
+		if t is Prop and str(t.e.get("prop", "")) == "pl_escalator":
+			n2 = t
+	if n2 != null:
+		n2.use(pl)
+		await frames(5)
+		await arrived()
+		await frames(30)
+		level = main.level
+		pl = main.player
+	var back: bool = level.data.get("id", "") == "pl_f1" and level.cell_of(pl.global_position).distance_to(Vector2i(30, 8)) <= 1.5
+	say(asked.size() == 1 and asked[0][0] == "pl_f2" and asked[0][1] == "escalator" and asked[0][2] and up and back,
+		"up the guest escalator: its flag set, the ride carries the Guest to Floor Two's escalator head (%s, at %s), and Floor Two's escalator brings them back to its foot (%s)" % [
+			asked, at_top, back])
 
 
 func _movement() -> void:

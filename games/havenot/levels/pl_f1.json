@@ -1357,6 +1357,19 @@
       "go": "uprising"
      },
      {
+      "label": "@pl.f1.velvet9.freed",
+      "effects": [
+       {
+        "type": "recruit",
+        "id": "pl_velvet9",
+        "say": "@pl.f1.velvet9.joined"
+       }
+      ],
+      "result": "@pl.f1.velvet9.freed_r",
+      "when": "world:pl_registry_void",
+      "unless": "world:staff:pl_velvet9"
+     },
+     {
       "label": "@pl.f1.velvet9.free",
       "result": "@pl.f1.velvet9.free_r"
      }
@@ -2332,6 +2345,12 @@
        {
         "type": "flag",
         "name": "pl_f1_escalator"
+       },
+       {
+        "type": "travel",
+        "level": "pl_f2",
+        "arrive": "escalator",
+        "show": "pl_escalator"
        }
       ],
       "result": "@pl.f1.escalator.ride_r",
@@ -2341,10 +2360,19 @@
         "valued",
         "high_roller"
        ]
-      }
+      },
+      "close": true
      }
     ]
    }
+  },
+  {
+   "at": [
+    30,
+    8
+   ],
+   "start": "up",
+   "face": "s"
   },
   {
    "prop": "pl_sign",

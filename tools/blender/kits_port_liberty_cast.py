@@ -1,7 +1,8 @@
 """kits_port_liberty_cast.py - Port Liberty's Floor One cast (Section 2 of the design doc "Port Liberty: level spec"),
 as actors' models: the companion chassis in its finishes (Lieutenant Lovelace, Duchess, the Honeys, Velvet-9, Miss
 Absolutely, Dry Martini), Old Fashioned the brass bartender, Fizzy the floating drink server, Doctor Happy the pharmacy
-robot. Its materials (MATS) are the creatures' too: they are rigged monsters, actors_port_liberty.py. The companions are conversation, morale and cosmetics only (Eric, 14 Dec): dressed for a hotel lobby. Part of
+robot; Floor Two's pit boss, the card dealer and the Erroneous Asset, a battered custodial robot. Its materials
+(MATS) are the creatures' too: they are rigged monsters, actors_port_liberty.py. The companions are conversation, morale and cosmetics only (Eric, 14 Dec): dressed for a hotel lobby. Part of
 the Port Liberty kit.
 
 An actor's model stands on the floor (z = 0) and faces -Y.
@@ -162,6 +163,56 @@ def pharmabot():
     return _done(m, 'Doctor Happy')
 
 
+# ---------------------------------------------------------------- Floor Two
+def visor(m, accent):
+    """A dealer's green eyeshade and sleeve garters: the card dealers."""
+    m.cyl(0.2, 0.05, at=(0, 0.0, 1.74), mat='pl_dark', seg=14)
+    m.box((0.32, 0.16, 0.015), at=(0, -0.16, 1.72), rot=(-15, 0, 0), mat='pl_emerald')
+    for s in (-1, 1):
+        m.ring(0.05, 0.012, at=(s * 0.27, -0.05, 1.15), rot=(0, 90, 0), mat='pl_gilt', seg=10, tseg=3)
+
+
+def cards(m, accent):
+    """A fan of cards held up."""
+    for k in range(4):
+        m.box((0.07, 0.005, 0.1), at=(-0.03 + k * 0.02, -0.27, 1.02), rot=(10, 0, -20 + k * 13), mat='pl_ivory')
+
+
+def pit_boss():
+    """The pit boss: a broad black robot in a tailored shell, a gold tie pin, a green visor slot for eyes and arms
+    folded over a barrel chest. He decides who goes on past the casino floor."""
+    m = Mesh('pl_pit_boss')
+    m.cyl(0.35, 0.1, at=(0, 0, 0.05), mat='pl_dark', seg=16)
+    for x in (-0.16, 0.16):
+        m.cyl(0.09, 0.75, at=(x, 0, 0.45), mat='pl_black', seg=10)
+    m.box((0.75, 0.45, 0.8), at=(0, 0, 1.25), mat='pl_black', bevel=0.12)
+    m.box((0.06, 0.02, 0.4), at=(0, -0.23, 1.3), mat='pl_emerald')
+    m.ball(0.03, at=(0, -0.25, 1.35), mat='pl_gilt', seg=6)
+    m.box((0.36, 0.34, 0.32), at=(0, 0, 1.85), mat='pl_black', bevel=0.08)
+    m.box((0.28, 0.02, 0.05), at=(0, -0.175, 1.88), mat='pl_neon_green')
+    for s in (-1, 1):
+        m.tube([(s * 0.4, 0, 1.5), (s * 0.45, -0.18, 1.2), (-s * 0.15, -0.3, 1.15)], 0.07, mat='pl_black', seg=8)
+    return _done(m, 'The Pit Boss')
+
+
+def custodian():
+    """The Erroneous Asset: a battered custodial robot, a dented box on treads, one eye lamp out, a mop arm and a
+    bucket, the welfare office's stencil half scraped off its chest."""
+    m = Mesh('pl_custodian')
+    for x in (-0.25, 0.25):
+        m.box((0.16, 0.7, 0.22), at=(x, 0, 0.12), mat='pl_dark', bevel=0.06)
+    m.box((0.6, 0.5, 0.75), at=(0, 0, 0.65), mat='pl_gray', bevel=0.05)
+    m.box((0.3, 0.02, 0.15), at=(0.05, -0.26, 0.75), mat='hazard')
+    m.box((0.05, 0.02, 0.2), at=(-0.15, -0.26, 0.55), rot=(0, 30, 0), mat='pl_dark')              # a dent's crease
+    m.box((0.4, 0.35, 0.3), at=(0, 0.02, 1.2), mat='pl_gray', bevel=0.06)
+    m.ball(0.05, at=(-0.1, -0.18, 1.22), mat='glow_amber', seg=8)
+    m.ball(0.05, at=(0.1, -0.18, 1.22), mat='pl_dark', seg=8)
+    m.tube([(0.32, 0, 0.9), (0.45, -0.2, 0.7), (0.4, -0.35, 0.3), (0.35, -0.4, 0.05)], 0.03, mat='pl_steel', seg=6)
+    m.box((0.3, 0.08, 0.06), at=(0.35, -0.42, 0.04), mat='pl_fabric')
+    m.cyl(0.14, 0.25, at=(-0.45, -0.2, 0.13), r2=0.17, mat='pl_amber', seg=12)
+    return _done(m, 'The Erroneous Asset')
+
+
 PROPS = {
     'pl_lovelace': lambda: companion('pl_lovelace', 'Lieutenant Lovelace', 'pl_pink', 'pl_gilt', head=cap),
     'pl_duchess': lambda: companion('pl_duchess', 'Duchess', 'pl_silver', 'pl_black', face='pl_cream', head=tiara),
@@ -170,4 +221,6 @@ PROPS = {
     'pl_absolutely': lambda: companion('pl_absolutely', 'Miss Absolutely', 'pl_coral', 'pl_pink', head=cracked),
     'pl_martini': lambda: companion('pl_martini', 'Dry Martini', 'pl_cream', 'pl_teal', held=placard),
     'pl_bartender': bartender, 'pl_drink_server': drink_server, 'pl_pharmabot': pharmabot,
+    'pl_dealer': lambda: companion('pl_dealer', 'The Last Honest Dealer', 'pl_emerald', 'pl_gilt', head=visor, held=cards),
+    'pl_pit_boss': pit_boss, 'pl_custodian': custodian,
 }

@@ -47,5 +47,6 @@ robotorium_a_wreck | --level=robotorium_a_wreck --selftest
 robotorium_a     | --level=robotorium_a --selftest
 pl_concourse     | --level=pl_concourse --selftest
 pl_f1            | --level=pl_f1 --selftest
+pl_f2            | --level=pl_f2 --selftest
 bench           | --bench=check --repeatable
 bench_diagnose  | --bench=check --diagnose --repeatable

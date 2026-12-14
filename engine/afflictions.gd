@@ -146,6 +146,8 @@ func _physics_process(dt: float) -> void:
 		return
 	if who.has_method("safe") and who.safe():       # at home nothing counts down
 		return
+	if who == Game.player:                           # the player's own time: a slowed world (a condition's "time") does not slow it
+		dt = Afflictions.slow_world(who, dt)
 	_t += dt
 	var due := _t >= TICK
 	if due:
@@ -173,6 +175,21 @@ func _physics_process(dt: float) -> void:
 			tick = tick or due
 	if tick and who == Game.player:
 		Game.changed.emit()
+
+
+## A condition's "time" mod on the player slows the world (Engine.time_scale: Port Liberty's Bullet Time Blue); the
+## player's own conditions count down in the player's time, so it lasts its seconds as the player lives them. The
+## world comes back to its pace as the condition ends, or as the player goes (a level left, a death).
+static func slow_world(pl: Node, dt: float) -> float:
+	var ts := clampf(Conditions.mul(pl, "time"), 0.1, 1.0)
+	if not is_equal_approx(Engine.time_scale, ts):
+		Engine.time_scale = ts
+	return dt / ts
+
+
+func _exit_tree() -> void:
+	if who == Game.player and not is_equal_approx(Engine.time_scale, 1.0):
+		Engine.time_scale = 1.0
 
 
 func _sparks(c: Color) -> CPUParticles3D:

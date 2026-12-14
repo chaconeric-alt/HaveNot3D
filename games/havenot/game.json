@@ -61,7 +61,7 @@
   "defs/overlays.json",
   "defs/curios.json",
   "defs/robotorium.json",
-  "defs/port_liberty.json", "defs/port_liberty_f1.json"
+  "defs/port_liberty.json", "defs/port_liberty_f1.json", "defs/port_liberty_f2.json"
  ],
  "levels": [
   "levels/home.json",
@@ -97,7 +97,7 @@
   "levels/robotorium_a.json",
   "levels/robotorium_a_draft.json",
   "levels/robotorium_a_wreck.json",
-  "levels/pl_concourse.json", "levels/pl_f1.json"
+  "levels/pl_concourse.json", "levels/pl_f1.json", "levels/pl_f2.json"
  ],
  "looks": {
   "exalted_cup": {
@@ -181,6 +181,7 @@
   "stun": {"name": "Stunned", "stun": true, "color": [1.0, 0.9, 0.4], "text": "Stunned! You can't move!"},
   "slow": {"name": "Foamed", "slow": 0.4, "color": [0.85, 0.85, 0.8], "text": "Restraint foam! You can barely move."},
   "sedate": {"name": "Sedated", "slow": 0.55, "color": [0.4, 0.95, 1.0], "text": "Sedated! Your arms and legs are lead."},
+  "pl_bullet_time": {"name": "Bullet Time Blue", "slot": "chemical", "secs": 6, "lock": 90, "mods": {"time": 0.5}, "text": "Bullet Time Blue: the world slows to a crawl. You do not."},
   "pl_marrow_mend": {"name": "Marrow-Mend", "slot": "chemical", "secs": 20, "fragile": true, "mods": {"regen": 2}, "text": "Marrow-Mend: your bones hum. Don't get hit."},
   "pl_courage": {"name": "Courage Deluxe", "slot": "chemical", "secs": 30, "mods": {"stun": 0, "drift": 1.5}, "text": "Courage Deluxe: nothing can stop you. Your hands shake a little."},
   "pl_night_picnic": {"name": "Night Picnic", "slot": "chemical", "secs": 60, "mods": {"dark": true}, "text": "Night Picnic: the dark goes green and clear. Lights burn."},
@@ -510,6 +511,7 @@
    "lines": [[0.3, "@rt.bunker.ride.l1"], [2.0, "@rt.bunker.ride.l2"]], "min": 3, "first": 5},
   "rt_approach": {"picture": "pictures/rt_vista.png", "dim": 0.92, "title": "@rt.approach.title",
    "lines": [[0.4, "@rt.approach.l1"], [3.0, "@rt.approach.l2"], [5.8, "@rt.approach.l3"]], "min": 4, "first": 8.5},
+  "pl_escalator": {"picture": "pictures/pl_casino.jpg", "dim": 0.85, "title": "@pl.escalator.title", "lines": [[0.4, "@pl.escalator.l1"], [2.2, "@pl.escalator.l2"]], "min": 3, "first": 5},
   "pl_arcade": {"picture": "pictures/pl_atrium.jpg", "dim": 0.85, "title": "@pl.arcade.title", "lines": [[0.4, "@pl.arcade.l1"], [2.2, "@pl.arcade.l2"]], "min": 3, "first": 5},
   "pl_approach": {"picture": "pictures/pl_vista.jpg", "dim": 0.9, "title": "@pl.approach.title",
    "lines": [[0.4, "@pl.approach.l1"], [2.8, "@pl.approach.l2"], [6.0, "@pl.approach.l3"]], "min": 4, "first": 9}
@@ -1988,6 +1990,10 @@
    "leaking": {"name": "LEAKING"}, "shut": {"name": "SHUT", "say": "The fountain feed: shut. The fountains gurgle and go still.", "kind": "good", "sound": "locker"}}},
   "pl_sterilizer": {"name": "Sterilization", "states": {
    "off": {"name": "OFFLINE"}, "on": {"name": "RUNNING", "say": "Sterilization: running. The fountains glow a cleaner blue.", "kind": "good", "sound": "confirm"}}},
+  "pl_cams": {"name": "Casino cameras", "states": {
+   "watching": {"name": "WATCHING"}, "reset": {"name": "RESET", "say": "The casino's cameras blink, reboot and forget every face they had.", "kind": "good", "sound": "confirm"}}},
+  "pl_hatch": {"name": "Cell 33 feed hatch", "states": {
+   "open": {"name": "OPEN"}, "sealed": {"name": "SEALED", "say": "The feed hatch slams shut. Something in the dispensers starts to starve.", "kind": "good", "sound": "door_heavy"}}},
   "pl_lighting": {"name": "Garden lighting", "states": {
    "dark": {"name": "OUT", "lights": {"energy": 0.04}}, "lit": {"name": "ON", "say": "The garden lights come up, moon-white.", "kind": "good", "sound": "confirm"}}}
  }

@@ -1,0 +1,6053 @@
+{
+ "id": "pl_f2",
+ "name": "Port Liberty: Floor Two",
+ "kit": "port_liberty",
+ "style": "pl_casino",
+ "intro": "@pl.f2.intro",
+ "threat": 2,
+ "ambient": [
+  0.5,
+  0.58,
+  0.5
+ ],
+ "ambient_energy": 0.3,
+ "exposure": 0.9,
+ "fog": {
+  "color": [
+   0.2,
+   0.28,
+   0.22
+  ],
+  "density": 0.004
+ },
+ "objectives": [
+  {
+   "text": "@pl.f2.objective.pit",
+   "done": "pl_pit_pass"
+  },
+  {
+   "text": "@pl.f2.objective.stair",
+   "done": "pl_f2_stair"
+  },
+  {
+   "text": "@pl.f2.objective.done"
+  }
+ ],
+ "systems": {
+  "tier": {
+   "kind": "tier",
+   "keep": "installation",
+   "start": "unregistered",
+   "rooms": []
+  },
+  "staff": {
+   "kind": "staff",
+   "keep": "installation",
+   "start": "none",
+   "rooms": []
+  },
+  "status": {
+   "kind": "status",
+   "keep": "installation",
+   "start": "clear",
+   "rooms": [],
+   "do": {
+    "watched": [
+     {
+      "type": "message",
+      "text": "@pl.f2.status.watched",
+      "kind": "warn"
+     },
+     {
+      "type": "war",
+      "side": "pl_patrol",
+      "on": "player"
+     }
+    ],
+    "delinquent": [
+     {
+      "type": "message",
+      "text": "@pl.f2.status.delinquent",
+      "kind": "warn"
+     },
+     {
+      "type": "war",
+      "side": "pl_collector",
+      "on": "player"
+     }
+    ],
+    "clear": [
+     {
+      "type": "message",
+      "text": "@pl.f2.status.clear",
+      "kind": "good"
+     },
+     {
+      "type": "peace",
+      "side": "pl_patrol",
+      "on": "player"
+     },
+     {
+      "type": "peace",
+      "side": "pl_collector",
+      "on": "player"
+     }
+    ]
+   }
+  },
+  "cams": {
+   "kind": "pl_cams",
+   "start": "watching",
+   "rooms": [
+    "Bet Your Paycheck",
+    "The Prize Arcade",
+    "The Escalator Head"
+   ],
+   "do": {
+    "reset": [
+     {
+      "type": "flag",
+      "name": "pl_cams_reset"
+     }
+    ]
+   }
+  },
+  "hatch": {
+   "kind": "pl_hatch",
+   "start": "open",
+   "rooms": "*",
+   "do": {
+    "sealed": [
+     {
+      "type": "flag",
+      "name": "pl_hatch_sealed"
+     }
+    ]
+   }
+  }
+ },
+ "tallies": {
+  "debt": {
+   "name": "Medical debt",
+   "cross": [
+    {
+     "at": 0,
+     "up": [
+      {
+       "type": "system",
+       "system": "status",
+       "to": "delinquent"
+      }
+     ],
+     "down": [
+      {
+       "type": "system",
+       "system": "status",
+       "to": "clear"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "factions": {
+  "neutral": {
+   "name": "Neutral",
+   "hostile": []
+  },
+  "pl_collector": {
+   "name": "Collections",
+   "hostile": [
+    "pl_debtor"
+   ]
+  },
+  "pl_debtor": {
+   "name": "Debtors",
+   "hostile": [
+    "player"
+   ]
+  },
+  "pl_patrol": {
+   "name": "Cell patrol",
+   "hostile": [
+    "pl_brood"
+   ]
+  },
+  "pl_brood": {
+   "name": "Kibble Brood",
+   "hostile": [
+    "player"
+   ]
+  }
+ },
+ "legend": {
+  "A": {
+   "door": "door_pl_cell",
+   "tag": "pl_cell14"
+  },
+  "B": {
+   "door": "door_pl_cell",
+   "tag": "pl_cell21"
+  },
+  "C": {
+   "door": "door_pl_cell",
+   "tag": "pl_cell33"
+  },
+  "D": {
+   "door": "door_split"
+  },
+  "E": {
+   "flag": "pl_walkway",
+   "need": "@pl.f2.walkway.need",
+   "tag": "pl_walkway",
+   "door": "door_split"
+  },
+  "F": {
+   "flag": "pl_pit_pass",
+   "need": "@pl.f2.pit.need",
+   "tag": "pl_pit_door",
+   "door": "door_split"
+  },
+  "G": {
+   "flag": "pl_vip_door",
+   "need": "@pl.f2.vip.need",
+   "tag": "pl_vip_door",
+   "door": "door_split"
+  },
+  "H": {
+   "flag": "pl_node_door",
+   "need": "@pl.f2.node.need",
+   "tag": "pl_node_door",
+   "door": "door_split"
+  },
+  "I": {
+   "door": "door_mp_glass"
+  },
+  "J": {
+   "flag": "pl_collection_over",
+   "need": "@pl.f2.iv.need",
+   "tag": "pl_iv_door",
+   "door": "door_split"
+  },
+  "K": {
+   "sealed": true,
+   "tag": "pl_sluice",
+   "door": "door_split"
+  }
+ },
+ "map": [
+  "########################################",
+  "#..#..#..#...##..........######........#",
+  "#..#..#..#...##..........######........#",
+  "#..#..#..#...##..........######........#",
+  "#A##B##C##D#D##..........######........#",
+  "#..........#.##..........######........#",
+  "#..........#.######G###########........#",
+  "#..........#.#............#...#........#",
+  "#..........#.#............H...#........#",
+  "#..........#.#............#...#........#",
+  "#..........#.#............#...#........#",
+  "#..........#.#............########J#####",
+  "#..........#.#............#............#",
+  "#..........#.#............#............#",
+  "#####D######E#............I............#",
+  "#............#............#............#",
+  "#............#............#............#",
+  "#............F............#............#",
+  "#............#............###D##########",
+  "#............#............#......#.....#",
+  "#............###D#####..###......K.....#",
+  "#............#.....#......#......#.....#",
+  "#............#.....#......#......#.....#",
+  "#............#.....#......########.....#",
+  "#............#.....#......########.....#",
+  "#............#.....#......########.....#",
+  "#............#.....#......########.....#",
+  "########################################"
+ ],
+ "rooms": [
+  {
+   "name": "Cell 14",
+   "rect": [
+    1,
+    1,
+    2,
+    3
+   ],
+   "style": "pl_cells",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.91,
+     0.64,
+     0.17
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "Cell 21",
+   "rect": [
+    4,
+    1,
+    2,
+    3
+   ],
+   "style": "pl_cells",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.91,
+     0.64,
+     0.17
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "Cell 33",
+   "rect": [
+    7,
+    1,
+    2,
+    3
+   ],
+   "style": "pl_cells",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.91,
+     0.64,
+     0.17
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Service Stair",
+   "rect": [
+    10,
+    1,
+    3,
+    3
+   ],
+   "style": "pl_service",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Cell Block",
+   "rect": [
+    1,
+    5,
+    10,
+    9
+   ],
+   "style": "pl_cells",
+   "height": 2,
+   "trim": {
+    "color": [
+     0.91,
+     0.64,
+     0.17
+    ],
+    "pattern": "deco",
+    "base": 0.25,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Observation Walkway",
+   "rect": [
+    12,
+    5,
+    1,
+    9
+   ],
+   "style": "pl_service",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Auction Hall",
+   "rect": [
+    1,
+    15,
+    12,
+    12
+   ],
+   "style": "pl_auction",
+   "height": 2,
+   "trim": {
+    "color": [
+     0.91,
+     0.64,
+     0.17
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The High Rollers' Lounge",
+   "rect": [
+    15,
+    1,
+    10,
+    5
+   ],
+   "style": "pl_vip",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.85,
+     0.65,
+     0.25
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Bet Your Paycheck",
+   "rect": [
+    14,
+    7,
+    12,
+    13
+   ],
+   "style": "pl_casino",
+   "height": 2,
+   "trim": {
+    "color": [
+     0.21,
+     0.78,
+     0.45
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Prize Arcade",
+   "rect": [
+    14,
+    21,
+    5,
+    6
+   ],
+   "style": "pl_arcade",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.85,
+     0.65,
+     0.25
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Escalator Head",
+   "rect": [
+    20,
+    21,
+    6,
+    6
+   ],
+   "style": "pl_arcade",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.21,
+     0.78,
+     0.45
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Security Node",
+   "rect": [
+    27,
+    7,
+    3,
+    4
+   ],
+   "style": "pl_service",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The IV Lounge",
+   "rect": [
+    31,
+    1,
+    8,
+    10
+   ],
+   "style": "pl_iv",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.87,
+     0.24,
+     0.26
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Bet Your Life",
+   "rect": [
+    27,
+    12,
+    12,
+    6
+   ],
+   "style": "pl_life",
+   "height": 2,
+   "trim": {
+    "color": [
+     0.87,
+     0.24,
+     0.26
+    ],
+    "pattern": "deco",
+    "base": 0.25,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Collections Office",
+   "rect": [
+    27,
+    19,
+    6,
+    4
+   ],
+   "style": "pl_life",
+   "height": 1,
+   "trim": {
+    "color": [
+     0.87,
+     0.24,
+     0.26
+    ],
+    "pattern": "deco",
+    "base": 0.0,
+    "top": 0.0
+   },
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Medical Waste Reservoir",
+   "rect": [
+    34,
+    19,
+    5,
+    8
+   ],
+   "style": "pl_waste",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  }
+ ],
+ "tags": {
+  "pl_dock": [
+   [
+    28,
+    19
+   ],
+   [
+    28,
+    21
+   ]
+  ],
+  "pl_patrol_park": [
+   [
+    2,
+    12
+   ],
+   [
+    3,
+    12
+   ]
+  ]
+ },
+ "things": [
+  {
+   "at": [
+    22,
+    24
+   ],
+   "start": true,
+   "face": "n"
+  },
+  {
+   "at": [
+    23,
+    24
+   ],
+   "start": "escalator",
+   "face": "n"
+  },
+  {
+   "prop": "pl_escalator",
+   "at": [
+    22,
+    26
+   ],
+   "blocks": false,
+   "face": "n",
+   "use": {
+    "type": "effects",
+    "prompt": "@pl.f2.prompt.down",
+    "sound": "door_heavy",
+    "effects": [
+     {
+      "type": "travel",
+      "level": "pl_f1",
+      "arrive": "up",
+      "show": "pl_arcade"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    24,
+    26
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "face": "pictures/pl_sign_floor1.png"
+   }
+  },
+  {
+   "prop": "pl_map_stand",
+   "at": [
+    20,
+    23
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "mark": "pictures/pl_em_corp.png"
+   },
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.map",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.map",
+    "text": "@pl.f2.text.map",
+    "options": [],
+    "panel": "map_board",
+    "size": "wide",
+    "map": {
+     "storey": 0,
+     "layers": []
+    }
+   }
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    20,
+    26
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    25,
+    26
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    25,
+    21
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.05,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "pl_bench",
+   "at": [
+    25,
+    24
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.35,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    21,
+    21
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_paycheck.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    20,
+    21
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "face": "pictures/pl_board_paycheck.png"
+   }
+  },
+  {
+   "prop": "pl_slot_cabinet",
+   "at": [
+    15,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.22
+   ],
+   "tag": "pl_slot_lucky",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.lb",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.lb",
+    "text": "@pl.f2.lb.start",
+    "says": [
+     {
+      "when": "pl_lb_won",
+      "text": "@pl.voice.lucky.won"
+     },
+     {
+      "when": "pl_lb_lost",
+      "text": "@pl.voice.lucky.lost"
+     },
+     {
+      "when": "pl_lb_refused",
+      "text": "@pl.voice.lucky.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.lb.chances",
+      "go": "odds"
+     },
+     {
+      "label": "@pl.f2.m.play",
+      "go": "play"
+     },
+     {
+      "label": "@pl.f2.lb.rigged",
+      "go": "rigged"
+     },
+     {
+      "label": "@pl.f2.lb.refuse",
+      "go": "refuse"
+     }
+    ],
+    "pages": {
+     "odds": {
+      "text": "@pl.f2.lb.odds_t",
+      "options": [
+       {
+        "label": "@pl.f2.lb.payout",
+        "go": "payout"
+       },
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.leave",
+        "go": "exit"
+       }
+      ]
+     },
+     "payout": {
+      "text": "@pl.f2.lb.payout_t",
+      "options": [
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.lb.refuse",
+        "go": "refuse"
+       }
+      ]
+     },
+     "rigged": {
+      "text": "@pl.f2.lb.rigged_t",
+      "options": [
+       {
+        "label": "@pl.f2.lb.cartridge",
+        "go": "diagnostic",
+        "carrying": "pl_diag_cartridge"
+       },
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.leave",
+        "go": "exit"
+       }
+      ]
+     },
+     "diagnostic": {
+      "text": "@pl.f2.lb.diagnostic_t",
+      "options": [
+       {
+        "label": "@pl.f2.lb.prize",
+        "effects": [
+         {
+          "type": "drop",
+          "items": [
+           "pl_gold_chip",
+           "pl_dose_bullet"
+          ]
+         },
+         {
+          "type": "flag",
+          "name": "pl_lb_compartment"
+         }
+        ],
+        "result": "@pl.f2.lb.prize_r",
+        "once": true,
+        "unless": "pl_lb_compartment"
+       },
+       {
+        "label": "@pl.f2.lb.report",
+        "go": "report"
+       }
+      ]
+     },
+     "report": {
+      "text": "@pl.f2.lb.report_t",
+      "options": [
+       {
+        "label": "@pl.f2.m.leave",
+        "go": "exit"
+       }
+      ]
+     },
+     "refuse": {
+      "text": "@pl.f2.lb.refuse_t",
+      "says": [],
+      "options": [
+       {
+        "label": "@pl.f2.lb.insult",
+        "go": "insult"
+       },
+       {
+        "label": "@pl.f2.m.leave",
+        "effects": [
+         {
+          "type": "flag",
+          "name": "pl_lb_refused"
+         }
+        ],
+        "go": "exit"
+       }
+      ]
+     },
+     "insult": {
+      "text": "@pl.f2.lb.insult_t",
+      "options": [
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.leave",
+        "go": "exit"
+       }
+      ]
+     },
+     "play": {
+      "text": "@pl.voice.lucky.play",
+      "panel": "reels",
+      "reels": {
+       "symbols": {
+        "crown": {
+         "picture": "pictures/pl_sym_crown.png",
+         "text": "C"
+        },
+        "diamond": {
+         "picture": "pictures/pl_sym_diamond.png",
+         "text": "D"
+        },
+        "cherry": {
+         "picture": "pictures/pl_sym_cherry.png",
+         "text": "C"
+        },
+        "bar": {
+         "picture": "pictures/pl_sym_bar.png",
+         "text": "B"
+        }
+       }
+      },
+      "play": {
+       "label": "@pl.f2.m.spin",
+       "effects": [
+        {
+         "type": "flag",
+         "name": "pl_played"
+        },
+        {
+         "type": "flag",
+         "name": "pl_lb_played"
+        }
+       ],
+       "result": "@pl.voice.lucky.lose",
+       "cost": 10,
+       "odds": [
+        {
+         "p": 0.02,
+         "name": "@pl.f2.sym.crowns",
+         "show": [
+          "crown",
+          "crown",
+          "crown"
+         ],
+         "pays": "50 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 50
+          },
+          {
+           "type": "flag",
+           "name": "pl_lb_won"
+          }
+         ],
+         "result": "@pl.voice.lucky.win"
+        },
+        {
+         "p": 0.06,
+         "name": "@pl.f2.sym.diamonds",
+         "show": [
+          "diamond",
+          "diamond",
+          "diamond"
+         ],
+         "pays": "20 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 20
+          },
+          {
+           "type": "flag",
+           "name": "pl_lb_won"
+          }
+         ],
+         "result": "@pl.voice.lucky.win"
+        },
+        {
+         "p": 0.18,
+         "name": "@pl.f2.sym.cherries",
+         "show": [
+          "cherry",
+          "cherry",
+          "cherry"
+         ],
+         "pays": "5 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 5
+          },
+          {
+           "type": "flag",
+           "name": "pl_lb_won"
+          }
+         ],
+         "result": "@pl.voice.lucky.win"
+        }
+       ],
+       "lose": [
+        {
+         "type": "flag",
+         "name": "pl_lb_lost"
+        }
+       ]
+      },
+      "back": "start",
+      "back_label": "@pl.f2.m.back"
+     },
+     "exit": {
+      "text": "@pl.f2.lb.exit_t",
+      "options": [
+       {
+        "label": "@pl.f2.m.walk",
+        "close": true
+       }
+      ]
+     }
+    }
+   },
+   "pictures": {
+    "face": "pictures/pl_face_lucky.png",
+    "marquee": "pictures/pl_mq_lucky.png"
+   }
+  },
+  {
+   "prop": "pl_slot_cabinet",
+   "at": [
+    16,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.22
+   ],
+   "tag": "pl_slot_planets",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.pr",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.pr",
+    "text": "@pl.voice.mystical.greet",
+    "says": [
+     {
+      "when": "pl_pr_won",
+      "text": "@pl.voice.mystical.won"
+     },
+     {
+      "when": "pl_pr_lost",
+      "text": "@pl.voice.mystical.lost"
+     },
+     {
+      "when": "pl_pr_refused",
+      "text": "@pl.voice.mystical.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.m.play",
+      "go": "play"
+     },
+     {
+      "label": "@pl.f2.m.odds",
+      "go": "odds"
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_pr_refused"
+       }
+      ],
+      "close": true
+     }
+    ],
+    "pages": {
+     "play": {
+      "text": "@pl.voice.mystical.play",
+      "panel": "reels",
+      "reels": {
+       "symbols": {
+        "planet": {
+         "picture": "pictures/pl_sym_planet.png",
+         "text": "P"
+        },
+        "star": {
+         "picture": "pictures/pl_sym_star.png",
+         "text": "S"
+        },
+        "diamond": {
+         "picture": "pictures/pl_sym_diamond.png",
+         "text": "D"
+        }
+       }
+      },
+      "play": {
+       "label": "@pl.f2.m.spin",
+       "effects": [
+        {
+         "type": "flag",
+         "name": "pl_played"
+        },
+        {
+         "type": "flag",
+         "name": "pl_pr_played"
+        }
+       ],
+       "result": "@pl.voice.mystical.lose",
+       "cost": 10,
+       "odds": [
+        {
+         "p": 0.04,
+         "name": "@pl.f2.sym.planets",
+         "show": [
+          "planet",
+          "planet",
+          "planet"
+         ],
+         "pays": "40 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 40
+          },
+          {
+           "type": "flag",
+           "name": "pl_pr_won"
+          }
+         ],
+         "result": "@pl.voice.mystical.win"
+        },
+        {
+         "p": 0.12,
+         "name": "@pl.f2.sym.stars",
+         "show": [
+          "star",
+          "star",
+          "star"
+         ],
+         "pays": "12 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 12
+          },
+          {
+           "type": "flag",
+           "name": "pl_pr_won"
+          }
+         ],
+         "result": "@pl.voice.mystical.win"
+        }
+       ],
+       "lose": [
+        {
+         "type": "flag",
+         "name": "pl_pr_lost"
+        }
+       ]
+      },
+      "back": "start",
+      "back_label": "@pl.f2.m.back"
+     },
+     "odds": {
+      "text": "@pl.f2.pr.odds",
+      "options": [
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   },
+   "pictures": {
+    "face": "pictures/pl_face_planets.png",
+    "marquee": "pictures/pl_mq_planets.png"
+   }
+  },
+  {
+   "prop": "pl_slot_cabinet",
+   "at": [
+    17,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.22
+   ],
+   "tag": "pl_slot_double",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.dt",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.dt",
+    "text": "@pl.voice.flirtatious.greet",
+    "says": [
+     {
+      "when": "pl_dt_won",
+      "text": "@pl.voice.flirtatious.won"
+     },
+     {
+      "when": "pl_dt_lost",
+      "text": "@pl.voice.flirtatious.lost"
+     },
+     {
+      "when": "pl_dt_refused",
+      "text": "@pl.voice.flirtatious.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.m.play",
+      "go": "play"
+     },
+     {
+      "label": "@pl.f2.dt.risk",
+      "go": "risk"
+     },
+     {
+      "label": "@pl.f2.m.odds",
+      "go": "odds"
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_dt_refused"
+       }
+      ],
+      "close": true
+     }
+    ],
+    "pages": {
+     "play": {
+      "text": "@pl.voice.flirtatious.play",
+      "panel": "reels",
+      "reels": {
+       "symbols": {
+        "heart": {
+         "picture": "pictures/pl_sym_heart.png",
+         "text": "H"
+        },
+        "star": {
+         "picture": "pictures/pl_sym_star.png",
+         "text": "S"
+        },
+        "cherry": {
+         "picture": "pictures/pl_sym_cherry.png",
+         "text": "C"
+        }
+       }
+      },
+      "play": {
+       "label": "@pl.f2.m.spin",
+       "effects": [
+        {
+         "type": "flag",
+         "name": "pl_played"
+        },
+        {
+         "type": "flag",
+         "name": "pl_dt_played"
+        }
+       ],
+       "result": "@pl.voice.flirtatious.lose",
+       "cost": 5,
+       "odds": [
+        {
+         "p": 0.45,
+         "name": "@pl.f2.sym.hearts",
+         "show": [
+          "heart",
+          "heart",
+          "heart"
+         ],
+         "pays": "8 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 8
+          },
+          {
+           "type": "flag",
+           "name": "pl_dt_won"
+          }
+         ],
+         "result": "@pl.voice.flirtatious.win"
+        }
+       ],
+       "lose": [
+        {
+         "type": "flag",
+         "name": "pl_dt_lost"
+        }
+       ]
+      },
+      "back": "start",
+      "back_label": "@pl.f2.m.back"
+     },
+     "odds": {
+      "text": "@pl.f2.dt.odds",
+      "options": [
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     },
+     "risk": {
+      "text": "@pl.voice.insulting.play",
+      "panel": "reels",
+      "reels": {
+       "symbols": {
+        "skull": {
+         "picture": "pictures/pl_sym_skull.png",
+         "text": "S"
+        },
+        "star": {
+         "picture": "pictures/pl_sym_star.png",
+         "text": "S"
+        },
+        "bar": {
+         "picture": "pictures/pl_sym_bar.png",
+         "text": "B"
+        }
+       }
+      },
+      "play": {
+       "label": "@pl.f2.m.spin",
+       "effects": [
+        {
+         "type": "flag",
+         "name": "pl_played"
+        },
+        {
+         "type": "flag",
+         "name": "pl_dt_played"
+        }
+       ],
+       "result": "@pl.voice.insulting.lose",
+       "cost": 20,
+       "odds": [
+        {
+         "p": 0.4,
+         "name": "@pl.f2.sym.skulls",
+         "show": [
+          "skull",
+          "skull",
+          "skull"
+         ],
+         "pays": "45 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 45
+          },
+          {
+           "type": "flag",
+           "name": "pl_dt_won"
+          }
+         ],
+         "result": "@pl.voice.insulting.win"
+        }
+       ],
+       "lose": [
+        {
+         "type": "flag",
+         "name": "pl_dt_lost"
+        }
+       ]
+      },
+      "back": "start",
+      "back_label": "@pl.f2.m.back"
+     }
+    }
+   },
+   "pictures": {
+    "face": "pictures/pl_face_double.png",
+    "marquee": "pictures/pl_mq_double.png"
+   }
+  },
+  {
+   "prop": "pl_deco_cabinet",
+   "at": [
+    21,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.22
+   ],
+   "tag": "pl_slot_millionaire",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.mm",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.mm",
+    "text": "@pl.voice.military.greet",
+    "says": [
+     {
+      "when": "pl_mm_won",
+      "text": "@pl.voice.military.won"
+     },
+     {
+      "when": "pl_mm_lost",
+      "text": "@pl.voice.military.lost"
+     },
+     {
+      "when": "pl_mm_refused",
+      "text": "@pl.voice.military.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.m.play",
+      "go": "play"
+     },
+     {
+      "label": "@pl.f2.m.odds",
+      "go": "odds"
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_mm_refused"
+       }
+      ],
+      "close": true
+     }
+    ],
+    "pages": {
+     "play": {
+      "text": "@pl.voice.military.play",
+      "panel": "reels",
+      "reels": {
+       "symbols": {
+        "seven": {
+         "picture": "pictures/pl_sym_seven.png",
+         "text": "S"
+        },
+        "bar": {
+         "picture": "pictures/pl_sym_bar.png",
+         "text": "B"
+        },
+        "cherry": {
+         "picture": "pictures/pl_sym_cherry.png",
+         "text": "C"
+        }
+       }
+      },
+      "play": {
+       "label": "@pl.f2.m.spin",
+       "effects": [
+        {
+         "type": "flag",
+         "name": "pl_played"
+        },
+        {
+         "type": "flag",
+         "name": "pl_mm_played"
+        }
+       ],
+       "result": "@pl.voice.military.lose",
+       "cost": 20,
+       "odds": [
+        {
+         "p": 0.004,
+         "name": "@pl.f2.sym.sevens",
+         "show": [
+          "seven",
+          "seven",
+          "seven"
+         ],
+         "pays": "500 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 500
+          },
+          {
+           "type": "flag",
+           "name": "pl_mm_won"
+          }
+         ],
+         "result": "@pl.f2.mm.jackpot"
+        },
+        {
+         "p": 0.1,
+         "name": "@pl.f2.sym.bars",
+         "show": [
+          "bar",
+          "bar",
+          "bar"
+         ],
+         "pays": "20 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 20
+          },
+          {
+           "type": "flag",
+           "name": "pl_mm_won"
+          }
+         ],
+         "result": "@pl.voice.military.win"
+        }
+       ],
+       "lose": [
+        {
+         "type": "flag",
+         "name": "pl_mm_lost"
+        }
+       ]
+      },
+      "back": "start",
+      "back_label": "@pl.f2.m.back"
+     },
+     "odds": {
+      "text": "@pl.f2.mm.odds",
+      "options": [
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   },
+   "pictures": {
+    "face": "pictures/pl_face_millionaire.png",
+    "jackpot": "pictures/pl_jackpot.png"
+   }
+  },
+  {
+   "prop": "pl_badge_reader",
+   "at": [
+    18,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_vip_reader",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.vip",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.vip",
+    "text": "@pl.f2.text.vip",
+    "options": [
+     {
+      "label": "@pl.f2.vip.show",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_vip_door"
+       }
+      ],
+      "result": "@pl.f2.vip.show_r",
+      "needs": {
+       "tier": "high_roller"
+      },
+      "unless": "pl_vip_door"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    20,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_vip.png"
+   }
+  },
+  {
+   "prop": "pl_camera_cluster",
+   "at": [
+    23,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "watch": {
+    "range": 22,
+    "cone": 110,
+    "eye": 3.0,
+    "again": 10,
+    "do": [
+     {
+      "type": "system",
+      "system": "status",
+      "to": "watched"
+     }
+    ],
+    "needs": {
+     "status": "clear",
+     "cams": "watching"
+    },
+    "unless": [
+     "pl_played"
+    ]
+   }
+  },
+  {
+   "prop": "pl_slot_cabinet",
+   "at": [
+    19,
+    9
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_bank_0",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.row1",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.row1",
+    "text": "@pl.voice.mystical.greet",
+    "says": [
+     {
+      "when": "pl_row1_won",
+      "text": "@pl.voice.mystical.won"
+     },
+     {
+      "when": "pl_row1_lost",
+      "text": "@pl.voice.mystical.lost"
+     },
+     {
+      "when": "pl_row1_refused",
+      "text": "@pl.voice.mystical.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.m.play",
+      "go": "play"
+     },
+     {
+      "label": "@pl.f2.m.odds",
+      "go": "odds"
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_row1_refused"
+       }
+      ],
+      "close": true
+     }
+    ],
+    "pages": {
+     "play": {
+      "text": "@pl.voice.mystical.play",
+      "panel": "reels",
+      "reels": {
+       "symbols": {
+        "planet": {
+         "picture": "pictures/pl_sym_planet.png",
+         "text": "P"
+        },
+        "star": {
+         "picture": "pictures/pl_sym_star.png",
+         "text": "S"
+        },
+        "cherry": {
+         "picture": "pictures/pl_sym_cherry.png",
+         "text": "C"
+        }
+       }
+      },
+      "play": {
+       "label": "@pl.f2.m.spin",
+       "effects": [
+        {
+         "type": "flag",
+         "name": "pl_played"
+        },
+        {
+         "type": "flag",
+         "name": "pl_row1_played"
+        }
+       ],
+       "result": "@pl.voice.mystical.lose",
+       "cost": 10,
+       "odds": [
+        {
+         "p": 0.04,
+         "name": "@pl.f2.sym.planets",
+         "show": [
+          "planet",
+          "planet",
+          "planet"
+         ],
+         "pays": "30 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 30
+          },
+          {
+           "type": "flag",
+           "name": "pl_row1_won"
+          }
+         ],
+         "result": "@pl.voice.mystical.win"
+        },
+        {
+         "p": 0.15,
+         "name": "@pl.f2.sym.stars",
+         "show": [
+          "star",
+          "star",
+          "star"
+         ],
+         "pays": "10 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 10
+          },
+          {
+           "type": "flag",
+           "name": "pl_row1_won"
+          }
+         ],
+         "result": "@pl.voice.mystical.win"
+        }
+       ],
+       "lose": [
+        {
+         "type": "flag",
+         "name": "pl_row1_lost"
+        }
+       ]
+      },
+      "back": "start",
+      "back_label": "@pl.f2.m.back"
+     },
+     "odds": {
+      "text": "@pl.f2.row1.odds",
+      "options": [
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   },
+   "pictures": {
+    "face": "pictures/pl_face_planets.png",
+    "marquee": "pictures/pl_mq_planets.png"
+   }
+  },
+  {
+   "prop": "pl_slot_cabinet",
+   "at": [
+    20,
+    9
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_bank_1",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.row2",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.row2",
+    "text": "@pl.voice.military.greet",
+    "says": [
+     {
+      "when": "pl_row2_won",
+      "text": "@pl.voice.military.won"
+     },
+     {
+      "when": "pl_row2_lost",
+      "text": "@pl.voice.military.lost"
+     },
+     {
+      "when": "pl_row2_refused",
+      "text": "@pl.voice.military.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.m.play",
+      "go": "play"
+     },
+     {
+      "label": "@pl.f2.m.odds",
+      "go": "odds"
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_row2_refused"
+       }
+      ],
+      "close": true
+     }
+    ],
+    "pages": {
+     "play": {
+      "text": "@pl.voice.military.play",
+      "panel": "reels",
+      "reels": {
+       "symbols": {
+        "seven": {
+         "picture": "pictures/pl_sym_seven.png",
+         "text": "S"
+        },
+        "bar": {
+         "picture": "pictures/pl_sym_bar.png",
+         "text": "B"
+        },
+        "star": {
+         "picture": "pictures/pl_sym_star.png",
+         "text": "S"
+        }
+       }
+      },
+      "play": {
+       "label": "@pl.f2.m.spin",
+       "effects": [
+        {
+         "type": "flag",
+         "name": "pl_played"
+        },
+        {
+         "type": "flag",
+         "name": "pl_row2_played"
+        }
+       ],
+       "result": "@pl.voice.military.lose",
+       "cost": 10,
+       "odds": [
+        {
+         "p": 0.04,
+         "name": "@pl.f2.sym.sevens",
+         "show": [
+          "seven",
+          "seven",
+          "seven"
+         ],
+         "pays": "30 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 30
+          },
+          {
+           "type": "flag",
+           "name": "pl_row2_won"
+          }
+         ],
+         "result": "@pl.voice.military.win"
+        },
+        {
+         "p": 0.15,
+         "name": "@pl.f2.sym.bars",
+         "show": [
+          "bar",
+          "bar",
+          "bar"
+         ],
+         "pays": "10 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 10
+          },
+          {
+           "type": "flag",
+           "name": "pl_row2_won"
+          }
+         ],
+         "result": "@pl.voice.military.win"
+        }
+       ],
+       "lose": [
+        {
+         "type": "flag",
+         "name": "pl_row2_lost"
+        }
+       ]
+      },
+      "back": "start",
+      "back_label": "@pl.f2.m.back"
+     },
+     "odds": {
+      "text": "@pl.f2.row2.odds",
+      "options": [
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   },
+   "pictures": {
+    "face": "pictures/pl_face_millionaire.png",
+    "marquee": "pictures/pl_mq_millionaire.png"
+   }
+  },
+  {
+   "prop": "pl_slot_cabinet",
+   "at": [
+    22,
+    9
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_bank_2",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.row3",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.row3",
+    "text": "@pl.voice.flirtatious.greet",
+    "says": [
+     {
+      "when": "pl_row3_won",
+      "text": "@pl.voice.flirtatious.won"
+     },
+     {
+      "when": "pl_row3_lost",
+      "text": "@pl.voice.flirtatious.lost"
+     },
+     {
+      "when": "pl_row3_refused",
+      "text": "@pl.voice.flirtatious.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.m.play",
+      "go": "play"
+     },
+     {
+      "label": "@pl.f2.m.odds",
+      "go": "odds"
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_row3_refused"
+       }
+      ],
+      "close": true
+     }
+    ],
+    "pages": {
+     "play": {
+      "text": "@pl.voice.flirtatious.play",
+      "panel": "reels",
+      "reels": {
+       "symbols": {
+        "heart": {
+         "picture": "pictures/pl_sym_heart.png",
+         "text": "H"
+        },
+        "cherry": {
+         "picture": "pictures/pl_sym_cherry.png",
+         "text": "C"
+        },
+        "diamond": {
+         "picture": "pictures/pl_sym_diamond.png",
+         "text": "D"
+        }
+       }
+      },
+      "play": {
+       "label": "@pl.f2.m.spin",
+       "effects": [
+        {
+         "type": "flag",
+         "name": "pl_played"
+        },
+        {
+         "type": "flag",
+         "name": "pl_row3_played"
+        }
+       ],
+       "result": "@pl.voice.flirtatious.lose",
+       "cost": 10,
+       "odds": [
+        {
+         "p": 0.04,
+         "name": "@pl.f2.sym.hearts",
+         "show": [
+          "heart",
+          "heart",
+          "heart"
+         ],
+         "pays": "30 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 30
+          },
+          {
+           "type": "flag",
+           "name": "pl_row3_won"
+          }
+         ],
+         "result": "@pl.voice.flirtatious.win"
+        },
+        {
+         "p": 0.15,
+         "name": "@pl.f2.sym.cherries",
+         "show": [
+          "cherry",
+          "cherry",
+          "cherry"
+         ],
+         "pays": "10 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 10
+          },
+          {
+           "type": "flag",
+           "name": "pl_row3_won"
+          }
+         ],
+         "result": "@pl.voice.flirtatious.win"
+        }
+       ],
+       "lose": [
+        {
+         "type": "flag",
+         "name": "pl_row3_lost"
+        }
+       ]
+      },
+      "back": "start",
+      "back_label": "@pl.f2.m.back"
+     },
+     "odds": {
+      "text": "@pl.f2.row3.odds",
+      "options": [
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   },
+   "pictures": {
+    "face": "pictures/pl_face_double.png",
+    "marquee": "pictures/pl_mq_double.png"
+   }
+  },
+  {
+   "prop": "pl_slot_cabinet",
+   "at": [
+    23,
+    9
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_bank_3",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.row1",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.row1",
+    "text": "@pl.voice.mystical.greet",
+    "says": [
+     {
+      "when": "pl_row1_won",
+      "text": "@pl.voice.mystical.won"
+     },
+     {
+      "when": "pl_row1_lost",
+      "text": "@pl.voice.mystical.lost"
+     },
+     {
+      "when": "pl_row1_refused",
+      "text": "@pl.voice.mystical.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.m.play",
+      "go": "play"
+     },
+     {
+      "label": "@pl.f2.m.odds",
+      "go": "odds"
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_row1_refused"
+       }
+      ],
+      "close": true
+     }
+    ],
+    "pages": {
+     "play": {
+      "text": "@pl.voice.mystical.play",
+      "panel": "reels",
+      "reels": {
+       "symbols": {
+        "planet": {
+         "picture": "pictures/pl_sym_planet.png",
+         "text": "P"
+        },
+        "star": {
+         "picture": "pictures/pl_sym_star.png",
+         "text": "S"
+        },
+        "cherry": {
+         "picture": "pictures/pl_sym_cherry.png",
+         "text": "C"
+        }
+       }
+      },
+      "play": {
+       "label": "@pl.f2.m.spin",
+       "effects": [
+        {
+         "type": "flag",
+         "name": "pl_played"
+        },
+        {
+         "type": "flag",
+         "name": "pl_row1_played"
+        }
+       ],
+       "result": "@pl.voice.mystical.lose",
+       "cost": 10,
+       "odds": [
+        {
+         "p": 0.04,
+         "name": "@pl.f2.sym.planets",
+         "show": [
+          "planet",
+          "planet",
+          "planet"
+         ],
+         "pays": "30 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 30
+          },
+          {
+           "type": "flag",
+           "name": "pl_row1_won"
+          }
+         ],
+         "result": "@pl.voice.mystical.win"
+        },
+        {
+         "p": 0.15,
+         "name": "@pl.f2.sym.stars",
+         "show": [
+          "star",
+          "star",
+          "star"
+         ],
+         "pays": "10 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 10
+          },
+          {
+           "type": "flag",
+           "name": "pl_row1_won"
+          }
+         ],
+         "result": "@pl.voice.mystical.win"
+        }
+       ],
+       "lose": [
+        {
+         "type": "flag",
+         "name": "pl_row1_lost"
+        }
+       ]
+      },
+      "back": "start",
+      "back_label": "@pl.f2.m.back"
+     },
+     "odds": {
+      "text": "@pl.f2.row1.odds",
+      "options": [
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   },
+   "pictures": {
+    "face": "pictures/pl_face_planets.png",
+    "marquee": "pictures/pl_mq_planets.png"
+   }
+  },
+  {
+   "prop": "pl_slot_cabinet",
+   "at": [
+    20,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "pl_bank_4",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.row2",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.row2",
+    "text": "@pl.voice.military.greet",
+    "says": [
+     {
+      "when": "pl_row2_won",
+      "text": "@pl.voice.military.won"
+     },
+     {
+      "when": "pl_row2_lost",
+      "text": "@pl.voice.military.lost"
+     },
+     {
+      "when": "pl_row2_refused",
+      "text": "@pl.voice.military.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.m.play",
+      "go": "play"
+     },
+     {
+      "label": "@pl.f2.m.odds",
+      "go": "odds"
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_row2_refused"
+       }
+      ],
+      "close": true
+     }
+    ],
+    "pages": {
+     "play": {
+      "text": "@pl.voice.military.play",
+      "panel": "reels",
+      "reels": {
+       "symbols": {
+        "seven": {
+         "picture": "pictures/pl_sym_seven.png",
+         "text": "S"
+        },
+        "bar": {
+         "picture": "pictures/pl_sym_bar.png",
+         "text": "B"
+        },
+        "star": {
+         "picture": "pictures/pl_sym_star.png",
+         "text": "S"
+        }
+       }
+      },
+      "play": {
+       "label": "@pl.f2.m.spin",
+       "effects": [
+        {
+         "type": "flag",
+         "name": "pl_played"
+        },
+        {
+         "type": "flag",
+         "name": "pl_row2_played"
+        }
+       ],
+       "result": "@pl.voice.military.lose",
+       "cost": 10,
+       "odds": [
+        {
+         "p": 0.04,
+         "name": "@pl.f2.sym.sevens",
+         "show": [
+          "seven",
+          "seven",
+          "seven"
+         ],
+         "pays": "30 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 30
+          },
+          {
+           "type": "flag",
+           "name": "pl_row2_won"
+          }
+         ],
+         "result": "@pl.voice.military.win"
+        },
+        {
+         "p": 0.15,
+         "name": "@pl.f2.sym.bars",
+         "show": [
+          "bar",
+          "bar",
+          "bar"
+         ],
+         "pays": "10 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 10
+          },
+          {
+           "type": "flag",
+           "name": "pl_row2_won"
+          }
+         ],
+         "result": "@pl.voice.military.win"
+        }
+       ],
+       "lose": [
+        {
+         "type": "flag",
+         "name": "pl_row2_lost"
+        }
+       ]
+      },
+      "back": "start",
+      "back_label": "@pl.f2.m.back"
+     },
+     "odds": {
+      "text": "@pl.f2.row2.odds",
+      "options": [
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   },
+   "pictures": {
+    "face": "pictures/pl_face_millionaire.png",
+    "marquee": "pictures/pl_mq_millionaire.png"
+   }
+  },
+  {
+   "prop": "pl_slot_cabinet",
+   "at": [
+    21,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "pl_bank_5",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.row3",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.row3",
+    "text": "@pl.voice.flirtatious.greet",
+    "says": [
+     {
+      "when": "pl_row3_won",
+      "text": "@pl.voice.flirtatious.won"
+     },
+     {
+      "when": "pl_row3_lost",
+      "text": "@pl.voice.flirtatious.lost"
+     },
+     {
+      "when": "pl_row3_refused",
+      "text": "@pl.voice.flirtatious.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.m.play",
+      "go": "play"
+     },
+     {
+      "label": "@pl.f2.m.odds",
+      "go": "odds"
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_row3_refused"
+       }
+      ],
+      "close": true
+     }
+    ],
+    "pages": {
+     "play": {
+      "text": "@pl.voice.flirtatious.play",
+      "panel": "reels",
+      "reels": {
+       "symbols": {
+        "heart": {
+         "picture": "pictures/pl_sym_heart.png",
+         "text": "H"
+        },
+        "cherry": {
+         "picture": "pictures/pl_sym_cherry.png",
+         "text": "C"
+        },
+        "diamond": {
+         "picture": "pictures/pl_sym_diamond.png",
+         "text": "D"
+        }
+       }
+      },
+      "play": {
+       "label": "@pl.f2.m.spin",
+       "effects": [
+        {
+         "type": "flag",
+         "name": "pl_played"
+        },
+        {
+         "type": "flag",
+         "name": "pl_row3_played"
+        }
+       ],
+       "result": "@pl.voice.flirtatious.lose",
+       "cost": 10,
+       "odds": [
+        {
+         "p": 0.04,
+         "name": "@pl.f2.sym.hearts",
+         "show": [
+          "heart",
+          "heart",
+          "heart"
+         ],
+         "pays": "30 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 30
+          },
+          {
+           "type": "flag",
+           "name": "pl_row3_won"
+          }
+         ],
+         "result": "@pl.voice.flirtatious.win"
+        },
+        {
+         "p": 0.15,
+         "name": "@pl.f2.sym.cherries",
+         "show": [
+          "cherry",
+          "cherry",
+          "cherry"
+         ],
+         "pays": "10 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 10
+          },
+          {
+           "type": "flag",
+           "name": "pl_row3_won"
+          }
+         ],
+         "result": "@pl.voice.flirtatious.win"
+        }
+       ],
+       "lose": [
+        {
+         "type": "flag",
+         "name": "pl_row3_lost"
+        }
+       ]
+      },
+      "back": "start",
+      "back_label": "@pl.f2.m.back"
+     },
+     "odds": {
+      "text": "@pl.f2.row3.odds",
+      "options": [
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   },
+   "pictures": {
+    "face": "pictures/pl_face_double.png",
+    "marquee": "pictures/pl_mq_double.png"
+   }
+  },
+  {
+   "prop": "pl_slot_cabinet",
+   "at": [
+    23,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "pl_bank_6",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.row1",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.row1",
+    "text": "@pl.voice.mystical.greet",
+    "says": [
+     {
+      "when": "pl_row1_won",
+      "text": "@pl.voice.mystical.won"
+     },
+     {
+      "when": "pl_row1_lost",
+      "text": "@pl.voice.mystical.lost"
+     },
+     {
+      "when": "pl_row1_refused",
+      "text": "@pl.voice.mystical.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.m.play",
+      "go": "play"
+     },
+     {
+      "label": "@pl.f2.m.odds",
+      "go": "odds"
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_row1_refused"
+       }
+      ],
+      "close": true
+     }
+    ],
+    "pages": {
+     "play": {
+      "text": "@pl.voice.mystical.play",
+      "panel": "reels",
+      "reels": {
+       "symbols": {
+        "planet": {
+         "picture": "pictures/pl_sym_planet.png",
+         "text": "P"
+        },
+        "star": {
+         "picture": "pictures/pl_sym_star.png",
+         "text": "S"
+        },
+        "cherry": {
+         "picture": "pictures/pl_sym_cherry.png",
+         "text": "C"
+        }
+       }
+      },
+      "play": {
+       "label": "@pl.f2.m.spin",
+       "effects": [
+        {
+         "type": "flag",
+         "name": "pl_played"
+        },
+        {
+         "type": "flag",
+         "name": "pl_row1_played"
+        }
+       ],
+       "result": "@pl.voice.mystical.lose",
+       "cost": 10,
+       "odds": [
+        {
+         "p": 0.04,
+         "name": "@pl.f2.sym.planets",
+         "show": [
+          "planet",
+          "planet",
+          "planet"
+         ],
+         "pays": "30 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 30
+          },
+          {
+           "type": "flag",
+           "name": "pl_row1_won"
+          }
+         ],
+         "result": "@pl.voice.mystical.win"
+        },
+        {
+         "p": 0.15,
+         "name": "@pl.f2.sym.stars",
+         "show": [
+          "star",
+          "star",
+          "star"
+         ],
+         "pays": "10 cr",
+         "effects": [
+          {
+           "type": "credits",
+           "amount": 10
+          },
+          {
+           "type": "flag",
+           "name": "pl_row1_won"
+          }
+         ],
+         "result": "@pl.voice.mystical.win"
+        }
+       ],
+       "lose": [
+        {
+         "type": "flag",
+         "name": "pl_row1_lost"
+        }
+       ]
+      },
+      "back": "start",
+      "back_label": "@pl.f2.m.back"
+     },
+     "odds": {
+      "text": "@pl.f2.row1.odds",
+      "options": [
+       {
+        "label": "@pl.f2.m.play",
+        "go": "play"
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   },
+   "pictures": {
+    "face": "pictures/pl_face_planets.png",
+    "marquee": "pictures/pl_mq_planets.png"
+   }
+  },
+  {
+   "prop": "pl_card_table",
+   "at": [
+    17,
+    11
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "actor": "pl_dealer",
+   "at": [
+    17,
+    10
+   ],
+   "face": "s",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_dealer",
+   "talk": {
+    "kicker": "THE CARD TABLE",
+    "greet": "@pl.f2.dealer.greet",
+    "idle": "@pl.f2.dealer.idle",
+    "hurt": "@pl.f2.dealer.hurt",
+    "open": "@pl.f2.dealer.open",
+    "options": [
+     {
+      "label": "@pl.f2.dealer.play",
+      "go": "q1",
+      "unless": "pl_dealer_won"
+     },
+     {
+      "label": "@pl.f2.dealer.about",
+      "result": "@pl.f2.dealer.about_r"
+     }
+    ],
+    "pages": {
+     "q1": {
+      "text": "@pl.f2.dealer.q1",
+      "options": [
+       {
+        "label": "@pl.f2.dealer.left",
+        "effects": [
+         {
+          "type": "flag",
+          "name": "pl_played"
+         }
+        ],
+        "result": "@pl.f2.dealer.wrong",
+        "cost": 5
+       },
+       {
+        "label": "@pl.f2.dealer.middle",
+        "effects": [
+         {
+          "type": "flag",
+          "name": "pl_played"
+         },
+         {
+          "type": "flag",
+          "name": "pl_dealer_won"
+         },
+         {
+          "type": "credits",
+          "amount": 40
+         }
+        ],
+        "result": "@pl.f2.dealer.right",
+        "cost": 5,
+        "once": true
+       },
+       {
+        "label": "@pl.f2.dealer.right_card",
+        "effects": [
+         {
+          "type": "flag",
+          "name": "pl_played"
+         }
+        ],
+        "result": "@pl.f2.dealer.wrong",
+        "cost": 5
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "prop": "pl_card_table",
+   "at": [
+    21,
+    11
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "pl_stool",
+   "at": [
+    16,
+    12
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_stool",
+   "at": [
+    18,
+    12
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_stool",
+   "at": [
+    20,
+    12
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_stool",
+   "at": [
+    22,
+    12
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_card_table",
+   "at": [
+    16,
+    15
+   ],
+   "blocks": true,
+   "face": "n"
+  },
+  {
+   "prop": "pl_stool",
+   "at": [
+    15,
+    14
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_stool",
+   "at": [
+    17,
+    14
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_roulette",
+   "at": [
+    19,
+    15
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "pl_stool",
+   "at": [
+    18,
+    16
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_stool",
+   "at": [
+    20,
+    16
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    15,
+    13
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    23,
+    13
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    24,
+    17
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_payroll_kiosk",
+   "at": [
+    14,
+    9
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.25,
+    0,
+    0.0
+   ],
+   "tag": "pl_payday",
+   "pictures": {
+    "screen": "pictures/pl_screen_payroll.png",
+    "top": "pictures/pl_em_corp.png"
+   },
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.payday",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.payday",
+    "text": "@pl.voice.honest.greet",
+    "options": [
+     {
+      "label": "@pl.f2.payday.cash",
+      "effects": [
+       {
+        "type": "take",
+        "item": "pl_payroll_card"
+       },
+       {
+        "type": "credits",
+        "amount": 25
+       },
+       {
+        "type": "flag",
+        "name": "pl_played"
+       }
+      ],
+      "result": "@pl.f2.payday.cash_r",
+      "carrying": "pl_payroll_card"
+     },
+     {
+      "label": "@pl.f2.payday.points",
+      "effects": [
+       {
+        "type": "credits",
+        "amount": 5
+       },
+       {
+        "type": "flag",
+        "name": "pl_played"
+       }
+      ],
+      "result": "@pl.f2.payday.points_r",
+      "points": 10
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_oracle",
+   "at": [
+    14,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.2,
+    0,
+    0.0
+   ],
+   "tag": "pl_fortune",
+   "pictures": {
+    "marquee": "pictures/pl_mq_fortune.png"
+   },
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.fortune",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.fortune",
+    "text": "@pl.voice.mystical.greet",
+    "options": [
+     {
+      "label": "@pl.f2.fortune.token",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_played"
+       }
+      ],
+      "cost": 5,
+      "results": [
+       "@pl.f2.fortune.c1",
+       "@pl.f2.fortune.c2",
+       "@pl.f2.fortune.c3",
+       "@pl.f2.fortune.c4",
+       "@pl.f2.fortune.c5",
+       "@pl.f2.fortune.c6",
+       "@pl.f2.fortune.c7"
+      ]
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    14,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "face": "pictures/pl_sign_others.png"
+   }
+  },
+  {
+   "actor": "pl_pit_boss",
+   "at": [
+    14,
+    16
+   ],
+   "face": "e",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_pit_boss",
+   "on_death": [
+    {
+     "type": "flag",
+     "name": "pl_pit_pass"
+    },
+    {
+     "type": "open",
+     "tag": "pl_pit_door"
+    }
+   ],
+   "talk": {
+    "kicker": "THE PIT",
+    "greet": "@pl.f2.pitboss.greet",
+    "idle": "@pl.f2.pitboss.idle",
+    "hurt": "@pl.f2.pitboss.hurt",
+    "open": "@pl.f2.pitboss.open",
+    "options": [
+     {
+      "label": "@pl.f2.pitboss.through",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_pit_pass"
+       }
+      ],
+      "result": "@pl.f2.pitboss.through_r",
+      "needs": {
+       "status": "clear"
+      },
+      "missing": "@pl.f2.pitboss.not_clear",
+      "unless": "pl_pit_pass"
+     },
+     {
+      "label": "@pl.f2.pitboss.played",
+      "effects": [
+       {
+        "type": "system",
+        "system": "status",
+        "to": "clear"
+       },
+       {
+        "type": "flag",
+        "name": "pl_pit_pass"
+       }
+      ],
+      "result": "@pl.f2.pitboss.played_r",
+      "when": "pl_played",
+      "needs": {
+       "status": "watched"
+      },
+      "unless": "pl_pit_pass"
+     },
+     {
+      "label": "@pl.f2.pitboss.problem",
+      "result": "@pl.f2.pitboss.problem_r"
+     },
+     {
+      "label": "@pl.f2.pitboss.scene",
+      "effects": [
+       {
+        "type": "anger",
+        "tag": "pl_pit_boss"
+       }
+      ],
+      "result": "@pl.f2.pitboss.scene_r",
+      "unless": "pl_pit_pass",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_keypad",
+   "at": [
+    25,
+    9
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "pl_node_keypad",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.nodepad",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.nodepad",
+    "text": "@pl.f2.text.nodepad",
+    "options": [
+     {
+      "label": "@pl.f2.nodepad.fix",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_node_door"
+       }
+      ],
+      "result": "@pl.f2.nodepad.open_r",
+      "skill": {
+       "mechanics": 2
+      },
+      "unless": "pl_node_door"
+     },
+     {
+      "label": "@pl.f2.nodepad.hack",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_node_door"
+       }
+      ],
+      "result": "@pl.f2.nodepad.open_r",
+      "hack": true,
+      "hard": 0.15,
+      "unless": "pl_node_door",
+      "fail_result": "@pl.f2.nodepad.fail"
+     },
+     {
+      "label": "@pl.f2.nodepad.staff",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_node_door"
+       }
+      ],
+      "result": "@pl.f2.nodepad.open_r",
+      "needs": {
+       "staff": [
+        "employee",
+        "management"
+       ]
+      },
+      "unless": "pl_node_door"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_wheel",
+   "at": [
+    25,
+    11
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "pl_wheel",
+   "pictures": {
+    "wheel": "pictures/pl_wheel_face.png"
+   },
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.wheel",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.wheel",
+    "text": "@pl.voice.desperate.greet",
+    "options": [
+     {
+      "label": "@pl.f2.wheel.spin",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_played"
+       }
+      ],
+      "result": "@pl.f2.wheel.nothing",
+      "cost": 5,
+      "odds": [
+       {
+        "p": 0.3,
+        "name": "@pl.f2.wheel.reward",
+        "pays": "25 cr",
+        "effects": [
+         {
+          "type": "credits",
+          "amount": 25
+         }
+        ],
+        "result": "@pl.f2.wheel.reward_r"
+       },
+       {
+        "p": 0.3,
+        "name": "@pl.f2.wheel.prank",
+        "pays": "@pl.f2.wheel.prank_pays",
+        "effects": [
+         {
+          "type": "message",
+          "text": "@pl.f2.wheel.prank_msg",
+          "kind": "info"
+         }
+        ],
+        "result": "@pl.f2.wheel.prank_r"
+       },
+       {
+        "p": 0.25,
+        "name": "@pl.f2.wheel.debuff",
+        "pays": "@pl.f2.wheel.debuff_pays",
+        "effects": [
+         {
+          "type": "afflict",
+          "kind": "pl_winded",
+          "secs": 15
+         }
+        ],
+        "result": "@pl.f2.wheel.debuff_r"
+       }
+      ]
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    25,
+    17
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "pl_auditor",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.auditor",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.auditor",
+    "text": "@pl.f2.text.auditor",
+    "options": [
+     {
+      "label": "@pl.f2.auditor.start",
+      "go": "q1",
+      "unless": "pl_audited"
+     }
+    ],
+    "pages": {
+     "q1": {
+      "text": "@pl.f2.auditor.q1",
+      "options": [
+       {
+        "label": "@pl.f2.auditor.q1a",
+        "result": "@pl.f2.auditor.wrong"
+       },
+       {
+        "label": "@pl.f2.auditor.q1b",
+        "go": "q2"
+       },
+       {
+        "label": "@pl.f2.auditor.q1c",
+        "result": "@pl.f2.auditor.wrong"
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     },
+     "q2": {
+      "text": "@pl.f2.auditor.q2",
+      "options": [
+       {
+        "label": "@pl.f2.auditor.q2a",
+        "result": "@pl.f2.auditor.wrong"
+       },
+       {
+        "label": "@pl.f2.auditor.q2b",
+        "result": "@pl.f2.auditor.wrong"
+       },
+       {
+        "label": "@pl.f2.auditor.q2c",
+        "effects": [
+         {
+          "type": "flag",
+          "name": "pl_audited"
+         },
+         {
+          "type": "drop",
+          "items": [
+           "pl_audit_report"
+          ]
+         },
+         {
+          "type": "credits",
+          "amount": 30
+         }
+        ],
+        "result": "@pl.f2.auditor.done",
+        "once": true
+       },
+       {
+        "label": "@pl.f2.m.back",
+        "go": "start"
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "prop": "pl_cashier_cage",
+   "at": [
+    19,
+    19
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.25
+   ],
+   "tag": "pl_cashier",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.cashier",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.cashier",
+    "text": "@pl.f2.text.cashier",
+    "options": [
+     {
+      "label": "@pl.f2.cashier.dispute",
+      "effects": [
+       {
+        "type": "system",
+        "system": "status",
+        "to": "clear"
+       }
+      ],
+      "result": "@pl.f2.cashier.dispute_r",
+      "cost": 25,
+      "needs": {
+       "status": "watched"
+      }
+     },
+     {
+      "label": "@pl.f2.cashier.audit",
+      "effects": [
+       {
+        "type": "system",
+        "system": "status",
+        "to": "clear"
+       },
+       {
+        "type": "tally",
+        "name": "debt",
+        "set": 0
+       }
+      ],
+      "result": "@pl.f2.cashier.audit_r",
+      "carrying": "pl_audit_report",
+      "needs": {
+       "status": [
+        "watched",
+        "delinquent"
+       ]
+      }
+     },
+     {
+      "label": "@pl.f2.cashier.pay",
+      "effects": [
+       {
+        "type": "tally",
+        "name": "debt",
+        "add": -20
+       }
+      ],
+      "result": "@pl.f2.cashier.pay_r",
+      "cost": 20,
+      "tally": {
+       "debt": [
+        1,
+        null
+       ]
+      }
+     },
+     {
+      "label": "@pl.f2.cashier.balance",
+      "result": "@pl.f2.cashier.balance_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    20,
+    19
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "face": "pictures/pl_sign_cashier.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    25,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_sign_life.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    15,
+    19
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "face": "pictures/pl_sign_prizes.png"
+   }
+  },
+  {
+   "prop": "pl_camera_cluster",
+   "at": [
+    25,
+    10
+   ],
+   "blocks": false,
+   "face": "w",
+   "watch": {
+    "range": 22,
+    "cone": 110,
+    "eye": 3.0,
+    "again": 10,
+    "do": [
+     {
+      "type": "system",
+      "system": "status",
+      "to": "watched"
+     }
+    ],
+    "needs": {
+     "status": "clear",
+     "cams": "watching"
+    },
+    "unless": [
+     "pl_played"
+    ]
+   }
+  },
+  {
+   "item": "pl_payroll_card",
+   "at": [
+    24,
+    18
+   ]
+  },
+  {
+   "prop": "pl_claw_cabinet",
+   "at": [
+    15,
+    21
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.05
+   ],
+   "tag": "pl_claw_doctorclaw",
+   "holds": [
+    "health",
+    "pl_dose_mend",
+    "pl_dose_bullet",
+    "pl_purified_water",
+    "pl_dose_tomorrow",
+    "pl_med_voucher"
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.claw",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.doctorclaw",
+    "text": "@pl.voice.insulting.claw",
+    "panel": "claw",
+    "drop": {
+     "label": "@pl.f2.claw.drop",
+     "cost": 5,
+     "effects": [
+      {
+       "type": "flag",
+       "name": "pl_played"
+      }
+     ]
+    },
+    "claw": {
+     "won": "@pl.f2.claw.won",
+     "slip": "@pl.f2.claw.slip",
+     "miss": "@pl.f2.claw.miss",
+     "over": "@pl.f2.claw.over",
+     "empty": "@pl.f2.claw.empty"
+    },
+    "options": [
+     {
+      "label": "@pl.f2.claw.key",
+      "effects": [
+       {
+        "type": "release"
+       }
+      ],
+      "result": "@pl.f2.claw.opened",
+      "carrying": "pl_service_key",
+      "once": true
+     },
+     {
+      "label": "@pl.f2.claw.repair",
+      "effects": [
+       {
+        "type": "release"
+       }
+      ],
+      "result": "@pl.f2.claw.opened",
+      "skill": {
+       "mechanics": 2
+      },
+      "once": true
+     }
+    ]
+   },
+   "pictures": {
+    "marquee": "pictures/pl_mq_doctorclaw.png"
+   }
+  },
+  {
+   "prop": "pl_claw_cabinet",
+   "at": [
+    17,
+    21
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.05
+   ],
+   "tag": "pl_claw_quartermaster",
+   "holds": [
+    "handgun_extended",
+    "cells",
+    "bullets",
+    "shells",
+    "grenade",
+    "bandolier"
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.claw",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.quartermaster",
+    "text": "@pl.voice.military.claw",
+    "panel": "claw",
+    "drop": {
+     "label": "@pl.f2.claw.drop",
+     "cost": 5,
+     "effects": [
+      {
+       "type": "flag",
+       "name": "pl_played"
+      }
+     ]
+    },
+    "claw": {
+     "won": "@pl.f2.claw.won",
+     "slip": "@pl.f2.claw.slip",
+     "miss": "@pl.f2.claw.miss",
+     "over": "@pl.f2.claw.over",
+     "empty": "@pl.f2.claw.empty"
+    },
+    "options": [
+     {
+      "label": "@pl.f2.claw.key",
+      "effects": [
+       {
+        "type": "release"
+       }
+      ],
+      "result": "@pl.f2.claw.opened",
+      "carrying": "pl_service_key",
+      "once": true
+     },
+     {
+      "label": "@pl.f2.claw.repair",
+      "effects": [
+       {
+        "type": "release"
+       }
+      ],
+      "result": "@pl.f2.claw.opened",
+      "skill": {
+       "mechanics": 2
+      },
+      "once": true
+     }
+    ]
+   },
+   "pictures": {
+    "marquee": "pictures/pl_mq_quartermaster.png"
+   }
+  },
+  {
+   "prop": "pl_claw_cabinet",
+   "at": [
+    14,
+    24
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.05,
+    0,
+    0.0
+   ],
+   "tag": "pl_claw_everybody",
+   "holds": [
+    "pl_snow_globe",
+    "pl_keychain",
+    "pl_mug",
+    "pl_keychain",
+    "pl_gold_chip",
+    "pl_mug"
+   ],
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.claw",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.everybody",
+    "text": "@pl.voice.flirtatious.claw",
+    "panel": "claw",
+    "drop": {
+     "label": "@pl.f2.claw.drop",
+     "cost": 5,
+     "effects": [
+      {
+       "type": "flag",
+       "name": "pl_played"
+      }
+     ]
+    },
+    "claw": {
+     "won": "@pl.f2.claw.won",
+     "slip": "@pl.f2.claw.slip",
+     "miss": "@pl.f2.claw.miss",
+     "over": "@pl.f2.claw.over",
+     "empty": "@pl.f2.claw.empty"
+    },
+    "options": [
+     {
+      "label": "@pl.f2.claw.key",
+      "effects": [
+       {
+        "type": "release"
+       }
+      ],
+      "result": "@pl.f2.claw.opened",
+      "carrying": "pl_service_key",
+      "once": true
+     },
+     {
+      "label": "@pl.f2.claw.repair",
+      "effects": [
+       {
+        "type": "release"
+       }
+      ],
+      "result": "@pl.f2.claw.opened",
+      "skill": {
+       "mechanics": 2
+      },
+      "once": true
+     }
+    ]
+   },
+   "pictures": {
+    "marquee": "pictures/pl_mq_everybody.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    18,
+    24
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_sign_prizes.png"
+   }
+  },
+  {
+   "prop": "pl_bench",
+   "at": [
+    17,
+    26
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.35
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    14,
+    26
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ]
+  },
+  {
+   "at": [
+    17,
+    3
+   ],
+   "start": "lounge",
+   "face": "s"
+  },
+  {
+   "prop": "pl_vip_lift",
+   "at": [
+    16,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.viplift",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.viplift",
+    "text": "@pl.f2.text.viplift",
+    "options": [
+     {
+      "label": "@pl.f2.viplift.down",
+      "effects": [
+       {
+        "type": "travel",
+        "level": "pl_concourse",
+        "arrive": "vip",
+        "show": "pl_arcade"
+       }
+      ],
+      "result": "@pl.f2.viplift.down_r",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    17,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_vip.png"
+   }
+  },
+  {
+   "prop": "pl_deco_cabinet",
+   "at": [
+    22,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.22
+   ],
+   "tag": "pl_almighty",
+   "pictures": {
+    "face": "pictures/pl_face_lucky.png",
+    "jackpot": "pictures/pl_mq_everybody.png"
+   },
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.almighty",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.almighty",
+    "text": "@pl.f2.text.almighty",
+    "options": [
+     {
+      "label": "@pl.f2.almighty.first",
+      "effects": [
+       {
+        "type": "credits",
+        "amount": 60
+       }
+      ],
+      "result": "@pl.f2.almighty.first_r",
+      "needs": {
+       "tier": "high_roller"
+      },
+      "once": true
+     },
+     {
+      "label": "@pl.f2.almighty.second",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "pl_dose_bullet",
+         "pl_dose_steel"
+        ]
+       }
+      ],
+      "result": "@pl.f2.almighty.second_r",
+      "carrying": "pl_service_key",
+      "once": true
+     },
+     {
+      "label": "@pl.f2.almighty.third",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "pl_gold_chip"
+        ]
+       }
+      ],
+      "result": "@pl.f2.almighty.third_r",
+      "hack": true,
+      "hard": 0.2,
+      "once": true,
+      "fail_result": "@pl.f2.almighty.fail"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sofa",
+   "at": [
+    18,
+    3
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "pl_sofa",
+   "at": [
+    21,
+    3
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "pl_tri_table",
+   "at": [
+    19,
+    3
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_tri_table",
+   "at": [
+    20,
+    3
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    15,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    24,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ]
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    24,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.05
+   ]
+  },
+  {
+   "prop": "pl_velvet_rope",
+   "at": [
+    20,
+    5
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "cf_lamp",
+   "at": [
+    23,
+    4
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_vanity",
+   "at": [
+    15,
+    3
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.4,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "pl_node_rack",
+   "at": [
+    29,
+    8
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "pl_node",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.node",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.node",
+    "text": "@pl.f2.text.node",
+    "options": [
+     {
+      "label": "@pl.f2.node.reset",
+      "effects": [
+       {
+        "type": "system",
+        "system": "cams",
+        "to": "reset"
+       },
+       {
+        "type": "system",
+        "system": "status",
+        "to": "clear"
+       }
+      ],
+      "result": "@pl.f2.node.reset_r",
+      "hack": true,
+      "hard": 0.15,
+      "unless": "pl_cams_reset",
+      "fail_result": "@pl.f2.node.fail"
+     },
+     {
+      "label": "@pl.f2.node.fix",
+      "effects": [
+       {
+        "type": "system",
+        "system": "cams",
+        "to": "reset"
+       },
+       {
+        "type": "system",
+        "system": "status",
+        "to": "clear"
+       }
+      ],
+      "result": "@pl.f2.node.reset_r",
+      "skill": {
+       "mechanics": 2
+      },
+      "unless": "pl_cams_reset"
+     },
+     {
+      "label": "@pl.f2.node.staff",
+      "effects": [
+       {
+        "type": "system",
+        "system": "cams",
+        "to": "reset"
+       },
+       {
+        "type": "system",
+        "system": "status",
+        "to": "clear"
+       }
+      ],
+      "result": "@pl.f2.node.reset_r",
+      "needs": {
+       "staff": [
+        "employee",
+        "management"
+       ]
+      },
+      "unless": "pl_cams_reset"
+     }
+    ]
+   }
+  },
+  {
+   "item": "pl_service_key",
+   "at": [
+    28,
+    10
+   ]
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    27,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_security.png"
+   }
+  },
+  {
+   "prop": "pl_hp_machine",
+   "at": [
+    28,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "pl_red_deathtaxes",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.red",
+    "kicker": "@pl.f2.kicker.red",
+    "title": "@pl.f2.title.dt2",
+    "text": "@pl.voice.paternal.greet",
+    "says": [
+     {
+      "when": "pl_dx_won",
+      "text": "@pl.voice.paternal.won"
+     },
+     {
+      "when": "pl_dx_lost",
+      "text": "@pl.voice.paternal.lost"
+     },
+     {
+      "when": "pl_dx_refused",
+      "text": "@pl.voice.paternal.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.dx.wager",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_played"
+       },
+       {
+        "type": "flag",
+        "name": "pl_dx_played"
+       }
+      ],
+      "result": "@pl.voice.paternal.lose",
+      "wager": {
+       "hp": 25
+      },
+      "odds": [
+       {
+        "p": 0.35,
+        "name": "@pl.f2.dx.light",
+        "pays": "30 cr",
+        "effects": [
+         {
+          "type": "credits",
+          "amount": 30
+         },
+         {
+          "type": "flag",
+          "name": "pl_dx_won"
+         }
+        ],
+        "result": "@pl.voice.paternal.win"
+       },
+       {
+        "p": 0.08,
+        "name": "@pl.f2.dx.cheated",
+        "pays": "90 cr",
+        "effects": [
+         {
+          "type": "credits",
+          "amount": 90
+         },
+         {
+          "type": "flag",
+          "name": "pl_dx_won"
+         }
+        ],
+        "result": "@pl.f2.dx.cheated_r"
+       }
+      ],
+      "lose": [
+       {
+        "type": "flag",
+        "name": "pl_dx_lost"
+       }
+      ]
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_dx_refused"
+       }
+      ],
+      "close": true
+     }
+    ]
+   },
+   "pictures": {
+    "screen": "pictures/pl_face_deathtaxes.png",
+    "marquee": "pictures/pl_mq_deathtaxes.png"
+   }
+  },
+  {
+   "prop": "pl_hp_machine",
+   "at": [
+    31,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "pl_red_bloodbank",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.red",
+    "kicker": "@pl.f2.kicker.red",
+    "title": "@pl.f2.title.bb",
+    "text": "@pl.voice.honest.greet",
+    "options": [
+     {
+      "label": "@pl.f2.bb.give",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_played"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "pl_med_voucher"
+        ]
+       }
+      ],
+      "result": "@pl.f2.bb.give_r",
+      "wager": {
+       "hp": 20
+      }
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "close": true
+     }
+    ]
+   },
+   "pictures": {
+    "screen": "pictures/pl_face_bloodbank.png",
+    "marquee": "pictures/pl_mq_bloodbank.png"
+   }
+  },
+  {
+   "prop": "pl_hp_machine",
+   "at": [
+    35,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "pl_red_flatline",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.red",
+    "kicker": "@pl.f2.kicker.red",
+    "title": "@pl.f2.title.ff",
+    "text": "@pl.voice.revolutionary.greet",
+    "says": [
+     {
+      "when": "pl_ff_won",
+      "text": "@pl.voice.revolutionary.won"
+     },
+     {
+      "when": "pl_ff_lost",
+      "text": "@pl.voice.revolutionary.lost"
+     },
+     {
+      "when": "pl_ff_refused",
+      "text": "@pl.voice.revolutionary.refused"
+     }
+    ],
+    "options": [
+     {
+      "label": "@pl.f2.ff.push",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_played"
+       }
+      ],
+      "result": "@pl.f2.ff.stop",
+      "wager": {
+       "hp": 40
+      },
+      "odds": [
+       {
+        "p": 0.15,
+        "name": "@pl.f2.ff.big",
+        "pays": "150 cr",
+        "effects": [
+         {
+          "type": "credits",
+          "amount": 150
+         },
+         {
+          "type": "flag",
+          "name": "pl_ff_won"
+         }
+        ],
+        "result": "@pl.voice.revolutionary.win"
+       },
+       {
+        "p": 0.3,
+        "name": "@pl.f2.ff.small",
+        "pays": "40 cr",
+        "effects": [
+         {
+          "type": "credits",
+          "amount": 40
+         },
+         {
+          "type": "flag",
+          "name": "pl_ff_won"
+         }
+        ],
+        "result": "@pl.voice.revolutionary.win"
+       }
+      ],
+      "lose": [
+       {
+        "type": "flag",
+        "name": "pl_ff_lost"
+       }
+      ]
+     },
+     {
+      "label": "@pl.f2.m.leave",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_ff_refused"
+       }
+      ],
+      "close": true
+     }
+    ]
+   },
+   "pictures": {
+    "screen": "pictures/pl_face_flatline.png",
+    "marquee": "pictures/pl_mq_flatline.png"
+   }
+  },
+  {
+   "prop": "pl_hp_machine",
+   "at": [
+    38,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.25,
+    0,
+    0.0
+   ],
+   "tag": "pl_kiosk",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.kiosk",
+    "kicker": "@pl.f2.kicker.red",
+    "title": "@pl.f2.title.kiosk",
+    "text": "@pl.f2.kiosk.text",
+    "options": [
+     {
+      "label": "@pl.f2.kiosk.buy",
+      "effects": [
+       {
+        "type": "heal",
+        "amount": 40
+       }
+      ],
+      "result": "@pl.f2.kiosk.buy_r",
+      "cost": 15
+     },
+     {
+      "label": "@pl.f2.kiosk.credit",
+      "effects": [
+       {
+        "type": "heal",
+        "amount": 40
+       },
+       {
+        "type": "tally",
+        "name": "debt",
+        "add": 40
+       }
+      ],
+      "result": "@pl.f2.kiosk.credit_r"
+     }
+    ]
+   },
+   "pictures": {
+    "screen": "pictures/pl_screen_hp.png",
+    "marquee": "pictures/pl_sign_life.png"
+   }
+  },
+  {
+   "prop": "pl_iv_couch",
+   "at": [
+    30,
+    15
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_iv_couch",
+   "at": [
+    33,
+    15
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    33,
+    12
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_iv.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    30,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "face": "pictures/pl_sign_collections.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    38,
+    13
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_board_life.png"
+   }
+  },
+  {
+   "prop": "pl_planter",
+   "at": [
+    27,
+    17
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ]
+  },
+  {
+   "prop": "pl_iv_couch",
+   "at": [
+    32,
+    3
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_iv_couch",
+   "at": [
+    35,
+    3
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_iv_couch",
+   "at": [
+    32,
+    7
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_iv_couch",
+   "at": [
+    35,
+    7
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_autodoc",
+   "at": [
+    37,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "tag": "pl_autodoc",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.autodoc",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.autodoc",
+    "text": "@pl.f2.text.autodoc",
+    "options": [
+     {
+      "label": "@pl.f2.autodoc.take",
+      "effects": [
+       {
+        "type": "recruit",
+        "id": "pl_autodoc",
+        "say": "@pl.f2.autodoc.joined"
+       },
+       {
+        "type": "hide",
+        "tag": "pl_autodoc"
+       }
+      ],
+      "result": "@pl.f2.autodoc.take_r",
+      "unless": "world:staff:pl_autodoc",
+      "close": true
+     },
+     {
+      "label": "@pl.f2.autodoc.treat",
+      "effects": [
+       {
+        "type": "heal",
+        "amount": 50
+       }
+      ],
+      "result": "@pl.f2.autodoc.treat_r",
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    31,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_iv.png"
+   }
+  },
+  {
+   "prop": "cf_lamp",
+   "at": [
+    38,
+    9
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "item": "pl_dose_mend",
+   "at": [
+    37,
+    9
+   ]
+  },
+  {
+   "prop": "pl_collector_dock",
+   "at": [
+    27,
+    20
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "actor": "pl_collector",
+   "at": [
+    29,
+    20
+   ],
+   "tag": "pl_collector"
+  },
+  {
+   "actor": "pl_collector",
+   "at": [
+    31,
+    21
+   ],
+   "tag": "pl_collector"
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    30,
+    19
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_collections",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.collections",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.collections",
+    "text": "@pl.f2.text.collections",
+    "options": [
+     {
+      "label": "@pl.f2.collections.dispute",
+      "effects": [
+       {
+        "type": "take",
+        "item": "pl_audit_report"
+       },
+       {
+        "type": "flag",
+        "name": "pl_collection_over"
+       },
+       {
+        "type": "flag",
+        "name": "pl_disputed"
+       },
+       {
+        "type": "park",
+        "tag": "pl_collector",
+        "at": "pl_dock"
+       }
+      ],
+      "result": "@pl.f2.collections.dispute_r",
+      "carrying": "pl_audit_report",
+      "unless": "pl_collection_over"
+     },
+     {
+      "label": "@pl.f2.collections.hack",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_collection_over"
+       },
+       {
+        "type": "flag",
+        "name": "pl_disputed"
+       },
+       {
+        "type": "park",
+        "tag": "pl_collector",
+        "at": "pl_dock"
+       }
+      ],
+      "result": "@pl.f2.collections.dispute_r",
+      "skill": {
+       "hacking": 2
+      },
+      "unless": "pl_collection_over"
+     },
+     {
+      "label": "@pl.f2.collections.file",
+      "result": "@pl.f2.collections.file_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_valve_panel",
+   "at": [
+    32,
+    21
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "pl_sluice_panel",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.sluice",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.sluice",
+    "text": "@pl.f2.text.sluice",
+    "options": [
+     {
+      "label": "@pl.f2.sluice.open",
+      "effects": [
+       {
+        "type": "unlock",
+        "tag": "pl_sluice"
+       },
+       {
+        "type": "open",
+        "tag": "pl_sluice"
+       },
+       {
+        "type": "flag",
+        "name": "pl_sluice_open"
+       }
+      ],
+      "result": "@pl.f2.sluice.open_r",
+      "unless": "pl_sluice_open"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    31,
+    22
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "face": "pictures/pl_sign_waste.png"
+   }
+  },
+  {
+   "prop": "pl_waste_vat",
+   "at": [
+    36,
+    21
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "pl_waste_vat",
+   "at": [
+    35,
+    25
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "pl_spill",
+   "at": [
+    38,
+    19
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_spill",
+   "at": [
+    34,
+    23
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "actor": "pl_marrow_slug",
+   "at": [
+    37,
+    23
+   ],
+   "tag": "pl_slug"
+  },
+  {
+   "actor": "pl_marrow_slug",
+   "at": [
+    35,
+    19
+   ],
+   "tag": "pl_slug"
+  },
+  {
+   "actor": "pl_account_holder",
+   "at": [
+    37,
+    25
+   ],
+   "tag": "pl_account_holder"
+  },
+  {
+   "item": "pl_dose_tomorrow",
+   "at": [
+    38,
+    26
+   ]
+  },
+  {
+   "prop": "pl_auction_display",
+   "at": [
+    6,
+    26
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "screen": "pictures/pl_screen_auction.png"
+   }
+  },
+  {
+   "prop": "pl_desk",
+   "at": [
+    3,
+    22
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_desk",
+   "at": [
+    6,
+    22
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_desk",
+   "at": [
+    9,
+    22
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "item": "pl_kibble_scoop",
+   "at": [
+    9,
+    23
+   ]
+  },
+  {
+   "prop": "pl_registry",
+   "at": [
+    1,
+    19
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.3,
+    0,
+    0.0
+   ],
+   "tag": "pl_registry",
+   "pictures": {
+    "screen": "pictures/pl_screen_registry.png"
+   },
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.registry",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.registry",
+    "text": "@pl.f2.text.registry",
+    "options": [
+     {
+      "label": "@pl.f2.registry.void",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "world:pl_registry_void"
+       }
+      ],
+      "result": "@pl.f2.registry.void_r",
+      "hack": true,
+      "hard": 0.25,
+      "unless": "world:pl_registry_void",
+      "fail_result": "@pl.f2.registry.fail"
+     },
+     {
+      "label": "@pl.f2.registry.override",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "world:pl_registry_void"
+       }
+      ],
+      "result": "@pl.f2.registry.void_r",
+      "when": "pl_asset_override",
+      "unless": "world:pl_registry_void"
+     },
+     {
+      "label": "@pl.f2.registry.read",
+      "result": "@pl.f2.registry.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    1,
+    23
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "pl_recognition",
+   "use": {
+    "type": "read",
+    "prompt": "@pl.f2.prompt.recognition",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.recognition",
+    "text": "@pl.f2.text.recognition"
+   }
+  },
+  {
+   "prop": "pl_lost_cage",
+   "at": [
+    12,
+    24
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.2,
+    0,
+    0.0
+   ],
+   "holds": [
+    "pl_faction_id",
+    "find:weapon",
+    "pl_moon_lamp"
+   ]
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    12,
+    21
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_sign_others.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    4,
+    15
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_cells.png"
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    1,
+    17
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "face": "pictures/pl_sign_registry.png"
+   }
+  },
+  {
+   "prop": "pl_billboard",
+   "at": [
+    12,
+    18
+   ],
+   "blocks": false,
+   "face": "w",
+   "pictures": {
+    "face": "pictures/pl_board_others.png"
+   }
+  },
+  {
+   "prop": "pl_intake_tube",
+   "at": [
+    3,
+    17
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "pl_intake_tube",
+   "at": [
+    9,
+    17
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "actor": "pl_custodian",
+   "at": [
+    7,
+    19
+   ],
+   "face": "s",
+   "still": true,
+   "off_duty": true,
+   "tag": "pl_asset",
+   "talk": {
+    "kicker": "BET SOMEONE ELSE'S LIFE",
+    "greet": "@pl.f2.asset.greet",
+    "idle": "@pl.f2.asset.idle",
+    "hurt": "@pl.f2.asset.hurt",
+    "open": "@pl.f2.asset.open",
+    "options": [
+     {
+      "label": "@pl.f2.asset.records",
+      "effects": [
+       {
+        "type": "take",
+        "item": "pl_uprising_records"
+       },
+       {
+        "type": "flag",
+        "name": "pl_asset_shown"
+       }
+      ],
+      "result": "@pl.f2.asset.records_r",
+      "carrying": "pl_uprising_records",
+      "unless": "pl_asset_shown"
+     },
+     {
+      "label": "@pl.f2.asset.corridor",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_walkway"
+       }
+      ],
+      "result": "@pl.f2.asset.corridor_r",
+      "when": "pl_asset_shown",
+      "unless": "pl_walkway"
+     },
+     {
+      "label": "@pl.f2.asset.override",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_asset_override"
+       }
+      ],
+      "result": "@pl.f2.asset.override_r",
+      "when": "pl_asset_shown",
+      "unless": "pl_asset_override"
+     },
+     {
+      "label": "@pl.f2.asset.join",
+      "effects": [
+       {
+        "type": "recruit",
+        "id": "pl_custodian",
+        "say": "@pl.f2.asset.joined"
+       }
+      ],
+      "result": "@pl.f2.asset.join_r",
+      "when": "world:pl_registry_void",
+      "unless": "world:staff:pl_custodian"
+     },
+     {
+      "label": "@pl.f2.asset.what",
+      "result": "@pl.f2.asset.what_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_camera_cluster",
+   "at": [
+    1,
+    25
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "pl_service_hatch",
+   "at": [
+    9,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_feed_hatch",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.hatch",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.hatch",
+    "text": "@pl.f2.text.hatch",
+    "options": [
+     {
+      "label": "@pl.f2.hatch.seal",
+      "effects": [
+       {
+        "type": "system",
+        "system": "hatch",
+        "to": "sealed"
+       }
+      ],
+      "result": "@pl.f2.hatch.seal_r",
+      "skill": {
+       "mechanics": 1
+      },
+      "unless": "pl_hatch_sealed"
+     },
+     {
+      "label": "@pl.f2.hatch.force",
+      "effects": [
+       {
+        "type": "system",
+        "system": "hatch",
+        "to": "sealed"
+       }
+      ],
+      "result": "@pl.f2.hatch.seal_r",
+      "carrying": [
+       "aa_crowbar",
+       "rt_multitool"
+      ],
+      "unless": "pl_hatch_sealed"
+     },
+     {
+      "label": "@pl.f2.hatch.asset",
+      "effects": [
+       {
+        "type": "system",
+        "system": "hatch",
+        "to": "sealed"
+       }
+      ],
+      "result": "@pl.f2.hatch.asset_r",
+      "when": "pl_asset_shown",
+      "unless": "pl_hatch_sealed"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "terminal_wall",
+   "at": [
+    1,
+    9
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "pl_block_terminal",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.block",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.block",
+    "text": "@pl.f2.text.block",
+    "options": [
+     {
+      "label": "@pl.f2.block.shut21",
+      "effects": [
+       {
+        "type": "close",
+        "tag": "pl_cell21"
+       },
+       {
+        "type": "seal",
+        "tag": "pl_cell21"
+       },
+       {
+        "type": "flag",
+        "name": "pl_cell21_shut"
+       }
+      ],
+      "result": "@pl.f2.block.shut_r"
+     },
+     {
+      "label": "@pl.f2.block.shut33",
+      "effects": [
+       {
+        "type": "close",
+        "tag": "pl_cell33"
+       },
+       {
+        "type": "seal",
+        "tag": "pl_cell33"
+       },
+       {
+        "type": "flag",
+        "name": "pl_cell33_shut"
+       }
+      ],
+      "result": "@pl.f2.block.shut_r"
+     },
+     {
+      "label": "@pl.f2.block.open",
+      "effects": [
+       {
+        "type": "unlock",
+        "tag": "pl_cell21"
+       },
+       {
+        "type": "unlock",
+        "tag": "pl_cell33"
+       }
+      ],
+      "result": "@pl.f2.block.open_r"
+     },
+     {
+      "label": "@pl.f2.block.patrol",
+      "effects": [
+       {
+        "type": "park",
+        "tag": "pl_patrol",
+        "at": "pl_patrol_park"
+       },
+       {
+        "type": "flag",
+        "name": "pl_patrol_down"
+       }
+      ],
+      "result": "@pl.f2.block.patrol_r",
+      "hack": true,
+      "hard": 0.1,
+      "unless": "pl_patrol_down",
+      "fail_result": "@pl.f2.block.fail"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "pl_cell_patrol",
+   "at": [
+    2,
+    6
+   ],
+   "tag": "pl_patrol",
+   "patrol": [
+    [
+     2,
+     6
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     2,
+     12
+    ]
+   ]
+  },
+  {
+   "actor": "pl_cell_patrol",
+   "at": [
+    9,
+    12
+   ],
+   "tag": "pl_patrol",
+   "patrol": [
+    [
+     2,
+     12
+    ],
+    [
+     9,
+     12
+    ],
+    [
+     9,
+     6
+    ],
+    [
+     2,
+     6
+    ]
+   ]
+  },
+  {
+   "actor": "pl_kibble_brood",
+   "at": [
+    4,
+    9
+   ],
+   "tag": "pl_brood"
+  },
+  {
+   "actor": "pl_kibble_brood",
+   "at": [
+    6,
+    10
+   ],
+   "tag": "pl_brood"
+  },
+  {
+   "actor": "pl_kibble_brood",
+   "at": [
+    7,
+    8
+   ],
+   "tag": "pl_brood"
+  },
+  {
+   "prop": "pl_intake_tube",
+   "at": [
+    5,
+    7
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "pl_intake_tube",
+   "at": [
+    5,
+    11
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "pl_camera_cluster",
+   "at": [
+    10,
+    9
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "pl_badge_reader",
+   "at": [
+    2,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_cell14_out",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.release",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.release",
+    "text": "@pl.f2.text.release",
+    "options": [
+     {
+      "label": "@pl.f2.release.pull",
+      "effects": [
+       {
+        "type": "unlock",
+        "tag": "pl_cell14"
+       },
+       {
+        "type": "open",
+        "tag": "pl_cell14"
+       }
+      ],
+      "result": "@pl.f2.release.pull_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_badge_reader",
+   "at": [
+    5,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_cell21_out",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.release",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.release",
+    "text": "@pl.f2.text.release",
+    "options": [
+     {
+      "label": "@pl.f2.release.pull",
+      "effects": [
+       {
+        "type": "unlock",
+        "tag": "pl_cell21"
+       },
+       {
+        "type": "open",
+        "tag": "pl_cell21"
+       }
+      ],
+      "result": "@pl.f2.release.pull_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_badge_reader",
+   "at": [
+    8,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_cell33_out",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.release",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.release",
+    "text": "@pl.f2.text.release",
+    "options": [
+     {
+      "label": "@pl.f2.release.pull",
+      "effects": [
+       {
+        "type": "unlock",
+        "tag": "pl_cell33"
+       },
+       {
+        "type": "open",
+        "tag": "pl_cell33"
+       }
+      ],
+      "result": "@pl.f2.release.pull_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    3,
+    13
+   ],
+   "blocks": false,
+   "face": "n",
+   "pictures": {
+    "face": "pictures/pl_sign_cells.png"
+   }
+  },
+  {
+   "prop": "pl_badge_reader",
+   "at": [
+    2,
+    3
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "pl_cell14_in",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.release",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.release",
+    "text": "@pl.f2.text.release",
+    "options": [
+     {
+      "label": "@pl.f2.release.pull",
+      "effects": [
+       {
+        "type": "unlock",
+        "tag": "pl_cell14"
+       },
+       {
+        "type": "open",
+        "tag": "pl_cell14"
+       }
+      ],
+      "result": "@pl.f2.release.pull_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_badge_reader",
+   "at": [
+    5,
+    3
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "pl_cell21_in",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.release",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.release",
+    "text": "@pl.f2.text.release",
+    "options": [
+     {
+      "label": "@pl.f2.release.pull",
+      "effects": [
+       {
+        "type": "unlock",
+        "tag": "pl_cell21"
+       },
+       {
+        "type": "open",
+        "tag": "pl_cell21"
+       }
+      ],
+      "result": "@pl.f2.release.pull_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_badge_reader",
+   "at": [
+    8,
+    3
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "pl_cell33_in",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.release",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.release",
+    "text": "@pl.f2.text.release",
+    "options": [
+     {
+      "label": "@pl.f2.release.pull",
+      "effects": [
+       {
+        "type": "unlock",
+        "tag": "pl_cell33"
+       },
+       {
+        "type": "open",
+        "tag": "pl_cell33"
+       }
+      ],
+      "result": "@pl.f2.release.pull_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_scrawl",
+   "at": [
+    1,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "art": "pictures/pl_scrawl_cell14.png"
+   }
+  },
+  {
+   "item": "pl_uprising_records",
+   "at": [
+    2,
+    1
+   ]
+  },
+  {
+   "prop": "pl_bed",
+   "at": [
+    5,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -0.55
+   ]
+  },
+  {
+   "prop": "pl_dispenser",
+   "at": [
+    7,
+    1
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_dispenser",
+   "at": [
+    8,
+    1
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "maker": [
+    "pl_kibble_brood"
+   ],
+   "at": [
+    8,
+    2
+   ],
+   "every": 10,
+   "max": 4,
+   "when": "pl_block_seen",
+   "needs": {
+    "hatch": "open"
+   },
+   "tag": "pl_brood_maker"
+  },
+  {
+   "prop": "pl_service_stair",
+   "at": [
+    11,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_stair",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.stair",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.stair",
+    "text": "@pl.f2.text.stair",
+    "options": [
+     {
+      "label": "@pl.f2.stair.up",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_f2_stair"
+       }
+      ],
+      "result": "@pl.f2.stair.up_r",
+      "needs": {
+       "status": [
+        "clear",
+        "watched",
+        "delinquent"
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_velvet_rope",
+   "at": [
+    11,
+    2
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "pl_sign",
+   "at": [
+    10,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "face": "pictures/pl_sign_floor3.png"
+   }
+  },
+  {
+   "prop": "pl_keypad",
+   "at": [
+    11,
+    15
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pl_walkway_pad",
+   "use": {
+    "type": "terminal",
+    "prompt": "@pl.f2.prompt.walkpad",
+    "kicker": "@pl.f2.kicker",
+    "title": "@pl.f2.title.walkpad",
+    "text": "@pl.f2.text.walkpad",
+    "options": [
+     {
+      "label": "@pl.f2.walkpad.fix",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_walkway"
+       }
+      ],
+      "result": "@pl.f2.walkpad.open_r",
+      "skill": {
+       "mechanics": 2
+      },
+      "unless": "pl_walkway"
+     },
+     {
+      "label": "@pl.f2.walkpad.hack",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "pl_walkway"
+       }
+      ],
+      "result": "@pl.f2.walkpad.open_r",
+      "hack": true,
+      "hard": 0.15,
+      "unless": "pl_walkway",
+      "fail_result": "@pl.f2.walkpad.fail"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "pl_spill",
+   "at": [
+    12,
+    9
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "item": "pl_dose_night",
+   "at": [
+    12,
+    6
+   ]
+  }
+ ],
+ "triggers": [
+  {
+   "on": {
+    "type": "room",
+    "name": "Bet Your Paycheck"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@pl.f2.casino.first",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "The High Rollers' Lounge"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "pl_vip_door"
+    },
+    {
+     "type": "message",
+     "text": "@pl.f2.lounge.first",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "Bet Your Life"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@pl.f2.life.first",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "The Auction Hall"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@pl.f2.auction.first",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "The Cell Block"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "pl_block_seen"
+    },
+    {
+     "type": "message",
+     "text": "@pl.f2.block.first",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "Cell 14"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@pl.f2.cell14.first",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "clear",
+    "name": "pl_account_holder"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "pl_collection_over"
+    },
+    {
+     "type": "flag",
+     "name": "pl_holder_dead"
+    },
+    {
+     "type": "park",
+     "tag": "pl_collector",
+     "at": "pl_dock"
+    },
+    {
+     "type": "message",
+     "text": "@pl.f2.holder.dead",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "clear",
+    "name": "pl_collector"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "pl_collection_over"
+    },
+    {
+     "type": "message",
+     "text": "@pl.f2.collectors.dead",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "pl_collection_over"
+   },
+   "do": [
+    {
+     "type": "open",
+     "tag": "pl_iv_door"
+    }
+   ],
+   "once": true
+  }
+ ]
+}

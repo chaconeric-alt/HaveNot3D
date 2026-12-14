@@ -129,7 +129,10 @@ def _reception(F):
     F.put('pl_arcade_doors', (12, 1), 'n', use=terminal('arcade', 'arcade', W('text.arcade'), [
         opt(W('arcade.up'), [fx('travel', level='pl_f1', arrive='arcade', show='pl_arcade')], needs=GUEST),
         opt(W('arcade.knock'), result=W('arcade.knock_r'))]))
-    F.put('pl_vip_lift', (15, 1), 'n', use=terminal('vip', 'vip', W('text.vip')))
+    F.put('pl_vip_lift', (15, 1), 'n', use=terminal('vip', 'vip', W('text.vip'), [
+        opt(W('vip.up'), [fx('travel', level='pl_f2', arrive='lounge', show='pl_escalator')], W('vip.up_r'),
+            needs={'tier': 'high_roller'}, close=True)]))
+    F.T.add(dict(at=[15, 2], start='vip', face='s'))                   # where the VIP elevator brings a High Roller down
     F.put('pl_sign', (16, 1), 'n', pictures={'face': pic('pl_sign_vip')})
     F.put('pl_sign', (9, 1), 'n', pictures={'face': pic('pl_sign_arcade')})
     F.put('pl_sign', (8, 7), 's', pictures={'face': pic('pl_sign_reception')})

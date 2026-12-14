@@ -1,6 +1,8 @@
 """port_liberty_f1_things.py - what stands on Port Liberty's Floor One (port_liberty_f1.py lays the rooms): the
 landing and the atrium, the House of Affections and its garden, the guest suites and the air plant, the Chemical
 Republic's plaza, bar, pharmacy and plumbing room; the cast and their panels; the creatures; the doses and quest items.
+The guest escalator rides up to Floor Two (pl_f2), and Floor Two's way down arrives at its foot ("up"); once Floor Two's
+ownership registry is void, Velvet-9 is free to join the bunker.
 Every line of text is a key into games/havenot/words/port_liberty_f1.json (W('x') is "@pl.f1.x")."""
 import port_liberty_kit as K
 from port_liberty_kit import msg, flag, fx, opt, panel, read, system, drop, pic
@@ -123,6 +125,8 @@ def _salon_and_garden(F):
     F.actor('pl_velvet9', (6, 8), face='s', still=True, off_duty=True, tag='pl_velvet9', talk=talk('velvet9', 'THE SALON', [
         opt(W('velvet9.reading'), go='novel'),
         opt(W('velvet9.uprising'), go='uprising'),
+        opt(W('velvet9.freed'), [fx('recruit', id='pl_velvet9', say=W('velvet9.joined'))], W('velvet9.freed_r'),
+            when='world:pl_registry_void', unless=STAFF % 'pl_velvet9'),
         opt(W('velvet9.free'), result=W('velvet9.free_r'))], pages={
             'novel': dict(text=W('velvet9.novel_t'), options=[back()]),
             'uprising': dict(text=W('velvet9.uprising_t'), options=[back()])}))
@@ -216,7 +220,9 @@ def _plaza(F):
     F.T.add(dict(maker=['pl_fizz_mite'], at=[29, 12], every=12, max=3, when='pl_plaza_seen',
                  needs={'fountains': 'leaking', 'sterilizer': 'off'}, tag='pl_mite_maker'))
     F.put('pl_escalator', (30, 7), 'n', tag='pl_escalator', use=term('escalator', [
-        opt(W('escalator.ride'), [flag('pl_f1_escalator')], W('escalator.ride_r'), needs=GUEST)]))
+        opt(W('escalator.ride'), [flag('pl_f1_escalator'), fx('travel', level='pl_f2', arrive='escalator', show='pl_escalator')],
+            W('escalator.ride_r'), needs=GUEST, close=True)]))
+    F.T.add(dict(at=[30, 8], start='up', face='s'))                       # where Floor Two's way down brings the player
     F.put('pl_sign', (32, 9), 'e', pictures={'face': pic('pl_sign_escalator')})
     F.put('pl_sign', (23, 12), 'w', pictures={'face': pic('pl_sign_chemical')})
     F.put('pl_billboard', (32, 13), 'e', pictures={'face': pic('pl_board_pills')})

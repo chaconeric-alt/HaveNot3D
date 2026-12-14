@@ -1,6 +1,6 @@
 {
  "name": "Port Liberty",
- "about": "Port Liberty, the Sultan's fortified recreation centre for rival mercenary factions (the design doc \"Port Liberty: level spec\", 14 Dec 2026, from a play-tester's brief): Age of War institutional concrete outside, Age of Wonders consumer technology in it. One white distressed concrete for every zone, told apart by its trim's painted lines and circles (TrimDeco); wet asphalt outside, polished tiles and rose carpet in, gray industrial walls for the culvert. Its own pieces are tools/blender/kits_port_liberty.py, kits_port_liberty_gate.py (the Gate), kits_port_liberty_f1.py (Floor One) and kits_port_liberty_cast.py (Floor One's robots and creatures); it borrows furniture and debris.",
+ "about": "Port Liberty, the Sultan's fortified recreation centre for rival mercenary factions (the design doc \"Port Liberty: level spec\", 14 Dec 2026, from a play-tester's brief): Age of War institutional concrete outside, Age of Wonders consumer technology in it. One white distressed concrete for every zone, told apart by its trim's painted lines and circles (TrimDeco); wet asphalt outside, polished tiles and rose carpet in, gray industrial walls for the culvert. Its own pieces are tools/blender/kits_port_liberty.py, kits_port_liberty_gate.py (the Gate), kits_port_liberty_f1.py (Floor One) and kits_port_liberty_cast.py (Floor One's robots and creatures); it borrows furniture and debris. Floor Two (Section 3): the casino's green carpet and gold-ringed neon ceilings, the prize arcade's green tiles, the High Rollers' carpet, Bet Your Life's tiles, the medical waste reservoir's drains, the cell block's slab and pipes, the auction hall; styles pl_casino, pl_arcade, pl_vip, pl_life, pl_iv, pl_waste, pl_cells, pl_auction.",
  "uses": [
   "hightech",
   "fittings",
@@ -570,6 +570,318 @@
     "shadows": false
    },
    "wall_plain": "wall_pl_concrete"
+  },
+  "pl_casino": {
+   "floor": [
+    [
+     "floor_pl_casino",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_concrete",
+     4
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_casino",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_casino",
+    "every": 2,
+    "flicker": 0.05,
+    "energy": 0.8,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_concrete",
+   "wall_upper": [
+    [
+     "wall_pl_concrete",
+     3
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ],
+    [
+     "wall_pl_cracked",
+     1
+    ]
+   ]
+  },
+  "pl_arcade": {
+   "floor": [
+    [
+     "floor_pl_green",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_concrete",
+     4
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_slab",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_light",
+    "every": 2,
+    "flicker": 0.05,
+    "energy": 1.0,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_concrete"
+  },
+  "pl_vip": {
+   "floor": [
+    [
+     "floor_pl_carpet",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_concrete",
+     4
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_slab",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_light",
+    "every": 2,
+    "flicker": 0.05,
+    "energy": 0.9,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_concrete"
+  },
+  "pl_life": {
+   "floor": [
+    [
+     "floor_pl_tile",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_concrete",
+     4
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_slab",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_light",
+    "every": 2,
+    "flicker": 0.15,
+    "energy": 0.8,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_concrete",
+   "wall_upper": [
+    [
+     "wall_pl_concrete",
+     3
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ],
+    [
+     "wall_pl_cracked",
+     1
+    ]
+   ]
+  },
+  "pl_iv": {
+   "floor": [
+    [
+     "floor_pl_tile",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_concrete",
+     4
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_slab",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_light",
+    "every": 2,
+    "flicker": 0.05,
+    "energy": 0.9,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_concrete"
+  },
+  "pl_waste": {
+   "floor": [
+    [
+     "floor_pl_drain",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_cables",
+     2
+    ],
+    [
+     "wall_pl_cracked",
+     2
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_pipes",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_light",
+    "every": 2,
+    "flicker": 0.35,
+    "energy": 0.5,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_concrete"
+  },
+  "pl_cells": {
+   "floor": [
+    [
+     "floor_pl_slab",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_concrete",
+     4
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_pipes",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_light",
+    "every": 2,
+    "flicker": 0.25,
+    "energy": 0.7,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_concrete",
+   "wall_upper": [
+    [
+     "wall_pl_concrete",
+     3
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ],
+    [
+     "wall_pl_cracked",
+     1
+    ]
+   ]
+  },
+  "pl_auction": {
+   "floor": [
+    [
+     "floor_pl_tile",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_pl_concrete",
+     4
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_pl_slab",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_pl_light",
+    "every": 2,
+    "flicker": 0.05,
+    "energy": 0.9,
+    "shadows": false
+   },
+   "wall_plain": "wall_pl_concrete",
+   "wall_upper": [
+    [
+     "wall_pl_concrete",
+     3
+    ],
+    [
+     "wall_pl_concrete2",
+     3
+    ],
+    [
+     "wall_pl_cracked",
+     1
+    ]
+   ]
   }
  },
  "models": {}

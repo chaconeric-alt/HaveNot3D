@@ -2,7 +2,7 @@ extends SelfTestPart
 ## Timed conditions (SPEC 5.23, Conditions; Port Liberty's chemicals): a condition's mods reach the player's speed,
 ## damage dealt and taken, jump, skills and sight in the dark; one of a slot replaces the last; a lock keeps the slot
 ## shut; one that runs out leaves its `then`; a fragile one ends when hurt and heals while it lasts; a stun can be
-## refused; a dose is carried, taken and runs its use; the clear effect ends them; and what is on the player goes into
+## refused; a time one slows the world and not the player; a dose is carried, taken and runs its use; the clear effect ends them; and what is on the player goes into
 ## a save and waits at home for the next expedition. Its kinds and item are made for the test and taken away after, so it
 ## names nothing of any game. Leaves the player as it found them. Runs after the kept part, on every level.
 
@@ -14,6 +14,7 @@ const KINDS := {
 	"ct_mend": {"name": "Test Mend", "secs": 4, "fragile": true, "mods": {"regen": 10}},
 	"ct_brave": {"name": "Test Brave", "secs": 5, "mods": {"stun": 0}},
 	"ct_dark": {"name": "Test Dark", "secs": 5, "mods": {"dark": true}},
+	"ct_time": {"name": "Test Time", "secs": 0.5, "mods": {"time": 0.5}},
 }
 
 
@@ -29,6 +30,7 @@ func run() -> void:
 	await _slots(pl)
 	await _mend_and_stun(pl)
 	await _dark(pl)
+	await _time(pl)
 	_doses(pl)
 	_carried(pl)
 	Game.run_effects([{"type": "clear"}])
@@ -95,6 +97,18 @@ func _dark(pl: Player) -> void:
 	Game.run_effects([{"type": "clear", "kind": "ct_dark"}])
 	await frames(3)
 	say(on and pl.cam.environment == null, "a condition with dark lets the player see in the dark, and the dark comes back when it ends")
+
+
+## A slowed world (a condition's "time"): the world's clock runs at half, the player keeps their pace and lives the
+## condition's seconds in their own time, and the world comes back as it ends.
+func _time(pl: Player) -> void:
+	Conditions.give(pl, "ct_time")
+	await frames(3)
+	var slowed := is_equal_approx(Engine.time_scale, 0.5)
+	await frames(40)
+	var back := is_equal_approx(Engine.time_scale, 1.0) and not pl.afflictions.has("ct_time")
+	say(slowed and back, "a condition with time slows the world to half and not the player, and lasts its seconds in the player's time (%s %s)" % [slowed, back])
+	Engine.time_scale = 1.0
 
 
 ## A dose is carried, taken from the inventory, and runs its use.
