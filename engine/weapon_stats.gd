@@ -4,7 +4,7 @@ extends RefCounted
 ## comparisons between weapons"; Borderlands' cards). From its def alone (and, for ammunition, what the player has):
 ## damage a shot (its pellets, and a projectile's blast), shots a second, damage a second kept up with its reloads
 ## (PlayerWeapons.sustained_rate), the magazine and reload, its reach (all of its damage to `falloff_from`, half at the
-## distance its fall-off halves it, none past `range`), recoil on a scale of 1 to 5, its ammunition, the kind of hurt
+## distance its fall-off halves it, none past `range`), recoil on a scale of 1 to 5, drift, its ammunition, the kind of hurt
 ## and how far a shot is heard. Each row: {"key", "text", "value" (a number to compare, or null), "more_is_better"}.
 ## The labels are the game's words (`stat_*`); WeaponTable (engine/hud/weapon_table.gd) draws them side by side.
 class_name WeaponStats
@@ -65,6 +65,7 @@ static func rows(wid: String, ammo: Dictionary = {}, gear: Array = []) -> Array:
 			float(w.get("falloff_from", w.get("range", 60))) if w.get("projectile") == null else null, true),
 		_half_row(w, half),
 		_row("recoil", "%d / 5" % WeaponStats.recoil(w), WeaponStats.recoil(w), false),
+		_row("drift", "%.1f°" % float(w.get("drift", 0.0)), float(w.get("drift", 0.0)), false),
 		_row("ammo", _ammo_text(w, kind, ammo, gear), null, true),
 		_row("kind", str(DamageTypes.all().get(DamageTypes.canon(hurt), {}).get("name", hurt.capitalize())), null, true),
 		_row("noise", "%d m" % int(w.get("noise", PlayerWeapons.NOISE)), float(w.get("noise", PlayerWeapons.NOISE)), false),
@@ -88,6 +89,12 @@ static func specials(w: Dictionary) -> String:
 		bits.append(_word("stat_heavy", "heavy: slows you"))
 	if w.get("reload_each", false):
 		bits.append(_word("stat_single", "loads a round at a time"))
+	if w.get("laser") != null:
+		bits.append(_word("stat_laser", "laser scope"))
+	if w.get("smart") != null:
+		bits.append(_word("stat_smart", "smart sight: T locks on, aiming"))
+	if w.get("alt") != null:
+		bits.append(_word("stat_alt", "V: %s") % str(LM.defs.get("weapons", {}).get(str(w["alt"]), {}).get("name", w["alt"])))
 	return ", ".join(bits) if not bits.is_empty() else "—"
 
 
@@ -103,7 +110,7 @@ static func better(row: Dictionary, other: Dictionary) -> int:
 static func label(key: String) -> String:
 	return _word("stat_" + key, {"damage": "Damage a shot", "rate": "Shots a second", "dps": "Damage a second, with reloads",
 		"mag": "Magazine", "reload": "Reload", "reach": "Full damage to", "half": "Half damage at", "recoil": "Recoil",
-		"ammo": "Ammunition", "kind": "Hurts as", "noise": "Heard from", "special": "Special"}.get(key, key))
+		"ammo": "Ammunition", "kind": "Hurts as", "noise": "Heard from", "special": "Special", "drift": "Drift"}.get(key, key))
 
 
 ## Where it is down to half: a hitscan gun whose fall-off never halves it is at full strength all the way (compared as

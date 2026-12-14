@@ -30,7 +30,7 @@ func run() -> void:
 
 func _make_guns() -> void:
 	var base: Dictionary = LM.get_def("weapons", "handgun").duplicate(true)
-	for k in ["mag", "reload", "reload_each", "reload_sound", "climb", "settle", "first_exact", "falloff", "falloff_from"]:
+	for k in ["mag", "reload", "reload_each", "reload_sound", "climb", "settle", "first_exact", "falloff", "falloff_from", "drift"]:
 		base.erase(k)
 	base["range"] = 90.0
 	var guns := {

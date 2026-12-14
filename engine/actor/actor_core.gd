@@ -313,6 +313,8 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 	var someone: bool = info.get("by") is Node and is_instance_valid(info.get("by"))   # not a trap, a fall, a cloud:
 	if not awake:                                    # those tell it nothing of anyone (it wakes in pain, and looks round)
 		alert("hurt" if someone else "pain", null if someone else global_position)
+	if info.get("by") is Player:                     # others in sight see it shot, or killed, and go to look
+		level.perception.witnessed(self)
 	if someone:
 		aware.hurt()
 		if hail:

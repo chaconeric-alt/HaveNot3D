@@ -8,8 +8,10 @@ extends RefCounted
 class_name LevelPerception
 
 const POINTS := [0.8, 1.0, 0.5]     # chest, head, hips: fractions of the target's top (a shot prefers them in this order)
+const WITNESS := 20.0               # metres a monster sees another hurt or killed by the player (witnessed)
 
 var level: Level
+var _witnessed: Dictionary = {}     # a monster hurt -> the physics frame it was last seen hurt
 
 
 func _init(lv: Level) -> void:
@@ -88,6 +90,23 @@ func noise(at: Vector3, loud: float, kind: String, by: Node = null, about: Varia
 		var reach := loud * ear(a)
 		if carried(at, a.eye(), reach, most, kind != "call") <= reach:      # a call is word: it must come by the air
 			a.hear(at, kind, about if about != null else at, by)
+
+
+## A monster hurt or killed by the player is seen by every other within WITNESS metres that has a line to it, asleep
+## or not: each goes to look where it happened (Eric, 13 Dec: monsters notice "the monster being shot or dying"), as
+## if it had heard it. Once a second at most for each one hurt.
+func witnessed(victim: Node3D) -> void:
+	var now := Engine.get_physics_frames()
+	var id := victim.get_instance_id()
+	if now - int(_witnessed.get(id, -1000)) < 60:
+		return
+	_witnessed[id] = now
+	var at: Vector3 = victim.eye()
+	for a in level.actors.duplicate():
+		if a == victim or not is_instance_valid(a) or a.dead or a.off_duty or a.eye().distance_to(at) > WITNESS:
+			continue
+		if level.los(a.eye(), at):
+			a.hear(at, "witness", at, victim)
 
 
 ## How keen an actor's ears are against an ordinary one's (its def's `hearing` over HEARING).

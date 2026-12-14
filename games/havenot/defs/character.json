@@ -8,7 +8,7 @@
  "skills": {
   "hacking": {"name": "Hacking", "max": 5, "text": "Every hack: 8% better a rank.", "gives": {"hack": 0.08}},
   "mechanics": {"name": "Mechanics", "max": 5, "text": "Machines: shutting them down, starting them up, putting them right."},
-  "medicine": {"name": "Medicine", "max": 5, "text": "Healing: 15% more from every health pack and station a rank.", "gives": {"heal": 0.15}}
+  "firearms": {"name": "Firearms", "max": 3, "text": "Every gun's drift, the wander no settling takes away: a third less a rank.", "gives": {"aim": 0.33}}, "two_guns": {"name": "Two Guns", "max": 1, "text": "A one-handed gun in each hand, when you carry a pair.", "gives": {"dual": 1}}, "medicine": {"name": "Medicine", "max": 5, "text": "Healing: 15% more from every health pack and station a rank.", "gives": {"heal": 0.15}}
  },
  "origins": {
   "human": {"name": "Human", "stats": {"speed": 3, "sense": 3, "physical": 3, "mental": 3},

@@ -107,8 +107,7 @@ func shop() -> void:
 func _used_by(ws: Array) -> Array:
 	var used := {}
 	for w in ws:
-		var k: Variant = LM.get_def("weapons", str(w)).get("ammo")
-		if k != null:
+		for k in PlayerWeapons.ammo_kinds(str(w)):
 			used[k] = true
 	return LM.defs.get("ammo", {}).keys().filter(func(k: String) -> bool: return used.has(k) and price(k) > 0.0)
 

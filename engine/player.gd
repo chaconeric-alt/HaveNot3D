@@ -38,6 +38,7 @@ var movement: PlayerMovement
 var eye: PlayerCamera
 var arms: PlayerWeapons
 var meds: PlayerMeds             # the med packs carried, and using one (H)
+var sights: PlayerSights         # drift, a laser scope, a smart sight's lock (T)
 # the eye's nodes, here as well because the HUD, the self-test and the actors look through them
 var head: Node3D
 var cam: Camera3D
@@ -104,6 +105,10 @@ func setup(lv: Level, config: Dictionary) -> void:
 	add_child(arms)
 	arms.setup(self)
 	meds = PlayerMeds.new(self, config.get("meds", []))
+	sights = PlayerSights.new()
+	sights.name = "Sights"
+	add_child(sights)
+	sights.setup(self)
 	apply_character(CharacterSheet.current())
 	controls = PlayerControls.new()
 	controls.name = "Controls"
@@ -256,6 +261,7 @@ func _physics_process(dt: float) -> void:
 	hurt_flash = move_toward(hurt_flash, 0.0, dt * 1.4)
 	eye.step(dt, inp.x, movement.bob, arms.view_kick(), movement.dashing())
 	arms.step(dt, eye.zoom, movement.bob, not frozen and not stunned and controls.fire_held())
+	sights.step()
 	_find_focus()
 
 

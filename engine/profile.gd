@@ -321,9 +321,11 @@ func out_ammo(ws: Array, gear: Array, given: Dictionary, take: bool) -> Dictiona
 	var st := ammo_store()
 	var free := float(LM.game.get("carrying", {}).get("ammo_free", 0.5))
 	var done := {}
+	var kinds: Array = []
 	for w in ws:
-		var kind: Variant = LM.get_def("weapons", w).get("ammo")
-		if kind == null or done.has(kind):           # none, or worked out already for another gun
+		kinds.append_array(PlayerWeapons.ammo_kinds(str(w)))      # its own, and its mount's (a grenade launcher's)
+	for kind in kinds:
+		if done.has(kind):                           # worked out already for another gun
 			continue
 		done[kind] = true
 		var have := int(st.get(kind, 0))

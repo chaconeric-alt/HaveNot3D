@@ -17,6 +17,7 @@ var mags: PlayerMagazines         # the rounds loaded in each gun with a magazin
 var trigger := PlayerTrigger.new()  # bursts, spinning up, a charged shot (Q)
 var steadying := false            # the aim key held on a gun that steadies rather than zooms (`aim`: "steady")
 var _shot_mul := 1.0              # the shot going: a charged shot's damage times
+var _alt_cool := 0.0              # the mount's wait (`alt`), apart from the gun's
 var _vm: Node3D                   # the model in hand
 var _cool := 0.0
 var _sway := Vector2.ZERO
@@ -164,6 +165,16 @@ func view_kick() -> float:
 	return recoil * 0.05 + climb
 
 
+## The ammunition a gun uses: its own, and its mount's (`alt`); none for a gun of no ammunition.
+static func ammo_kinds(wid: String) -> Array:
+	var w := LM.get_def("weapons", wid)
+	var out: Array = []
+	for d in [w, LM.defs.get("weapons", {}).get(str(w.get("alt", "")), {})]:
+		if d.get("ammo") != null and not out.has(d["ammo"]):
+			out.append(d["ammo"])
+	return out
+
+
 ## Does the aim key zoom this gun (the default), or steady it (`aim`: "steady": no zoom; the climb, recoil and kick
 ## held down by its `steady` share, two thirds if not said)?
 func aim_zooms() -> bool:
@@ -175,12 +186,15 @@ func charge() -> bool:
 	return not weapons.is_empty() and not pl.safe() and trigger.charge(weapons[current], weapon())
 
 
-## The spread the next shot of `w` would have, in radians: wider with recoil; none at all for a weapon whose first
-## shot flies true (`first_exact`, Doom's pistol) when the recoil has died away.
+## The spread the next shot of `w` would have, in radians: wider with recoil, tighter with a laser's beam (PlayerSights);
+## none but its drift for a weapon whose first shot flies true (`first_exact`, Doom's pistol) when the recoil has died
+## away. Its drift (`drift`, as the character's Firearms leaves it) is always there.
 func next_spread(w: Dictionary) -> float:
+	var drift := pl.sights.drift(w) if pl.sights != null else 0.0        # the gun's own wander, which never settles
 	if bool(w.get("first_exact", false)) and recoil < 0.05:
-		return 0.0
-	return deg_to_rad(w.get("spread", 1.0)) * (1.0 + minf(2.0, recoil + w.get("recoil", 0.5)) * 0.5)
+		return drift
+	var share := pl.sights.spread_share(w) if pl.sights != null else 1.0   # a laser's beam: hip-fire tighter
+	return deg_to_rad(w.get("spread", 1.0)) * (1.0 + minf(2.0, recoil + w.get("recoil", 0.5)) * 0.5) * share + drift
 
 
 ## The share of a hitscan shot's damage left at `d` metres: all of it to `falloff_from`, then less, down to
@@ -233,6 +247,7 @@ func step(dt: float, zoom: float, bob: float, pressing: bool) -> void:
 	pl.hold.visible = zoom < 0.85
 	pl.hold.rotation = Vector3(0.05 + recoil * 0.22 - _switch * 0.8 - r * 0.55, 0.06 - _sway.x * 1.5, r * 0.45)
 	_cool -= dt
+	_alt_cool -= dt
 	if not w.is_empty() and trigger.wants(dt, w, pressing and not pl.safe(), _fire_held, cooled()):
 		fire(w)
 	_fire_held = pressing
@@ -246,11 +261,13 @@ func muzzle_pos() -> Vector3:
 	return pl.cam.global_position
 
 
-## Out of ammo: say so, and fall back to something that still fires.
-func _empty(kind: String) -> void:
-	_cool = 0.3
+## Out of ammo: say so, and fall back to something that still fires (`change`).
+func _empty(kind: String, change := true) -> void:
 	LM.sound("empty")
 	Game.say("Out of %s." % LM.defs.get("ammo", {}).get(kind, {}).get("name", kind), "warn")
+	if not change:
+		return
+	_cool = 0.3
 	for i in weapons.size():
 		var o := LM.get_def("weapons", weapons[i])
 		if o.get("ammo") == null or ammo.get(o["ammo"], 0) >= int(o.get("per_shot", 1)) or int(mags.loaded.get(weapons[i], 0)) > 0:
@@ -258,13 +275,29 @@ func _empty(kind: String) -> void:
 			break
 
 
-func fire(w: Dictionary) -> void:
-	if not _take_shot(w):
+## V: fire the gun's mount (`alt`: another weapon's def, under this one: a grenade launcher), from its own ammunition,
+## with a wait of its own. False if it has none, or cannot fire now.
+func fire_alt() -> bool:
+	var aid: Variant = weapon().get("alt")
+	if aid == null or pl.safe() or _alt_cool > 0.0 or mags.reloading(weapons[current]):
+		return false
+	var a := LM.get_def("weapons", str(aid))
+	var cool := _cool
+	var fired := fire(a, str(aid))
+	_alt_cool = 1.0 / maxf(float(a.get("rate", 1.0)), 0.01)
+	_cool = cool                                     # the gun itself is no slower for it
+	return fired
+
+
+func fire(w: Dictionary, wid := "") -> bool:
+	if wid == "":
+		wid = weapons[current]
+	if not _take_shot(w, wid):
 		trigger.end_burst()
-		return
+		return false
 	var spread := next_spread(w)
 	_cool = trigger.cooldown(w)
-	_shot_mul = trigger.spend(weapons[current], w)
+	_shot_mul = trigger.spend(wid, w)
 	var held := 1.0 - (float(w.get("steady", 0.66)) if steadying else 0.0)       # steadied by the aim key
 	recoil = min(2.0, recoil + w.get("recoil", 0.5) * held)
 	climb = minf(climb + deg_to_rad(w.get("climb", 0.0)) * held, deg_to_rad(MAX_CLIMB))
@@ -277,20 +310,21 @@ func fire(w: Dictionary) -> void:
 	var fwd := -cam.global_transform.basis.z
 	for i in int(w.get("pellets", 1)):
 		var dir := fwd.rotated(cam.global_transform.basis.y, pl.rng.randf_range(-spread, spread)).rotated(cam.global_transform.basis.x, pl.rng.randf_range(-spread, spread))
+		dir = pl.sights.steer(w, cam.global_position, dir)      # a smart sight's lock
 		if w.has("projectile"):
 			_launch(w, mz, fwd, dir)
 		else:
 			_ray(w, mz, dir, c)
 	pl.level.perception.noise(pl.global_position + Vector3(0, 1.4, 0), float(w.get("noise", NOISE)), "gunfire", pl)
 	Game.changed.emit()
+	return true
 
 
 ## A shot's ammunition: from the magazine of a gun that has one (an empty one starts reloading instead, and a shot of a
 ## gun with nothing left to load says so), else from the ammo carried. False if no shot is fired.
-func _take_shot(w: Dictionary) -> bool:
+func _take_shot(w: Dictionary, wid: String) -> bool:
 	var kind: Variant = w.get("ammo")
 	if PlayerMagazines.has_mag(w):
-		var wid: String = weapons[current]
 		if mags.can_fire(wid, w):
 			mags.fire(wid)
 			if mags.shots(wid, w) == 0:
@@ -302,7 +336,7 @@ func _take_shot(w: Dictionary) -> bool:
 	var per: int = int(w.get("per_shot", 1))
 	if kind != null:
 		if ammo.get(kind, 0) < per:
-			_empty(kind)
+			_empty(kind, wid == weapons[current])         # a mount out of its ammunition leaves the gun in hand
 			return false
 		ammo[kind] -= per
 	return true

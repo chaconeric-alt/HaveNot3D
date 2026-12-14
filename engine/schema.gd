@@ -8,7 +8,8 @@ class_name Schema
 
 const WEAPON := ["name", "model", "kit", "hold", "scale", "ammo", "per_shot", "pickup_ammo", "damage", "pellets", "spread", "noise",
 	"rate", "auto", "range", "falloff", "falloff_from", "projectile", "recoil", "kick", "sound", "color", "kind", "tier",
-	"mag", "reload", "reload_each", "reload_sound", "climb", "settle", "first_exact", "burst", "spin_up", "hot_shot", "aim", "steady", "heavy"]
+	"mag", "reload", "reload_each", "reload_sound", "climb", "settle", "first_exact", "burst", "spin_up", "hot_shot", "aim", "steady", "heavy",
+	"drift", "laser", "smart", "alt", "mounted"]
 const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale", "robot", "hp", "armor", "takes", "mass", "gib", "speed", "accel", "turn", "radius",
 	"height", "center", "eye", "fly", "mount", "still", "sight", "hearing", "wake_sight", "behavior", "keep", "attacks",
 	"flee_below", "flee_text", "barks", "bark_color", "drops", "explode", "sounds", "blood", "clips", "walk_rate",
@@ -26,7 +27,7 @@ const STAT := ["name", "text", "gives"]                          # the character
 const SKILL := ["name", "text", "max", "gives"]
 const ORIGIN := ["name", "text", "stats", "mutations", "rerolls"]
 const MUTATION := ["name", "text", "stats", "gives"]
-const GIVES := ["hp", "move", "pack", "slots", "hack", "heal", "sense", "armor", "lamp"]     # what the engine reads (CharacterSheet)
+const GIVES := ["hp", "move", "pack", "slots", "hack", "heal", "sense", "armor", "lamp", "aim", "dual"]     # what the engine reads (CharacterSheet)
 const PROGRAMME := ["spine", "rooms", "wings", "locks", "lock_door", "furnish", "bank", "bank_at", "below", "links"]   # a level's written programme (SPEC.md 6.3)
 const PROG_LIFTS := ["count", "travel", "start", "lock"]
 const PURPOSE := ["name", "wall", "floor", "centre", "corner", "outside", "fill", "rows", "floor_fill", "crammed"]   # defs "purposes" (furnishing a room for its use)

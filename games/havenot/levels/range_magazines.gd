@@ -41,7 +41,7 @@ func run() -> void:
 ## fall-off) with one thing changed in each.
 func _make_guns() -> void:
 	var base: Dictionary = LM.get_def("weapons", "handgun").duplicate(true)
-	for k in ["mag", "reload", "reload_each", "reload_sound", "climb", "settle", "first_exact", "falloff", "falloff_from"]:
+	for k in ["mag", "reload", "reload_each", "reload_sound", "climb", "settle", "first_exact", "falloff", "falloff_from", "drift"]:
 		base.erase(k)
 	base["range"] = 90.0
 	var guns := {
@@ -84,7 +84,7 @@ func _ladder() -> void:
 	var which := ""
 	var free_most := 0.0
 	for id in LM.defs["weapons"]:
-		if id == starter or str(id).begins_with("range_"):
+		if id == starter or str(id).begins_with("range_") or LM.get_def("weapons", id).get("mounted", false):      # (a mount is no gun of its own)
 			continue
 		var w: Dictionary = LM.get_def("weapons", id)
 		var r := _per_second(w) / base

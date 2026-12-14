@@ -14,7 +14,7 @@ const STALL := 120          # frames with no damage landing before the player lo
 
 func run() -> void:
 	for wid in LM.defs.get("weapons", {}):
-		if not _hurts_user(wid):
+		if not _hurts_user(wid) and not LM.get_def("weapons", wid).get("mounted", false):      # a mount is fired from its gun
 			pl.give_weapon(wid)
 	for k in pl.ammo:
 		pl.ammo[k] = 9999
