@@ -16,7 +16,7 @@ import importlib
 import mz, cafe_art
 
 KITS = {'cafe': ('kits_cafe', None), 'clinic': ('kits_clinic', 'actors_clinic'), 'warbunker': ('kits_warbunker', 'actors_warbunker'),
-        'robotorium': ('kits_robotorium', None)}
+        'robotorium': ('kits_robotorium', None), 'lounge': ('kits_lounge_sets', None)}
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
 
 TILE = 300

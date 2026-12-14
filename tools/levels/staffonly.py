@@ -138,6 +138,7 @@ for k in [k for k in kit_wings if len(kit_furniture(k)) > WING_HOLDS]:
 # west and east of the spine, north to south. The break room and the range are in the middle.
 order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT'] + LATER + staffonly_late.first_wings(LATE_KITS)
 order += staffonly_late.more_wings(LATE_KITS)      # a late kit's further wings (the shop fixtures; their wreckage)
+order += ['LOUNGE'] if 'lounge' in KITS else []    # the lounge kit (14 Dec): last of all, so it moved nothing
 if len(order) % 2:
     order.append('SPARE')
 NB = len(order) // 2
@@ -320,7 +321,7 @@ vault_free, later = [], {}
 for i, what in enumerate(order):
     b, side = i // 2, i % 2
     x0, y0 = wing_x(side), band_y(b)
-    if what in LATER or what in LATE_KITS or what.rstrip('+') in LATE_KITS:
+    if what in LATER or what in LATE_KITS or what.rstrip('+') in LATE_KITS or what == 'LOUNGE':
         later[what] = (b, side)                   # the Fittings, Grand Architecture, the slant, Aftermath, Curios, late kits: below
     elif what.endswith('+') and what[:-1] in KITS:
         kit_wing(b, side, what[:-1], more=True)
@@ -584,6 +585,11 @@ WEAR = staffonly_aftermath.lay(types.SimpleNamespace(**globals()), *later['AFTER
 if 'curios' in KITS:
     staffonly_curios.lay(types.SimpleNamespace(**globals()), *later['CURIOS'])
 staffonly_late.lay(types.SimpleNamespace(**globals()))     # the Exalted Cup, the Clinic, the War Bunker, the Robotorium: last
+if 'lounge' in KITS:        # the lounge kit: every piece along the north wall, and a set of them out on the floor
+    wall_room(*later['LOUNGE'], 'Lounge', sorted(n for n in KITS['lounge']['props'] if not NOT_FURNITURE(n)), 'ex_office',
+              (3, 28), "LOUNGE\nfurniture laid out together", 10)
+    lx, ly = wing_x(later['LOUNGE'][1]), band_y(later['LOUNGE'][0])
+    T.append({"set": "ln_conversation", "at": [lx + 15, ly + 3], "face": "s", "scheme": "lagoon", "tag": "lounge_set"})
 
 ONLY = os.environ.get('SO_ACTORS')                  # for looking at part of it: SO_ACTORS=monoid,sphinx keeps just those monsters
 if ONLY is not None:

@@ -6,7 +6,7 @@ extends RefCounted
 const DIRS := GenContext.DIRS
 const NAMES := GenContext.NAMES
 const ROOM := 30.0               # a count is for a room of about this many cells (5 by 6); a bigger one gets more
-const PARTS := ["around", "chairs", "foot", "turn"]      # what a piece passes on to its level thing
+const PARTS := ["around", "chairs", "foot", "turn", "pictures"]      # what a piece passes on to its level thing
 
 
 ## c is the room's, and nothing stands there yet, and it is not kept clear.
@@ -44,6 +44,9 @@ static func put(ctx: GenContext, fp: Dictionary, c: Vector2i, item: Variant, fac
 	var pc := piece(item)
 	var id: String = pc["piece"]
 	var e := {"at": [c.x, c.y], "prop": id, "face": NAMES[face], "blocks": true}      # monsters path round it, as the player walks round it
+	if hug and fp.get("open", false):                # a small lounge's seat against its wall leaves the cell to walk in
+		e["blocks"] = false
+		fp["open_cells"][c] = true
 	if fp.get("crammed", false):
 		e["crammed"] = true
 	if id.begins_with("@"):                           # "@custodian": that robot's station. Some are empty (it is out), some shut
@@ -63,6 +66,8 @@ static func put(ctx: GenContext, fp: Dictionary, c: Vector2i, item: Variant, fac
 	for k in PARTS:
 		if pc.has(k):
 			e[k] = pc[k]
+	if pc.has("pick"):                               # pictures picked for it: a window's world, a frame's print
+		e["pictures"] = pictures(ctx, fp, pc["pick"])
 	var meta := LM.model_meta(fp["kit"], id)
 	var bk: Vector2i = DIRS[(face + 2) % 4]
 	if hug and meta.get("mount", "") != "wall":     # one hung on the wall is put there by the level itself
@@ -86,6 +91,35 @@ static func put(ctx: GenContext, fp: Dictionary, c: Vector2i, item: Variant, fac
 		if pair > 0.0:
 			fp["placed"].append([c, _twin(ek, face, pair, meta.has("light"))])
 	fp["taken_here"][c] = true
+	if hug and not id.begins_with("@"):
+		_over(ctx, fp, c, face, meta)
+
+
+## Something hung on the wall over a low piece against it (the purpose's "over": a picture over a sofa), if it has any.
+static func _over(ctx: GenContext, fp: Dictionary, c: Vector2i, face: int, meta: Dictionary) -> void:
+	var over: Array = fp.get("over", [])
+	if over.is_empty() or meta.get("mount", "") == "wall" or float(meta.get("solid", [1.0, 1.0, 1.0])[1]) > 1.2:
+		return
+	var pc := piece(over[ctx.rng.randi() % over.size()])
+	var e := {"at": [c.x, c.y], "prop": pc["piece"], "face": NAMES[face], "blocks": false}
+	if pc.has("pick"):
+		e["pictures"] = pictures(ctx, fp, pc["pick"])
+	fp["placed"].append([c, e])
+
+
+## Pictures picked for a piece: {place: [choices]} -> {place: one of them}, each not yet shown in the room if it can be.
+static func pictures(ctx: GenContext, fp: Dictionary, pick: Dictionary) -> Dictionary:
+	var shown: Dictionary = fp.get("shown", {})
+	fp["shown"] = shown
+	var out := {}
+	for place in pick:
+		var list: Array = pick[place]
+		var fresh := list.filter(func(p: Variant) -> bool: return not shown.has(p))
+		var from: Array = fresh if not fresh.is_empty() else list
+		var p: Variant = from[ctx.rng.randi() % from.size()]
+		shown[p] = true
+		out[place] = p
+	return out
 
 
 ## How deep a piece is along the way it faces: its width, if it is turned a quarter (side on).
@@ -145,6 +179,8 @@ static func cut_off(fp: Dictionary, blocked: Dictionary) -> bool:
 static func cuts(fp: Dictionary, c: Vector2i) -> bool:
 	var blocked: Dictionary = fp["taken_here"].duplicate()
 	blocked[c] = true
+	for o in fp.get("open_cells", {}):
+		blocked.erase(o)
 	return cut_off(fp, blocked)
 
 
@@ -152,9 +188,10 @@ static func cuts(fp: Dictionary, c: Vector2i) -> bool:
 static func prune(fp: Dictionary, _cells: Array) -> void:
 	var placed: Array = fp["placed"]
 	while not placed.is_empty():
-		var blocked: Dictionary = {}
+		var blocked: Dictionary = fp.get("fixed", {}).duplicate()     # (a set's cells: FurnishSets)
 		for pc in placed:
-			blocked[pc[0]] = true
+			if not fp.get("open_cells", {}).has(pc[0]):
+				blocked[pc[0]] = true
 		if not cut_off(fp, blocked):
 			break
 		placed.pop_back()

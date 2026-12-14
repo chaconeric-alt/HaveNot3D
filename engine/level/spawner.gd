@@ -33,6 +33,7 @@ func _init(lv: Level, data: LevelData) -> void:
 	register_kind("station", _has("station"), _station)
 	register_kind("maker", _has("maker"), _maker)
 	register_kind("actor", _has("actor"), _actor)
+	register_kind("set", _has("set"), _furniture_set)
 	register_kind("prop", _has("prop"), _prop)
 	register_kind("item", _has("item"), _item)
 	register_kind("rebuild", _has("rebuild"), _rebuild)
@@ -291,27 +292,7 @@ func _target(e: Dictionary, _p: Vector2i, _s: int, pos: Vector3) -> Node3D:
 
 ## A robot's station, and the robot waiting in it (if any).
 func _station(e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Node3D:
-	var stn := Station.new()
-	level.add_child(stn)
-	stn.position = pos
-	stn.rotation.y = ld.face_yaw(e.get("face", "s"))
-	var se: Dictionary = e.duplicate()
-	se["prop"] = e["station"]
-	se.erase("actor")
-	stn.setup(level, se, ld.kit_id)
-	if e.get("blocks", false):
-		level.block(p, true, s)
-	if str(e.get("actor", "")) != "":
-		var be := {"actor": e["actor"], "at": e["at"], "face": e.get("face", "s"), "lounge": "none", "still": true}
-		for k in ["off_duty", "tag", "greet", "faction", "hail", "talk", "keep_to"]:      # (what the robot is, not the station)
-			if e.has(k):
-				be[k] = e[k]
-		if e.get("robot_needs") is Dictionary:      # the robot's own needs: without them it powers down, in or out
-			be["needs"] = e["robot_needs"]
-		if s != 0:
-			be["level"] = s
-		stn.hold(spawn_thing(be, p, _making + "/robot") as Actor)
-	return stn
+	return Station.place(self, e, p, s, pos)
 
 
 func _actor(e: Dictionary, _p: Vector2i, _s: int, pos: Vector3) -> Node3D:
@@ -337,6 +318,7 @@ func _prop(e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Node3D:
 		var size := LevelData.cells_of(meta, e.get("face", "s"))
 		pr.position = pos + Vector3((size.x - 1) * ld.C / 2.0, 0, (size.y - 1) * ld.C / 2.0)
 		pr.rotation.y = ld.face_yaw(e.get("face", "s")) + deg_to_rad(e.get("turn", 0.0))
+		PropSets.hang(ld, pr, meta, s)                 # one hung from the ceiling goes up to it
 	pr.setup(level, e, ld.kit_id)
 	if e.get("blocks", meta.has("solid") and meta["solid"][0] >= 1.4):
 		for q in LevelData.footprint(p, meta, e.get("face", "s")):
@@ -349,6 +331,11 @@ func _prop(e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Node3D:
 ## The key of the thing being made now ("" between things): its parts' keys start with it.
 func making() -> String:
 	return _making
+
+
+## Furniture laid out together (a kit's "sets": PropSets).
+func _furniture_set(e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Node3D:
+	return PropSets.make(self, e, p, s, pos)
 
 
 ## A part of the thing being made (a desk's chair, a container's goods) is known by the thing's key and `suffix`.

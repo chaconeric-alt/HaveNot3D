@@ -1,7 +1,15 @@
 extends RefCounted
 ## Furnish a room for its purpose (params "purposes": {style: [purpose, ..]}; one is picked per room):
 ##   {"name": "Ward", "wall": [pieces], "floor": [pieces], "centre": [pieces], "corner": [ids], "outside": piece,
-##    "fill": 0.5, "rows": true}
+##    "fill": 0.5, "rows": true, "sets": [sets], "schemes": [names]}
+##   sets    furniture laid out together (a kit's sets: a lounge's sofa round its table), put in first, each on a free
+##           block of cells with a walkway round it (furnish_sets.gd)
+##   schemes colour schemes: one picked for the room, worn by everything put in it (furnish_sets.gd)
+##   small   the furnishing of a room too small for any of its sets: these keys over the purpose's own
+##   over    pieces hung on the wall over what stands against it (a picture over a sofa), one over each low piece
+##   open    the pieces against its walls leave their cells open to walk in (a small lounge's seats: a sofa against a
+##           wall leaves most of its cell): they block no path-finding, count for nothing in what cuts a room off, and
+##           may go on every cell round the walls, its corners too
 ##   wall    pieces that stand against a wall, facing the room: on every other wall cell, up to `fill` of them
 ##   centre  one piece in the middle of a room of 20 cells or more (any size if it has a count), with a clear lap all round
 ##   floor   pieces out on the floor, never two side by side; with "rows" they all face the same way (seats, pews, beds)
@@ -15,7 +23,9 @@ extends RefCounted
 ## facing it: the level's "seat"; station depth + chair depth should come to under 3.3 m), or a dictionary:
 ##   {"piece": id, "seat": chair, "around": chair, "chairs": n, "foot": id, "turn": degrees,
 ##    "count": n or [least, most], "side_by_side": true, "per_cell": n}
-##   around, chairs, foot, turn  passed on to the level thing: chairs all round a table, a footlocker at a bed's foot
+##   around, chairs, foot, turn, pictures  passed on to the level thing: chairs all round a table, a footlocker at a
+##                 bed's foot, the pictures on its faces
+##   pick          pictures to pick from for it, {place: [files]}: one each, none twice in a room while there are others
 ##   count         how many of it the room wants: n, or [least, most] (more of those in a room bigger than ROOM cells:
 ##                 furnish_put.gd); placed before anything that has no count, and taken off what `fill` and
 ##                 `floor_fill` ask for
@@ -35,28 +45,45 @@ extends RefCounted
 
 const DIRS := GenContext.DIRS
 const Put := preload("res://generators/rooms/furnish_put.gd")
+const Sets := preload("res://generators/rooms/furnish_sets.gd")
 
 
 static func furnish(ctx: GenContext, unit: int, cells: Array, pur: Dictionary, kit: String, amount: float) -> void:
 	var fp := _plan(ctx, cells)
-	fp["kit"] = kit
-	fp["crammed"] = pur.get("crammed", false)
-	fp["back_to_back"] = ctx.p.get("back_to_back", [])
+	var scheme := Sets.scheme_for(ctx, pur)
+	_set_up(ctx, fp, pur, kit)
+	if not Sets.place(ctx, fp, cells, pur, amount) and pur.has("small"):
+		pur = Sets.small(pur)                         # too small for its sets: seats round the walls, a table between
+		fp = _plan(ctx, cells, false)                 # (its middle is for the table: only the ways between doors stay clear)
+		_set_up(ctx, fp, pur, kit)
 	_centre(ctx, fp, cells, pur)
 	_outside(ctx, fp, pur)
 	_along_walls(ctx, fp, pur, amount)
 	_on_floor(ctx, fp, cells, pur, amount)
 	var placed: Array = fp["placed"]
 	Put.prune(fp, cells)
+	Sets.finish(ctx, fp, scheme, placed)
 	for pc in placed:
 		ctx.used[pc[0]] = true
 		ctx.things.append(pc[1])
 
 
+## What the furnishing of a room goes by besides its cells: its kit, whether it is crammed, the pieces that stand back
+## to back, what hangs over the pieces against its walls, whether those leave their cells open.
+static func _set_up(ctx: GenContext, fp: Dictionary, pur: Dictionary, kit: String) -> void:
+	fp["kit"] = kit
+	fp["crammed"] = pur.get("crammed", false)
+	fp["back_to_back"] = ctx.p.get("back_to_back", [])
+	fp["over"] = pur.get("over", [])
+	fp["open"] = pur.get("open", false)
+	fp["open_cells"] = {}
+
+
 ## The room as the furnishing sees it: its cells (inside), the floor just inside each way in (fronts), the cells with
 ## one wall behind them (edge: cell -> that wall's direction), what must stay clear (keep: the fronts, the cells round
-## them and the ways between them), its middle (sum, mid) and what has been placed so far.
-static func _plan(ctx: GenContext, cells: Array) -> Dictionary:
+## them and the ways between them; with one way in, the way to the middle too, unless `to_middle` is false), its middle
+## (sum, mid) and what has been placed so far.
+static func _plan(ctx: GenContext, cells: Array, to_middle := true) -> Dictionary:
 	var g := ctx.g
 	var inside: Dictionary = {}
 	for c in cells:
@@ -97,7 +124,7 @@ static func _plan(ctx: GenContext, cells: Array) -> Dictionary:
 		if Vector2(c).distance_to(sum) < Vector2(mid).distance_to(sum):
 			mid = c
 	var targets: Array = fronts.duplicate()
-	if targets.size() < 2:
+	if targets.size() < 2 and (to_middle or targets.is_empty()):
 		targets.append(mid)
 	for k in range(1, targets.size()):                # the ways through
 		for c in Put.room_path(inside, targets[0], targets[k]):
@@ -183,6 +210,9 @@ static func _along_walls(ctx: GenContext, fp: Dictionary, pur: Dictionary, amoun
 	var wall: Array = pur.get("wall", [])
 	if wall.is_empty():
 		return
+	if fp["open"]:                                    # a small lounge: every cell round the walls, its corners too
+		for c in fp["corner"]:
+			fp["edge"][c] = fp["corner"][c][0]
 	var edge: Dictionary = fp["edge"]
 	var parity := ctx.rng.randi() % 2
 	var want := int(ceil(edge.size() * float(pur.get("fill", 0.5)) * amount))
@@ -197,7 +227,7 @@ static func _along_walls(ctx: GenContext, fp: Dictionary, pur: Dictionary, amoun
 	for c in order:
 		if want <= 0:
 			break
-		if ((c.x + c.y) % 2 != parity and not fp["crammed"]) or not Put.is_free(ctx, fp, c):
+		if ((c.x + c.y) % 2 != parity and not fp["crammed"] and not fp["open"]) or not Put.is_free(ctx, fp, c):
 			continue
 		Put.put(ctx, fp, c, rest[ctx.rng.randi() % rest.size()], (edge[c] + 2) % 4, true)
 		want -= 1
@@ -218,7 +248,7 @@ static func _wall_count(ctx: GenContext, fp: Dictionary, order: Array, pc: Dicti
 		var c: Vector2i = cw[0]
 		if placed >= n:
 			break
-		if (not beside and (c.x + c.y) % 2 != parity) or not Put.is_free(ctx, fp, c) or Put.cuts(fp, c):
+		if (not beside and not fp["open"] and (c.x + c.y) % 2 != parity) or not Put.is_free(ctx, fp, c) or Put.cuts(fp, c):
 			continue
 		Put.put(ctx, fp, c, pc, (cw[1] + 2) % 4, true)
 		placed += int(pc.get("per_cell", 1))

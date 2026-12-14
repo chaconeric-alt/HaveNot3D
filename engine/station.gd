@@ -17,6 +17,32 @@ var _away_t := 0.0
 var working := true               # the level's systems let it work (its entry's "needs"): without them it keeps its robot
 
 
+## A station's level thing (Spawner's "station" kind): the station, and the robot waiting in it if it has one, a part
+## of it ("/robot"), given what the entry says of the robot rather than the station.
+static func place(sp: Spawner, e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Station:
+	var stn := Station.new()
+	sp.level.add_child(stn)
+	stn.position = pos
+	stn.rotation.y = sp.ld.face_yaw(e.get("face", "s"))
+	var se: Dictionary = e.duplicate()
+	se["prop"] = e["station"]
+	se.erase("actor")
+	stn.setup(sp.level, se, sp.ld.kit_id)
+	if e.get("blocks", false):
+		sp.level.block(p, true, s)
+	if str(e.get("actor", "")) != "":
+		var be := {"actor": e["actor"], "at": e["at"], "face": e.get("face", "s"), "lounge": "none", "still": true}
+		for k in ["off_duty", "tag", "greet", "faction", "hail", "talk", "keep_to"]:      # (what the robot is, not the station)
+			if e.has(k):
+				be[k] = e[k]
+		if e.get("robot_needs") is Dictionary:      # the robot's own needs: without them it powers down, in or out
+			be["needs"] = e["robot_needs"]
+		if s != 0:
+			be["level"] = s
+		stn.hold(sp.spawn_thing(be, p, sp.making() + "/robot") as Actor)
+	return stn
+
+
 func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	super.setup(lv, entry, kit)
 	var shut: bool = e.get("shut", false)

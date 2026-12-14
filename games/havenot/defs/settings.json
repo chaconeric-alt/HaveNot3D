@@ -1793,6 +1793,10 @@
     {
      "chance": 0.6,
      "room": "archive"
+    },
+    {
+     "chance": 0.5,
+     "room": "media_lounge"
     }
    ]
   },
@@ -1811,6 +1815,10 @@
     {
      "chance": 0.6,
      "room": "lockers"
+    },
+    {
+     "chance": 0.6,
+     "room": "lounge"
     }
    ]
   },
@@ -2071,6 +2079,89 @@
   }
  },
  "room_types": {
+  "lounge": {
+   "name": [
+    "Staff Lounge",
+    "Hospitality Suite",
+    "Quiet Room",
+    "Executive Lounge"
+   ],
+   "style": "an_reception",
+   "purpose": "lounge",
+   "size": [
+    [
+     5,
+     6
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "fit": {
+    "size": "large",
+    "storeys": [
+     1,
+     2
+    ]
+   },
+   "contents": {
+    "common": [
+     "ln_planter"
+    ],
+    "uncommon": [
+     "ln_lamp_floor"
+    ],
+    "rare": [
+     "ex_globe"
+    ],
+    "anomalous": [
+     "hm_aquarium"
+    ]
+   },
+   "density": "sparse"
+  },
+  "media_lounge": {
+   "name": [
+    "Screening Lounge",
+    "Media Room",
+    "Recreation Lounge"
+   ],
+   "style": "an_office",
+   "purpose": "media_lounge",
+   "size": [
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "fit": {
+    "size": "medium",
+    "storeys": [
+     1,
+     1
+    ]
+   },
+   "contents": {
+    "common": [
+     "ln_planter"
+    ],
+    "uncommon": [
+     "an_cooler"
+    ],
+    "rare": [
+     "hm_video"
+    ],
+    "anomalous": [
+     "bb_font"
+    ]
+   },
+   "density": "sparse"
+  },
   "reception": {
    "name": [
     "Reception",

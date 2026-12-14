@@ -76,7 +76,7 @@ func load_kit(id: String) -> void:
 	if kits.has(id):
 		return
 	var root := "res://kits/%s/" % id
-	var kit := {"id": id, "root": root, "cell": 4.0, "height": 4.0, "tiles": {}, "models": {}, "styles": {}, "materials": {}}
+	var kit := {"id": id, "root": root, "cell": 4.0, "height": 4.0, "tiles": {}, "models": {}, "styles": {}, "materials": {}, "sets": {}}
 	for f in ["generated.json", "kit.json"]:      # kit.json is hand-written and wins
 		var d: Variant = read_json(root + f)
 		if d == null:
@@ -95,7 +95,7 @@ func load_kit(id: String) -> void:
 	kits[id] = kit
 	for other in kit.get("uses", []):          # a kit can borrow another's models and materials
 		load_kit(other)
-		for key in ["tiles", "models", "materials", "styles"]:
+		for key in ["tiles", "models", "materials", "styles", "sets"]:
 			for k in kits[other][key]:
 				if not kit[key].has(k):
 					var v: Dictionary = kits[other][key][k].duplicate()
@@ -180,6 +180,11 @@ func model_path(kit_id: String, model_id: String) -> String:
 func model_meta(kit_id: String, model_id: String) -> Dictionary:
 	var m: Variant = _model(kits.get(kit_id, {}), model_id)
 	return {} if m == null else m
+
+
+## A set of furniture laid out together (a kit's "sets", SPEC 2.3), or {} if the kit has none of that name.
+func set_def(kit_id: String, set_id: String) -> Dictionary:
+	return kits.get(kit_id, {}).get("sets", {}).get(set_id, {})
 
 
 ## A kit's model; one it has not got may have a stand-in (the game's "stand_ins": id -> the models to use instead,

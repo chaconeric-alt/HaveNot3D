@@ -1,0 +1,143 @@
+{
+ "about": "How easy mode's P describes this kit to an image generator (engine/imageprompt.gd). tail: the kit's style line. looks: what a model is, by id ({name, look, class}). tag: the kit's id prefix.",
+ "tag": "ln",
+ "tail": "comfortable fluid high-tech lounge furniture, glossy curved shells, soft upholstery and throw pillows, lines of soft light, warm lamps, in one colour scheme carried through the room",
+ "styles": {},
+ "looks": {
+  "ln_sofa_arc": {
+   "name": "Curved Lounge Sofa",
+   "look": "a curved sofa wrapping a quarter circle, a glossy sculpted shell round soft upholstered seat and back cushions, three round throw pillows, a dark plinth with a line of light at its toe",
+   "class": "floor"
+  },
+  "ln_sofa": {
+   "name": "Lounge Sofa",
+   "look": "a long low sofa in a glossy sculpted shell with rounded arms, soft upholstered cushions and two throw pillows, a dark plinth with a line of light under it",
+   "class": "floor"
+  },
+  "ln_chair_egg": {
+   "name": "Pod Chair",
+   "look": "a swivel pod chair, a glossy egg-shaped shell high at the back and open at the front, a round seat cushion and a pillow, on a disc foot ringed with light",
+   "class": "floor"
+  },
+  "ln_chair_lounge": {
+   "name": "Lounge Armchair",
+   "look": "a cantilevered lounge armchair, its sides two glossy ribbons curling from floor runners up into arms and back, a deep upholstered seat and back, a pillow",
+   "class": "floor"
+  },
+  "ln_chair_shell": {
+   "name": "Shell Chair",
+   "look": "a tulip chair, an upholstered bucket shell on a flared pedestal foot with a metal ring",
+   "class": "floor"
+  },
+  "ln_table_round": {
+   "name": "Coffee Table",
+   "look": "a round coffee table, a dark glossy top with a rim and a ring of light under it, a flared sculpted pedestal, a glowing puck in its middle",
+   "class": "floor"
+  },
+  "ln_table_meet": {
+   "name": "Meeting Table",
+   "look": "a round meeting table with a banded edge, its column caged in a flare of thin metal rods, a small console of three lit screens in its middle",
+   "class": "centrepiece"
+  },
+  "ln_table_end": {
+   "name": "End Table and Lamp",
+   "look": "a small round end table on a waisted stem with a table lamp, a swelling coloured body under a glowing drum shade",
+   "class": "corner"
+  },
+  "ln_table_bistro": {
+   "name": "Bistro Table",
+   "look": "a small round bistro table on a flared pedestal with a ring of light at its foot",
+   "class": "floor"
+  },
+  "ln_lamp_floor": {
+   "name": "Arc Lamp",
+   "look": "an arc floor lamp, a weighted foot, a long bowed metal rod reaching over a seat, a domed shade lit from under",
+   "class": "corner"
+  },
+  "ln_rug_round": {
+   "name": "Round Rug",
+   "look": "a round rug five metres across with two coloured bands",
+   "class": "floor"
+  },
+  "ln_rug_small": {
+   "name": "Small Round Rug",
+   "look": "a round rug with a coloured band",
+   "class": "floor"
+  },
+  "ln_rug": {
+   "name": "Rug",
+   "look": "a long rug with rounded corners and a coloured border",
+   "class": "floor"
+  },
+  "ln_wall_display": {
+   "name": "Wall Display",
+   "look": "a large wall screen in a glossy rounded surround stepped with three concentric rings, lit controls over it, a low media console under it",
+   "class": "wall"
+  },
+  "ln_window": {
+   "name": "Arched Window",
+   "look": "a tall arched window in a glossy surround, a metal bead round the arch, a lit sill, a view of another world through it",
+   "class": "mounted"
+  },
+  "ln_porthole": {
+   "name": "Oval Window",
+   "look": "a pointed oval window in an oval glossy surround with a coloured rim, a view of another world through it",
+   "class": "mounted"
+  },
+  "ln_frame_art": {
+   "name": "Framed Picture",
+   "look": "a framed picture in a thin metal frame with a picture light on an arm over it",
+   "class": "mounted"
+  },
+  "ln_frame_wide": {
+   "name": "Framed Print",
+   "look": "a wide framed print in a thin metal frame with a picture light over it",
+   "class": "mounted"
+  },
+  "ln_wall_panel": {
+   "name": "Accent Panel",
+   "look": "a tall pointed-leaf wall panel, a glossy rim round a coloured inlay with a line of light between, a round lamp in it",
+   "class": "mounted"
+  },
+  "ln_sideboard": {
+   "name": "Sideboard",
+   "look": "a low rounded sideboard with three coloured doors, a glossy top, a table lamp, books and a metal ornament on it",
+   "class": "wall"
+  },
+  "ln_planter": {
+   "name": "Planter",
+   "look": "a sculpted glossy planter with a coloured band and a spray of long green leaves",
+   "class": "corner"
+  },
+  "ln_light_ring": {
+   "name": "Halo Light",
+   "look": "a ceiling light five and a half metres across, a ring of lit panels round a lit disc on spokes, hung on rods",
+   "class": "corner"
+  },
+  "ln_light_petals": {
+   "name": "Cluster Light",
+   "look": "a cluster of seven pleated lit discs hung at different heights from the ceiling",
+   "class": "corner"
+  },
+  "ln_light_swirl": {
+   "name": "Swirl Light",
+   "look": "two lit ellipses banded in glossy shell, one over the other, hung from the ceiling",
+   "class": "corner"
+  },
+  "ln_partition_screen": {
+   "name": "Screen Partition",
+   "look": "a free-standing curved partial wall on a lit plinth, a large screen on its front and a framed picture on its back, a line of light along its top",
+   "class": "centrepiece"
+  },
+  "ln_partition_window": {
+   "name": "Window Partition",
+   "look": "a free-standing curved partial wall on a lit plinth with an arched window onto another world in its front, an inlaid panel with a round lamp on its back",
+   "class": "centrepiece"
+  },
+  "ln_view_wall": {
+   "name": "Panoramic Window",
+   "look": "a panoramic window eight metres wide in three panes in a glossy rounded surround, a lit sill, a view of another world through it",
+   "class": "wall"
+  }
+ }
+}
