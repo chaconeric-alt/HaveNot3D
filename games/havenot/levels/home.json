@@ -373,7 +373,7 @@
    "use": {
     "type": "home",
     "what": "trophy",
-    "prompt": "Look at the trophy case"
+    "prompt": "Open the trophy case and vault"
    },
    "tag": "trophy"
   },

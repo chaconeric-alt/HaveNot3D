@@ -29,6 +29,7 @@ static func make(level: Level, data: Dictionary, back: Dictionary, carry: Dictio
 		SavePoint.fit(cfg, carry)                    # travelling: what they carried, not the armoury's outfit
 	elif Profile.sortie and not data.get("home", false):      # they came by the bunker's lift: the armoury comes too
 		Profile.outfit(cfg, true)
+		Profile.pack_out()                           # and what they chose from the vault, in the pack
 	elif data.get("home", false):                    # at home they wear what they will take (Eric's testers, 13 Dec)
 		Profile.outfit(cfg)
 	Profile.sortie = false

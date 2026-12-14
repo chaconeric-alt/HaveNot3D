@@ -7,7 +7,7 @@ extends Node
 ##   weapons   every weapon ever brought home (the armoury rack); armor: the best vest brought home, 0..100
 ##   gear      gear brought home or bought (backpacks, slings), to wear when leaving (Carrying)
 ##   salvage   item id -> how many brought home (the robot is repaired out of these)
-##   trophies  item ids for the trophy case, in the order they were found
+##   trophies  item ids for the trophy case, in the order they were found (the case opens the vault: HomeVault)
 ##   owned     catalogue model -> how many bought;  decor: what has been put down, and where
 ##   robot     the robot in the robot room has been repaired
 ##   keyring   the keys and passes found (items of kind "quest"): kept for good, never sold, never lost (Carrying.carries);
@@ -165,6 +165,39 @@ func load_of() -> Dictionary:
 ## The gear in the load that the bunker has, one a place: what they will wear.
 func worn() -> Array:
 	return Carrying.wearable(load_of()["gear"].filter(func(g: String) -> bool: return d.get("gear", []).has(g)))
+
+
+## What they will take from the vault on the next trip (HomeVault): item id -> how many. Spent as they set out.
+func taking() -> Dictionary:
+	var ld := load_of()
+	if not ld.has("take"):
+		ld["take"] = {}
+	return ld["take"]
+
+
+func set_taking(id: String, n: int) -> void:
+	var tk := taking()
+	if n <= 0:
+		tk.erase(id)
+	else:
+		tk[id] = n
+	save()
+
+
+## Setting out by the lift: what they chose from the vault leaves it for the pack (the run's haul), as far as the vault
+## has it; a trophy leaves the case too. Brought home unused, it goes back in as anything banked does (bank). The
+## choice is spent.
+func pack_out() -> void:
+	var tk := taking()
+	for id in tk:
+		var n := mini(int(tk[id]), count(id))
+		if n <= 0:
+			continue
+		d["salvage"][id] = count(id) - n
+		for i in n:
+			d["trophies"].erase(id)
+		Game.haul[id] = int(Game.haul.get(id, 0)) + n
+	load_of().erase("take")
 
 
 ## They wear the vest on the stand (unless they chose to leave it there: the stand, HomeArmoury.stand).

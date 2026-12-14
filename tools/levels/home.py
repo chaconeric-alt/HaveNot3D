@@ -66,7 +66,7 @@ put('hm_medic', (4, 2), 'w', along=0.5, use=use('medic', 'Use the medical statio
 put('hm_bookcase', (6, 1), 'n')
 put('hm_bookcase', (7, 1), 'n')
 put('hm_desk', (7, 2), face='s', offset=[-1.2, 0, -1.6], use=use('ledger', 'Open the Expedition Ledger'), tag='ledger')
-put('hm_trophy', (7, 2), 'e', along=0.3, use=use('trophy', 'Look at the trophy case'), tag='trophy')
+put('hm_trophy', (7, 2), 'e', along=0.3, use=use('trophy', 'Open the trophy case and vault'), tag='trophy')
 put('hm_globe', (6, 2), 'w', along=0.9)
 put('hm_clock', (6, 1), 'w')
 # ---- communications
