@@ -102,6 +102,16 @@ func wanted(needs: Dictionary) -> String:
 	return ", ".join(out)
 
 
+## Is that room one a monster with these `fears` ({"garden": "lit"}: a system's name or its kind, and a state or
+## states) keeps out of: a system it names serves the room and is in a state it names (ActorWounds)?
+func dreads(fears: Dictionary, room: String) -> bool:
+	for n in state:
+		var key: String = str(n) if fears.has(n) else str(spec.get(n, {}).get("kind", ""))
+		if key != "" and fears.has(key) and _serves(n, room) and LevelSystems._wanted(fears[key]).has(state[n]):
+			return true
+	return false
+
+
 ## A thing that needs systems: told now whether it works, and again at every change.
 func watch(n: Node, needs: Dictionary) -> void:
 	_watch.append([n, needs])

@@ -16,7 +16,7 @@ const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale",
 	"footfall", "dormant_clip", "startle_time", "startle_text", "lounge", "climb", "aim", "screen", "gait", "bob", "swim",
 	"own_materials", "model_yaw", "model_y", "jelly", "touch", "equalizer", "dance", "trail", "talk", "faction",
 	"sides", "split", "fears_light", "makes", "cloak", "drain", "stolen_item", "seals_doors", "regen", "rises", "steals", "avoids",
-	"aloof", "run", "spine"]
+	"aloof", "run", "spine", "fears", "drains"]
 const ITEM := ["name", "kind", "value", "amount", "ammo", "color", "weapon", "model", "kit", "scale", "glow", "sound",
 	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier", "resist", "points", "place", "bait", "ammo_more", "meds", "fits", "mag",
 	"use", "verb", "doses"]
@@ -63,7 +63,7 @@ const THING_KINDS := {
 	"station": ["station", "actor", "shut", "wake", "blocks", "robot_needs", "faction", "hail", "talk", "keep_to"],
 	"maker": ["maker", "every", "zone", "when", "off", "max", "model", "say"],
 	"actor": ["actor", "still", "alert", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
-		"roam", "greet", "faction", "patrol", "keep_to", "hail"],
+		"roam", "greet", "faction", "patrol", "keep_to", "hail", "on"],
 	"prop": ["prop", "use", "hp", "loot", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
 		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip", "broken",
 		"breaks", "unstable", "glide", "pictures", "remake", "scheme", "watch"],

@@ -8,6 +8,9 @@ extends Node
 ##   "fears_light": {"reach": 9, "for": 1.5}  the player's lamp on and pointed its way within that many metres: it
 ##            scatters, and keeps fleeing for "for" seconds after the light last touched it (so it is driven well off,
 ##            not left hovering at the edge of the beam).
+##   "fears": {"garden": "lit", "dps": 6}  a room served by a level system of that name or kind in that state (or one of
+##            those states) is no place for it: in one it flees as from the lamp, and withers by "dps" a second while it
+##            stays (Port Liberty's Velvet Creeper: the Moonlight Garden lit; LevelSystems.dreads).
 class_name ActorWounds
 
 const FRONT := 50.0               # degrees either side of straight on
@@ -16,10 +19,11 @@ var a: Actor
 var d: Dictionary
 var _split := false
 var _scared := 0.0                # seconds it goes on fleeing the light
+var _look := 0.0                  # seconds to its next look at the room it is in (a "fears")
 
 
 static func wanted(def: Dictionary) -> bool:
-	return def.has("sides") or def.has("split") or def.has("fears_light")
+	return def.has("sides") or def.has("split") or def.has("fears_light") or def.has("fears")
 
 
 func setup(actor: Actor) -> void:
@@ -69,6 +73,24 @@ func after_hurt() -> void:
 
 func _physics_process(dt: float) -> void:
 	_scared = maxf(0.0, _scared - dt)
+	_look -= dt
+	if _look > 0.0 or not d.has("fears") or a.dead:
+		return
+	_look = 0.25
+	if not dreading():
+		return
+	_scared = maxf(_scared, 1.0)
+	var dps := float(d["fears"].get("dps", 0.0))
+	if dps > 0.0:
+		a.hurt(dps * 0.25, {"type": "energy", "quiet": true})
+
+
+## In a room it fears now: one a system it names serves, in a state it names.
+func dreading() -> bool:
+	if a.level == null or a.level.systems == null:
+		return false
+	var room := a.level.room_at(a.level.cell_of(a.global_position))
+	return room != "" and a.level.systems.dreads(d["fears"], room)
 
 
 ## Fleeing the light: the lamp is on it now, or was a moment ago.
