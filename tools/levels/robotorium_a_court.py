@@ -151,7 +151,7 @@ def north_end(F):
     F.put('shutter_blast', (35, 7), 'n', along=2.0, tag='area_x_gate', use=T.area_x_gate())
     F.put('terminal_wall', (38, 7), 'n', tag='intercom', use=T.leadership())
     F.tag('area_x', (35, 8), (36, 8))
-    sign(F, 'sign.area_x', (36, 7), 's', 26, 3.5, plate=K.RED_PLATE)
+    sign(F, 'sign.area_x', (36, 7), 's', 26, 3.5, plate=K.RED_PLATE, out=0.62)      # on the gate's lintel, in front of it
     sign(F, 'sign.intercom', (38, 7), 's', 16, 2.4)
 
 

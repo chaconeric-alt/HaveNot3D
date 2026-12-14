@@ -39,10 +39,10 @@ def place(F):
 def north_west(F):
     # Receiving: the dead freight lift, crates, the staff door to Landing Zone 1
     F.put('shutter_blast', (2, 1), 'n', tag='freight_lift', use=reading('lift', 'lift', 'lift.text'))
-    sign(F, 'sign.freight', (2, 1), 's', 18, 3.6, plate=K.RED_PLATE)
+    sign(F, 'sign.freight', (2, 1), 's', 18, 3.6, plate=K.RED_PLATE, out=0.62)      # on the lintel, in front of it
     F.put('shutter_roller', (2, 5), 's', tag='staff_door_lz1', use=T.staff_door_lz1())
     F.T.add({"start": "receiving", "at": [2, 4], "face": "n"})
-    sign(F, 'sign.staff_lz1', (2, 5), 'n', 16, 3.6)
+    sign(F, 'sign.staff_lz1', (2, 5), 'n', 16, 3.6, out=0.62)                           # on the roll housing, in front of it
     F.put('bk_crates', (1, 3), 'w', tag='receiving')
     F.put('crate', (3, 2), None, face='w', tag='cookie_crate', use=cache('crate', 'cookie_crate', ['cookies', 'cookies', 'fuel_cell']))
     F.put('pin_board', (3, 3), 'e', tag='manifest', use=reading('manifest', 'manifest', 'story.manifest'))
