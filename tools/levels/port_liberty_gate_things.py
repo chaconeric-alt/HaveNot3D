@@ -147,12 +147,26 @@ def _reception(F):
         opt(W('luggage.hack'), opened, W('luggage_r'), hack=True, hard=0.1, unless='pl_luggage_open',
             fail_result=W('luggage.fail')),
         opt(W('luggage.key'), opened, W('luggage_r'), carrying='pl_lost_key', unless='pl_luggage_open')]))
-    F.put('cf_sofa', (5, 1), 'n')
-    F.put('cf_sofa', (4, 3), 'w')
-    F.put('cf_table', (6, 3), face='s')
+    _lounge(F)
     for at, wall in (((6, 7), 's'), ((14, 7), 's')):                    # the cameras that mind the unregistered
         F.put('pl_camera_cluster', at, wall, watch=dict(range=28, cone=130, eye=3.0, again=12,
               do=[system('status', 'watched')], unless=['pl_registered', 'pl_screened', 'pl_trespassed']))
+
+
+def _lounge(F):
+    """The lounge off reception, as a small lounge is laid out (the lounge kit, in its violet scheme; Eric, 14 Dec):
+    seats against its walls with pictures over them, a table in the middle with room to walk round it, a lamp in the
+    corner, a window onto somewhere else."""
+    sc = dict(scheme='neon')
+    F.put('ln_sofa', (5, 1), 'n', **sc)
+    F.put('ln_frame_wide', (5, 1), 'n', pictures={'art': 'pictures/ln_art_horizon.jpg'}, **sc)
+    F.put('ln_chair_lounge', (4, 2), 'w', **sc)
+    F.put('ln_frame_art', (4, 2), 'w', pictures={'art': 'pictures/ln_art_orbits.jpg'}, **sc)
+    F.put('ln_porthole', (4, 3), 'w', pictures={'view': 'pictures/ln_view_city.jpg'}, **sc)
+    F.put('ln_chair_egg', (4, 4), 'w', **sc)
+    F.put('ln_table_end', (4, 1), 'w', offset=[-1.2, 0, -1.2], **sc)
+    F.put('ln_table_round', (5, 2), face='s', offset=[2.0, 0, 2.0], tag='pl_lounge_table', **sc)
+    F.put('ln_planter', (7, 1), 'n', **sc)
 
 
 # ---------------------------------------------------------------- the culvert

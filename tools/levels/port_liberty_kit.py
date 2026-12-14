@@ -9,7 +9,7 @@ import levelkit as lk
 from asylum_kit import msg, flag, fx, opt, panel, read
 
 META = lk.models('port_liberty', 'hightech', 'fittings', 'curios', 'bunker', 'cafe', 'executive', 'megaplex',
-                 'robotorium', 'loot', 'robots', 'arms', 'anomalous')
+                 'robotorium', 'loot', 'robots', 'arms', 'anomalous', 'lounge')
 PINK = [0.94, 0.27, 0.61]
 GRAY = [0.53, 0.57, 0.61]
 OK_STATUS = {'status': ['clear', 'watched', 'delinquent']}       # anything but a Trespasser

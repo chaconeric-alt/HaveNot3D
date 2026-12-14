@@ -4029,40 +4029,40 @@
    }
   },
   {
-   "prop": "pl_sofa",
-   "at": [
-    18,
-    3
-   ],
-   "blocks": false,
-   "face": "e"
-  },
-  {
-   "prop": "pl_sofa",
-   "at": [
-    21,
-    3
-   ],
-   "blocks": false,
-   "face": "w"
-  },
-  {
-   "prop": "pl_tri_table",
+   "set": "ln_conversation",
    "at": [
     19,
-    3
+    2
    ],
-   "blocks": false,
-   "face": "s"
+   "face": "s",
+   "scheme": "crimson",
+   "tag": "pl_vip_set"
   },
   {
-   "prop": "pl_tri_table",
+   "prop": "ln_window",
    "at": [
-    20,
+    24,
     3
    ],
    "blocks": false,
-   "face": "s"
+   "face": "w",
+   "scheme": "crimson",
+   "pictures": {
+    "view": "pictures/ln_view_city.jpg"
+   }
+  },
+  {
+   "prop": "ln_frame_art",
+   "at": [
+    18,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "scheme": "crimson",
+   "pictures": {
+    "art": "pictures/ln_art_maze.jpg"
+   }
   },
   {
    "prop": "pl_planter",

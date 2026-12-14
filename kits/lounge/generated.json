@@ -611,6 +611,17 @@
   }
  },
  "schemes": {
+  "blush": {
+   "ln_accent": "ln_blush_accent",
+   "ln_cushion": "ln_blush_cushion",
+   "ln_frame": "ln_blush_frame",
+   "ln_glow": "ln_blush_glow",
+   "ln_rug": "ln_blush_rug",
+   "ln_seat": "ln_blush_seat",
+   "ln_shell": "ln_blush_shell",
+   "ln_top": "ln_blush_top",
+   "ln_trim": "ln_blush_trim"
+  },
   "crimson": {
    "ln_accent": "ln_crimson_accent",
    "ln_cushion": "ln_crimson_cushion",

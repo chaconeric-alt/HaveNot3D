@@ -8,6 +8,92 @@
   "metal": 0.0,
   "rough": 0.6
  },
+ "ln_blush_accent": {
+  "color": [
+   1.0,
+   0.373,
+   0.659
+  ],
+  "metal": 0.0,
+  "rough": 0.6
+ },
+ "ln_blush_cushion": {
+  "color": [
+   0.541,
+   0.184,
+   0.816
+  ],
+  "metal": 0.0,
+  "rough": 0.9
+ },
+ "ln_blush_frame": {
+  "color": [
+   0.227,
+   0.063,
+   0.188
+  ],
+  "metal": 0.3,
+  "rough": 0.35
+ },
+ "ln_blush_glow": {
+  "color": [
+   1.0,
+   0.435,
+   0.784
+  ],
+  "emit": [
+   1.0,
+   0.435,
+   0.784
+  ],
+  "energy": 3.2,
+  "shader": "glow"
+ },
+ "ln_blush_rug": {
+  "color": [
+   0.353,
+   0.094,
+   0.22
+  ],
+  "metal": 0.0,
+  "rough": 1.0
+ },
+ "ln_blush_seat": {
+  "color": [
+   0.839,
+   0.251,
+   0.494
+  ],
+  "metal": 0.0,
+  "rough": 0.85
+ },
+ "ln_blush_shell": {
+  "color": [
+   0.953,
+   0.882,
+   0.902
+  ],
+  "metal": 0.1,
+  "rough": 0.22
+ },
+ "ln_blush_top": {
+  "color": [
+   0.078,
+   0.039,
+   0.071
+  ],
+  "metal": 0.15,
+  "rough": 0.06
+ },
+ "ln_blush_trim": {
+  "color": [
+   0.878,
+   0.627,
+   0.565
+  ],
+  "metal": 0.9,
+  "rough": 0.25
+ },
  "ln_crimson_accent": {
   "color": [
    0.353,

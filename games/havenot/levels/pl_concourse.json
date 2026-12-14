@@ -1905,7 +1905,7 @@
    }
   },
   {
-   "prop": "cf_sofa",
+   "prop": "ln_sofa",
    "at": [
     5,
     1
@@ -1916,30 +1916,123 @@
     0.0,
     0,
     -1.22
-   ]
+   ],
+   "scheme": "neon"
   },
   {
-   "prop": "cf_sofa",
+   "prop": "ln_frame_wide",
+   "at": [
+    5,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "pictures": {
+    "art": "pictures/ln_art_horizon.jpg"
+   },
+   "scheme": "neon"
+  },
+  {
+   "prop": "ln_chair_lounge",
+   "at": [
+    4,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.2,
+    0,
+    0.0
+   ],
+   "scheme": "neon"
+  },
+  {
+   "prop": "ln_frame_art",
+   "at": [
+    4,
+    2
+   ],
+   "blocks": false,
+   "face": "e",
+   "pictures": {
+    "art": "pictures/ln_art_orbits.jpg"
+   },
+   "scheme": "neon"
+  },
+  {
+   "prop": "ln_porthole",
    "at": [
     4,
     3
    ],
    "blocks": false,
    "face": "e",
-   "offset": [
-    -1.22,
-    0,
-    0.0
-   ]
+   "pictures": {
+    "view": "pictures/ln_view_city.jpg"
+   },
+   "scheme": "neon"
   },
   {
-   "prop": "cf_table",
+   "prop": "ln_chair_egg",
    "at": [
-    6,
-    3
+    4,
+    4
    ],
    "blocks": false,
-   "face": "s"
+   "face": "e",
+   "offset": [
+    -1.21,
+    0,
+    0.0
+   ],
+   "scheme": "neon"
+  },
+  {
+   "prop": "ln_table_end",
+   "at": [
+    4,
+    1
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.2,
+    0,
+    -1.2
+   ],
+   "scheme": "neon"
+  },
+  {
+   "prop": "ln_table_round",
+   "at": [
+    5,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    2.0,
+    0,
+    2.0
+   ],
+   "tag": "pl_lounge_table",
+   "scheme": "neon"
+  },
+  {
+   "prop": "ln_planter",
+   "at": [
+    7,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.38
+   ],
+   "scheme": "neon"
   },
   {
    "prop": "pl_camera_cluster",

@@ -1626,31 +1626,14 @@
    "face": "e"
   },
   {
-   "prop": "pl_sofa",
+   "set": "ln_conversation",
    "at": [
-    6,
-    13
-   ],
-   "blocks": false,
-   "face": "s"
-  },
-  {
-   "prop": "pl_tri_table",
-   "at": [
-    6,
+    5,
     14
    ],
-   "blocks": false,
-   "face": "s"
-  },
-  {
-   "prop": "pl_sofa",
-   "at": [
-    6,
-    16
-   ],
-   "blocks": false,
-   "face": "n"
+   "face": "s",
+   "scheme": "blush",
+   "tag": "pl_affections_set"
   },
   {
    "prop": "pl_recliner",
@@ -1662,31 +1645,27 @@
    "face": "w"
   },
   {
-   "prop": "pl_recliner",
+   "prop": "ln_wall_panel",
    "at": [
-    4,
+    10,
     15
    ],
    "blocks": false,
-   "face": "e"
+   "face": "w",
+   "scheme": "blush"
   },
   {
-   "prop": "pl_sofa",
+   "prop": "ln_frame_wide",
    "at": [
-    6,
-    18
+    3,
+    11
    ],
    "blocks": false,
-   "face": "n"
-  },
-  {
-   "prop": "pl_tri_table",
-   "at": [
-    8,
-    14
-   ],
-   "blocks": false,
-   "face": "s"
+   "face": "s",
+   "scheme": "blush",
+   "pictures": {
+    "art": "pictures/ln_art_colourfield.jpg"
+   }
   },
   {
    "prop": "cf_lamp",
@@ -2430,6 +2409,19 @@
    ],
    "blocks": true,
    "face": "s"
+  },
+  {
+   "set": "ln_view",
+   "at": [
+    31,
+    19
+   ],
+   "face": "s",
+   "scheme": "noir",
+   "tag": "pl_bar_view",
+   "pictures": {
+    "pano": "pictures/ln_pano_ocean.jpg"
+   }
   },
   {
    "prop": "pl_stool",

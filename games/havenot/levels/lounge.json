@@ -1072,6 +1072,60 @@
     14
    ],
    "face": "n",
+   "scheme": "blush",
+   "offset": [
+    1.5,
+    0,
+    0.9
+   ],
+   "tag": "swatch_blush"
+  },
+  {
+   "prop": "ln_chair_egg",
+   "at": [
+    28,
+    12
+   ],
+   "face": "s",
+   "scheme": "blush"
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    27,
+    14
+   ],
+   "face": "n",
+   "scheme": "blush",
+   "offset": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "sign": "BLUSH",
+   "face": "n",
+   "size": 26,
+   "y": 3.7,
+   "at": [
+    28,
+    14
+   ],
+   "color": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "plain": true
+  },
+  {
+   "prop": "ln_sofa",
+   "at": [
+    30,
+    14
+   ],
+   "face": "n",
    "scheme": "neon",
    "offset": [
     1.5,
@@ -1083,7 +1137,7 @@
   {
    "prop": "ln_chair_egg",
    "at": [
-    28,
+    31,
     12
    ],
    "face": "s",
@@ -1092,7 +1146,7 @@
   {
    "prop": "ln_wall_panel",
    "at": [
-    27,
+    30,
     14
    ],
    "face": "n",
@@ -1109,7 +1163,7 @@
    "size": 26,
    "y": 3.7,
    "at": [
-    28,
+    31,
     14
    ],
    "color": [

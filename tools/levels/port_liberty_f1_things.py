@@ -151,13 +151,11 @@ def _lounge(F):
         F.put('pl_cubicle', (1, y), 'w')
     for y in (13, 17):
         F.put('pl_partition', (3, y), face='e')
-    F.put('pl_sofa', (6, 13), face='s')
-    F.put('pl_tri_table', (6, 14), face='s')
-    F.put('pl_sofa', (6, 16), face='n')
+    # the middle of the floor a conversation pit in the house's pink (the lounge kit, Eric, 14 Dec)
+    F.T.add(dict(set='ln_conversation', at=[5, 14], face='s', scheme='blush', tag='pl_affections_set'))
     F.put('pl_recliner', (8, 17), face='w')
-    F.put('pl_recliner', (4, 15), face='e')
-    F.put('pl_sofa', (6, 18), face='n')
-    F.put('pl_tri_table', (8, 14), face='s')
+    F.put('ln_wall_panel', (10, 15), 'e', scheme='blush')
+    F.put('ln_frame_wide', (3, 11), 'n', scheme='blush', pictures={'art': 'pictures/ln_art_colourfield.jpg'})
     F.put('cf_lamp', (9, 11), face='s')
     F.put('cf_lamp', (2, 16), face='s')
     F.put('rt_mannequin_pink', (10, 19), 's')
@@ -231,6 +229,9 @@ def _plaza(F):
 
 def _bar(F):
     F.put('pl_bar', (28, 18), face='s', blocks=True)
+    # at the far end, tables and a sofa at a panoramic window onto a sea at dusk (the lounge kit, Eric, 14 Dec)
+    F.T.add(dict(set='ln_view', at=[31, 19], face='s', scheme='noir', tag='pl_bar_view',
+                 pictures={'pano': 'pictures/ln_pano_ocean.jpg'}))
     for x in (27, 28, 29):
         F.put('pl_stool', (x, 19), face='n')
     F.put('pl_sign', (31, 17), 'n', pictures={'face': pic('pl_sign_bar')})

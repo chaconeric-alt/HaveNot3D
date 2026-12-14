@@ -208,10 +208,10 @@ def _lounge(F):
                   carrying='pl_service_key', once=True),
               opt(W('almighty.third'), [drop('pl_gold_chip')], W('almighty.third_r'), hack=True, hard=0.2, once=True,
                   fail_result=W('almighty.fail'))]))
-    for at, face in (((18, 3), 'e'), ((21, 3), 'w')):
-        F.put('pl_sofa', at, face=face)
-    F.put('pl_tri_table', (19, 3), face='s')
-    F.put('pl_tri_table', (20, 3), face='s')
+    # a conversation pit in crimson and gold under its halo, a window onto the city (the lounge kit, Eric, 14 Dec)
+    F.T.add(dict(set='ln_conversation', at=[19, 2], face='s', scheme='crimson', tag='pl_vip_set'))
+    F.put('ln_window', (24, 3), 'e', scheme='crimson', pictures={'view': 'pictures/ln_view_city.jpg'})
+    F.put('ln_frame_art', (18, 1), 'n', scheme='crimson', pictures={'art': 'pictures/ln_art_maze.jpg'})
     for at, wall in (((15, 5), 's'), ((24, 5), 's'), ((24, 1), 'n')):
         F.put('pl_planter', at, wall)
     F.put('pl_velvet_rope', (20, 5), face='s')
