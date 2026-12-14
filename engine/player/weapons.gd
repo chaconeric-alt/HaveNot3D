@@ -14,11 +14,13 @@ var current := 0
 var recoil := 0.0
 var climb := 0.0                  # radians the view has climbed with the last shots (a weapon's `climb`), sinking back
 var mags: PlayerMagazines         # the rounds loaded in each gun with a magazine, and reloading
+var fit: PlayerFittings           # box magazines fitted, guns carried as pairs: every gun is read through it
 var trigger := PlayerTrigger.new()  # bursts, spinning up, a charged shot (Q)
 var steadying := false            # the aim key held on a gun that steadies rather than zooms (`aim`: "steady")
 var _shot_mul := 1.0              # the shot going: a charged shot's damage times
 var _alt_cool := 0.0              # the mount's wait (`alt`), apart from the gun's
 var _vm: Node3D                   # the model in hand
+var _vm2: Node3D                  # and the other hand's, a pair
 var _cool := 0.0
 var _sway := Vector2.ZERO
 var _switch := 0.0
@@ -33,6 +35,7 @@ func setup(player: Player) -> void:
 		ammo[k] = int(pl.cfg["ammo"][k])
 	for wid in pl.cfg.get("weapons", []):
 		weapons.append(wid)
+	fit = PlayerFittings.new(pl.cfg.get("fitted", {}), pl.cfg.get("pairs", []))
 	mags = PlayerMagazines.new(self, pl.cfg.get("mags", {}))
 	equip(0)
 
@@ -46,9 +49,11 @@ func carry(ws: Array, am: Dictionary) -> void:
 	mags.loaded = {}
 	current = 0
 	if weapons.is_empty():
-		if _vm:
-			_vm.queue_free()
-			_vm = null
+		for m in [_vm, _vm2]:
+			if m:
+				m.queue_free()
+		_vm = null
+		_vm2 = null
 		Game.changed.emit()
 	else:
 		equip(0)
@@ -57,7 +62,7 @@ func carry(ws: Array, am: Dictionary) -> void:
 func weapon() -> Dictionary:
 	if weapons.is_empty():
 		return {}
-	return LM.get_def("weapons", weapons[current])
+	return fit.def_of(weapons[current])
 
 
 func equip(i: int) -> void:
@@ -68,17 +73,26 @@ func equip(i: int) -> void:
 	trigger.stop()
 	if PlayerMagazines.has_mag(weapon()):
 		mags.shots(weapons[current], weapon())      # a gun drawn for the first time comes loaded
-	if _vm:
-		_vm.queue_free()
+	for m in [_vm, _vm2]:
+		if m:
+			m.queue_free()
 	var w := weapon()
-	_vm = LM.spawn_model(w.get("kit", pl.level.kit_id), w.get("model", ""))
-	_vm.rotation.y = PI
-	_vm.scale = Vector3.ONE * w.get("scale", 1.0)
-	pl.hold.add_child(_vm)
-	_no_shadow(_vm)
-	_layer(_vm, 2)          # layer 2: seen by the camera, not lit by your own lamp
+	_vm = _hand_model(w, Vector3.ZERO)
+	_vm2 = _hand_model(w, Vector3(-2.0 * LM.vec(w.get("hold"), Vector3(0.26, 0, 0)).x, 0, 0)) if w.get("pair", false) else null   # a pair: the other hand's
 	_switch = 1.0
 	Game.changed.emit()
+
+
+## The gun's model in the hand (seen by the camera, not lit by your own lamp: layer 2), `at` from the right hand.
+func _hand_model(w: Dictionary, at: Vector3) -> Node3D:
+	var m := LM.spawn_model(w.get("kit", pl.level.kit_id), w.get("model", ""))
+	m.rotation.y = PI
+	m.scale = Vector3.ONE * w.get("scale", 1.0)
+	m.position = at
+	pl.hold.add_child(m)
+	_no_shadow(m)
+	_layer(m, 2)
+	return m
 
 
 func _layer(n: Node, mask: int) -> void:
@@ -98,6 +112,10 @@ func _no_shadow(n: Node) -> void:
 func give_weapon(id: String) -> void:
 	if id == "" or weapons.has(id):
 		var w := LM.get_def("weapons", id)
+		if id != "" and fit.pair(id):                # the same one-handed gun again, and Two Guns: a pair
+			Game.say(str(LM.game.get("words", {}).get("paired", "%s: a pair now, one in each hand.")) % str(w.get("name", id)), "key")
+			if weapons[current] == id:
+				equip(current)
 		if w.has("ammo") and w["ammo"] != null:
 			add_ammo(w["ammo"], int(w.get("pickup_ammo", 10)))
 		return
@@ -269,7 +287,7 @@ func _empty(kind: String, change := true) -> void:
 		return
 	_cool = 0.3
 	for i in weapons.size():
-		var o := LM.get_def("weapons", weapons[i])
+		var o := fit.def_of(weapons[i])
 		if o.get("ammo") == null or ammo.get(o["ammo"], 0) >= int(o.get("per_shot", 1)) or int(mags.loaded.get(weapons[i], 0)) > 0:
 			equip(i)
 			break

@@ -323,6 +323,7 @@ func _on_ended(info: Dictionary) -> void:
 			Profile.bank(Game.credits, player.weapons, player.armor, Game.haul, player.gear)
 			Profile.bank_ammo(player.arms.rounds_held())         # every round held goes back into the bunker's store
 			Profile.bank_meds(player.meds.packs)                 # and every med pack not used
+			Profile.bank_fittings(player.arms.fit.fitted, player.arms.fit.pairs.keys())      # box magazines fitted, pairs made
 			Profile.come_home(player.hp, player.max_hp)      # wounds are kept, and the bunker asks how to heal them
 	if was_run:
 		Events.emit("run.ended", {"alive": not dead, "banked": 0 if dead else Game.credits})

@@ -264,6 +264,52 @@ func outfit(cfg: Dictionary, take := false) -> void:
 	cfg["armor"] = maxf(float(cfg.get("armor", 0.0)), vest) + float(Carrying.armour(gear).get("points", 0.0))      # (armour worn goes out whole)
 	cfg["ammo"] = out_ammo(ws, gear, cfg.get("ammo", {}), take)
 	cfg["meds"] = out_meds(gear, take)
+	cfg["fitted"] = {}
+	for w in ws:                                     # each gun goes out as the bunker has it: its box magazine, a pair
+		if fitted().has(w):
+			cfg["fitted"][w] = fitted()[w]
+	cfg["pairs"] = ws.filter(func(w: String) -> bool: return pairs().has(w))
+
+
+# ------------------------------------------------------------------ box magazines and pairs (PlayerFittings)
+## The bunker's guns' box magazines: weapon id -> the fitting's item id. For life: they go when the gun goes (sell).
+func fitted() -> Dictionary:
+	if not d.has("fitted"):
+		d["fitted"] = {}
+	return d["fitted"]
+
+
+## The bunker's guns it has two of, fired as a pair.
+func pairs() -> Array:
+	if not d.has("pairs"):
+		d["pairs"] = []
+	return d["pairs"]
+
+
+## Home alive: what was fitted and paired out there is the bunker's guns' now.
+func bank_fittings(fits: Dictionary, paired: Array) -> void:
+	fitted().merge(fits, true)
+	for w in paired:
+		if not pairs().has(w):
+			pairs().append(w)
+	save()
+
+
+## Fit a box magazine kept in the vault to the bunker's gun (the rack). False if it fits none the bunker has.
+func fit_from_vault(item: String) -> bool:
+	var w := str(LM.get_def("items", item).get("fits", ""))
+	if count(item) <= 0 or w == "" or fitted().get(w, "") == item:
+		return false
+	d["salvage"][item] = count(item) - 1
+	fitted()[w] = item
+	save()
+	return true
+
+
+## A gun gone from the bunker (sold): its box magazine and its pair go with it.
+func forget_gun(w: String) -> void:
+	fitted().erase(w)
+	pairs().erase(w)
 
 
 # ------------------------------------------------------------------ med packs kept at home (HomeHealing sells them)

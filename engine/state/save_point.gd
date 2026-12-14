@@ -19,7 +19,8 @@ static func player_of(pl: Player) -> Dictionary:
 	var p := pl.global_position
 	return {"at": [p.x, p.y, p.z], "yaw": pl.rotation.y, "pitch": pl.pitch, "hp": pl.hp, "max_hp": pl.max_hp,
 		"armor": pl.armor, "weapons": pl.weapons.duplicate(), "ammo": pl.ammo.duplicate(), "current": pl.current,
-		"gear": pl.gear.duplicate(), "mags": pl.arms.mags.loaded.duplicate(), "meds": pl.meds.packs.duplicate()}
+		"gear": pl.gear.duplicate(), "mags": pl.arms.mags.loaded.duplicate(), "meds": pl.meds.packs.duplicate(),
+		"fitted": pl.arms.fit.fitted.duplicate(), "pairs": pl.arms.fit.pairs.keys()}
 
 
 ## What they carried, into the settings the player is made from (in place of the armoury's outfit, which is for
@@ -31,6 +32,8 @@ static func fit(cfg: Dictionary, p: Dictionary) -> void:
 	cfg["mags"] = p.get("mags", {}).duplicate()
 	cfg["gear"] = p.get("gear", []).duplicate()
 	cfg["meds"] = p.get("meds", []).duplicate()
+	cfg["fitted"] = p.get("fitted", {}).duplicate()
+	cfg["pairs"] = p.get("pairs", []).duplicate()
 
 
 ## Put the player, once made, back where they stood and as they were. `where` false: as they were, but where they

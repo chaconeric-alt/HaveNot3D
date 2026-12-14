@@ -11,13 +11,14 @@ const PLAIN := Color(0.92, 0.92, 0.9)
 const LABEL := Color(0.7, 0.75, 0.78)
 
 
-## The table for those weapons (ids), the first compared with: what the player holds of each ammunition and wears.
-static func make(style: HudStyle, ids: Array, ammo: Dictionary, gear: Array) -> GridContainer:
+## The table for those weapons (ids), the first compared with: what the player holds of each ammunition and wears, and
+## each gun as it is (`as_is`: id -> its def with a box magazine or as a pair; PlayerFittings).
+static func make(style: HudStyle, ids: Array, ammo: Dictionary, gear: Array, as_is: Dictionary = {}) -> GridContainer:
 	var g := GridContainer.new()
 	g.columns = ids.size() + 1
 	g.add_theme_constant_override("h_separation", 28)
 	g.add_theme_constant_override("v_separation", 4)
-	var cards: Array = ids.map(func(id: Variant) -> Array: return WeaponStats.rows(str(id), ammo, gear))
+	var cards: Array = ids.map(func(id: Variant) -> Array: return WeaponStats.rows(str(id), ammo, gear, as_is.get(id, {})))
 	g.add_child(style.label("", 18, LABEL))
 	for id in ids:
 		g.add_child(style.label(str(LM.get_def("weapons", str(id)).get("name", id)), 20, style.accent))

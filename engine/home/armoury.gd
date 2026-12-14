@@ -27,9 +27,29 @@ func rack() -> void:
 		opts.append({"label": home.word("rack_leave" if ld["weapons"].has(w) else "rack_take") % _name(w, "weapons"), "do": _toggle.bind(w)})
 	for g in Profile.d.get("gear", []):
 		opts.append({"label": home.word("gear_off" if worn.has(g) else "gear_wear") % _name(g, "items"), "do": _toggle_gear.bind(g)})
+	for item in fittings_kept():
+		var it := LM.get_def("items", item)
+		opts.append({"label": home.word("rack_fit") % [_name(item, "items"), _name(str(it["fits"]), "weapons")], "do": _fit.bind(item)})
 	opts.append({"label": home.word("rack_compare"), "do": compare})
 	opts.append({"label": home.word("outfitter_open"), "do": outfitter})
 	home.say_panel("rack", text, opts)
+
+
+## Box magazines in the vault that fit a gun the bunker has and is not fitted with: fitted at the rack, for life.
+func fittings_kept() -> Array:
+	var out: Array = []
+	for item in Profile.d["salvage"]:
+		var it := LM.get_def("items", str(item))
+		if it.get("kind") == "fitting" and Profile.count(item) > 0 and weapons().has(str(it.get("fits", ""))) \
+				and Profile.fitted().get(str(it["fits"]), "") != item:
+			out.append(item)
+	return out
+
+
+func _fit(item: String) -> void:
+	if Profile.fit_from_vault(item):
+		Game.say(home.word("outfitter_fitted") % [_name(item, "items"), _name(str(LM.get_def("items", item)["fits"]), "weapons")], "good")
+	rack()
 
 
 ## Every gun the bunker has, side by side (HudScreens.weapons), those chosen first, the first the one compared with.
@@ -78,18 +98,30 @@ func outfitter() -> void:
 	var opts: Array = [{"label": home.word("outfitter_ammo"), "do": home.ammo.shop}]
 	var list := goods()
 	for i in list.size():
-		opts.append({"label": home.word("outfitter_item") % [_name(list[i][0], "items"), int(list[i][1]), home.word("outfitter_have") if owns(list[i][0]) else ""], "do": buy.bind(i)})
+		opts.append({"label": home.word("outfitter_item") % [_name(list[i][0], "items"), int(list[i][1]), home.word("outfitter_have") if has(list[i][0]) else ""], "do": buy.bind(i)})
 	if not sellable().is_empty():
 		opts.append({"label": home.word("outfitter_sell"), "do": selling})
 	opts.append({"label": home.word("outfitter_back"), "do": rack})
 	home.panel(home.word("outfitter_kicker"), home.word("outfitter_title"), home.word("outfitter_text") % int(Profile.d["credits"]), opts)
 
 
-## The bunker has it: a weapon on the rack (or the game's own kit), gear in the store.
+## The bunker has as many as it can use: a weapon on the rack (or the game's own kit; two of a one-handed gun, when
+## they can be fired as a pair), a box magazine fitted, gear in the store. Not to be bought again.
 func owns(id: String) -> bool:
 	var it := LM.get_def("items", id)
 	if it.get("kind") == "weapon":
+		var w := str(it.get("weapon", id))
+		return has(id) and (Profile.pairs().has(w) or not PlayerFittings.can_pair(w))
+	return has(id)
+
+
+## The bunker has one: a weapon on the rack (or the game's own kit), a box magazine fitted, gear in the store.
+func has(id: String) -> bool:
+	var it := LM.get_def("items", id)
+	if it.get("kind") == "weapon":
 		return weapons().has(str(it.get("weapon", id)))
+	if it.get("kind") == "fitting":
+		return Profile.fitted().get(str(it.get("fits", "")), "") == id
 	return Profile.d.get("gear", []).has(id)
 
 
@@ -105,12 +137,25 @@ func buy(i: int) -> bool:
 		Game.say(home.word("buy_short") % [_name(id, "items"), price, int(Profile.d["credits"])], "warn")
 		LM.sound("denied")
 		return false
-	Profile.d["credits"] = int(Profile.d["credits"]) - price
 	var it := LM.get_def("items", id)
+	if it.get("kind") == "fitting" and not weapons().has(str(it.get("fits", ""))):      # a box magazine wants its gun
+		Game.say(home.word("outfitter_no_gun") % _name(str(it.get("fits", "")), "weapons"), "warn")
+		return false
+	Profile.d["credits"] = int(Profile.d["credits"]) - price
+	if it.get("kind") == "fitting":
+		Profile.fitted()[str(it["fits"])] = id
+		return _bought(id)
+	if it.get("kind") == "weapon" and weapons().has(str(it.get("weapon", id))):      # a second of a one-handed gun
+		Profile.pairs().append(str(it.get("weapon", id)))
+		return _bought(id)
 	var part := "weapons" if it.get("kind") == "weapon" else "gear"
 	if not Profile.d.has(part):
 		Profile.d[part] = []
 	Profile.d[part].append(str(it.get("weapon", id)) if part == "weapons" else id)
+	return _bought(id)
+
+
+func _bought(id: String) -> bool:
 	Profile.save()
 	Game.credits = int(Profile.d["credits"])
 	Game.changed.emit()
@@ -125,7 +170,7 @@ func sellable() -> Array:
 	var kit: Array = LM.game.get("player", {}).get("weapons", [])
 	return home.cfg.get("outfitter", []).filter(func(g: Array) -> bool:
 		var it := LM.get_def("items", str(g[0]))
-		return owns(str(g[0])) and not (it.get("kind") == "weapon" and kit.has(str(it.get("weapon", g[0])))))
+		return has(str(g[0])) and it.get("kind") != "fitting" and not (it.get("kind") == "weapon" and kit.has(str(it.get("weapon", g[0])))))
 
 
 func selling() -> void:
@@ -146,6 +191,7 @@ func sell(id: String) -> bool:
 		var w := str(it.get("weapon", id))
 		Profile.d["weapons"].erase(w)
 		Profile.leave(w)
+		Profile.forget_gun(w)                        # its box magazine and its pair go with it
 	else:
 		Profile.take_off(id)
 		Profile.d["gear"].erase(id)

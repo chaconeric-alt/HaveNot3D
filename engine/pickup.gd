@@ -123,7 +123,9 @@ func _take() -> void:
 	var pl := Game.player
 	var name: String = d.get("name", d.get("id", "something"))
 	var goes := ""                                   # where it goes, for what the pack holds: Carrying.place_for
-	if d.get("kind", "treasure") in ["treasure", "gear"] or (d.get("kind") == "weapon" and not pl.weapons.has(d.get("weapon", ""))):
+	var fits: bool = d.get("kind") == "fitting" and pl.arms.fit.fits(str(d.get("item", "")), pl.weapons)      # a box magazine for a gun carried
+	if d.get("kind", "treasure") in ["treasure", "gear"] or (d.get("kind") == "fitting" and not fits) \
+			or (d.get("kind") == "weapon" and not pl.weapons.has(d.get("weapon", ""))):
 		goes = Carrying.place_for(pl, d)
 		if goes == "":
 			_too_much(name)
@@ -160,6 +162,14 @@ func _take() -> void:
 			else:
 				pl.give_weapon(d.get("weapon", ""))
 				Game.say(name, "key")
+		"fitting":                                   # fitted to its gun for life, if it is carried; else in the pack
+			if fits:
+				pl.arms.fit.fit(str(d.get("item", "")), pl.weapons)
+				pl.arms.equip(pl.current)
+				Game.say(_words("fitted", "%s: fitted, for good.") % name, "key")
+			else:
+				_stow()
+				Game.say(_words("stowed", "%s: in the pack.") % name, "key")
 		"gear":
 			if goes == "worn":
 				pl.gear.append(str(d.get("item", "")))

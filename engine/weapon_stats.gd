@@ -47,9 +47,10 @@ static func recoil(w: Dictionary) -> int:
 	return 5
 
 
-## The rows of its card. `ammo`: the rounds the player holds of each kind; `gear`: what they wear (the most they carry).
-static func rows(wid: String, ammo: Dictionary = {}, gear: Array = []) -> Array:
-	var w := LM.get_def("weapons", wid)
+## The rows of its card. `ammo`: the rounds the player holds of each kind; `gear`: what they wear (the most they carry);
+## `as_is`: the gun as it is (PlayerFittings: a box magazine, a pair), if not its def.
+static func rows(wid: String, ammo: Dictionary = {}, gear: Array = [], as_is: Dictionary = {}) -> Array:
+	var w := as_is if not as_is.is_empty() else LM.get_def("weapons", wid)
 	var kind: Variant = w.get("ammo")
 	var mag := int(w.get("mag", 0))
 	var half := WeaponStats.half_at(w)
@@ -95,6 +96,12 @@ static func specials(w: Dictionary) -> String:
 		bits.append(_word("stat_smart", "smart sight: T locks on, aiming"))
 	if w.get("alt") != null:
 		bits.append(_word("stat_alt", "V: %s") % str(LM.defs.get("weapons", {}).get(str(w["alt"]), {}).get("name", w["alt"])))
+	if w.has("fitted"):
+		bits.append(_word("stat_fitted", "fitted: %s") % str(w["fitted"]))
+	if w.get("pair", false):
+		bits.append(_word("stat_pair", "a pair, one in each hand"))
+	elif int(w.get("hands", 2)) == 1:
+		bits.append(_word("stat_one_hand", "one-handed"))
 	return ", ".join(bits) if not bits.is_empty() else "—"
 
 

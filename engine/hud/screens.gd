@@ -303,7 +303,11 @@ func weapons(ids: Array, from := 0) -> void:
 	var w: Dictionary = LM.game.get("words", {})
 	box.add_child(style.label(str(w.get("weapons_title", "WEAPONS, SIDE BY SIDE")), 44, style.accent))
 	var shown: Array = ids.slice(0, 1) + ids.slice(1 + from, 4 + from)
-	box.add_child(WeaponTable.make(style, shown, pl.ammo if pl != null else {}, pl.gear if pl != null else []))
+	var as_is := {}                                  # each as it is: carried, as the player has it; else as the bunker does
+	for id in shown:
+		as_is[id] = pl.arms.fit.def_of(str(id)) if pl != null and pl.weapons.has(id) \
+			else PlayerFittings.as_fitted(str(id), str(Profile.fitted().get(id, "")), Profile.pairs().has(id))
+	box.add_child(WeaponTable.make(style, shown, pl.ammo if pl != null else {}, pl.gear if pl != null else [], as_is))
 	var note := style.label(str(w.get("weapons_note", "Each against the first: green is better, red worse. Damage a second "
 		+ "counts the time spent reloading.")), 16, Color(0.75, 0.8, 0.8))
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
