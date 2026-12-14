@@ -5,10 +5,12 @@ extends SelfTestPart
 ## a heavier body), and does not go through a wall. The player picks up the launcher and a crate of rockets, fires one
 ## rocket a shot, and kills a dummy at the far end; a rocket fired at a wall close by hurts the one who fired it.
 ## Then magazines, reloads, recoil's climb and fall-off with range, on guns the test makes (range_magazines.gd); and the
-## weapons' stat cards and the screen that sets them side by side (range_cards.gd).
+## weapons' stat cards and the screen that sets them side by side (range_cards.gd); and bursts, spinning up, charged
+## shots, aim that steadies and heavy guns (range_triggers.gd).
 
 const Magazines := preload("res://games/havenot/levels/range_magazines.gd")
 const Cards := preload("res://games/havenot/levels/range_cards.gd")          # the weapons' stat cards
+const Triggers := preload("res://games/havenot/levels/range_triggers.gd")    # bursts, spin up, charged shots, steady aim, heavy guns
 
 
 func replaces_standard() -> bool:
@@ -24,6 +26,7 @@ func run() -> void:
 	await _back_blast()
 	await Magazines.new(self).run()
 	await Cards.new(self).run()
+	await Triggers.new(self).run()
 
 
 func _the_types() -> void:

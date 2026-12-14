@@ -33,6 +33,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 			pl.arms.reload()
 		elif ev.is_action("med"):                      # H: use a med pack (PlayerMeds)
 			pl.meds.use()
+		elif ev.is_action("hot_shot"):                 # Q: charge the next shot of a gun that can be (PlayerTrigger)
+			pl.arms.charge()
 		elif ev.is_action("image_prompt") and Game.easy:    # easy mode: P writes an image prompt for what E last named
 			pl.image_prompt()
 		elif ev.is_action("flashlight"):

@@ -37,8 +37,10 @@ func step(dt: float, inp: Vector2, free: bool, held: bool) -> void:
 		speed *= 0.62
 	if pl.afflictions != null:                                   # held in restraint foam (a "slow" affliction)
 		speed *= pl.afflictions.speed_factor()
+	var gun: Dictionary = pl.arms.weapon() if pl.arms != null else {}
+	speed *= PlayerMovement.heavy_share(gun, inp)                # a heavy gun in hand: slower, slower still backing away
 	_dash_cool -= dt
-	if free and pl.controls.dash_pressed() and _dash_cool <= 0.0:
+	if free and pl.controls.dash_pressed() and _dash_cool <= 0.0 and PlayerMovement.can_dash(gun):
 		_dash_dir = dir if dir != Vector3.ZERO else -pl.global_transform.basis.z
 		_dash_t = DASH_TIME
 		_dash_cool = cfg.get("dash_cooldown", 0.85)
@@ -73,6 +75,19 @@ func _footsteps(dt: float) -> void:
 		if _step > 3.2:
 			_step = 0.0
 			LM.sound("step", null, -14.0, randf_range(0.8, 1.1))
+
+
+## The share of their speed a gun in hand leaves them walking that way (`heavy`: `move`, and `back` backing away).
+static func heavy_share(w: Dictionary, inp: Vector2) -> float:
+	var heavy: Variant = w.get("heavy")
+	if not heavy is Dictionary:
+		return 1.0
+	return float(heavy.get("back", 0.5)) if inp.y > 0.1 else float(heavy.get("move", 0.75))
+
+
+## With that gun in hand, can they dash? Not with a heavy one, unless its `dash` says so.
+static func can_dash(w: Dictionary) -> bool:
+	return not w.get("heavy") is Dictionary or bool(w["heavy"].get("dash", false))
 
 
 ## Dead: no more walking, only falling.

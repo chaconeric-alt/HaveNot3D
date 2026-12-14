@@ -137,7 +137,8 @@ func refresh() -> void:
 	_weapon.text = str(w.get("name", "")).to_upper()
 	var carried := "∞" if w.get("ammo") == null else str(pl.ammo.get(w.get("ammo"), 0))
 	var mag: int = -1 if w.is_empty() else pl.arms.in_magazine()      # a gun with a magazine: what is loaded | what is carried
-	_ammo.text = "" if w.is_empty() else (carried if mag < 0 else "%s | %s" % ["↻" if pl.arms.is_reloading() else str(mag), carried])
+	var hot := "" if w.is_empty() else ("HOT  " if pl.arms.trigger.hot(pl.weapons[pl.current]) else ("…  " if pl.arms.trigger.charging() else ""))
+	_ammo.text = "" if w.is_empty() else hot + (carried if mag < 0 else "%s | %s" % ["↻" if pl.arms.is_reloading() else str(mag), carried])
 	_credits.text = "%d cr" % Game.credits + ("   %s" % Points.label(Points.held()) if Points.shown_here() else "") + Carrying.readout(pl.gear)
 	for c in _keys.get_children():
 		c.queue_free()

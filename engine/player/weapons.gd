@@ -14,6 +14,9 @@ var current := 0
 var recoil := 0.0
 var climb := 0.0                  # radians the view has climbed with the last shots (a weapon's `climb`), sinking back
 var mags: PlayerMagazines         # the rounds loaded in each gun with a magazine, and reloading
+var trigger := PlayerTrigger.new()  # bursts, spinning up, a charged shot (Q)
+var steadying := false            # the aim key held on a gun that steadies rather than zooms (`aim`: "steady")
+var _shot_mul := 1.0              # the shot going: a charged shot's damage times
 var _vm: Node3D                   # the model in hand
 var _cool := 0.0
 var _sway := Vector2.ZERO
@@ -61,6 +64,7 @@ func equip(i: int) -> void:
 		return
 	current = clampi(i, 0, weapons.size() - 1)
 	mags.stop()
+	trigger.stop()
 	if PlayerMagazines.has_mag(weapon()):
 		mags.shots(weapons[current], weapon())      # a gun drawn for the first time comes loaded
 	if _vm:
@@ -160,6 +164,17 @@ func view_kick() -> float:
 	return recoil * 0.05 + climb
 
 
+## Does the aim key zoom this gun (the default), or steady it (`aim`: "steady": no zoom; the climb, recoil and kick
+## held down by its `steady` share, two thirds if not said)?
+func aim_zooms() -> bool:
+	return str(weapon().get("aim", "zoom")) != "steady"
+
+
+## Q: charge the gun in hand's next shot (`hot_shot`, PlayerTrigger). False if it cannot be.
+func charge() -> bool:
+	return not weapons.is_empty() and not pl.safe() and trigger.charge(weapons[current], weapon())
+
+
 ## The spread the next shot of `w` would have, in radians: wider with recoil; none at all for a weapon whose first
 ## shot flies true (`first_exact`, Doom's pistol) when the recoil has died away.
 func next_spread(w: Dictionary) -> float:
@@ -182,7 +197,7 @@ static func falloff_share(w: Dictionary, d: float) -> float:
 ## then a reload, which starts as the last shot goes, so the last shot's wait between shots is part of it (shell by
 ## shell, a shell's loading for every shot).
 static func sustained_rate(w: Dictionary) -> float:
-	var rate: float = w.get("rate", 4.0)
+	var rate: float = PlayerTrigger.held_rate(w)      # a burst's shots over the burst and its wait
 	if not PlayerMagazines.has_mag(w):
 		return rate
 	var mag := float(w["mag"])
@@ -212,12 +227,13 @@ func step(dt: float, zoom: float, bob: float, pressing: bool) -> void:
 	var hp_off := LM.vec(w.get("hold"), Vector3(0.26, -0.24, -0.5))
 	if not w.is_empty():
 		mags.tick(dt, weapons[current], w)
+		trigger.tick(dt, weapons[current], w)
 	var r := mags.pose()                             # reloading: the gun dips, tips and comes back
 	pl.hold.position = hp_off + Vector3(-_sway.x + cos(bob) * 0.012, _sway.y + abs(sin(bob)) * 0.014 - _switch * 0.4 - zoom * 0.5 - r * 0.16, recoil * 0.07)      # zoomed: the gun drops out of the scope's view
 	pl.hold.visible = zoom < 0.85
 	pl.hold.rotation = Vector3(0.05 + recoil * 0.22 - _switch * 0.8 - r * 0.55, 0.06 - _sway.x * 1.5, r * 0.45)
 	_cool -= dt
-	if pressing and cooled() and not w.is_empty() and (w.get("auto", true) or not _fire_held) and not pl.safe():
+	if not w.is_empty() and trigger.wants(dt, w, pressing and not pl.safe(), _fire_held, cooled()):
 		fire(w)
 	_fire_held = pressing
 
@@ -244,12 +260,15 @@ func _empty(kind: String) -> void:
 
 func fire(w: Dictionary) -> void:
 	if not _take_shot(w):
+		trigger.end_burst()
 		return
 	var spread := next_spread(w)
-	_cool = 1.0 / w.get("rate", 4.0)
-	recoil = min(2.0, recoil + w.get("recoil", 0.5))
-	climb = minf(climb + deg_to_rad(w.get("climb", 0.0)), deg_to_rad(MAX_CLIMB))
-	pl.shake(w.get("kick", 0.05))
+	_cool = trigger.cooldown(w)
+	_shot_mul = trigger.spend(weapons[current], w)
+	var held := 1.0 - (float(w.get("steady", 0.66)) if steadying else 0.0)       # steadied by the aim key
+	recoil = min(2.0, recoil + w.get("recoil", 0.5) * held)
+	climb = minf(climb + deg_to_rad(w.get("climb", 0.0)) * held, deg_to_rad(MAX_CLIMB))
+	pl.shake(w.get("kick", 0.05) * held)
 	var mz := muzzle_pos()
 	var c := LM.col(w.get("color"), Color(1.0, 0.8, 0.4))
 	Fx.flash(pl.level, mz, c, 3.0, 7.0, 0.07)
@@ -297,7 +316,7 @@ func _launch(w: Dictionary, mz: Vector3, fwd: Vector3, dir: Vector3) -> void:
 	nq.exclude = [pl.get_rid()]
 	if not pl.get_world_3d().direct_space_state.intersect_ray(nq).is_empty():
 		start = eye + fwd * 0.05
-	Projectile.launch(pl.level, w["projectile"], start, _aim_from_muzzle(start, dir), w.get("damage", 20.0) * Game.deal_scale(), pl, true)
+	Projectile.launch(pl.level, w["projectile"], start, _aim_from_muzzle(start, dir), w.get("damage", 20.0) * Game.deal_scale() * _shot_mul, pl, true)
 
 
 func _ray(w: Dictionary, mz: Vector3, dir: Vector3, c: Color) -> void:
@@ -311,7 +330,7 @@ func _ray(w: Dictionary, mz: Vector3, dir: Vector3, c: Color) -> void:
 		end = hit["position"]
 		var col: Object = hit["collider"]
 		if col and col.has_method("hurt"):
-			var dmg: float = w.get("damage", 10.0) * Game.deal_scale()
+			var dmg: float = w.get("damage", 10.0) * Game.deal_scale() * _shot_mul
 			dmg *= PlayerWeapons.falloff_share(w, from.distance_to(end))
 			col.hurt(dmg, {"type": w.get("kind", "bullet"), "from": pl.global_position, "by": pl, "point": end})
 		else:

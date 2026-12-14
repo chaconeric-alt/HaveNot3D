@@ -68,8 +68,27 @@ static func rows(wid: String, ammo: Dictionary = {}, gear: Array = []) -> Array:
 		_row("ammo", _ammo_text(w, kind, ammo, gear), null, true),
 		_row("kind", str(DamageTypes.all().get(DamageTypes.canon(hurt), {}).get("name", hurt.capitalize())), null, true),
 		_row("noise", "%d m" % int(w.get("noise", PlayerWeapons.NOISE)), float(w.get("noise", PlayerWeapons.NOISE)), false),
+		_row("special", WeaponStats.specials(w), null, true),
 	]
 	return out
+
+
+## What sets it apart, in words: a burst, spinning up, a charged shot, aim that steadies, weight; "—" for none.
+static func specials(w: Dictionary) -> String:
+	var bits: Array = []
+	if w.get("burst") is Dictionary:
+		bits.append(_word("stat_burst", "bursts of %d") % int(w["burst"].get("shots", 3)))
+	if w.get("spin_up") is Dictionary:
+		bits.append(_word("stat_spin", "spins up over %.1f s") % float(w["spin_up"].get("time", 1.0)))
+	if w.get("hot_shot") is Dictionary:
+		bits.append(_word("stat_hot", "Q charges a shot: %.1f times") % float(w["hot_shot"].get("times", 2.5)))
+	if str(w.get("aim", "zoom")) == "steady":
+		bits.append(_word("stat_steady", "aiming steadies it"))
+	if w.get("heavy") is Dictionary:
+		bits.append(_word("stat_heavy", "heavy: slows you"))
+	if w.get("reload_each", false):
+		bits.append(_word("stat_single", "loads a round at a time"))
+	return ", ".join(bits) if not bits.is_empty() else "—"
 
 
 ## How a value compares with another's: 1 better, -1 worse, 0 the same or not to be compared.
@@ -84,7 +103,7 @@ static func better(row: Dictionary, other: Dictionary) -> int:
 static func label(key: String) -> String:
 	return _word("stat_" + key, {"damage": "Damage a shot", "rate": "Shots a second", "dps": "Damage a second, with reloads",
 		"mag": "Magazine", "reload": "Reload", "reach": "Full damage to", "half": "Half damage at", "recoil": "Recoil",
-		"ammo": "Ammunition", "kind": "Hurts as", "noise": "Heard from"}.get(key, key))
+		"ammo": "Ammunition", "kind": "Hurts as", "noise": "Heard from", "special": "Special"}.get(key, key))
 
 
 ## Where it is down to half: a hitscan gun whose fall-off never halves it is at full strength all the way (compared as

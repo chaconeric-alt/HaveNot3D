@@ -8,7 +8,7 @@ class_name Schema
 
 const WEAPON := ["name", "model", "kit", "hold", "scale", "ammo", "per_shot", "pickup_ammo", "damage", "pellets", "spread", "noise",
 	"rate", "auto", "range", "falloff", "falloff_from", "projectile", "recoil", "kick", "sound", "color", "kind", "tier",
-	"mag", "reload", "reload_each", "reload_sound", "climb", "settle", "first_exact"]
+	"mag", "reload", "reload_each", "reload_sound", "climb", "settle", "first_exact", "burst", "spin_up", "hot_shot", "aim", "steady", "heavy"]
 const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale", "robot", "hp", "armor", "takes", "mass", "gib", "speed", "accel", "turn", "radius",
 	"height", "center", "eye", "fly", "mount", "still", "sight", "hearing", "wake_sight", "behavior", "keep", "attacks",
 	"flee_below", "flee_text", "barks", "bark_color", "drops", "explode", "sounds", "blood", "clips", "walk_rate",

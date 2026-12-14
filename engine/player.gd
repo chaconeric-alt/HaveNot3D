@@ -246,7 +246,8 @@ func _physics_process(dt: float) -> void:
 	var stunned := afflictions != null and afflictions.stunned()      # stunned: neither moving nor shooting
 	var free := not frozen and not held and not stunned
 	var inp := controls.move_vector() if free else Vector2.ZERO
-	eye.update_zoom(dt, free and controls.zoom_held() and not movement.dashing())
+	eye.update_zoom(dt, free and controls.zoom_held() and not movement.dashing() and arms.aim_zooms())
+	arms.steadying = free and controls.zoom_held() and not arms.aim_zooms()
 	movement.step(dt, inp, free, held)
 	unstick.step(dt, free)
 	eye.settle(dt)
