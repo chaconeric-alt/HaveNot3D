@@ -79,6 +79,7 @@ func _process(_dt: float) -> void:
 			"controls": Game.hud.show_controls()
 			"inventory": Game.hud.show_inventory()
 			"keyring": Game.hud.show_keyring()
+			"weapons": Game.hud.show_weapons()
 			"log": Game.hud.show_log()
 	if args.has("tour") and args.has("shot") and _frame > 2 and _frame % int(args.get("frames", "40")) == 0:
 		_tour_shot()

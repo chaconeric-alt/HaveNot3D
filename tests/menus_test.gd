@@ -1,5 +1,5 @@
 extends SelfTestPart
-## Menus: the title, pause, inventory, controls and end screens and a panel with many options, shown on the shortest
+## Menus: the title, pause, inventory, weapons, controls and end screens and a panel with many options, shown on the shortest
 ## screen the game has. Then the Controls screen names every action's key, and M turns the sound off and on.
 ## Each must sit inside the window, and every button must be reachable: on screen as it is, or scrolled to (HudFit). A
 ## menu that runs off the bottom of the window with no way to scroll fails here.
@@ -20,7 +20,7 @@ func run() -> void:
 	var many: Array = []
 	for i in OPTIONS:
 		many.append({"label": "Option %d" % (i + 1), "do": func(): pass})
-	for what in ["title", "pause", "inventory", "controls", "end", "panel"]:
+	for what in ["title", "pause", "inventory", "weapons", "controls", "end", "panel"]:
 		match what:
 			"title":
 				hud.show_title()
@@ -28,6 +28,8 @@ func run() -> void:
 				hud.show_pause()
 			"inventory":
 				hud.show_inventory()
+			"weapons":                               # the guns carried side by side (none carried: an empty table)
+				hud.show_weapons()
 			"controls":
 				hud.show_controls()
 			"end":

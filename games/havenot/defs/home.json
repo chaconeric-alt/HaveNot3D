@@ -91,6 +91,7 @@
     "rack_full": "Your hands are full. Leave one first, or wear a sling.",
     "gear_wear": "Wear  %s",
     "gear_off": "Take off  %s",
+    "rack_compare": "Compare the guns here, side by side",
     "outfitter_open": "The outfitter: weapons, armour and gear",
     "outfitter_kicker": "Home · armoury",
     "outfitter_title": "Outfitter",

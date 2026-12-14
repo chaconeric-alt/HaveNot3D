@@ -27,8 +27,19 @@ func rack() -> void:
 		opts.append({"label": home.word("rack_leave" if ld["weapons"].has(w) else "rack_take") % _name(w, "weapons"), "do": _toggle.bind(w)})
 	for g in Profile.d.get("gear", []):
 		opts.append({"label": home.word("gear_off" if worn.has(g) else "gear_wear") % _name(g, "items"), "do": _toggle_gear.bind(g)})
+	opts.append({"label": home.word("rack_compare"), "do": compare})
 	opts.append({"label": home.word("outfitter_open"), "do": outfitter})
 	home.say_panel("rack", text, opts)
+
+
+## Every gun the bunker has, side by side (HudScreens.weapons), those chosen first, the first the one compared with.
+func compare() -> void:
+	var ws: Array = Profile.load_of()["weapons"].duplicate()
+	for w in weapons():
+		if not ws.has(w):
+			ws.append(w)
+	Game.hud.close_panel()
+	Game.hud.show_weapons(ws)
 
 
 ## The armour stand: the best vest brought home, worn here and out of the lift unless it is left on the stand.

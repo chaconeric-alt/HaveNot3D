@@ -287,6 +287,32 @@ func inventory() -> void:
 	box.add_child(note)
 	box.add_child(style.button(str(w.get("carry_back", "Back   (I or Esc)")), hud.begin_play, true))
 	box.add_child(style.button(str(w.get("carry_keyring", "Key ring   (K)")), hud.show_keyring))
+	if not pl.weapons.is_empty():
+		box.add_child(style.button(str(w.get("carry_weapons", "Your weapons side by side")), hud.show_weapons.bind([])))
+
+
+## Weapons' stat cards side by side (WeaponTable), the first the one the rest are compared with: from the inventory,
+## the guns carried, the one in hand first; from the bunker's rack, the guns there, those chosen first. Three beside the
+## first at a time (`from`: the first of them), and a button for the next three.
+func weapons(ids: Array, from := 0) -> void:
+	clear()
+	overlay.color = Color(0, 0, 0, 0.85)
+	overlay.visible = true
+	var pl: Player = Game.player
+	var w: Dictionary = LM.game.get("words", {})
+	box.add_child(style.label(str(w.get("weapons_title", "WEAPONS, SIDE BY SIDE")), 44, style.accent))
+	var shown: Array = ids.slice(0, 1) + ids.slice(1 + from, 4 + from)
+	box.add_child(WeaponTable.make(style, shown, pl.ammo if pl != null else {}, pl.gear if pl != null else []))
+	var note := style.label(str(w.get("weapons_note", "Each against the first: green is better, red worse. Damage a second "
+		+ "counts the time spent reloading.")), 16, Color(0.75, 0.8, 0.8))
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	box.add_child(note)
+	box.add_child(style.button(str(w.get("weapons_back", "Back   (Esc)")), hud.begin_play, true))
+	if ids.size() > 4:
+		var next := from + 3 if 4 + from < ids.size() else 0           # round again to the first three after the last
+		box.add_child(style.button(str(w.get("weapons_next", "The next weapons")), hud.show_weapons.bind(ids, next)))
+	if pl != null and not pl.weapons.is_empty():
+		box.add_child(style.button(str(w.get("weapons_carry", "What you carry   (I)")), hud.show_inventory))
 
 
 ## The key ring (K, or from the inventory): every key, pass and ID the character holds, place by place, each named with

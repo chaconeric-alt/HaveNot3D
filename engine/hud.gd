@@ -294,6 +294,15 @@ func show_keyring() -> void:
 	_overlay("keyring", _screens.keyring)
 
 
+## Weapons side by side (WeaponTable): those, the first the one compared with; none given, the guns carried, the one in
+## hand first.
+func show_weapons(ids: Array = [], from := 0) -> void:
+	var pl := Game.player as Player
+	if ids.is_empty() and pl != null and not pl.weapons.is_empty():
+		ids = [pl.weapons[pl.current]] + pl.weapons.filter(func(x: Variant) -> bool: return x != pl.weapons[pl.current])
+	_overlay("weapons", _screens.weapons.bind(ids, from))
+
+
 ## The run's log (L): what was said and what happened (RunLog, HudLog).
 func show_log() -> void:
 	_overlay("log", func() -> void: HudLog.draw(_screens))
@@ -354,13 +363,16 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 			elif ev.is_action("log"):
 				show_log()
 				used = true
-		"pause", "inventory", "keyring", "log":
+		"pause", "inventory", "keyring", "log", "weapons":
 			if ev.keycode == KEY_ESCAPE or (_state == "inventory" and ev.is_action("inventory")) or (_state == "keyring" and ev.is_action("keyring")) \
 					or (_state == "log" and ev.is_action("log")):
 				begin_play()
 				used = true
 			elif _state == "inventory" and ev.is_action("keyring"):
 				show_keyring()
+				used = true
+			elif _state == "weapons" and ev.is_action("inventory"):
+				show_inventory()
 				used = true
 		"controls":
 			if ev.keycode == KEY_ESCAPE:
