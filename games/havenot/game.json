@@ -511,7 +511,7 @@
   "lamp": true,
   "level": 1
  },
- "carrying": {"slots": 2, "pack": 12},
+ "carrying": {"slots": 2, "pack": 12, "ammo_start": 0.5, "ammo_free": 0.25},
  "words": {
   "carry_title": "WHAT YOU CARRY", "carry_button": "What you carry   (I)", "carry_hand": "IN HAND", "carry_worn": "WORN",
   "carry_pack": "PACK", "carry_keys": "KEYS AND PASSES FOR HERE", "carry_back": "Back   (I or Esc)",

@@ -27,7 +27,7 @@ static func make(level: Level, data: Dictionary, back: Dictionary, carry: Dictio
 	elif not carry.is_empty():
 		SavePoint.fit(cfg, carry)                    # travelling: what they carried, not the armoury's outfit
 	elif Profile.sortie and not data.get("home", false):      # they came by the bunker's lift: the armoury comes too
-		Profile.outfit(cfg)
+		Profile.outfit(cfg, true)
 	Profile.sortie = false
 	pl.setup(level, cfg)
 	if back.has("player"):

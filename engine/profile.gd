@@ -12,6 +12,7 @@ extends Node
 ##   robot     the robot in the robot room has been repaired
 ##   keyring   the keys and passes found (items of kind "quest"): kept for good, never sold, never lost (Carrying.carries);
 ##             keyring_from: where each was found (Keyring, engine/keyring.gd)
+##   ammo      kind -> rounds kept: what comes home, and what is bought at the outfitter (ammo_store; HomeAmmo)
 ##   auto_heal the player's choice to have the bunker heal every wound with money as they come home (HomeHealing)
 ## The character's own record (record()) also keeps "wounds": the share of their health they came home without and have
 ## not healed, which goes out with them (wounds(); Arrival).
@@ -201,9 +202,10 @@ func take_off(g: String) -> void:
 
 
 ## Leaving by the lift: the character's load, as far as the bunker has it and their hands hold it (with no weapon
-## chosen, the game's own kit, the handgun); the gear they chose; the vest on the stand; and the supply locker tops up
-## every weapon taken.
-func outfit(cfg: Dictionary) -> void:
+## chosen, the game's own kit, the handgun); the gear they chose; the vest on the stand; and the bunker's ammunition for
+## every gun taken (out_ammo). `take`: they are leaving, and what goes out leaves the store; without it, what they would
+## take (the rack, the tests).
+func outfit(cfg: Dictionary, take := false) -> void:
 	var gear := worn()
 	var kit: Array = cfg.get("weapons", [])
 	var ws: Array = []
@@ -215,12 +217,52 @@ func outfit(cfg: Dictionary) -> void:
 	cfg["weapons"] = ws
 	cfg["gear"] = gear
 	cfg["armor"] = maxf(float(cfg.get("armor", 0.0)), float(d["armor"])) + float(Carrying.armour(gear).get("points", 0.0))      # (armour worn goes out whole)
-	var am: Dictionary = cfg.get("ammo", {}).duplicate()
+	cfg["ammo"] = out_ammo(ws, gear, cfg.get("ammo", {}), take)
+
+
+# ------------------------------------------------------------------ ammunition kept at home (HomeAmmo sells it)
+## The bunker's ammunition, kind -> rounds: what comes home goes into it, and it goes out with the guns that use it. A
+## world that has none yet (a new one, or one saved before there was any) starts with the game's carrying
+## `ammo_start`, a share of each kind's most.
+func ammo_store() -> Dictionary:
+	if not d.has("ammo"):
+		var share := float(LM.game.get("carrying", {}).get("ammo_start", 0.0))
+		var st := {}
+		for k in LM.defs.get("ammo", {}):
+			st[k] = int(round(float(LM.defs["ammo"][k].get("max", 0)) * share))
+		d["ammo"] = st
+	return d["ammo"]
+
+
+## Home alive: every round held, carried or loaded (PlayerWeapons.rounds_held), goes back into the store.
+func bank_ammo(rounds: Dictionary) -> void:
+	var st := ammo_store()
+	for k in rounds:
+		st[k] = int(st.get(k, 0)) + int(rounds[k])
+	save()
+
+
+## The ammunition that goes out with those guns and that gear worn: for each kind they use, what the store has, up to
+## the most that can be carried (Carrying.ammo_max: a bandolier carries more); short, the supply locker makes it up to
+## the game's carrying `ammo_free` share of the kind's most, free (a broke scavenger does not go out with the handgun
+## alone); never less than the level gives (`given`). `take`: it leaves the store.
+func out_ammo(ws: Array, gear: Array, given: Dictionary, take: bool) -> Dictionary:
+	var am: Dictionary = given.duplicate()
+	var st := ammo_store()
+	var free := float(LM.game.get("carrying", {}).get("ammo_free", 0.5))
+	var done := {}
 	for w in ws:
 		var kind: Variant = LM.get_def("weapons", w).get("ammo")
-		if kind != null:
-			am[kind] = maxi(int(am.get(kind, 0)), int(LM.defs.get("ammo", {}).get(kind, {}).get("max", 20)) / 2)
-	cfg["ammo"] = am
+		if kind == null or done.has(kind):           # none, or worked out already for another gun
+			continue
+		done[kind] = true
+		var have := int(st.get(kind, 0))
+		var base := int(LM.defs.get("ammo", {}).get(kind, {}).get("max", 20))
+		var out := mini(Carrying.ammo_max(kind, gear), maxi(have, int(ceil(base * free))))
+		am[kind] = maxi(int(am.get(kind, 0)), out)
+		if take:
+			st[kind] = have - mini(have, out)
+	return am
 
 
 ## The scavenger retires. The bunker and everything in it stay, for whoever takes it over (State.retire).

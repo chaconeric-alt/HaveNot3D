@@ -46,7 +46,7 @@ func goods() -> Array:
 
 ## The outfitter's panel: what is for sale, and a line to sell back.
 func outfitter() -> void:
-	var opts: Array = []
+	var opts: Array = [{"label": home.word("outfitter_ammo"), "do": home.ammo.shop}]
 	var list := goods()
 	for i in list.size():
 		opts.append({"label": home.word("outfitter_item") % [_name(list[i][0], "items"), int(list[i][1]), home.word("outfitter_have") if owns(list[i][0]) else ""], "do": buy.bind(i)})

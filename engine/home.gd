@@ -25,6 +25,7 @@ var cfg: Dictionary = {}                 # this bunker's entry in defs "home"
 var robot: Node3D = null                 # the repaired robot (an Actor, off duty), or the wreck in the cradle
 var decor: HomeDecorating
 var armoury: HomeArmoury                 # the rack as the loadout, and the outfitter (engine/home/armoury.gd)
+var ammo: HomeAmmo                       # the outfitter's ammunition, by the round (engine/home/ammo.gd)
 var creation: HomeCreation               # making a new scavenger (engine/home/creation.gd)
 var lift: HomeLift                       # where the lift goes, and at what threat level (engine/home/lift.gd)
 var healing: HomeHealing                 # the bed and the medical station: getting well for time or money (engine/home/healing.gd)
@@ -44,6 +45,7 @@ func setup(lv: Level) -> void:
 	add_child(decor)
 	decor.setup(self)
 	armoury = HomeArmoury.new(self)
+	ammo = HomeAmmo.new(self)
 	creation = HomeCreation.new(self)
 	lift = HomeLift.new(self)
 	healing = HomeHealing.new(self)

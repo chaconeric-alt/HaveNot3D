@@ -5,11 +5,13 @@ extends SelfTestPart
 ## is the loadout: the lift takes what the character chose, as far as two hands hold it, and a sling from the outfitter
 ## makes three; a new scavenger is made at the ledger (an origin, the mutations rolled and rolled again, skill points)
 ## and is that character from then on; healing costs time at the bed or money at the medical station, and coming home
-## hurt the bunker asks which (home_healing.gd). (Profile is memory-only in a self-test; the carrying limits, lifted for the rest
+## hurt the bunker asks which (home_healing.gd); ammunition comes home, goes out with the guns and is bought at the
+## outfitter (home_ammo.gd). (Profile is memory-only in a self-test; the carrying limits, lifted for the rest
 ## of the self-test, are on for the armoury.)
 
 
 const Healing := preload("res://games/havenot/levels/home_healing.gd")     # healing for time or money
+const Ammo := preload("res://games/havenot/levels/home_ammo.gd")           # ammunition kept at home, and bought
 
 
 func replaces_standard() -> bool:
@@ -21,6 +23,7 @@ func run() -> void:
 	await _furniture()
 	await _coming_home()
 	await Healing.new(self).run()
+	await Ammo.new(self).run()
 	var saved: Array = await _furnishing()
 	await _vault_and_lift()
 	await _making()

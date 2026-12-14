@@ -103,6 +103,17 @@ static func resist(gear: Array, kind: String) -> float:
 	return f
 
 
+## The most of that ammunition the player can carry with that gear worn: its def's `max`, and that share more for each
+## piece worn that gives `ammo_more` (a bandolier). Not lifted by the self-test's carry_anything: ammunition always had
+## its most.
+static func ammo_max(kind: String, gear: Array) -> int:
+	var mx := float(LM.defs.get("ammo", {}).get(kind, {}).get("max", 999))
+	var more := 0.0
+	for g in Carrying.wearable(gear):
+		more += float(LM.defs.get("items", {}).get(g, {}).get("ammo_more", 0.0))
+	return int(round(mx * (1.0 + more)))
+
+
 static func _sum(gear: Array, key: String) -> int:
 	var n := 0
 	for g in Carrying.wearable(gear):

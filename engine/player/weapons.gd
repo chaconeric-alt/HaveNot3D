@@ -95,12 +95,22 @@ func spend_ammo(n: int) -> void:
 
 
 func add_ammo(kind: String, n: int) -> bool:
-	var mx: int = int(LM.defs.get("ammo", {}).get(kind, {}).get("max", 999))
+	var mx := Carrying.ammo_max(kind, pl.gear)
 	if ammo.get(kind, 0) >= mx:
 		return false
 	ammo[kind] = min(mx, ammo.get(kind, 0) + n)
 	Game.changed.emit()
 	return true
+
+
+## The rounds of each kind held: carried, and loaded in each gun's magazine. What comes home (Profile.bank_ammo).
+func rounds_held() -> Dictionary:
+	var out := ammo.duplicate()
+	for wid in mags.loaded:
+		var w := LM.get_def("weapons", wid)
+		if w.get("ammo") != null:
+			out[w["ammo"]] = int(out.get(w["ammo"], 0)) + int(mags.loaded[wid]) * int(w.get("per_shot", 1))
+	return out
 
 
 ## The gun has cooled down from its last shot, and is not in the middle of a reload it cannot fire through.
