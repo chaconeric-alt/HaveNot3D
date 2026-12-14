@@ -33,6 +33,7 @@ func _init(lv: Level, data: LevelData) -> void:
 	register_kind("station", _has("station"), _station)
 	register_kind("maker", _has("maker"), _maker)
 	register_kind("actor", _has("actor"), _actor)
+	register_kind("set", _has("set"), _furniture_set)
 	register_kind("prop", _has("prop"), _prop)
 	register_kind("item", _has("item"), _item)
 	register_kind("rebuild", _has("rebuild"), _rebuild)
@@ -337,12 +338,18 @@ func _prop(e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Node3D:
 		var size := LevelData.cells_of(meta, e.get("face", "s"))
 		pr.position = pos + Vector3((size.x - 1) * ld.C / 2.0, 0, (size.y - 1) * ld.C / 2.0)
 		pr.rotation.y = ld.face_yaw(e.get("face", "s")) + deg_to_rad(e.get("turn", 0.0))
+		PropSets.hang(ld, pr, meta, s)                 # one hung from the ceiling goes up to it
 	pr.setup(level, e, ld.kit_id)
 	if e.get("blocks", meta.has("solid") and meta["solid"][0] >= 1.4):
 		for q in LevelData.footprint(p, meta, e.get("face", "s")):
 			level.block(q, true, s)
 	PropParts.make(self, e, pr, meta)                   # its chair, chairs round it, footlocker, the goods it holds
 	return pr
+
+
+## Furniture laid out together (a kit's "sets": PropSets).
+func _furniture_set(e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Node3D:
+	return PropSets.make(self, e, p, s, pos)
 
 
 ## A part of the thing being made (a desk's chair, a container's goods) is known by the thing's key and `suffix`.

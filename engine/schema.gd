@@ -30,11 +30,13 @@ const MUTATION := ["name", "text", "stats", "gives"]
 const GIVES := ["hp", "move", "pack", "slots", "hack", "heal", "sense", "armor", "lamp", "aim", "dual"]     # what the engine reads (CharacterSheet)
 const PROGRAMME := ["spine", "rooms", "wings", "locks", "lock_door", "furnish", "bank", "bank_at", "below", "links"]   # a level's written programme (SPEC.md 6.3)
 const PROG_LIFTS := ["count", "travel", "start", "lock"]
-const PURPOSE := ["name", "wall", "floor", "centre", "corner", "outside", "fill", "rows", "floor_fill", "crammed"]   # defs "purposes" (furnishing a room for its use)
+const PURPOSE := ["name", "wall", "floor", "centre", "corner", "outside", "fill", "rows", "floor_fill", "crammed", "sets", "schemes",
+	"small", "over", "open"]   # defs "purposes" (furnishing a room for its use)
 const DANGER := ["name", "kicker", "sign", "title", "notice", "open", "opened", "leave", "need", "note", "enter", "clear",
 	"color", "light", "seal", "monsters", "per_room", "keeper", "traps", "traps_per_room", "trap_ignore", "maker", "extra", "loot",
 	"treasure", "prizes"]                                          # defs "danger": a danger zone's set (SPEC.md 4.13)
-const PIECE := ["piece", "seat", "around", "chairs", "foot", "turn", "count", "side_by_side", "per_cell"]   # a purpose's piece written out
+const PIECE := ["piece", "seat", "around", "chairs", "foot", "turn", "count", "side_by_side", "per_cell", "pictures", "pick",
+	"set", "either"]   # a purpose's piece written out (and its sets: "set" names them)
 const PROG_SPINE := ["gap"]
 const PROG_ROOM := ["id", "name", "style", "size", "things", "next_to", "door_to", "height", "purpose", "chance", "down", "lifts", "door_above", "role",
 	"look"]
@@ -61,6 +63,7 @@ const THING_KINDS := {
 	"maker": ["maker", "every", "zone", "when", "off", "max", "model", "say"],
 	"actor": ["actor", "still", "alert", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
 		"roam", "greet", "faction", "patrol", "keep_to", "hail"],
+	"set": ["set", "scheme", "pictures", "blocks"],      # furniture laid out together (PropSets)
 	"prop": ["prop", "use", "hp", "loot", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
 		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip", "broken",
 		"breaks", "unstable", "glide", "pictures", "remake", "scheme"],
@@ -97,7 +100,7 @@ static func check_defs(defs: Dictionary) -> Array:
 			if not k in REGROW:
 				out.append("installation '%s', its regrow: %s" % [id, unknown(k, REGROW)])
 	for id in defs.get("purposes", {}):
-		for list_key in ["wall", "floor", "centre"]:
+		for list_key in ["wall", "floor", "centre", "sets", "over"]:
 			for pc in defs["purposes"][id].get(list_key, []):
 				for k in (pc if pc is Dictionary else []):    # a piece written out as a dictionary
 					if not k in PIECE:

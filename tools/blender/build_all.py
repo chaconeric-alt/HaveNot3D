@@ -63,7 +63,7 @@ def conv_meta(meta):
     return out
 
 
-def build_kit(kit_id, tile_fns, prop_fns, tile_meta, materials, schemes=None):
+def build_kit(kit_id, tile_fns, prop_fns, tile_meta, materials, schemes=None, sets=None):
     kit = os.path.join(ROOT, 'kits', kit_id)
     os.makedirs(os.path.join(kit, 'models'), exist_ok=True)
     gen_path = os.path.join(kit, 'generated.json')
@@ -91,6 +91,8 @@ def build_kit(kit_id, tile_fns, prop_fns, tile_meta, materials, schemes=None):
         print('model', kit_id, name)
     if schemes:                                  # a kit's colour schemes (the Robotorium's shops), SPEC 2.3
         gen['schemes'] = schemes
+    if sets:                                     # furniture laid out together (the lounge kit's), SPEC 2.3
+        gen['sets'] = sets
     json.dump(gen, open(gen_path, 'w'), indent=1, sort_keys=True)
     mats = {}
     for k, v in materials.items():
@@ -106,7 +108,7 @@ def main():
     import actors_collections, actors_overgrowth, kits_fittings2, kits_grand2, kits_aftermath, kits_arms, kits_curios3, actors_havenot
     import kits_asylum2, actors_asylum, kits_cafe, kits_clinic, actors_clinic, kits_warbunker, actors_warbunker
     import actors_carbon, actors_carbon2
-    import kits_robotorium, actors_robotorium
+    import kits_robotorium, actors_robotorium, kits_lounge_sets
     later = dict(kits_works_bunker_crypt.KITS)
     later.update(kits_executive_megaplex_hospital_basilica.KITS)
     later.update(kits_robots_loot.KITS)
@@ -123,6 +125,7 @@ def main():
     later.update(kits_clinic.KITS)
     later.update(kits_warbunker.KITS)
     later.update(kits_robotorium.KITS)
+    later.update(kits_lounge_sets.KITS)
     just = [k for k in os.environ.get('MZ_KITS', '').split(',') if k]        # MZ_KITS=hospital,basilica: only those kits, no actors
     acts = [k for k in os.environ.get('MZ_ACTORS', '').split(',') if k]     # MZ_ACTORS=heavy,emitter: only those actors, no kits
     if acts:
@@ -135,7 +138,7 @@ def main():
             continue
         mz.define_materials(k['mats'])
         mz.ATLAS = k.get('atlas', {})
-        build_kit(kid, k['tiles'], k['props'], k['meta'], k['mats'], k.get('schemes'))
+        build_kit(kid, k['tiles'], k['props'], k['meta'], k['mats'], k.get('schemes'), k.get('sets'))
         mz.ATLAS = {}
     if just:
         print('done')

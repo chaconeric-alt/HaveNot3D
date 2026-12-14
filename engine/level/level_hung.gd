@@ -1,8 +1,8 @@
 extends RefCounted
 ## LevelHung - the wall faces a level gives the style's plain wall ("wall_plain" in the style, or else its commonest
-## wall tile): those with a sign or a wall-mounted prop on them, or a piece of furniture standing back against them, so
-## what hangs there is not lost among pipes and screens, and nothing stands in front of lockers or shelves that are part
-## of the wall (Eric, 22 Nov: "if an object is meant to be against a wall, it should be against a bare wall"). A thing
+## wall tile): those with a sign or a wall-mounted prop on them (a furniture set's wall pieces too), or a piece of
+## furniture standing back against them, so what hangs there is not lost among pipes and screens, and nothing stands
+## in front of lockers or shelves that are part of the wall (Eric, 22 Nov: "if an object is meant to be against a wall, it should be against a bare wall"). A thing
 ## marked "crammed" (a room meant to be crammed full) stands in front of whatever the wall shows. A wall piece taller
 ## than a storey (grand architecture) gets the plain wall behind it on every storey it covers. A wall piece that is
 ## the wall's face itself (its model's "wall_face": a showcase window set into the wall, its display behind the face)
@@ -21,6 +21,10 @@ static func find(ld: LevelData) -> Dictionary:
 	for e in ld.data.get("things", []):
 		if not (e is Dictionary) or not e.has("at") or e.get("crammed", false) or e.get("over", false):
 			continue                                 # (a sign over a door hangs on the door's frame, not a wall)
+		if e.has("set"):                             # a set's pieces hung on a wall (PropSets: a lounge's screen)
+			for q in PropSets.hung(ld, e):
+				hung[q] = true
+			continue
 		var s := int(e.get("level", 0))
 		var p := Vector2i(int(e["at"][0]), int(e["at"][1]))
 		var meta: Dictionary = LM.model_meta(ld.kit_id, e["prop"]) if e.has("prop") else {}

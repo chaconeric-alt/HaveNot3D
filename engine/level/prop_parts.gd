@@ -62,10 +62,13 @@ static func _foot(sp: Spawner, e: Dictionary, pr: Prop, meta: Dictionary) -> voi
 
 ## Chairs all round a table, each facing it: as many as fit side by side along both long sides, then one at each end
 ## of a long table. They are placed from the middle out, a side at a time, so a table with fewer ("chairs") is still
-## evenly laid.
+## evenly laid. A round table (its model's "round") has them evenly round it instead.
 static func _around(sp: Spawner, e: Dictionary, pr: Prop, meta: Dictionary) -> void:
 	var sz: Array = meta.get("solid", [1.0, 1.0, 1.0])
 	var cs: Array = LM.model_meta(sp.ld.kit_id, e["around"]).get("solid", [0.8, 1.0, 0.8])
+	if meta.get("round", false):
+		_round(sp, e, pr, float(sz[0]) / 2.0 + TABLE_GAP + float(cs[2]) / 2.0, float(cs[0]))
+		return
 	var cw := float(cs[0])
 	var cd := float(cs[2])
 	var long_x: bool = float(sz[0]) >= float(sz[2])
@@ -90,6 +93,16 @@ static func _around(sp: Spawner, e: Dictionary, pr: Prop, meta: Dictionary) -> v
 		var pos: Vector3 = pr.position + Basis(Vector3.UP, pr.rotation.y) * local
 		var to: Vector3 = pr.position - pos
 		_part(sp, e["around"], e["at"], pos, atan2(to.x, to.z), "/around.%d" % k)
+
+
+## Chairs evenly round a round table, `r` from its middle: as many as fit round it at their width (`cw`) apart, or
+## its "chairs", the first in front of it.
+static func _round(sp: Spawner, e: Dictionary, pr: Prop, r: float, cw: float) -> void:
+	var n := mini(maxi(1, int(TAU * r / (cw + TABLE_GAP))), int(e.get("chairs", 99)))
+	for k in n:
+		var a := pr.rotation.y + TAU * k / n
+		var pos: Vector3 = pr.position + Vector3(sin(a), 0, cos(a)) * r
+		_part(sp, e["around"], e["at"], pos, a + PI, "/around.%d" % k)
 
 
 ## A container: what it holds sits in its places, to be taken. "find:weapon" and "find:armor" are the place's find

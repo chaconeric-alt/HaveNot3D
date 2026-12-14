@@ -1,0 +1,1152 @@
+{
+ "id": "lounge",
+ "name": "The Lounge Showroom",
+ "kit": "omni",
+ "style": "an_hall",
+ "intro": "Furniture that sits together, in colours that carry through a room.",
+ "ambient_energy": 0.7,
+ "legend": {
+  "+": {
+   "door": "door_split"
+  }
+ },
+ "rooms": [
+  {
+   "name": "The Island",
+   "rect": [
+    1,
+    1,
+    6,
+    6
+   ],
+   "style": "ex_office",
+   "height": 1
+  },
+  {
+   "name": "The View Lounge",
+   "rect": [
+    8,
+    1,
+    6,
+    6
+   ],
+   "style": "an_office",
+   "height": 1
+  },
+  {
+   "name": "The Salon",
+   "rect": [
+    15,
+    1,
+    6,
+    6
+   ],
+   "style": "ex_office",
+   "height": 1
+  },
+  {
+   "name": "The Media Lounge",
+   "rect": [
+    22,
+    1,
+    6,
+    6
+   ],
+   "style": "an_office",
+   "height": 1
+  },
+  {
+   "name": "The Quiet Room",
+   "rect": [
+    29,
+    2,
+    3,
+    3
+   ],
+   "style": "ex_office",
+   "height": 1
+  },
+  {
+   "name": "The Meeting Room",
+   "rect": [
+    33,
+    1,
+    7,
+    5
+   ],
+   "style": "an_office",
+   "height": 1
+  },
+  {
+   "name": "The Gallery",
+   "rect": [
+    1,
+    9,
+    40,
+    6
+   ],
+   "style": "an_reception",
+   "height": 1
+  }
+ ],
+ "objectives": [
+  {
+   "text": "Look round the lounges."
+  }
+ ],
+ "triggers": [],
+ "map": [
+  "##########################################",
+  "#......#......#......#......#####.......##",
+  "#......#......#......#......#...#.......##",
+  "#......#......#......#......#...#.......##",
+  "#......#......#......#......#...#.......##",
+  "#......#......#......#......##.##.......##",
+  "#......#......#......#......##.#####.#####",
+  "###..#####..#####..#####..####.#####.#####",
+  "###..#####..#####..#####..####.#####.#####",
+  "#........................................#",
+  "#........................................#",
+  "#........................................#",
+  "#........................................#",
+  "#........................................#",
+  "#........................................#",
+  "##########################################",
+  "##########################################"
+ ],
+ "things": [
+  {
+   "start": true,
+   "face": "n",
+   "at": [
+    5,
+    10
+   ]
+  },
+  {
+   "set": "ln_island",
+   "at": [
+    2,
+    2
+   ],
+   "face": "s",
+   "scheme": "ivory",
+   "tag": "island",
+   "pictures": {
+    "screen": [
+     "pictures/ln_screen_warp.jpg",
+     "pictures/ln_screen_survey.jpg",
+     "pictures/ln_screen_jelly.jpg"
+    ],
+    "art": "pictures/ln_art_maze.jpg"
+   }
+  },
+  {
+   "prop": "ln_window",
+   "at": [
+    2,
+    1
+   ],
+   "face": "s",
+   "scheme": "ivory",
+   "pictures": {
+    "view": "pictures/ln_view_alpine.jpg"
+   },
+   "tag": "pit_window"
+  },
+  {
+   "prop": "ln_window",
+   "at": [
+    5,
+    1
+   ],
+   "face": "s",
+   "scheme": "ivory",
+   "pictures": {
+    "view": "pictures/ln_view_forest.jpg"
+   }
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    1,
+    5
+   ],
+   "face": "e",
+   "scheme": "ivory"
+  },
+  {
+   "prop": "ln_frame_wide",
+   "at": [
+    6,
+    4
+   ],
+   "face": "w",
+   "scheme": "ivory",
+   "pictures": {
+    "art": "pictures/ln_art_horizon.jpg"
+   }
+  },
+  {
+   "prop": "ln_planter",
+   "at": [
+    6,
+    6
+   ],
+   "face": "w",
+   "scheme": "ivory"
+  },
+  {
+   "set": "ln_view",
+   "at": [
+    10,
+    1
+   ],
+   "face": "n",
+   "scheme": "lagoon",
+   "pictures": {
+    "pano": "pictures/ln_pano_desert.jpg"
+   },
+   "tag": "view"
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    8,
+    3
+   ],
+   "face": "e",
+   "scheme": "lagoon"
+  },
+  {
+   "prop": "ln_frame_art",
+   "at": [
+    13,
+    3
+   ],
+   "face": "w",
+   "scheme": "lagoon",
+   "pictures": {
+    "art": "pictures/ln_art_blueprint.jpg"
+   }
+  },
+  {
+   "prop": "ln_sideboard",
+   "at": [
+    13,
+    5
+   ],
+   "face": "w",
+   "scheme": "lagoon",
+   "offset": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "set": "ln_conversation",
+   "at": [
+    17,
+    3
+   ],
+   "face": "n",
+   "scheme": "emerald",
+   "tag": "salon"
+  },
+  {
+   "prop": "ln_porthole",
+   "at": [
+    16,
+    1
+   ],
+   "face": "s",
+   "scheme": "emerald",
+   "pictures": {
+    "view": "pictures/ln_view_ocean.jpg"
+   }
+  },
+  {
+   "prop": "ln_porthole",
+   "at": [
+    19,
+    1
+   ],
+   "face": "s",
+   "scheme": "emerald",
+   "pictures": {
+    "view": "pictures/ln_view_orbit.jpg"
+   }
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    15,
+    3
+   ],
+   "face": "e",
+   "scheme": "emerald"
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    20,
+    3
+   ],
+   "face": "w",
+   "scheme": "emerald"
+  },
+  {
+   "prop": "ln_frame_art",
+   "at": [
+    15,
+    5
+   ],
+   "face": "e",
+   "scheme": "emerald",
+   "pictures": {
+    "art": "pictures/ln_art_orbits.jpg"
+   }
+  },
+  {
+   "prop": "ln_sideboard",
+   "at": [
+    20,
+    5
+   ],
+   "face": "w",
+   "scheme": "emerald",
+   "offset": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "set": "ln_media",
+   "at": [
+    24,
+    1
+   ],
+   "face": "n",
+   "scheme": "noir",
+   "pictures": {
+    "screen": [
+     "pictures/ln_screen_warp.jpg",
+     "pictures/ln_screen_survey.jpg",
+     "pictures/ln_screen_jelly.jpg"
+    ]
+   },
+   "tag": "media"
+  },
+  {
+   "prop": "ln_frame_art",
+   "at": [
+    22,
+    3
+   ],
+   "face": "e",
+   "scheme": "noir",
+   "pictures": {
+    "art": "pictures/ln_art_colourfield.jpg"
+   }
+  },
+  {
+   "prop": "ln_window",
+   "at": [
+    27,
+    3
+   ],
+   "face": "w",
+   "scheme": "noir",
+   "pictures": {
+    "view": "pictures/ln_view_city.jpg"
+   }
+  },
+  {
+   "prop": "ln_sofa",
+   "at": [
+    30,
+    2
+   ],
+   "face": "s",
+   "scheme": "jade",
+   "offset": [
+    0,
+    0,
+    -1.4
+   ],
+   "tag": "quiet_sofa"
+  },
+  {
+   "prop": "ln_frame_wide",
+   "at": [
+    30,
+    2
+   ],
+   "face": "s",
+   "scheme": "jade",
+   "pictures": {
+    "art": "pictures/ln_art_waves.jpg"
+   }
+  },
+  {
+   "prop": "ln_chair_lounge",
+   "at": [
+    29,
+    3
+   ],
+   "face": "e",
+   "scheme": "jade",
+   "offset": [
+    -1.4,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "ln_frame_art",
+   "at": [
+    29,
+    3
+   ],
+   "face": "e",
+   "scheme": "jade",
+   "pictures": {
+    "art": "pictures/ln_art_maze.jpg"
+   }
+  },
+  {
+   "prop": "ln_chair_lounge",
+   "at": [
+    31,
+    3
+   ],
+   "face": "w",
+   "scheme": "jade",
+   "offset": [
+    1.4,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "ln_porthole",
+   "at": [
+    31,
+    4
+   ],
+   "face": "w",
+   "scheme": "jade",
+   "pictures": {
+    "view": "pictures/ln_view_aurora.jpg"
+   }
+  },
+  {
+   "prop": "ln_table_round",
+   "at": [
+    30,
+    3
+   ],
+   "face": "s",
+   "scheme": "jade",
+   "tag": "quiet_table"
+  },
+  {
+   "prop": "ln_planter",
+   "at": [
+    29,
+    4
+   ],
+   "face": "e",
+   "scheme": "jade",
+   "offset": [
+    -1.2,
+    0,
+    1.2
+   ]
+  },
+  {
+   "set": "ln_meeting",
+   "at": [
+    34,
+    3
+   ],
+   "face": "s",
+   "scheme": "mesa",
+   "tag": "meeting"
+  },
+  {
+   "set": "ln_nook",
+   "at": [
+    38,
+    1
+   ],
+   "face": "s",
+   "scheme": "mesa",
+   "tag": "nook"
+  },
+  {
+   "prop": "ln_window",
+   "at": [
+    34,
+    1
+   ],
+   "face": "s",
+   "scheme": "mesa",
+   "pictures": {
+    "view": "pictures/ln_view_desert.jpg"
+   }
+  },
+  {
+   "prop": "ln_frame_wide",
+   "at": [
+    39,
+    3
+   ],
+   "face": "w",
+   "scheme": "mesa",
+   "pictures": {
+    "art": "pictures/ln_art_waves.jpg"
+   }
+  },
+  {
+   "prop": "ln_table_bistro",
+   "at": [
+    38,
+    4
+   ],
+   "face": "s",
+   "scheme": "mesa",
+   "around": "ln_chair_shell",
+   "chairs": 3,
+   "tag": "round"
+  },
+  {
+   "sign": "THE LOUNGE SHOWROOM\nsets and colour schemes",
+   "face": "e",
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "size": 44,
+   "y": 2.8,
+   "at": [
+    1,
+    11
+   ]
+  },
+  {
+   "sign": "THE ISLAND",
+   "face": "n",
+   "size": 30,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "at": [
+    2,
+    6
+   ],
+   "plain": true
+  },
+  {
+   "sign": "THE VIEW LOUNGE",
+   "face": "n",
+   "size": 30,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "at": [
+    9,
+    6
+   ],
+   "plain": true
+  },
+  {
+   "sign": "THE SALON",
+   "face": "n",
+   "size": 30,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "at": [
+    16,
+    6
+   ],
+   "plain": true
+  },
+  {
+   "sign": "THE MEDIA LOUNGE",
+   "face": "n",
+   "size": 30,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "at": [
+    23,
+    6
+   ],
+   "plain": true
+  },
+  {
+   "sign": "THE QUIET ROOM",
+   "face": "n",
+   "size": 30,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "at": [
+    30,
+    4
+   ],
+   "plain": true
+  },
+  {
+   "sign": "THE MEETING ROOM",
+   "face": "n",
+   "size": 30,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.85,
+    0.55
+   ],
+   "at": [
+    34,
+    5
+   ],
+   "plain": true
+  },
+  {
+   "prop": "ln_sofa",
+   "at": [
+    2,
+    14
+   ],
+   "face": "n",
+   "scheme": "ivory",
+   "offset": [
+    1.5,
+    0,
+    0.9
+   ],
+   "tag": "swatch_ivory"
+  },
+  {
+   "prop": "ln_chair_egg",
+   "at": [
+    3,
+    12
+   ],
+   "face": "s",
+   "scheme": "ivory"
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    2,
+    14
+   ],
+   "face": "n",
+   "scheme": "ivory",
+   "offset": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "sign": "IVORY AND GRAPHITE",
+   "face": "n",
+   "size": 26,
+   "y": 3.7,
+   "at": [
+    3,
+    14
+   ],
+   "color": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "plain": true
+  },
+  {
+   "prop": "ln_sofa",
+   "at": [
+    5,
+    14
+   ],
+   "face": "n",
+   "scheme": "noir",
+   "offset": [
+    1.5,
+    0,
+    0.9
+   ],
+   "tag": "swatch_noir"
+  },
+  {
+   "prop": "ln_chair_egg",
+   "at": [
+    6,
+    12
+   ],
+   "face": "s",
+   "scheme": "noir"
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    5,
+    14
+   ],
+   "face": "n",
+   "scheme": "noir",
+   "offset": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "sign": "NOIR",
+   "face": "n",
+   "size": 26,
+   "y": 3.7,
+   "at": [
+    6,
+    14
+   ],
+   "color": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "plain": true
+  },
+  {
+   "prop": "ln_sofa",
+   "at": [
+    8,
+    14
+   ],
+   "face": "n",
+   "scheme": "lagoon",
+   "offset": [
+    1.5,
+    0,
+    0.9
+   ],
+   "tag": "swatch_lagoon"
+  },
+  {
+   "prop": "ln_chair_egg",
+   "at": [
+    9,
+    12
+   ],
+   "face": "s",
+   "scheme": "lagoon"
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    8,
+    14
+   ],
+   "face": "n",
+   "scheme": "lagoon",
+   "offset": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "sign": "LAGOON",
+   "face": "n",
+   "size": 26,
+   "y": 3.7,
+   "at": [
+    9,
+    14
+   ],
+   "color": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "plain": true
+  },
+  {
+   "prop": "ln_sofa",
+   "at": [
+    11,
+    14
+   ],
+   "face": "n",
+   "scheme": "jade",
+   "offset": [
+    1.5,
+    0,
+    0.9
+   ],
+   "tag": "swatch_jade"
+  },
+  {
+   "prop": "ln_chair_egg",
+   "at": [
+    12,
+    12
+   ],
+   "face": "s",
+   "scheme": "jade"
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    11,
+    14
+   ],
+   "face": "n",
+   "scheme": "jade",
+   "offset": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "sign": "JADE",
+   "face": "n",
+   "size": 26,
+   "y": 3.7,
+   "at": [
+    12,
+    14
+   ],
+   "color": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "plain": true
+  },
+  {
+   "prop": "ln_sofa",
+   "at": [
+    14,
+    14
+   ],
+   "face": "n",
+   "scheme": "emerald",
+   "offset": [
+    1.5,
+    0,
+    0.9
+   ],
+   "tag": "swatch_emerald"
+  },
+  {
+   "prop": "ln_chair_egg",
+   "at": [
+    15,
+    12
+   ],
+   "face": "s",
+   "scheme": "emerald"
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    14,
+    14
+   ],
+   "face": "n",
+   "scheme": "emerald",
+   "offset": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "sign": "EMERALD SALON",
+   "face": "n",
+   "size": 26,
+   "y": 3.7,
+   "at": [
+    15,
+    14
+   ],
+   "color": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "plain": true
+  },
+  {
+   "prop": "ln_sofa",
+   "at": [
+    18,
+    14
+   ],
+   "face": "n",
+   "scheme": "mesa",
+   "offset": [
+    1.5,
+    0,
+    0.9
+   ],
+   "tag": "swatch_mesa"
+  },
+  {
+   "prop": "ln_chair_egg",
+   "at": [
+    19,
+    12
+   ],
+   "face": "s",
+   "scheme": "mesa"
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    18,
+    14
+   ],
+   "face": "n",
+   "scheme": "mesa",
+   "offset": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "sign": "MESA",
+   "face": "n",
+   "size": 26,
+   "y": 3.7,
+   "at": [
+    19,
+    14
+   ],
+   "color": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "plain": true
+  },
+  {
+   "prop": "ln_sofa",
+   "at": [
+    21,
+    14
+   ],
+   "face": "n",
+   "scheme": "steel",
+   "offset": [
+    1.5,
+    0,
+    0.9
+   ],
+   "tag": "swatch_steel"
+  },
+  {
+   "prop": "ln_chair_egg",
+   "at": [
+    22,
+    12
+   ],
+   "face": "s",
+   "scheme": "steel"
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    21,
+    14
+   ],
+   "face": "n",
+   "scheme": "steel",
+   "offset": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "sign": "STEEL",
+   "face": "n",
+   "size": 26,
+   "y": 3.7,
+   "at": [
+    22,
+    14
+   ],
+   "color": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "plain": true
+  },
+  {
+   "prop": "ln_sofa",
+   "at": [
+    24,
+    14
+   ],
+   "face": "n",
+   "scheme": "crimson",
+   "offset": [
+    1.5,
+    0,
+    0.9
+   ],
+   "tag": "swatch_crimson"
+  },
+  {
+   "prop": "ln_chair_egg",
+   "at": [
+    25,
+    12
+   ],
+   "face": "s",
+   "scheme": "crimson"
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    24,
+    14
+   ],
+   "face": "n",
+   "scheme": "crimson",
+   "offset": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "sign": "CRIMSON AND GOLD",
+   "face": "n",
+   "size": 26,
+   "y": 3.7,
+   "at": [
+    25,
+    14
+   ],
+   "color": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "plain": true
+  },
+  {
+   "prop": "ln_sofa",
+   "at": [
+    27,
+    14
+   ],
+   "face": "n",
+   "scheme": "neon",
+   "offset": [
+    1.5,
+    0,
+    0.9
+   ],
+   "tag": "swatch_neon"
+  },
+  {
+   "prop": "ln_chair_egg",
+   "at": [
+    28,
+    12
+   ],
+   "face": "s",
+   "scheme": "neon"
+  },
+  {
+   "prop": "ln_wall_panel",
+   "at": [
+    27,
+    14
+   ],
+   "face": "n",
+   "scheme": "neon",
+   "offset": [
+    1.5,
+    0,
+    0
+   ]
+  },
+  {
+   "sign": "NEON VIOLET",
+   "face": "n",
+   "size": 26,
+   "y": 3.7,
+   "at": [
+    28,
+    14
+   ],
+   "color": [
+    0.95,
+    0.95,
+    0.95
+   ],
+   "plain": true
+  },
+  {
+   "prop": "ln_light_swirl",
+   "at": [
+    16,
+    11
+   ],
+   "face": "s"
+  },
+  {
+   "prop": "ln_light_ring",
+   "at": [
+    33,
+    11
+   ],
+   "face": "s",
+   "tag": "hung"
+  },
+  {
+   "prop": "ln_partition_window",
+   "at": [
+    36,
+    12
+   ],
+   "face": "s",
+   "scheme": "steel",
+   "pictures": {
+    "view": "pictures/ln_view_city.jpg"
+   }
+  }
+ ]
+}
