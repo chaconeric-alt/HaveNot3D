@@ -14,6 +14,7 @@ func register(reg: EffectRegistry) -> void:
 	reg.register("use:home", home)
 	reg.register("use:heal", heal)
 	reg.register("use:effects", effects)
+	reg.register("use:lock", lock)
 
 
 ## Something to read or work: the HUD's panel, with the block's text and options.
@@ -115,6 +116,24 @@ func heal(u: Dictionary, ctx: Dictionary) -> bool:
 
 
 ## Anything else: a sound, and the block's effects.
+## A refuge's lock beside a door (Eric's playtesters, 15 Dec: "a locking panel by each door in the back rooms that, if
+## pressed, locks that specific door until it's pressed again"): one press seals the door it names ("door": [x, y]),
+## the next takes the seal off again, leaving whatever lock or flag the door had; "said": what is said each way
+## [sealed, open]. Its prompt says which way it will go (PropUse).
+func lock(u: Dictionary, ctx: Dictionary) -> bool:
+	var pr: Prop = ctx["prop"]
+	var d := PropUse.door_of(pr)
+	if d == null:
+		return false
+	d.command("unseal" if d.sealed else "seal")
+	pr.used += 1
+	LM.sound(str(u.get("sound", "door_heavy")), pr.global_position)
+	var said: Array = u.get("said", [])
+	if said.size() > 1:
+		Game.say(str(said[0 if d.sealed else 1]), "info")
+	return true
+
+
 func effects(u: Dictionary, ctx: Dictionary) -> bool:
 	var pr: Prop = ctx["prop"]
 	pr.used += 1

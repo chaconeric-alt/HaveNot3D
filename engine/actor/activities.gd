@@ -11,12 +11,15 @@ class_name ActorActivities
 
 ## The names of the order, for `doing` and the trace (the same order as _init's).
 const NAMES := ["dead", "body", "falling", "powered down", "whom", "off duty", "no target", "know", "lured", "stealing", "hailing",
-	"aloof", "lounging", "patrolling", "still", "dancing", "wandering", "stunned", "searching", "shout", "attacking",
+	"aloof", "lounging", "patrolling", "homing", "still", "dancing", "wandering", "stunned", "searching", "shout", "attacking",
 	"climbing", "to the walls", "hunting"]
 
 ## The activities in which nothing goes on that a tick's time matters to: far off, it may think every few ticks
 ## (ActorPace.calm). Not a bait, a theft, a hail, keeping its distance, a fight, a search, the walls.
-const CALM := ["powered down", "off duty", "no target", "lounging", "patrolling", "still", "dancing", "wandering"]
+const CALM := ["powered down", "off duty", "no target", "lounging", "patrolling", "homing", "still", "dancing", "wandering"]
+const HOME_FAR := 6.0              # metres from where it was put: farther, one with "home" walks back (_homing) ...
+const HOME_NEAR := 1.5             # ... until it is this near
+const HOME_PACE := 0.6             # of its speed
 
 var a: ActorCore
 var doing := -1                    # what took its last tick: an index into the order (NAMES), -1 before it has thought
@@ -27,6 +30,7 @@ var to := Vector3.ZERO
 var flat := Vector3.ZERO
 var dist := 0.0
 var search: ActorSearch            # going to look (_searching)
+var homing := false                # on its way back to where it was put (_homing)
 var _order: Array[Callable] = []
 var _idle: Array[Callable] = []    # the not-awake ones, aloof to wandering: also what it does with nobody to fight
 
@@ -34,7 +38,7 @@ var _idle: Array[Callable] = []    # the not-awake ones, aloof to wandering: als
 func _init(actor: ActorCore) -> void:
 	a = actor
 	search = ActorSearch.new(actor)
-	_idle.assign([_aloof, _lounging, _patrolling, _still, _dancing, _wandering])
+	_idle.assign([_aloof, _lounging, _patrolling, _homing, _still, _dancing, _wandering])
 	_order.assign([
 		_dead,           # dead: its remains fall and are laid out (ActorRemains)
 		_body,           # (step) what goes on whatever it does: wading, lights, burning skin, flying height, face, swimming
@@ -47,7 +51,7 @@ func _init(actor: ActorCore) -> void:
 		_lured,          # a bait: to it, and it feeds (ActorLure)
 		_stealing,       # something lying about to steal, or home with it (ActorSteal)
 		_hailing,        # it walks up and speaks before it fights (ActorHail)
-	] + _idle + [        # not awake: keeping its distance, lounging, its beat, standing, dancing, pottering about
+	] + _idle + [        # not awake: keeping its distance, lounging, its beat, home, standing, dancing, pottering about
 		_stunned,        # startled, or picking itself up
 		_searching,      # awake, not in contact: to where it heard or lost them, and it looks round (ActorSearch)
 		_shout,          # (step) hunting: it barks and aims
@@ -192,6 +196,24 @@ func _patrolling() -> bool:
 	if not _sleepy() or a.patrol == null:
 		return false
 	a.patrol.tick(dt)
+	return true
+
+
+## Not awake, far from where the level put it, with "home" in its entry (given up on a search: Actor.give_up): it walks
+## back there and then does what it did before (Eric, 15 Dec: the Court's monsters, tired of waiting at a door locked
+## against them, go back to guard the Composer). Not one in a station, fixed, or on a wall; a beat has its own way back.
+func _homing() -> bool:
+	if not _sleepy() or not a.e.get("home", false) or a.fixed or a.dock != null or a.surf != 0 or a.patrol != null:
+		homing = false
+		return false
+	var left := Vector3(a.home.x - a.global_position.x, 0, a.home.z - a.global_position.z).length()
+	if left > HOME_FAR:
+		homing = true
+	elif left < HOME_NEAR:
+		homing = false
+	if not homing:
+		return false
+	a.move.go(dt, a.home, HOME_PACE)
 	return true
 
 

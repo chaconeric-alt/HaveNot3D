@@ -118,14 +118,20 @@ func is_locked() -> bool:
 	return sealed or lock != "" or (flag != null and not Game.has_flag(flag))
 
 
-func _refresh() -> void:
-	var c := OPEN_COLOR
+## The colour its lamp shows: red sealed, its key's colour, purple for a flag not yet set, else open (cyan). A refuge's
+## lock beside it shows the same (Prop, PropUse.lamp).
+func lamp() -> Color:
 	if sealed:
-		c = Color(1.0, 0.1, 0.05)
-	elif lock != "":
-		c = LOCK_COLORS.get(lock, Color.WHITE)
-	elif flag != null and not Game.has_flag(flag):
-		c = LOCK_COLORS["flag"]
+		return Color(1.0, 0.1, 0.05)
+	if lock != "":
+		return LOCK_COLORS.get(lock, Color.WHITE)
+	if flag != null and not Game.has_flag(flag):
+		return LOCK_COLORS["flag"]
+	return OPEN_COLOR
+
+
+func _refresh() -> void:
+	var c := lamp()
 	_mat.albedo_color = Color(c.r * 2.5, c.g * 2.5, c.b * 2.5)
 	_light.light_color = c
 	level.block(cell_pos, is_locked() or personnel, storey)      # monsters plan no way through a personnel door
@@ -145,6 +151,8 @@ func command(what: String) -> void:
 		"seal":
 			sealed = true
 			held = false
+		"unseal":                                    # the seal off, whatever lock or flag it had kept (a refuge's lock)
+			sealed = false
 		"close":
 			held = false
 	_refresh()
@@ -170,7 +178,7 @@ func _someone_near() -> bool:
 	if is_locked() or personnel:
 		return false
 	for a in level.actors:
-		if is_instance_valid(a) and not a.dead and (a.awake or (a.off_duty and a.going_somewhere())) and a.global_position.distance_to(global_position) < 3.4:      # ... or off duty and going somewhere
+		if is_instance_valid(a) and not a.dead and (a.awake or (a.off_duty and a.going_somewhere()) or a.going_home()) and a.global_position.distance_to(global_position) < 3.4:      # ... or off duty and going somewhere, or home
 			return true
 	return false
 

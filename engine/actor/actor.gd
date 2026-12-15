@@ -225,6 +225,11 @@ func going_somewhere() -> bool:
 	return od != null and (od.heading_home() or move.roaming())
 
 
+## Given up and walking back to where it was put ("home", ActorActivities._homing): a door opens for it.
+func going_home() -> bool:
+	return acts != null and acts.homing
+
+
 ## Where an off-duty thing was put, and goes back to.
 func post() -> Vector3:
 	return od.post if od else home

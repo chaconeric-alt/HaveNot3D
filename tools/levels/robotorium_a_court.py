@@ -96,12 +96,26 @@ RING = ((35, 14, 'n'), (36, 14, 'n'), (34, 15, 'w'), (34, 16, 'w'), (37, 15, 'e'
         (34, 17, 's'))
 
 
+# the Composer's insults, shown as it composes them (Eric's playtesters, 15 Dec): on the crawl round its spire, and on
+# the scoreboard hung over the Court's east side in the arcades' line, one face down the West Arcade and one down the
+# East (PropFeed);
+# halted when the Factory is stopped
+FEED = {"lines": W('insult.lines', 'a'), "compose": W('insult.compose', 'a'), "words": W('insult.board', 'a'),
+        "boards": "insult_board", "every": 9, "needs": {"a_factory": "on"}}
+
+
+def scoreboard(F):
+    """The Composer's scoreboard, hung from the Court's ceiling over its east side in the arcades' line, so it is seen
+    from down both (put last of all the level's things, so the things before it keep their keys, and their dice)."""
+    F.put('rt_insult_board', (40, 15), None, face='w', offset=[0, 0, 2.0], tag='insult_board')
+
+
 def composer(F):
     """The Insult Factory: the Composer between (35, 15) and (36, 16), its ring of charging pedestals (four Knife
     Fighters docked), the TODAY'S IMPORTS board, the velvet rope; the three coolant valves on its gallery and the
     master switch at its foot."""
     F.put('rt_balance_engine', (35, 15), None, face='s', offset=[2.0, 0, 2.0], blocks=True, tag='composer',
-          use=T.composer_master())
+          use=T.composer_master(), feed=FEED)
     for n, (x, y, face) in enumerate(RING):
         e = {"station": "rb_station_knife", "at": [x, y], "face": face, "blocks": True, "tag": "ring"}
         if n % 2 == 0:

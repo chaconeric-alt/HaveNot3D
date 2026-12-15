@@ -29,6 +29,7 @@ import kits_robotorium_wreck as WRECK
 import kits_robotorium_debris as DEBRIS
 import kits_robotorium_ground2 as GROUND2
 import kits_robotorium_outside as OUTSIDE
+import kits_robotorium_refuge as REFUGE
 import robotorium_wreck_parts as WRECK_PARTS
 import robotorium_retail_parts as RETAIL_PARTS
 import robotorium_schemes as SCHEMES
@@ -66,6 +67,9 @@ WARM = (1.0, 0.72, 0.4)
 
 
 # ---------------------------------------------------------------- big pieces
+BAND_Z, BAND_R, BAND_H = 3.9, 1.5, 0.8      # the Composer's crawl round its spire (Eric's playtesters, 15 Dec)
+
+
 def balance_engine():
     """The Balance Engine: the pyramid's point, a steel spire as wide as a truck coming down through the ceiling into a
     cradle, on a ring that turns in a well; a guard rail round it, open towards the hall's door. Two storeys tall. Its
@@ -85,6 +89,12 @@ def balance_engine():
     m.cyl(0.9, 7.2, at=(0, 0, 4.6), r2=0.08, mat='rt_steel', seg=4, smooth=False)  # the spire: the pyramid's point, inverted
     m.cyl(0.95, 0.15, at=(0, 0, 7.9), mat='hull_dark', seg=4)
     m.box((0.5, 0.06, 0.3), at=(0, -1.95, 0.8), mat='brass')                      # its plaque
+    for z in (BAND_Z - BAND_H / 2 - 0.04, BAND_Z + BAND_H / 2 + 0.04):              # the crawl's rims (its band: PropFeed)
+        m.ring(BAND_R, 0.04, at=(0, 0, z), mat='chrome', seg=48, tseg=6)
+    for k in range(4):                                                            # and the struts it hangs on
+        a = math.pi / 4 + k * math.pi / 2
+        m.tube([(0.5 * math.cos(a), 0.5 * math.sin(a), BAND_Z + 0.6), (BAND_R * math.cos(a), BAND_R * math.sin(a),
+                BAND_Z + BAND_H / 2 + 0.04)], 0.03, mat='rt_steel', seg=6)
     ring = Mesh('ring')
     ring.ring(1.25, 0.16, at=(0, 0, 0.5), mat='chrome', seg=36, tseg=8)
     for k in range(8):
@@ -93,7 +103,8 @@ def balance_engine():
     objs = [m.to_object(), ring.to_object(origin=(0, 0, 0))]
     objs[1].name = 'ring'
     return dict(objects=objs, meta=dict(type='prop', name='The Balance Engine', solid=(2.0, 8.0, 2.0), spin={'ring': 90},
-                                        light=LAMP((0, -2.2, 1.0), 1.2, 8.0, (1.0, 0.7, 0.3))))
+                                        light=LAMP((0, -2.2, 1.0), 1.2, 8.0, (1.0, 0.7, 0.3)),
+                                        band=dict(at=(0, 0, BAND_Z), radius=BAND_R, height=BAND_H)))
 
 
 def lift_car():
@@ -402,6 +413,8 @@ PROPS.update(WRECK.PROPS)                       # and after the apocalypse: loot
 PROPS.update(DEBRIS.PROPS)                      # with the floors' debris and the ceilings' (kits_robotorium_debris.py)
 PROPS.update(GROUND2.PROPS)                     # the Returns Cage's lockers, the Server Hall's cage (kits_robotorium_ground2.py)
 PROPS.update(OUTSIDE.PROPS)                     # Concourse A's demo pods, vents, windows, view and helipad (kits_robotorium_outside.py)
+PROPS.update(REFUGE.PROPS)                      # Concourse A's door locks and the Insult Composer's scoreboard (15 Dec)
+MATS.update(REFUGE.MATS)
 MATS.update(OUTSIDE.MATS)
 MATS.update(WRECK_PARTS.MATS)
 MATS.update(RETAIL_PARTS.MATS)

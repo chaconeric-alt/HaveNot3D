@@ -25,6 +25,8 @@ static func dress(prop: Prop) -> Label3D:
 			PropScreen.picture(prop, slot, str(given[slot]))
 		else:
 			push_warning("%s has no place for a picture called %s" % [prop.e.get("prop", "?"), slot])
+	if prop.e.get("feed") is Dictionary:             # lines shown as they are made, and voted on (PropFeed)
+		PropFeed.attach(prop)
 	if prop.e.has("screen") and prop.meta.has("screen"):
 		return PropScreen.make(prop, prop.meta["screen"], Words.text(prop.e["screen"]))
 	return null
@@ -67,11 +69,16 @@ static func picture(prop: Prop, slot: String, file: String) -> MeshInstance3D:
 	if not ResourceLoader.exists(path):
 		push_warning("%s: no picture %s" % [prop.e.get("prop", "?"), path])
 		return null
+	return PropScreen.put(prop, slot, load(path) as Texture2D)
+
+
+## Put `tex` on the model's place `slot` (a picture loaded, or one drawn as the game runs: PropFeed's board), as
+## picture() does.
+static func put(prop: Prop, slot: String, tex: Texture2D) -> MeshInstance3D:
 	var sp: Dictionary = prop.meta["pictures"][slot]
 	var name := "Picture_" + slot
 	if prop.inst.has_node(name):
 		prop.inst.get_node(name).free()
-	var tex := load(path) as Texture2D
 	var q := MeshInstance3D.new()
 	q.name = name
 	var quad := QuadMesh.new()

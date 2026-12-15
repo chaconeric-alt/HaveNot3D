@@ -54,6 +54,8 @@ def conv_meta(meta):
             del out[key]
     if 'pictures' in out:        # where a placement's pictures go (Prop: PropScreen.dress)
         out['pictures'] = {k: dict(v, at=g(v['at']), size=list(v['size'])) for k, v in out['pictures'].items()}
+    if 'band' in out:            # a crawl round it, drawn by the engine (PropFeed)
+        out['band'] = dict(out['band'], at=g(out['band']['at']))
     if 'muzzle' in out:
         out['muzzle'] = g(out['muzzle'])
     if 'focus' in out:           # where the eye picks it out to use it (Prop.focus_point)

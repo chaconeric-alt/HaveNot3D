@@ -1,6 +1,15 @@
 {
  "models": {
   "rt_balance_engine": {
+   "band": {
+    "at": [
+     0,
+     3.9,
+     0
+    ],
+    "height": 0.8,
+    "radius": 1.5
+   },
    "light": {
     "at": [
      0,
@@ -338,6 +347,23 @@
    ],
    "type": "prop"
   },
+  "rt_door_lock": {
+   "blocks": false,
+   "focus": [
+    0,
+    1.27,
+    0.15
+   ],
+   "model": "models/rt_door_lock.glb",
+   "mount": "wall",
+   "name": "Door Lock",
+   "solid": [
+    0.4,
+    1.0,
+    0.16
+   ],
+   "type": "prop"
+  },
   "rt_dragged": {
    "blocks": false,
    "model": "models/rt_dragged.glb",
@@ -535,6 +561,41 @@
     3.9,
     2.4
    ],
+   "type": "prop"
+  },
+  "rt_insult_board": {
+   "blocks": false,
+   "model": "models/rt_insult_board.glb",
+   "name": "The Insult Composer's Scoreboard",
+   "pictures": {
+    "back": {
+     "at": [
+      0,
+      9.095,
+      -0.2
+     ],
+     "glow": 1.0,
+     "size": [
+      7.2,
+      4.05
+     ],
+     "tilt": 0,
+     "turn": 180
+    },
+    "front": {
+     "at": [
+      0,
+      9.095,
+      0.2
+     ],
+     "glow": 1.0,
+     "size": [
+      7.2,
+      4.05
+     ],
+     "tilt": 0
+    }
+   },
    "type": "prop"
   },
   "rt_lift_car": {

@@ -17,6 +17,7 @@ var _open := 0.0
 var _open_target := 0.0
 var _label: Label3D
 var _lockmat: StandardMaterial3D
+var _lamp := false                # a refuge's lock ("use" "lock"): its lamp shows its door's
 var _rattle := 0.0
 var _layer_was := 0
 var _lights: Array = []
@@ -30,6 +31,7 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	e = entry
 	kit_id = kit
 	tag = e.get("tag", "")
+	_lamp = str(e.get("use", {}).get("type", "")) == "lock"
 	meta = LM.model_meta(kit, e["prop"])
 	_lockmat = StandardMaterial3D.new()
 	_lockmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -83,7 +85,7 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	if e.get("hidden", false):                       # not there until a "show" effect on its tag
 		_hide_now.call_deferred()
 	_label = PropScreen.dress(self)                  # its pictures, and its display's words (PropScreen)
-	set_process(not _spin.is_empty() or not _parts.is_empty() or arch != null)
+	set_process(not _spin.is_empty() or not _parts.is_empty() or arch != null or _lamp)
 
 
 
@@ -122,6 +124,8 @@ func _process(dt: float) -> void:
 			s[0].rotate_y(s[1] * dt)
 	if arch != null:
 		arch.tick(dt)
+	if _lamp:                                        # a refuge's lock: its lamp is its door's
+		glow(PropUse.lamp(self))
 	if e.get("rattle", false) and used == 0 and Game.player:
 		# something inside wants out: the door shivers now and then, if you are near enough to notice
 		_rattle -= dt
@@ -220,36 +224,14 @@ func set_enabled(on: bool) -> void:
 
 
 # ------------------------------------------------------------------ using it
+## What E says it does ("" if nothing): PropUse.prompt.
 func prompt() -> String:
-	var u: Dictionary = e.get("use", {})
-	if u.is_empty():
-		return ""
-	if e.get("needs") is Dictionary and not level.systems.ok(e["needs"]):
-		return u.get("prompt", "Use") + "  [" + level.systems.refusal(e["needs"]) + "]"
-	if u.get("once", u.get("type", "") in ["cache", "locker"]) and used > 0:
-		return ""
-	if u.has("when") and not Game.has_flag(u["when"]):
-		return u.get("locked_prompt", "")
-	return u.get("prompt", "Use")
+	return PropUse.prompt(self)
 
 
-func use(_player: Node) -> void:
-	var u: Dictionary = e.get("use", {})
-	if prompt() == "":
-		return
-	if u.has("when") and not Game.has_flag(u["when"]):
-		Game.say(u.get("locked", "Nothing happens."), "warn")
-		LM.sound("denied", global_position)
-		return
-	if e.get("needs") is Dictionary and not level.systems.ok(e["needs"]):      # it needs the level's systems (LevelSystems)
-		Game.say(level.systems.refusal(e["needs"]), "warn")
-		LM.sound("denied", global_position)
-		return
-	if not Game.effects.use(u.get("type", "effects"), u, {"prop": self, "player": _player}):      # engine/prop_uses.gd
-		return
-	Events.emit("thing.used", {"key": level.key_of(self), "prop": str(e.get("prop", "")), "use": str(u.get("type", "effects")), "option": -1})
-	if tag != "":
-		level.notify("use", tag)
+## Used by the player: PropUse.use.
+func use(player: Node) -> void:
+	PropUse.use(self, player)
 
 
 func _show_now() -> void:

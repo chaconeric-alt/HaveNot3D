@@ -65,11 +65,11 @@ const THING_KINDS := {
 	"station": ["station", "actor", "shut", "wake", "asleep", "blocks", "robot_needs", "faction", "hail", "talk", "keep_to", "pictures"],
 	"maker": ["maker", "every", "zone", "when", "off", "max", "model", "say"],
 	"actor": ["actor", "still", "alert", "asleep", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
-		"roam", "greet", "faction", "patrol", "keep_to", "hail", "on"],
+		"roam", "greet", "faction", "patrol", "keep_to", "hail", "on", "home"],
 	"set": ["set", "scheme", "pictures", "blocks"],      # furniture laid out together (PropSets)
 	"prop": ["prop", "use", "hp", "loot", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
 		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip", "broken",
-		"breaks", "unstable", "glide", "pictures", "remake", "scheme", "watch"],
+		"breaks", "unstable", "glide", "pictures", "remake", "scheme", "watch", "feed"],
 	"item": ["item", "y", "rest", "placed", "dropped"],           # and any item def key, to override it for this one
 	"rebuild": ["rebuild", "as"],
 	"trap": ["trap", "off", "phase", "ignore", "cycle", "heights", "damage", "axis", "period", "on", "color", "hear", "quiet",

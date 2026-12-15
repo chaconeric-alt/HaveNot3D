@@ -40,6 +40,7 @@ import robotorium_a_outside as outside
 import robotorium_a_area_x as area_x
 import robotorium_a_ambush as ambush
 import robotorium_a_quiet as quiet
+import robotorium_a_refuge as refuge
 import robotorium_a_backtrack as backtrack
 
 A = 'a'
@@ -116,6 +117,8 @@ def build():
     F.tag('a12_front', (65, 14), (66, 14), (67, 14))
     triggers(F)
     quiet.place(F)                                    # and the first leg deep asleep until a shot (Eric, 15 Dec)
+    refuge.place(F)                                   # the back rooms' locks, and fighters that go home (15 Dec)
+    court.scoreboard(F)                               # and the Composer's scoreboard (last: the keys before it stay)
     L = {"id": "robotorium_a", "name": "The Robotorium: Concourse A", "kit": "robotorium", "style": "rt_lobby",
          "intro": w('intro'), "ambient_energy": 0.42, "threat": 1,
          "objectives": [{"text": w('objective.badge'), "done": "rt_staff_badge"},

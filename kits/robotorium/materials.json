@@ -181,6 +181,15 @@
   "rough": 0.08,
   "shader": "glass"
  },
+ "rt_board": {
+  "color": [
+   0.05,
+   0.05,
+   0.07
+  ],
+  "metal": 0.4,
+  "rough": 0.5
+ },
  "rt_canvas": {
   "color": [
    0.45,
@@ -574,6 +583,17 @@
   ],
   "metal": 0.1,
   "rough": 0.3
+ },
+ "rt_lockbox": {
+  "color": [
+   0.2,
+   0.22,
+   0.26
+  ],
+  "grime": 0.45,
+  "metal": 0.6,
+  "rough": 0.4,
+  "shader": "worn"
  },
  "rt_marble": {
   "color": [
