@@ -596,6 +596,7 @@
   "stat_none_past": "none past",
   "stat_never": "never",
   "stat_special": "Special",
+  "stat_melee": "swung, quiet: %.0f times as hard on the unaware",
   "stat_burst": "bursts of %d",
   "stat_spin": "spins up over %.1f s",
   "stat_hot": "Q charges a shot: %.1f times",

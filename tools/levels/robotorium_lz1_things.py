@@ -165,6 +165,9 @@ def visitors(F):
     F.put('ex_chair', (29, 14), None, face='s')
     cache(F, 'locker', (27, 12), 'n', 'locker', ['health', 'cells'])
     cache(F, 'footlocker', (27, 15), 'w', 'drawer', ['rt_stunner'])
+    # the baton, on the floor by the desk where its officer left it (Eric, 15 Dec: a hand-to-hand weapon, silent)
+    F.item('rt_baton', (28, 14), tag='lz1_baton')
+    F.trigger({"type": "pickup", "name": "lz1_baton"}, [msg(w('baton_taken'), 'key')], once=True)
     F.put('cu_camera_dome', (31, 12), 'n')
 
 

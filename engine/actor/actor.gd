@@ -143,6 +143,9 @@ func display_name() -> String:
 ## it back into the beams); with none, its route goes through, and it waits there, rises, or climbs over.
 func route(from: Vector3, to: Vector3) -> PackedVector3Array:
 	var avoid := avoid_cells()
+	var narrow: Array = level.narrow_for(float(d.get("radius", 0.5)))      # (only ever a big body's: ActorSteer)
+	if not narrow.is_empty() and level.path(from, to, avoid + narrow).size() > 1:
+		avoid = avoid + narrow
 	var r := PackedVector3Array()
 	var traps: Array = trap_cells() if wary != null or not awake else []
 	if not traps.is_empty():

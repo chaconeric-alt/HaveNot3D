@@ -5062,42 +5062,6 @@
     4
    ]
   ],
-  "pods_w1_line": [
-   [
-    14,
-    14
-   ],
-   [
-    14,
-    15
-   ],
-   [
-    14,
-    16
-   ],
-   [
-    14,
-    17
-   ]
-  ],
-  "pods_w2_line": [
-   [
-    24,
-    14
-   ],
-   [
-    24,
-    15
-   ],
-   [
-    24,
-    16
-   ],
-   [
-    24,
-    17
-   ]
-  ],
   "pods_e1_line": [
    [
     56,
@@ -5140,46 +5104,10 @@
     15
    ]
   ],
-  "floor_vent_1_line": [
-   [
-    11,
-    14
-   ],
-   [
-    11,
-    15
-   ],
-   [
-    11,
-    16
-   ],
-   [
-    11,
-    17
-   ]
-  ],
   "floor_vent_2_spot": [
    [
     26,
     15
-   ]
-  ],
-  "floor_vent_2_line": [
-   [
-    30,
-    14
-   ],
-   [
-    30,
-    15
-   ],
-   [
-    30,
-    16
-   ],
-   [
-    30,
-    17
    ]
   ],
   "floor_vent_3_spot": [
@@ -20009,7 +19937,10 @@
     15
    ],
    "faction": "monsters",
-   "tag": "customers_w"
+   "tag": "customers_w",
+   "asleep": true,
+   "still": true,
+   "perch": "ceiling"
   },
   {
    "actor": "roach",
@@ -20018,7 +19949,10 @@
     16
    ],
    "faction": "monsters",
-   "tag": "customers_w"
+   "tag": "customers_w",
+   "asleep": true,
+   "still": true,
+   "perch": "ceiling"
   },
   {
    "actor": "roach",
@@ -20027,7 +19961,10 @@
     15
    ],
    "faction": "monsters",
-   "tag": "customers_w"
+   "tag": "customers_w",
+   "asleep": true,
+   "still": true,
+   "perch": "ceiling"
   },
   {
    "actor": "roach",
@@ -20036,7 +19973,10 @@
     17
    ],
    "faction": "monsters",
-   "tag": "customers_w"
+   "tag": "customers_w",
+   "asleep": true,
+   "still": true,
+   "perch": "ceiling"
   },
   {
    "actor": "roach",
@@ -20063,7 +20003,10 @@
     11
    ],
    "faction": "monsters",
-   "tag": "mart_roaches"
+   "tag": "mart_roaches",
+   "asleep": true,
+   "still": true,
+   "perch": "ceiling"
   },
   {
    "actor": "roach",
@@ -20072,7 +20015,10 @@
     10
    ],
    "faction": "monsters",
-   "tag": "mart_roaches"
+   "tag": "mart_roaches",
+   "asleep": true,
+   "still": true,
+   "perch": "ceiling"
   },
   {
    "actor": "roach",
@@ -20081,7 +20027,10 @@
     8
    ],
    "faction": "monsters",
-   "tag": "mart_roaches"
+   "tag": "mart_roaches",
+   "asleep": true,
+   "still": true,
+   "perch": "ceiling"
   },
   {
    "actor": "roach",
@@ -20090,7 +20039,10 @@
     11
    ],
    "faction": "monsters",
-   "tag": "mart_roaches"
+   "tag": "mart_roaches",
+   "asleep": true,
+   "still": true,
+   "perch": "ceiling"
   },
   {
    "actor": "roach",
@@ -20100,7 +20052,9 @@
    ],
    "perch": "floor",
    "faction": "monsters",
-   "tag": "vent_roaches"
+   "tag": "vent_roaches_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "roach",
@@ -20110,7 +20064,9 @@
    ],
    "perch": "ceiling",
    "faction": "monsters",
-   "tag": "vent_roaches"
+   "tag": "vent_roaches_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "roach",
@@ -20120,7 +20076,9 @@
    ],
    "perch": "floor",
    "faction": "monsters",
-   "tag": "vent_roaches"
+   "tag": "vent_roaches_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "roach",
@@ -20159,7 +20117,9 @@
     2
    ],
    "faction": "monsters",
-   "tag": "rats"
+   "tag": "rats_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "rt_rat",
@@ -20168,7 +20128,9 @@
     4
    ],
    "faction": "monsters",
-   "tag": "rats"
+   "tag": "rats_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "rt_rat",
@@ -20177,7 +20139,9 @@
     1
    ],
    "faction": "monsters",
-   "tag": "rats"
+   "tag": "rats_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "rt_rat",
@@ -20186,7 +20150,9 @@
     4
    ],
    "faction": "monsters",
-   "tag": "rats"
+   "tag": "rats_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "rt_rat",
@@ -20195,7 +20161,9 @@
     3
    ],
    "faction": "monsters",
-   "tag": "rats"
+   "tag": "rats_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "rt_rat",
@@ -20222,7 +20190,9 @@
     28
    ],
    "faction": "monsters",
-   "tag": "rats"
+   "tag": "rats_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "rt_worm",
@@ -20232,7 +20202,9 @@
    ],
    "lounge": "none",
    "faction": "monsters",
-   "tag": "worms"
+   "tag": "worms_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "rt_worm",
@@ -20242,7 +20214,9 @@
    ],
    "lounge": "none",
    "faction": "monsters",
-   "tag": "worms"
+   "tag": "worms_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "rt_worm",
@@ -20272,7 +20246,9 @@
    ],
    "lounge": "none",
    "faction": "monsters",
-   "tag": "worms"
+   "tag": "worms_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "rt_worm",
@@ -20282,7 +20258,9 @@
    ],
    "lounge": "none",
    "faction": "monsters",
-   "tag": "worms"
+   "tag": "worms_w",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "rt_worm",
@@ -20322,7 +20300,8 @@
    ],
    "still": true,
    "faction": "monsters",
-   "tag": "cicadas"
+   "tag": "cicadas_w",
+   "asleep": true
   },
   {
    "actor": "rt_cicadas",
@@ -20353,7 +20332,8 @@
    "level": 1,
    "still": true,
    "faction": "monsters",
-   "tag": "cicadas"
+   "tag": "cicadas_w",
+   "asleep": true
   },
   {
    "actor": "chatterpillar",
@@ -20363,7 +20343,9 @@
    ],
    "face": "w",
    "faction": "monsters",
-   "tag": "chatterpillar_a3"
+   "tag": "chatterpillar_a3",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "chatterpillar",
@@ -20562,7 +20544,9 @@
    ],
    "lounge": "sit",
    "faction": "robots",
-   "tag": "hotbox_sleepers"
+   "tag": "hotbox_sleepers",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "monoid",
@@ -20572,7 +20556,9 @@
    ],
    "lounge": "sit",
    "faction": "robots",
-   "tag": "hotbox_sleepers"
+   "tag": "hotbox_sleepers",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "monoid",
@@ -20649,7 +20635,9 @@
    "level": 1,
    "lounge": "sit",
    "faction": "robots",
-   "tag": "upper_sleeper"
+   "tag": "upper_sleeper",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "monoid",
@@ -20809,12 +20797,10 @@
     16,
     15
    ],
-   "patrol": {
-    "route": "custodial_beat",
-    "pause": 3.0
-   },
    "faction": "robots",
-   "tag": "custodians"
+   "tag": "custodians",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "custodian",
@@ -20822,12 +20808,10 @@
     27,
     16
    ],
-   "patrol": {
-    "route": "custodial_beat",
-    "pause": 3.0
-   },
    "faction": "robots",
-   "tag": "custodians"
+   "tag": "custodians",
+   "asleep": true,
+   "still": true
   },
   {
    "actor": "scrubber",
@@ -22374,50 +22358,6 @@
   {
    "on": {
     "type": "enter",
-    "name": "pods_w1_line"
-   },
-   "do": [
-    {
-     "type": "wake",
-     "tag": "pods_w1"
-    },
-    {
-     "type": "sound",
-     "id": "rt_jingle"
-    },
-    {
-     "type": "message",
-     "text": "@rt.a.ambush.pods_w1",
-     "kind": "warn"
-    }
-   ],
-   "once": true
-  },
-  {
-   "on": {
-    "type": "enter",
-    "name": "pods_w2_line"
-   },
-   "do": [
-    {
-     "type": "wake",
-     "tag": "pods_w2"
-    },
-    {
-     "type": "sound",
-     "id": "rt_jingle"
-    },
-    {
-     "type": "message",
-     "text": "@rt.a.ambush.pods_w2",
-     "kind": "warn"
-    }
-   ],
-   "once": true
-  },
-  {
-   "on": {
-    "type": "enter",
     "name": "pods_e1_line"
    },
    "do": [
@@ -22455,75 +22395,6 @@
      "type": "message",
      "text": "@rt.a.ambush.pods_e2",
      "kind": "warn"
-    }
-   ],
-   "once": true
-  },
-  {
-   "on": {
-    "type": "enter",
-    "name": "floor_vent_1_line"
-   },
-   "do": [
-    {
-     "type": "message",
-     "text": "@rt.a.vent.roaches",
-     "kind": "warn"
-    },
-    {
-     "type": "open",
-     "tag": "floor_vent_1",
-     "delay": 0.8
-    },
-    {
-     "type": "sound",
-     "id": "rt_knock",
-     "delay": 0.8
-    },
-    {
-     "type": "spawn",
-     "tag": "floor_vent_1_spot",
-     "actor": "roach",
-     "count": 4,
-     "delay": 1.0,
-     "as": "floor_vent_1_out"
-    }
-   ],
-   "once": true
-  },
-  {
-   "on": {
-    "type": "enter",
-    "name": "floor_vent_2_line"
-   },
-   "do": [
-    {
-     "type": "sound",
-     "id": "chatter_alert",
-     "delay": 0.0
-    },
-    {
-     "type": "message",
-     "text": "@rt.a.vent.typing",
-     "kind": "warn"
-    },
-    {
-     "type": "open",
-     "tag": "floor_vent_2",
-     "delay": 0.8
-    },
-    {
-     "type": "sound",
-     "id": "rt_knock",
-     "delay": 0.8
-    },
-    {
-     "type": "spawn",
-     "tag": "floor_vent_2_spot",
-     "actor": "chatterpillar",
-     "count": 1,
-     "delay": 1.0,
-     "as": "floor_vent_2_out"
     }
    ],
    "once": true
@@ -22806,6 +22677,117 @@
      "type": "message",
      "text": "@rt.a.found.badge",
      "kind": "good"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "event",
+    "name": "player.fired",
+    "loud": true
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_a_roused"
+    },
+    {
+     "type": "message",
+     "text": "@rt.a.quiet.roused",
+     "kind": "warn"
+    },
+    {
+     "type": "sound",
+     "id": "rt_shriek"
+    },
+    {
+     "type": "wake",
+     "tag": "customers_w"
+    },
+    {
+     "type": "wake",
+     "tag": "mart_roaches"
+    },
+    {
+     "type": "wake",
+     "tag": "vent_roaches_w"
+    },
+    {
+     "type": "wake",
+     "tag": "rats_w"
+    },
+    {
+     "type": "wake",
+     "tag": "worms_w"
+    },
+    {
+     "type": "wake",
+     "tag": "cicadas_w"
+    },
+    {
+     "type": "wake",
+     "tag": "chatterpillar_a3"
+    },
+    {
+     "type": "wake",
+     "tag": "hotbox_sleepers"
+    },
+    {
+     "type": "wake",
+     "tag": "upper_sleeper"
+    },
+    {
+     "type": "wake",
+     "tag": "custodians"
+    },
+    {
+     "type": "wake",
+     "tag": "pods_w1"
+    },
+    {
+     "type": "wake",
+     "tag": "pods_w2"
+    },
+    {
+     "type": "sound",
+     "id": "rt_jingle"
+    },
+    {
+     "type": "open",
+     "tag": "floor_vent_1",
+     "delay": 0.8
+    },
+    {
+     "type": "sound",
+     "id": "rt_knock",
+     "delay": 0.8
+    },
+    {
+     "type": "spawn",
+     "tag": "floor_vent_1_spot",
+     "actor": "roach",
+     "count": 4,
+     "delay": 1.0,
+     "as": "floor_vent_1_out"
+    },
+    {
+     "type": "sound",
+     "id": "chatter_alert",
+     "delay": 0.0
+    },
+    {
+     "type": "open",
+     "tag": "floor_vent_2",
+     "delay": 0.8
+    },
+    {
+     "type": "spawn",
+     "tag": "floor_vent_2_spot",
+     "actor": "chatterpillar",
+     "count": 1,
+     "delay": 1.0,
+     "as": "floor_vent_2_out"
     }
    ],
    "once": true

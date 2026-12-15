@@ -61,6 +61,7 @@ var systems: LevelSystems         # its power, security, air ... (LevelSystems):
 var _dice: Dictionary = {}       # name -> its stream (dice)
 var targets: Array = []          # Targets (engine/target.gd)
 var traps: Array = []            # Traps (engine/trap.gd), for hazard()
+var narrow: Dictionary = {}      # Vector3i(x, y, storey) -> the least radius a big body got stuck going into it (ActorSteer)
 var died: Array = []             # [kind, storey] of everything that has died here, in order (the repair bay reads it)
 var home: Home = null            # the bunker's workings, on a level with "home": true (engine/home.gd)
 var bad_doors := 0
@@ -209,6 +210,22 @@ func is_blocked(p: Vector2i, f := 0) -> bool:
 ## `avoid`: cells kept out of the route ([Vector2i, floor] each: what a monster avoids, Actor.route).
 func path(from: Vector3, to: Vector3, avoid: Array = []) -> PackedVector3Array:
 	return nav_graph.path(from, to, avoid)
+
+
+## A big body got stuck going into this cell (a gap between two pieces of furniture that a smaller one slips through):
+## bodies as big or bigger route round it from now on, where there is a way round (Actor.route; Eric, 15 Dec).
+func too_narrow(c: Vector2i, storey: int, radius: float) -> void:
+	var k := Vector3i(c.x, c.y, storey)
+	narrow[k] = minf(float(narrow.get(k, INF)), radius)
+
+
+## The cells found too narrow for a body of `radius`: [Vector2i, storey].
+func narrow_for(radius: float) -> Array:
+	var out: Array = []
+	for k in narrow:
+		if radius >= float(narrow[k]):
+			out.append([Vector2i(k.x, k.y), k.z])
+	return out
 
 
 func floor_y(pos: Vector3) -> float:

@@ -130,6 +130,32 @@ func _free(dir: Vector3, reach: float, origin := Vector3.INF) -> float:
 	return best
 
 
+## A big body stuck short of where its route goes on, with no one in its way: the cell it was going into is too narrow
+## for it (Eric, 15 Dec: a Custodian at a gap between two shelving units that the smaller robots slip through), and it
+## and anything as big go round it from now on (Level.too_narrow, Actor.route), where there is a way round.
+func _squeezed() -> void:
+	var here := a.global_position
+	var course: ActorCourse = a.move.course
+	if course == null or course.points.size() < 2:
+		return
+	var ahead := course.points[1]
+	var flat := Vector3(ahead.x - here.x, 0, ahead.z - here.z)
+	if flat.length() < 0.2:
+		return
+	var room := _radius() + 1.5
+	var who := a.target()
+	if (who != null and who.global_position.distance_to(here) < room) or (Game.player != null and Game.player.global_position.distance_to(here) < room) \
+			or a.level.actors.any(func(o: Node) -> bool: return o != a and is_instance_valid(o) and not o.dead \
+				and (o as Node3D).global_position.distance_to(here) < room):
+		return                                       # (held up by another body, or the one it is after: not by the room)
+	var mine := a.level.cell_of(here)
+	var c := a.level.cell_of(here + flat.normalized() * (_radius() + 0.6))
+	if c == mine:
+		c = a.level.cell_of(ahead)
+	if c != mine and (who == null or c != a.level.cell_of(who.global_position)):
+		a.level.too_narrow(c, a.level.floor_of(here), _radius())
+
+
 ## Where across its body it looks from, going `dir`: its middle and both sides (0.9 of its radius out); a big body (a
 ## radius over BIG) more between them, a ray every SPACING metres at most, so a post thinner than the gap between two
 ## rays is not missed (Eric, 15 Dec: a Custodian, two metres across, walked into an aisle marker's post between them).
@@ -281,6 +307,8 @@ func track(dt: float, meant: float) -> void:
 		_side_t = KEEP_SIDE
 		_detour_t = DETOUR * minf(float(stuck_count), 3.0)
 		_clear_t = 0.0
+		if _radius() > BIG:
+			_squeezed()
 		a.move.reroute()
 	else:
 		stuck_count = 0

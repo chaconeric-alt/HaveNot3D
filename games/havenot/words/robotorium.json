@@ -775,6 +775,7 @@
  "rt.lz1.text.lost": "LOST & FOUND. Finders keepers. A pack of coolant sticks, a can of Volt Cola, a wristwatch that still ticks.",
  "rt.lz1.prompt.drawer": "Open the footlocker",
  "rt.lz1.text.drawer": "Mall Watch issue: a stunner, never signed out.",
+ "rt.lz1.baton_taken": "A Loss Prevention baton, racked out to its full length with a flick. Quiet work: a blow carries no further than the room, and anything asleep takes it three times as hard.",
  "rt.lz1.prompt.supervisor_box": "Open the supervisor's strongbox",
  "rt.lz1.text.supervisor_box": "The supervisor's strongbox, its lock long since given up: a heavy fuel cell and a cancelled work order.",
  "rt.off.greeter.greet": [
@@ -1416,5 +1417,6 @@
  "rt.a.prompt.shuttle": "Search the shuttle",
  "rt.a.text.shuttle": "COURTESY SHUTTLE · ROBOTORIUM TO ANYWHERE (ANYWHERE NOT INCLUDED). The cargo bay is open. The pilot's seat is empty, and so is the jump seat, and so is the sky.",
  "rt.a.x.glimpse": "Through the glass the floor drops away into the dark: Area X. Far down, a column of light, turning. Figures stand round it facing in. None of them moves. Then one of them does.",
- "rt.a.x.glimpse_office": "The Footfall Office's glass looks down into Area X. Something below is pacing, slowly, right under your feet. Every footfall counter in the office reads zero."
+ "rt.a.x.glimpse_office": "The Footfall Office's glass looks down into Area X. Something below is pacing, slowly, right under your feet. Every footfall counter in the office reads zero.",
+ "rt.a.quiet.roused": "The shot rings down the arcade, and the concourse answers: overhead, on every ceiling, a thousand small legs start to move. Somewhere a demo pod chimes."
 }

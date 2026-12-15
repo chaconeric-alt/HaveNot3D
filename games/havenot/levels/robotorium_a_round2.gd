@@ -1,9 +1,10 @@
 extends SelfTestPart
 ## Concourse A's playtest round (Eric's playtesters, 14 Dec), checked and played by script (robotorium_a_test.gd calls
 ## early() before robotorium_a_play.gd, run() after it, and fall() at its very end, since a fall ends the run):
-##   Fights from behind: eight demo pods, shut, a robot asleep in each; walked past, nothing comes out; a few cells on
-##     that wave's pods open and their robots come out hunting, and the next wave's stay shut. A floor vent, walked past,
-##     opens behind and lets out what was under it.
+##   The first leg quiet (robotorium_a_first_leg.gd): walked through, nothing wakes; a shot, and all of it does.
+##   Fights from behind, past the Court: four demo pods, shut, a robot asleep in each; walked past, nothing comes out;
+##     a few cells on that wave's pods open and their robots come out hunting, and the next wave's stay shut. A floor
+##     vent, walked past, opens behind and lets out what was under it.
 ##   The first back doors: A1's, A5's and A6's locked from the shop side; the push bar on the back of house's side
 ##     opens each. What back-trackers find: the unopened delivery, the Hotbox's case with its coolant and a gun.
 ##   The windows: each rim window and each bay of the Overlook's glass is its wall's face, the rock behind it no
@@ -23,6 +24,7 @@ const PAD := Rect2i(33, 32, 6, 5)
 func early() -> void:
 	pl.max_hp = 100000.0
 	pl.hp = pl.max_hp
+	await load("res://games/havenot/levels/robotorium_a_first_leg.gd").new(self).run()
 	await _vent()
 	await _pods()
 
@@ -57,35 +59,36 @@ func _kill(list: Array) -> void:
 
 
 func _vent() -> void:
-	var vent := thing("floor_vent_1") as Prop
-	go(Vector2i(9, 15))
+	var vent := thing("floor_vent_3") as Prop
+	go(Vector2i(49, 15))
 	await frames(20)
-	var shut_before: bool = not vent.remember().get("open", false) and _alive("floor_vent_1_out").is_empty()
-	go(Vector2i(11, 15))
+	var shut_before: bool = not vent.remember().get("open", false) and _alive("floor_vent_3_out").is_empty()
+	go(Vector2i(51, 15))
 	await frames(75)
-	var out := _alive("floor_vent_1_out")
+	var out := _alive("floor_vent_3_out")
 	var near: bool = out.all(func(a: Actor) -> bool: return a.global_position.distance_to(vent.global_position) < 4.5)
-	say(shut_before and vent.remember().get("open", false) and out.size() == 4 and near,
-		"a floor vent walked past opens behind the player and four roaches come up out of it (%s)" % [[shut_before, vent.remember().get("open", false), out.size(), near,
+	say(shut_before and vent.remember().get("open", false) and out.size() == 3 and near,
+		"past the Court, a floor vent walked past opens behind the player and three roaches come up out of it (%s)" % [[shut_before, vent.remember().get("open", false), out.size(), near,
 		out.map(func(a: Actor) -> float: return snappedf(a.global_position.distance_to(vent.global_position), 0.1))]])
 	_kill(out)
 
 
 func _pods() -> void:
-	var pods: Array = level.get_children().filter(func(n: Node) -> bool: return n is Station and str((n as Station).e.get("prop", "")) == "rt_demo_pod")
+	var pods: Array = level.get_children().filter(func(n: Node) -> bool: return n is Station and str((n as Station).e.get("prop", "")) == "rt_demo_pod" \
+		and str((n as Station).e.get("tag", "")).begins_with("pods_e"))      # (the first leg's opened to its shot)
 	var shut: bool = pods.all(func(s: Station) -> bool: return s.open_amount() < 0.1 and s.bot != null and not s.bot.awake)
-	var first: Array = _alive("pods_w1")
-	go(Vector2i(13, 15))                             # past the first wave's pods, short of its line
+	var first: Array = _alive("pods_e1")
+	go(Vector2i(55, 15))                             # past the first eastern wave's pods, short of its line
 	await frames(60)
 	var still: bool = first.all(func(a: Actor) -> bool: return not a.awake)
-	go(Vector2i(14, 15))
+	go(Vector2i(56, 15))
 	await frames(120)
 	var woke: bool = first.size() == 2 and first.all(func(a: Actor) -> bool: return a.awake and a.dock == null)
-	var opened: bool = pods.filter(func(s: Station) -> bool: return str(s.e.get("tag", "")) == "pods_w1").all(func(s: Station) -> bool: return s.open_amount() > 0.9)
-	var next_shut: bool = _alive("pods_w2").all(func(a: Actor) -> bool: return not a.awake)
+	var opened: bool = pods.filter(func(s: Station) -> bool: return str(s.e.get("tag", "")) == "pods_e1").all(func(s: Station) -> bool: return s.open_amount() > 0.9)
+	var next_shut: bool = _alive("pods_e2").all(func(a: Actor) -> bool: return not a.awake)
 	var behind: bool = first.all(func(a: Actor) -> bool: return a.global_position.x < pl.global_position.x)
-	say(pods.size() == 8 and shut and still and woke and opened and next_shut and behind,
-		"eight demo pods shut on sleeping robots; walked past, nothing; a few cells on, the first two open behind the player and their robots come out, the next two still shut (%s)" % [
+	say(pods.size() == 4 and shut and still and woke and opened and next_shut and behind,
+		"past the Court, four demo pods shut on sleeping robots; walked past, nothing; a few cells on, the first two open behind the player and their robots come out, the next two still shut (%s)" % [
 		[pods.size(), shut, still, woke, opened, next_shut, behind]])
 	_kill(first)
 

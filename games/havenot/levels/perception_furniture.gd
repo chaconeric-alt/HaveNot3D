@@ -12,7 +12,11 @@ extends RefCounted
 ##     go round the run's end and reach the player, without getting stuck on the way (`_run_end`);
 ##   - an aisle marker's post just off the line between a hunting Custodian (two metres across) and the player, where it
 ##     stood between the big body's rays as they were (Eric, 15 Dec: a Custodian held up by an aisle marker): it must
-##     go round it, not into it (`_post`).
+##     go round it, not into it (`_post`);
+##   - a row of shelving across the hall with a gap in its middle that a Custodian cannot fit through (two bins 1.6 m
+##     apart: the walking graph sees the cell open) and a way round at its end, the player beyond (Eric, 15 Dec: "The
+##     robot can't find its way through the shelves--maybe it's too big?"): the Custodian, stuck at the gap, finds it
+##     too narrow and goes round, and the next Custodian goes round without getting stuck at all (`_squeeze`).
 ## Each thing and monster is made where it is needed and taken away after.
 
 const REACH := 2.0                    # the Nurse Bot's
@@ -30,6 +34,7 @@ func run() -> void:
 	await _on_route()
 	await _run_end()
 	await _post()
+	await _squeeze()
 
 
 func _body() -> void:
@@ -96,6 +101,41 @@ func _post() -> void:
 	t.say(r[0] < 2.8 and clean, "a hunting Custodian goes round an aisle marker's post just off its line to you, not into it (%.1f m, %.1f s; stuck %d times)" % [
 		r[0], r[1], m.move.steer.stuck_total if m != null else -1])
 	await _done(m, post)
+
+
+func _squeeze() -> void:
+	var was: Vector3 = t.pl.global_position          # (put back after, and everything made here taken away: the
+	var had: Array = t.level.things.keys()           # Chatterpillar's check after this one is carried along this row)
+	var cells := [Vector2i(5, 4), Vector2i(5, 5), Vector2i(5, 7), Vector2i(5, 8)]
+	var made: Array = cells.map(func(c: Vector2i) -> Node3D: return t.level.spawn_thing({"prop": "rt_shop_gondola", "face": "e"}, c))
+	for z in [-1.3, 1.3]:
+		made.append(t.level.spawn_thing({"prop": "rt_shop_bin", "face": "e", "offset": [0, 0, z]}, Vector2i(5, 6)))
+	var gap_open: bool = t.level.is_open(5, 6, 0) and not t.level.is_blocked(Vector2i(5, 6), 0)
+	_put(Vector2i(2, 6), Vector3.ZERO)
+	var m := t.level.spawn_thing({"actor": "custodian"}, Vector2i(8, 6)) as Actor
+	var r: Array = await _reaches(m, 25.0, 2.8)
+	var learned: bool = t.level.narrow_for(float(m.d.get("radius", 0.5))).any(func(c: Array) -> bool: return c[0] == Vector2i(5, 6))
+	await _done(m, null)
+	_put(Vector2i(2, 6), Vector3.ZERO)
+	var m2 := t.level.spawn_thing({"actor": "custodian"}, Vector2i(8, 6)) as Actor
+	var r2: Array = await _reaches(m2, 25.0, 2.8)
+	var stuck2: int = m2.move.steer.stuck_total if m2 != null else -1
+	t.say(gap_open and r[0] < 2.8 and learned and r2[0] < 2.8 and stuck2 == 0,
+		"a hunting Custodian at a gap in the shelving too narrow for it finds it so and goes round its end to you (%.1f m, %.1f s), and the next goes round without getting stuck (%.1f m, %.1f s; stuck %d times)" % [r[0], r[1], r2[0], r2[1], stuck2])
+	await _done(m2, null)
+	for n in made:
+		if n != null:
+			n.queue_free()
+	for k in t.level.things.keys():                 # (the goods on the shelves too)
+		var n: Variant = t.level.things[k]
+		if not k in had and n is Node and is_instance_valid(n) and not n is Actor:
+			(n as Node).queue_free()
+	for c in cells:
+		t.level.block(c, false)
+	t.level.narrow.clear()
+	t.pl.global_position = was
+	t.pl.velocity = Vector3.ZERO
+	await t.frames(5)
 
 
 ## Alerted, how near does `m` get to the player within `limit` seconds: [nearest metres, seconds taken].

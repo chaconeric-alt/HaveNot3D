@@ -2042,6 +2042,14 @@
    }
   },
   {
+   "item": "rt_baton",
+   "at": [
+    28,
+    14
+   ],
+   "tag": "lz1_baton"
+  },
+  {
    "prop": "cu_camera_dome",
    "at": [
     31,
@@ -4031,6 +4039,20 @@
   }
  ],
  "triggers": [
+  {
+   "on": {
+    "type": "pickup",
+    "name": "lz1_baton"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.lz1.baton_taken",
+     "kind": "key"
+    }
+   ],
+   "once": true
+  },
   {
    "on": {
     "type": "every",

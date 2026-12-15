@@ -4,6 +4,9 @@ behind, the locked back doors, the windows onto the Wasteland, the Shuttle Pad, 
 """
 
 LINES = {
+    # the first leg, deep asleep (robotorium_a_quiet.py; Eric, 15 Dec)
+    'quiet.roused': "The shot rings down the arcade, and the concourse answers: overhead, on every ceiling, a thousand "
+                    "small legs start to move. Somewhere a demo pod chimes.",
     # the fights from behind (robotorium_a_ambush.py)
     'ambush.pods_w1': "Behind you, a chime, and a pleasant voice: DEMO MODE ACTIVATED. The display pods are opening.",
     'ambush.pods_w2': "Another chime behind you. Two more demo units, eager to show you what they can do.",

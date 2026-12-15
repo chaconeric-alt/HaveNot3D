@@ -18,6 +18,7 @@ cannot do yet, and the new monsters, models and sounds, come in later phases (th
     robotorium_a_outside.py the windows onto the Wasteland, the view, the Shuttle Pad on the open sky
     robotorium_a_area_x.py  the look down into Area X
     robotorium_a_ambush.py  the demo pods and floor vents that open behind you
+    robotorium_a_quiet.py   the first leg deep asleep until the first loud shot
     robotorium_a_backtrack.py   the first back doors, locked from the shop side, and what is behind them
     robotorium_a_talk.py    what the panels and people say and do
     robotorium_a_words.py   every line (written into words/robotorium.json)
@@ -38,6 +39,7 @@ import robotorium_a_talk as T
 import robotorium_a_outside as outside
 import robotorium_a_area_x as area_x
 import robotorium_a_ambush as ambush
+import robotorium_a_quiet as quiet
 import robotorium_a_backtrack as backtrack
 
 A = 'a'
@@ -113,6 +115,7 @@ def build():
     F.tag('rim_w', (17, 30), (21, 30))
     F.tag('a12_front', (65, 14), (66, 14), (67, 14))
     triggers(F)
+    quiet.place(F)                                    # and the first leg deep asleep until a shot (Eric, 15 Dec)
     L = {"id": "robotorium_a", "name": "The Robotorium: Concourse A", "kit": "robotorium", "style": "rt_lobby",
          "intro": w('intro'), "ambient_energy": 0.42, "threat": 1,
          "objectives": [{"text": w('objective.badge'), "done": "rt_staff_badge"},

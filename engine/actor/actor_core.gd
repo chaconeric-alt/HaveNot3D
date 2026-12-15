@@ -220,11 +220,18 @@ func anger() -> void:
 ## `startle_time`. What it knows from what woke it is ActorAware's (noticed). Every one startles (ActorStartle), makes
 ## its alert sound and wakes the others near it (ActorSenses.wake_others); woken by seeing them or being hurt, it also
 ## calls the others of its side (ActorAware.woke).
+## Deep asleep (its entry's `asleep`, or its station's): sight, a call or another's fall does not wake it; only the
+## level (`wake`), a hit, or a loud noise (ActorSenses.LOUD: gunfire, a blast, a klaxon). Concourse A's first leg (Eric,
+## 15 Dec: walked through quietly, nothing stirs).
+func deep_asleep() -> bool:
+	return bool(e.get("asleep", false)) or (dock != null and (dock.get("e") as Dictionary).get("asleep", false))
+
+
 func alert(how := "told", at: Variant = null) -> void:
 	if awake or dead or off_duty or powered_down:
 		return
-	if dock != null and (dock.get("e") as Dictionary).get("asleep", false) and not how in ["woken", "hurt", "pain", "heard"]:
-		return                                       # deep asleep in its station: only the level, a hit or a noise wakes it
+	if deep_asleep() and not how in ["woken", "hurt", "pain", "heard"]:
+		return                                       # deep asleep: only the level, a hit or a loud noise wakes it
 	if dock != null:                                 # in its station: the station opens first, then switches it on
 		dock.release()
 		return

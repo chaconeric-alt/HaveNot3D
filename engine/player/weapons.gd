@@ -1,8 +1,8 @@
 extends Node
 ## PlayerWeapons - what the player carries and fires: the weapons (ids into defs/weapons), ammo by kind, the one in
 ## hand and its model in the camera's hand, its kick (recoil, and the view's climb), and firing: hitscan rays or
-## projectiles, with spread, pellets and fall-off as the weapon's def says. A gun with a magazine fires from it and
-## reloads (PlayerMagazines). A shot is heard by every actor in the level.
+## projectiles, with spread, pellets and fall-off as the weapon's def says, or a blow (PlayerMelee). A gun with a
+## magazine fires from it and reloads (PlayerMagazines). A shot is heard by every actor in the level.
 class_name PlayerWeapons
 
 const NOISE := 30.0              # metres a shot carries, for a weapon whose def does not say (its "noise"; 0 is silent)
@@ -16,6 +16,7 @@ var climb := 0.0                  # radians the view has climbed with the last s
 var mags: PlayerMagazines         # the rounds loaded in each gun with a magazine, and reloading
 var fit: PlayerFittings           # box magazines fitted, guns carried as pairs: every gun is read through it
 var trigger := PlayerTrigger.new()  # bursts, spinning up, a charged shot (Q)
+var melee: PlayerMelee            # a weapon swung (its def's `melee`): the blow, and the hand's chop
 var steadying := false            # the aim key held on a gun that steadies rather than zooms (`aim`: "steady")
 var _shot_mul := 1.0              # the shot going: a charged shot's damage times
 var _alt_cool := 0.0              # the mount's wait (`alt`), apart from the gun's
@@ -37,6 +38,7 @@ func setup(player: Player) -> void:
 		weapons.append(wid)
 	fit = PlayerFittings.new(pl.cfg.get("fitted", {}), pl.cfg.get("pairs", []))
 	mags = PlayerMagazines.new(self, pl.cfg.get("mags", {}))
+	melee = PlayerMelee.new(pl)
 	equip(0)
 
 
@@ -263,7 +265,7 @@ func step(dt: float, zoom: float, bob: float, pressing: bool) -> void:
 	var r := mags.pose()                             # reloading: the gun dips, tips and comes back
 	pl.hold.position = hp_off + Vector3(-_sway.x + cos(bob) * 0.012, _sway.y + abs(sin(bob)) * 0.014 - _switch * 0.4 - zoom * 0.5 - r * 0.16, recoil * 0.07)      # zoomed: the gun drops out of the scope's view
 	pl.hold.visible = zoom < 0.85
-	pl.hold.rotation = Vector3(0.05 + recoil * 0.22 - _switch * 0.8 - r * 0.55, 0.06 - _sway.x * 1.5, r * 0.45)
+	pl.hold.rotation = Vector3(0.05 + recoil * 0.22 - _switch * 0.8 - r * 0.55, 0.06 - _sway.x * 1.5, r * 0.45) + melee.pose(dt)
 	_cool -= dt
 	_alt_cool -= dt
 	if not w.is_empty() and trigger.wants(dt, w, pressing and not pl.safe(), _fire_held, cooled()):
@@ -316,6 +318,8 @@ func fire(w: Dictionary, wid := "") -> bool:
 	var spread := next_spread(w)
 	_cool = trigger.cooldown(w)
 	_shot_mul = trigger.spend(wid, w)
+	if w.has("melee"):                               # swung, not fired (PlayerMelee)
+		return melee.swing(w, wid, _shot_mul)
 	var held := 1.0 - (float(w.get("steady", 0.66)) if steadying else 0.0)       # steadied by the aim key
 	recoil = min(2.0, recoil + w.get("recoil", 0.5) * held)
 	climb = minf(climb + deg_to_rad(w.get("climb", 0.0)) * held, deg_to_rad(MAX_CLIMB))
@@ -334,6 +338,7 @@ func fire(w: Dictionary, wid := "") -> bool:
 		else:
 			_ray(w, mz, dir, c)
 	pl.level.perception.noise(pl.global_position + Vector3(0, 1.4, 0), float(w.get("noise", NOISE)), "gunfire", pl)
+	Events.emit("player.fired", {"weapon": wid, "loud": float(w.get("noise", NOISE)) > PlayerMelee.QUIET})
 	Game.changed.emit()
 	return true
 

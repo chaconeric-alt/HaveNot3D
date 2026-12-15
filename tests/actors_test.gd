@@ -7,14 +7,17 @@ extends SelfTestPart
 ## the time a player would need. Known to be
 ## flaky: a fleeing monster can still outlast the limit, and there is sometimes no spot to stand in a tight corner.
 ## A weapon whose blast hurts the one who fires it (the rocket launcher: "self" in its projectile's "blast") is left
-## out: these fights are fought up close, and it has its own test on the Proving Range (range_test.gd).
+## out: these fights are fought up close, and it has its own test on the Proving Range (range_test.gd). So is a weapon
+## that is swung (`melee`, the Loss Prevention Baton): these fights are fought from 3 to 5 m, out of its reach, and it
+## has its own test there too (range_melee.gd).
 
 const STALL := 120          # frames with no damage landing before the player looks for another spot
 
 
 func run() -> void:
 	for wid in LM.defs.get("weapons", {}):
-		if not _hurts_user(wid) and not LM.get_def("weapons", wid).get("mounted", false):      # a mount is fired from its gun
+		var w: Dictionary = LM.get_def("weapons", wid)
+		if not _hurts_user(wid) and not w.get("mounted", false) and not w.has("melee"):      # a mount is fired from its gun
 			pl.give_weapon(wid)
 	for k in pl.ammo:
 		pl.ammo[k] = 9999

@@ -8,13 +8,15 @@ extends SelfTestPart
 ## weapons' stat cards and the screen that sets them side by side (range_cards.gd); and bursts, spinning up, charged
 ## shots, aim that steadies and heavy guns (range_triggers.gd); drift, a laser scope, a smart sight, a grenade launcher
 ## under a rifle, and monsters that see one of their own shot (range_sights.gd); box magazines and pairs
-## (range_fittings.gd).
+## (range_fittings.gd); a weapon swung, not fired: the Loss Prevention Baton, quiet, hard on the unaware
+## (range_melee.gd).
 
 const Magazines := preload("res://games/havenot/levels/range_magazines.gd")
 const Cards := preload("res://games/havenot/levels/range_cards.gd")          # the weapons' stat cards
 const Triggers := preload("res://games/havenot/levels/range_triggers.gd")    # bursts, spin up, charged shots, steady aim, heavy guns
 const Sights := preload("res://games/havenot/levels/range_sights.gd")        # drift, a laser, a smart sight, a mount; monsters that see
 const Fittings := preload("res://games/havenot/levels/range_fittings.gd")    # box magazines, pairs
+const Melee := preload("res://games/havenot/levels/range_melee.gd")          # a weapon swung: the baton
 
 
 func replaces_standard() -> bool:
@@ -33,6 +35,7 @@ func run() -> void:
 	await Triggers.new(self).run()
 	await Sights.new(self).run()
 	await Fittings.new(self).run()
+	await Melee.new(self).run()
 
 
 func _the_types() -> void:

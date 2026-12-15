@@ -17,6 +17,8 @@ var _see_t := 0.0
 const WAKE := 10.0                # metres through the air that waking (its alert sound) carries to others
 
 
+const LOUD := ["gunfire", "explosion", "klaxon"]     # the noises that wake the deep asleep (ActorCore.deep_asleep)
+
 func setup(actor: Actor) -> void:
 	a = actor
 	d = actor.d
@@ -98,6 +100,8 @@ func hear(from: Vector3, kind := "", about: Variant = null, by: Node = null) -> 
 			a.aware.told(at)
 		return
 	if not a.awake:
+		if a.deep_asleep() and not kind in LOUD:      # a radio, a blow: nothing to wake the deep asleep
+			return
 		a.alert("heard", at)
 	else:
 		a.aware.heard(at)

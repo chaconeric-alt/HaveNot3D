@@ -78,6 +78,8 @@ static func rows(wid: String, ammo: Dictionary = {}, gear: Array = [], as_is: Di
 ## What sets it apart, in words: a burst, spinning up, a charged shot, aim that steadies, weight; "—" for none.
 static func specials(w: Dictionary) -> String:
 	var bits: Array = []
+	if w.get("melee") is Dictionary:
+		bits.append(_word("stat_melee", "swung, quiet: %.0f times as hard on the unaware") % float(w["melee"].get("sneak", 1.0)))
 	if w.get("burst") is Dictionary:
 		bits.append(_word("stat_burst", "bursts of %d") % int(w["burst"].get("shots", 3)))
 	if w.get("spin_up") is Dictionary:

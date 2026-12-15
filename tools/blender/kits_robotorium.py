@@ -353,6 +353,22 @@ def stunner():
     return dict(objects=[m.to_object()], meta=dict(type='weapon', muzzle=(0, -0.29, 0.04)))
 
 
+def baton():
+    """The Loss Prevention baton (Eric, 15 Dec: a hand-to-hand weapon, used silently): a telescoping steel baton, three
+    stages out of a ribbed rubber grip, a ball tip, the mall's crest on the cap. Held as a gun is, pointing ahead."""
+    m = Mesh('rt_baton')
+    m.cyl(0.021, 0.17, at=(0, 0.06, 0), rot=(90, 0, 0), mat='rubber', seg=10)
+    for k in range(5):
+        m.cyl(0.023, 0.012, at=(0, 0.0 + k * 0.03, 0), rot=(90, 0, 0), mat='rubber', seg=10)
+    m.cyl(0.024, 0.02, at=(0, 0.155, 0), rot=(90, 0, 0), mat='rt_navy', seg=10)
+    m.cyl(0.016, 0.015, at=(0, 0.17, 0), rot=(90, 0, 0), mat='gold', seg=8)
+    for k, (r, y0, ln) in enumerate(((0.015, -0.02, 0.2), (0.012, -0.2, 0.19), (0.009, -0.37, 0.18))):
+        m.cyl(r, ln, at=(0, y0 - ln / 2 + 0.01, 0), rot=(90, 0, 0), mat='chrome', seg=10)
+        m.cyl(r + 0.002, 0.012, at=(0, y0 + 0.005, 0), rot=(90, 0, 0), mat='rt_steel', seg=10)
+    m.ball(0.017, at=(0, -0.56, 0), mat='chrome', seg=10)
+    return dict(objects=[m.to_object()], meta=dict(type='weapon', muzzle=(0, -0.56, 0)))
+
+
 PROPS = {
     'rt_balance_engine': balance_engine, 'rt_lift_car': lift_car, 'rt_breakers': breakers, 'rt_hopper': hopper,
     'rt_door_broken': broken_door, 'rt_valve': valve, 'rt_collapse': collapse,
@@ -371,7 +387,7 @@ PROPS = {
     'rt_multitool': small('rt_multitool', ((0.2, 0.04, 0.05), (0, 0, 0), 'rt_red'), ((0.08, 0.02, 0.02), (0.13, 0, 0.01), 'chrome')),
     'rt_toolbox': small('rt_toolbox', ((0.5, 0.22, 0.22), (0, 0, 0), 'rt_red'), ((0.3, 0.04, 0.06), (0, 0, 0.14), 'chrome')),
     'rt_capsule': small('rt_capsule', ((0.12, 0.12, 0.3), (0, 0, 0), 'chrome'), ((0.13, 0.13, 0.08), (0, 0, 0.12), 'rt_teal')),
-    'rt_coins': coins, 'rt_locket': locket, 'rt_stunner': stunner,
+    'rt_coins': coins, 'rt_locket': locket, 'rt_stunner': stunner, 'rt_baton': baton,
 }
 
 PROPS.update(ATELIER.PROPS)                     # SVELTE's body booth and the High Fashion Monoids' mannequins

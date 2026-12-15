@@ -9,7 +9,7 @@ class_name Schema
 const WEAPON := ["name", "model", "kit", "hold", "scale", "ammo", "per_shot", "pickup_ammo", "damage", "pellets", "spread", "noise",
 	"rate", "auto", "range", "falloff", "falloff_from", "projectile", "recoil", "kick", "sound", "color", "kind", "tier",
 	"mag", "reload", "reload_each", "reload_sound", "climb", "settle", "first_exact", "burst", "spin_up", "hot_shot", "aim", "steady", "heavy",
-	"drift", "laser", "smart", "alt", "mounted", "hands"]
+	"drift", "laser", "smart", "alt", "mounted", "hands", "melee"]
 const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale", "robot", "hp", "armor", "takes", "mass", "gib", "speed", "accel", "turn", "radius",
 	"height", "center", "eye", "fly", "mount", "still", "sight", "hearing", "wake_sight", "behavior", "keep", "attacks",
 	"flee_below", "flee_text", "barks", "bark_color", "drops", "explode", "sounds", "blood", "clips", "walk_rate",
@@ -64,7 +64,7 @@ const THING_KINDS := {
 	"target": ["target"],
 	"station": ["station", "actor", "shut", "wake", "asleep", "blocks", "robot_needs", "faction", "hail", "talk", "keep_to", "pictures"],
 	"maker": ["maker", "every", "zone", "when", "off", "max", "model", "say"],
-	"actor": ["actor", "still", "alert", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
+	"actor": ["actor", "still", "alert", "asleep", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
 		"roam", "greet", "faction", "patrol", "keep_to", "hail", "on"],
 	"set": ["set", "scheme", "pictures", "blocks"],      # furniture laid out together (PropSets)
 	"prop": ["prop", "use", "hp", "loot", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",

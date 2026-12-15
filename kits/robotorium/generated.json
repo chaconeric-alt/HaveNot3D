@@ -27,6 +27,15 @@
    },
    "type": "prop"
   },
+  "rt_baton": {
+   "model": "models/rt_baton.glb",
+   "muzzle": [
+    0,
+    0,
+    0.56
+   ],
+   "type": "weapon"
+  },
   "rt_blade": {
    "model": "models/rt_blade.glb",
    "type": "item"

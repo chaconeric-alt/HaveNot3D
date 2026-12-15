@@ -1498,6 +1498,19 @@
     0.3
    ]
   },
+  "rt_baton": {
+   "name": "Loss Prevention Baton",
+   "kind": "weapon",
+   "weapon": "rt_baton",
+   "bulk": 2,
+   "model": "rt_baton",
+   "kit": "robotorium",
+   "glow": [
+    0.8,
+    0.85,
+    0.95
+   ]
+  },
   "rt_stunner": {
    "name": "Mall Watch Stunner",
    "kind": "weapon",
@@ -2150,6 +2163,25 @@
     -0.2,
     -0.42
    ]
+  },
+  "rt_baton": {
+   "name": "Loss Prevention Baton",
+   "tier": 1,
+   "noise": 2,
+   "model": "rt_baton",
+   "kit": "robotorium",
+   "ammo": null,
+   "damage": 22,
+   "rate": 1.6,
+   "range": 2.4,
+   "kind": "melee",
+   "melee": {"arc": 50, "sneak": 3},
+   "sound": "swing",
+   "spread": 0,
+   "recoil": 0,
+   "kick": 0.02,
+   "hold": [0.26, -0.26, -0.4],
+   "hands": 1
   }
  },
  "projectiles": {

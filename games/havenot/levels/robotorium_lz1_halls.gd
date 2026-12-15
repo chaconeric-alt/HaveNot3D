@@ -5,7 +5,8 @@ extends SelfTestPart
 ##     the far end, and stays there; the thing in the dark keeps to it and does not come out for the player.
 ##   Guest Services: OPEN CONCOURSE A FOR BUSINESS raises the A shutter, and the player walks into the bay behind it.
 ##   The Security Office: its monitors cycle (Concourse C's three frames every 2 s, the dark's every 0.4 s), the plan
-##     of the plate on its wall; a camera chosen at the desk shows its still on the panel.
+##     of the plate on its wall; a camera chosen at the desk shows its still on the panel; the Loss Prevention baton lies
+##     there, and walked over, it is the player's (Eric, 15 Dec: "a hand to hand weapon in Landing Zone 1").
 
 
 func run() -> void:
@@ -110,3 +111,10 @@ func _security() -> void:
 	say(Game.hud.in_panel() and Game.hud.panel_pictures().size() >= 1,
 		"  a camera chosen at the desk shows its still on the panel")
 	await _close()
+	var baton := thing("lz1_baton")
+	var had: bool = pl.weapons.has("rt_baton")
+	var there := baton != null                       # (asked before: taken, it is gone)
+	if there:
+		pl.global_position = baton.global_position + Vector3(0, 0.05, 0)
+		await frames(20)
+	say(there and not had and pl.weapons.has("rt_baton"), "  the Loss Prevention baton lies in the Security Office, and walked over, it is the player's")
