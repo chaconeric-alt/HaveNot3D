@@ -342,8 +342,26 @@
      }
     ]
    },
-   "model": "actors/pl_fizz_mite.glb",
-   "kit": "port_liberty",
+   "model": "actors/fizz_mite_tripo.glb",
+   "own_materials": true,
+   "scale": 0.6,
+   "jelly": {
+    "amp": 0.003,
+    "speed": 3.0,
+    "freq": 14.0,
+    "glow": [
+     0.35,
+     0.85,
+     1.0
+    ],
+    "glow_energy": 0.18,
+    "pulse": 0.6,
+    "wet": 0.5,
+    "bubbles": 14,
+    "bubble_size": 0.3,
+    "bubble_rate": 0.9,
+    "bubble_light": 0.5
+   },
    "hp": 8,
    "speed": 6.5,
    "accel": 60,

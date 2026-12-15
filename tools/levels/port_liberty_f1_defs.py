@@ -29,8 +29,13 @@ actors = {
                       bob=dict(height=0.08, rate=1.6)),
     'pl_dry_martini': robot('Dry Martini', 'pl_martini', 'martini', kicker='TEMPERANCE', colour=(0.8, 0.95, 1.0)),
     'pl_doctor_happy': robot('Doctor Happy', 'pl_pharmabot', 'happy', hp=70, height=2.0, kicker='PHARMACY', colour=(0.4, 0.75, 1.0)),
+    # Eric's Tripo model (tools/blender/adopt_fizz_mite.py, 14 Dec): a mite with a pale sac that fizzes (the jelly
+    # shader's bubbles, on the sac alone) and glows with the chemical in it.
     'pl_fizz_mite': dict(
-        name='Fizz Mite', talk=creature_talk('mite'), model='actors/pl_fizz_mite.glb', kit=K, hp=8, speed=6.5, accel=60,
+        name='Fizz Mite', talk=creature_talk('mite'), model='actors/fizz_mite_tripo.glb', own_materials=True, scale=0.6,
+        jelly=dict(amp=0.003, speed=3.0, freq=14.0, glow=[0.35, 0.85, 1.0], glow_energy=0.18, pulse=0.6, wet=0.5,
+                   bubbles=14, bubble_size=0.3, bubble_rate=0.9, bubble_light=0.5),
+        hp=8, speed=6.5, accel=60,
         radius=0.3, height=0.45, eye=0.3, sight=14, hearing=12, behavior='chaser', blood=[0.35, 0.8, 1.0],
         walk_rate=1.4, bob=dict(height=0.06, rate=7.0),
         gait=dict(burst=[0.25, 0.6], pause=[0.08, 0.25], fast=1.35, weave=0.4, weave_rate=9),

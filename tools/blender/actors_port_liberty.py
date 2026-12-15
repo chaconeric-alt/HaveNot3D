@@ -1,7 +1,6 @@
 """actors_port_liberty.py - Port Liberty's creatures and security machines as rigged monsters (the design doc "Port
-Liberty: level spec"). Floor One's: the Fizz Mite, a fist-sized sac of fizzing chemical on six thread legs; the Lost
-Guest, a fungal mass grown out of a hotel bathrobe (the Velvet Creeper, once a heap of tendrils here, is Eric's Tripo
-model since 14 Dec: adopt_velvet_creeper.py). Floor Two's: the Marrow Slug, the Kibble Brood, the collector (a floating debt robot) and the cell patrol. Each
+Liberty: level spec"). Floor One's: the Lost Guest, a fungal mass grown out of a hotel bathrobe (the Fizz Mite and the
+Velvet Creeper, once built here, are Eric's Tripo models since 14 Dec: adopt_fizz_mite.py, adopt_velvet_creeper.py). Floor Two's: the Marrow Slug, the Kibble Brood, the collector (a floating debt robot) and the cell patrol. Each
 has the clips every monster plays (idle, walk, attack, hurt, die) on a rig of two or three bones, so it breathes,
 sways and lunges rather than sliding about stiff. Their materials are the Port Liberty kit's (their defs say "kit":
 "port_liberty"). Built with build_all.py into actors/.
@@ -19,33 +18,6 @@ import kits_port_liberty as PL
 def _kit():
     mz.define_materials(PL.MATS)
     mz.ATLAS = {}
-
-
-def fizz_mite():
-    """The Fizz Mite: a translucent blue sac with a glowing core, six thread legs; it pulses as it breathes, bobs as it
-    darts, and lunges to bite."""
-    _kit()
-    m = Mesh('pl_fizz_mite')
-    m.bone = 'legs'
-    for k in range(6):
-        a = math.radians(30 + k * 60)
-        m.tube([(0.15 * math.cos(a), 0.15 * math.sin(a), 0.25), (0.3 * math.cos(a), 0.3 * math.sin(a), 0.2),
-                (0.36 * math.cos(a), 0.36 * math.sin(a), 0.0)], 0.012, mat='pl_dark', seg=4)
-    m.bone = 'sac'
-    m.ball(0.22, at=(0, 0, 0.3), mat='pl_sac', seg=12, scale=(1.0, 1.1, 0.85))
-    m.ball(0.1, at=(0, 0, 0.3), mat='pl_chem_glow', seg=8)
-    ob = m.to_object()
-    r = Rig('pl_fizz_mite_rig')
-    r.bone('legs', (0, 0, 0), (0, 0, 0.2))
-    r.bone('sac', (0, 0, 0.2), (0, 0, 0.5), 'legs')
-    r.build(ob)
-    r.clip('idle-loop', 1.6, {'sac': cyc(1.6, 8, lambda p: ((0, 0, 0), (0, 0, 0), (1 + 0.06 * sn(p), 1 + 0.06 * sn(p), 1 - 0.05 * sn(p))))})
-    r.clip('walk-loop', 0.4, {'sac': cyc(0.4, 4, lambda p: ((6 * sn(p), 0, 0), (0, 0, 0.04 * abs(sn(p)))))})
-    r.clip('attack', 0.45, {'sac': [(0, (0, 0, 0), (0, 0, 0)), (0.15, (-25, 0, 0), (0, -0.18, 0.05)), (0.45, (0, 0, 0), (0, 0, 0))]})
-    r.clip('hurt', 0.25, {'sac': [(0, (0, 0, 0)), (0.08, (0, 18, 0)), (0.25, (0, 0, 0))]})
-    r.clip('die', 0.7, {'sac': [(0, (0, 0, 0), (0, 0, 0), (1, 1, 1)), (0.3, (0, 0, 0), (0, 0, -0.05), (1.3, 1.3, 0.6)),
-                                (0.7, (0, 0, 0), (0, 0, -0.18), (1.5, 1.5, 0.15))]})
-    return ob, r
 
 
 def lost_guest():
@@ -215,6 +187,6 @@ def cell_patrol():
     return ob, r
 
 
-ACTORS_PORT_LIBERTY = {'pl_fizz_mite': fizz_mite, 'pl_lost_guest': lost_guest,
+ACTORS_PORT_LIBERTY = {'pl_lost_guest': lost_guest,
                        'pl_marrow_slug': marrow_slug, 'pl_kibble_brood': kibble_brood, 'pl_collector': collector,
                        'pl_cell_patrol': cell_patrol}

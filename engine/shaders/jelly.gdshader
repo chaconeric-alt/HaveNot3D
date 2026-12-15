@@ -4,7 +4,8 @@ shader_type spatial;
 // With bubbles (cells to a model unit; 0, none), bubbles swell on the skin and pop, over and over (the Velvet Creeper's
 // goo, and the puddle it leaves): each cell of space holds one, at a place and a time of its own, bubble_size of the
 // cell across at its biggest, every 1 / bubble_rate seconds; where one is, the skin bulges (its light turns as on a
-// dome), shines, and its rim catches the glow.
+// dome), shines, and its rim catches the glow. With bubble_light, only where the map is lighter than that (0 to 1): the
+// Fizz Mite's pale sac fizzes, its dark legs do not.
 uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap;
 uniform sampler2D orm_tex : filter_linear_mipmap;
@@ -20,6 +21,7 @@ uniform float wet = 0.75;
 uniform float bubbles = 0.0;
 uniform float bubble_size = 0.28;
 uniform float bubble_rate = 0.5;
+uniform float bubble_light = 0.0;
 
 varying vec3 obj;
 
@@ -65,7 +67,7 @@ void fragment() {
 	float beat = 0.5 + 0.5 * sin(TIME * 1.9 + UV.y * 9.0 + UV.x * 5.0);
 	float rim = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 2.5);
 	vec3 lit = (a.rgb * glow) * glow_energy * (1.0 - pulse + pulse * beat) + glow * rim * 0.35;
-	if (bubbles > 0.0) {
+	if (bubbles > 0.0 && dot(a.rgb, vec3(0.3333)) >= bubble_light) {
 		vec4 b = bubble(obj);
 		if (b.x > 0.0) {
 			vec3 tilt = (VIEW_MATRIX * MODEL_MATRIX * vec4(b.yzw, 0.0)).xyz;

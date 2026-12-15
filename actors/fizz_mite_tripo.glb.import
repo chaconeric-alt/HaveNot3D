@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cylnjln0dmxit"
-path="res://.godot/imported/pl_fizz_mite.glb-b019e2263efec998c7d9d535fb21b439.scn"
+uid="uid://c47kx3jqe5eut"
+path="res://.godot/imported/fizz_mite_tripo.glb-e967f15fa6ba682cec9b6b7d4b230853.scn"
 
 [deps]
 
-source_file="res://actors/pl_fizz_mite.glb"
-dest_files=["res://.godot/imported/pl_fizz_mite.glb-b019e2263efec998c7d9d535fb21b439.scn"]
+source_file="res://actors/fizz_mite_tripo.glb"
+dest_files=["res://.godot/imported/fizz_mite_tripo.glb-e967f15fa6ba682cec9b6b7d4b230853.scn"]
 
 [params]
 

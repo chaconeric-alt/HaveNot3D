@@ -5,7 +5,7 @@ extends Node
 ##       bark as it is shouted, and one of `idle` while the thing has not noticed anybody. Text shrinks to fit.
 ##   "barks": ["..."], "bark_color": [r, g, b]   what it shouts while it can see its target
 ##   "jelly": {"amp": 0.02, "speed": 2.4, "freq": 7, "glow": [0.8, 0.3, 1.0], "glow_energy": 0.6, "pulse": 0.5, "wet": 0.75, "bubbles": 0,
-##            "bubble_size": 0.28, "bubble_rate": 0.5}
+##            "bubble_size": 0.28, "bubble_rate": 0.5, "bubble_light": 0}
 ##       a textured model (own_materials) wobbles, looks wet, and glows from inside with a light that breathes
 ##   "equalizer": {"glow": [1, 0.12, 0.08], "energy": 5, "idle": 0.35, "rate": 7, "bars": 8, "lo": 0.05, "hi": 0.8}
 ##       whatever is red on a textured model lights up in columns that rise and fall: low and slow at rest, full in a fight
@@ -159,7 +159,7 @@ func _make_jelly() -> void:
 		sm.set_shader_parameter("glow_energy", j.get("glow_energy", 0.6))
 		sm.set_shader_parameter("pulse", j.get("pulse", 0.5))
 		sm.set_shader_parameter("wet", j.get("wet", 0.75))
-		for k in ["bubbles", "bubble_size", "bubble_rate"]:      # bubbles on its skin, swelling and popping
+		for k in ["bubbles", "bubble_size", "bubble_rate", "bubble_light"]:      # bubbles on its skin, swelling and popping
 			if j.has(k):
 				sm.set_shader_parameter(k, float(j[k])))
 
