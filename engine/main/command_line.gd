@@ -54,6 +54,16 @@ func _process(_dt: float) -> void:
 			main.player.pitch = deg_to_rad(float(args["pitch"]))
 		if args.has("nohud"):
 			main.hud.visible = false
+		if args.has("wield"):                       # --wield=<weapon>: given it, and it in hand
+			main.player.give_weapon(str(args["wield"]))
+			main.player.equip(main.player.weapons.find(str(args["wield"])))
+		if args.has("swing") and "," in str(args["swing"]):      # --swing=<chop|slash>,<seconds>: the hand held that far into one
+			var sw: PackedStringArray = str(args["swing"]).split(",")
+			main.player.arms.melee.hold_at(sw[0], float(sw[1]))
+	if _frame == 40 and args.has("swing") and not "," in str(args["swing"]):    # --swing=<chop|slash>: one swung (with
+		var w: Dictionary = main.player.weapon()                            # --tour and --frames=1, a shot a frame)
+		if w.has("melee"):
+			main.player.arms.melee.swing(w, main.player.weapons[main.player.current], 1.0, str(args["swing"]))
 		if args.has("system"):                      # --system=<name>:<state>,...: the level's systems so, as if switched
 			for pair in str(args["system"]).split(","):
 				var kv := pair.split(":")

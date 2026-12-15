@@ -2175,7 +2175,7 @@
    "rate": 1.6,
    "range": 2.4,
    "kind": "melee",
-   "melee": {"arc": 50, "sneak": 3},
+   "melee": {"arc": 50, "sneak": 3, "swing": ["chop", "slash"]},
    "sound": "swing",
    "spread": 0,
    "recoil": 0,
