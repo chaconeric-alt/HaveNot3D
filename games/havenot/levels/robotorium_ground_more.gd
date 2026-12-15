@@ -14,7 +14,7 @@ extends SelfTestPart
 ##   The Wet Floor sign (E10): set down (G), the Scrubbers' routes keep out of its cell; taken up again with E.
 ##   The cookies (E11): thrown into a room of roaches, they go to them and feed, leaving the player alone, until eaten.
 ##   The rat (E12): robotorium_ground_rat.gd.
-##   The play-test round of 14 Dec (Dispatch, the Cooling Plant's two layers of jets, the Server Hall's cage, the
+##   The play-test round of 14 Dec (Dispatch, the Cooling Plant's fire, the Server Hall's cage, the
 ##     Returns Cage's lockers): robotorium_ground_returns.gd.
 
 

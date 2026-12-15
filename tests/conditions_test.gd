@@ -75,11 +75,24 @@ func _slots(pl: Player) -> void:
 
 ## A fragile one heals while it lasts and ends at the first hurt; a condition can refuse a stun.
 func _mend_and_stun(pl: Player) -> void:
+	var was_calm := Game.calm
+	Game.calm = true                                 # nothing turns on the player while it heals: a bite is not the condition,
+	var stood := pl.global_position                  # ... nor a trap or a shot in flight (a quiet floor, and back after)
+	var spot := quiet_spot()
+	if spot != Vector3.INF:
+		pl.global_position = spot
+		pl.velocity = Vector3.ZERO
+	var before: Array = pl.afflictions.left.keys().filter(func(k: String) -> bool: return pl.afflictions.left[k] > 0.0)
+	for k in before:                                 # ... nor burning or poison left from a fight before
+		pl.afflictions.end(k, false)
+	await frames(3)
 	pl.hp = pl.max_hp * 0.5
 	var was := pl.hp
 	Conditions.give(pl, "ct_mend")
 	await frames(60)
 	var healed := pl.hp - was
+	Game.calm = was_calm
+	pl.global_position = stood
 	pl.hurt(1.0, {})
 	var ended := not pl.afflictions.has("ct_mend")
 	Conditions.give(pl, "ct_brave")

@@ -9,7 +9,10 @@ extends RefCounted
 ##     to get round it): the player in the free part of a run's cell, just behind it, and the Nurse Bot two cells off
 ##     the other side; then the Nurse Bot in the free part of a run's cell on its side and the player beyond. The
 ##     walking graph shuts those cells and let the route go straight out of (or into) one through the shelving; it must
-##     go round the run's end and reach the player, without getting stuck on the way (`_run_end`).
+##     go round the run's end and reach the player, without getting stuck on the way (`_run_end`);
+##   - an aisle marker's post just off the line between a hunting Custodian (two metres across) and the player, where it
+##     stood between the big body's rays as they were (Eric, 15 Dec: a Custodian held up by an aisle marker): it must
+##     go round it, not into it (`_post`).
 ## Each thing and monster is made where it is needed and taken away after.
 
 const REACH := 2.0                    # the Nurse Bot's
@@ -26,6 +29,7 @@ func run() -> void:
 	await _desk()
 	await _on_route()
 	await _run_end()
+	await _post()
 
 
 func _body() -> void:
@@ -83,8 +87,19 @@ func _run_end() -> void:
 	await t.frames(5)
 
 
+func _post() -> void:
+	var post: Node3D = t.level.spawn_thing({"prop": "rt_shop_marker", "face": "n", "offset": [0, 0, 0.5]}, Vector2i(6, 6))
+	_put(Vector2i(4, 6), Vector3.ZERO)
+	var m := t.level.spawn_thing({"actor": "custodian"}, Vector2i(8, 6)) as Actor
+	var r: Array = await _reaches(m, 10.0, 2.8)
+	var clean := post != null and m != null and m.move.steer.stuck_total == 0
+	t.say(r[0] < 2.8 and clean, "a hunting Custodian goes round an aisle marker's post just off its line to you, not into it (%.1f m, %.1f s; stuck %d times)" % [
+		r[0], r[1], m.move.steer.stuck_total if m != null else -1])
+	await _done(m, post)
+
+
 ## Alerted, how near does `m` get to the player within `limit` seconds: [nearest metres, seconds taken].
-func _reaches(m: Actor, limit: float) -> Array:
+func _reaches(m: Actor, limit: float, near := REACH) -> Array:
 	await t.frames(2)
 	m.alert()
 	var best := INF
@@ -95,7 +110,7 @@ func _reaches(m: Actor, limit: float) -> Array:
 		if not is_instance_valid(m) or m.dead:
 			break
 		best = minf(best, Vector2(m.global_position.x - t.pl.global_position.x, m.global_position.z - t.pl.global_position.z).length())
-		if best < REACH:
+		if best < near:
 			break
 	return [best, n / 60.0]
 

@@ -29,6 +29,32 @@ func run() -> void:
 	pass
 
 
+## The middle of an open cell near the player, on its storey, its neighbours north and east open too, with nothing
+## lying within 6 m of it, no trap within 8 m and nothing living within 14 m: where a check is not upset by what is
+## about (a step aside taking a treasure, a sleeper woken, a bite, a trap going off). INF for none.
+func quiet_spot() -> Vector3:
+	var here := level.cell_of(pl.global_position)
+	var f := level.floor_of(pl.global_position)
+	var lying: Array = pl.get_tree().get_nodes_in_group("pickups").filter(func(p: Node) -> bool: return is_instance_valid(p))
+	var best := Vector3.INF
+	var bd := INF
+	for dy in range(-12, 13):
+		for dx in range(-12, 13):
+			var c := here + Vector2i(dx, dy)
+			if not (level.is_open(c.x, c.y, f) and level.is_open(c.x, c.y - 1, f) and level.is_open(c.x + 1, c.y, f)) \
+					or level.is_blocked(c, f) or level.is_blocked(c + Vector2i(1, 0), f) or level.ld.drops.is_drop(c.x, c.y, f):
+				continue
+			var p := level.center(c, f * level.H + 0.05)
+			if lying.any(func(q: Node3D) -> bool: return q.global_position.distance_to(p) < 6.0) \
+					or level.traps.any(func(t: Node) -> bool: return is_instance_valid(t) and (t as Node3D).global_position.distance_to(p) < 8.0) \
+					or level.actors.any(func(a: Node) -> bool: return is_instance_valid(a) and not a.dead and (a as Node3D).global_position.distance_to(p) < 14.0):
+				continue
+			if absf(dx) + absf(dy) < bd:
+				bd = absf(dx) + absf(dy)
+				best = p
+	return best
+
+
 func replaces_standard() -> bool:
 	return false
 

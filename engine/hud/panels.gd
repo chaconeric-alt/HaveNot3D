@@ -65,7 +65,7 @@ func open(spec: Dictionary) -> void:
 		return
 	_clear()
 	_body.add_child(_style.label(str(spec.get("kicker", "TERMINAL")).to_upper(), 13, Color(0.2, 0.9, 0.8)))
-	_body.add_child(_style.label(str(spec.get("title", "")), 28, Color.WHITE))
+	_body.add_child(_style.label(HudPanels.title_of(spec), 28, Color.WHITE))
 	module = PanelKinds.make(kind)
 	module.custom_minimum_size = Vector2(_frame.custom_minimum_size.x - 52.0, 0)
 	_body.add_child(module)
@@ -133,7 +133,7 @@ func fill(text: String, working := "", final := false) -> void:
 	if pics.has("top"):
 		_body.add_child(pics["top"])
 	_body.add_child(_style.label(str(ia.spec.get("kicker", "TERMINAL")).to_upper(), 13, Color(0.2, 0.9, 0.8)))
-	_body.add_child(_style.label(ia.spec.get("title", ""), 28, Color.WHITE))
+	_body.add_child(_style.label(HudPanels.title_of(ia.spec), 28, Color.WHITE))
 	_add_text(text, pics.get("side"))
 	if pics.has("bottom"):
 		_body.add_child(pics["bottom"])
@@ -215,3 +215,10 @@ func press(n: int) -> void:
 ## The pictures showing now, top to bottom (the self-test asks).
 func pictures() -> Array:
 	return _body.find_children("Picture_*", "TextureRect", true, false)
+
+
+## A panel's title with the live words put in, as its text has them: "{points}", "{tally:...}", and "{sys:...}", what
+## a system says now (the Robotorium's GUARD POST: ACTIVE; it showed the placeholder: Eric, 15 Dec).
+static func title_of(spec: Dictionary) -> String:
+	var t := Tallies.fill(Points.fill(Words.text(str(spec.get("title", "")))))
+	return (Game.level as Level).systems.fill(t) if t.contains("{sys:") and Game.level is Level else t

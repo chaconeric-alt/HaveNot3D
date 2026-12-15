@@ -3,8 +3,9 @@ extends RefCounted
 ## body or a desk when the player is just the other side of it). The walking graph has a point a cell, in its middle,
 ## and knows only furniture that fills a cell, not a body, a crate or a chair standing in one; and a hunter close to its
 ## target that sees it over something low walks straight at it. So:
-##  - it looks ahead at knee height as it goes (three rays: its middle and both sides) and, with something in the way,
-##    turns the least it must to pass it, keeping to the side it picked for a while so it does not dither;
+##  - it looks ahead at knee height as it goes (three rays: its middle and both sides; a big body more, between them)
+##    and, with something in the way, turns the least it must to pass it, keeping to the side it picked for a while
+##    so it does not dither;
 ##  - it charges straight at its target only when the walk there is clear as well as the sight (walk_clear);
 ##  - it notices when it is not getting anywhere: it takes its route again at once and goes round by one side for a
 ##    moment, the other side if that fails too;
@@ -26,6 +27,8 @@ const SLOW := 0.3                 # got less than this share of the way it meant
 const DETOUR := 0.9               # seconds it goes round by a side after getting stuck (longer each time in a row)
 const CLEAR_CACHE := 0.25         # seconds a walk_clear answer is good for
 const AVOID := 1.2                # metres it keeps from a thing it "avoids" (a Wet Floor sign set down)
+const BIG := 0.6                  # a radius over this: a big body, more rays across it (_across)
+const SPACING := 0.3              # metres at most between a big body's rays
 
 var a: Actor
 var stuck_count := 0              # stuck this many times in a row
@@ -112,11 +115,10 @@ func _pick_side(dir: Vector3, reach: float) -> int:
 ## How far it could go that way (up to `reach`) before its middle or either side meets something, at knee height:
 ## from where it stands, or from `origin`.
 func _free(dir: Vector3, reach: float, origin := Vector3.INF) -> float:
-	var side := dir.cross(Vector3.UP).normalized() * _radius() * 0.9
 	var base := a.global_position if origin == Vector3.INF else origin
 	var from := base + Vector3(0, KNEE, 0)
 	var best := reach
-	for off in [Vector3.ZERO, side, -side]:
+	for off in _across(dir):
 		best = minf(best, _ray(from + off, dir, reach))
 	for p in _avoid:                                 # a thing it avoids is a ring AVOID metres round to keep out of
 		var rel: Vector3 = p - base
@@ -126,6 +128,19 @@ func _free(dir: Vector3, reach: float, origin := Vector3.INF) -> float:
 		if t > 0.0 and across < AVOID:
 			best = minf(best, maxf(0.0, t - sqrt(AVOID * AVOID - across * across)))
 	return best
+
+
+## Where across its body it looks from, going `dir`: its middle and both sides (0.9 of its radius out); a big body (a
+## radius over BIG) more between them, a ray every SPACING metres at most, so a post thinner than the gap between two
+## rays is not missed (Eric, 15 Dec: a Custodian, two metres across, walked into an aisle marker's post between them).
+func _across(dir: Vector3) -> Array:
+	var side := dir.cross(Vector3.UP).normalized() * _radius() * 0.9
+	var n := 1 if _radius() <= BIG else ceili(side.length() / SPACING)
+	var out := [Vector3.ZERO]
+	for k in range(1, n + 1):
+		out.append(side * float(k) / n)
+		out.append(-side * float(k) / n)
+	return out
 
 
 ## How far a ray goes before something it would walk into: a floor, ramp or step it walks up does not count, nor a

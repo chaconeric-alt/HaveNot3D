@@ -190,17 +190,17 @@ def core(F):
     F.put('rt_valve', (20, 25), 'e', tag='valve', use=panel(W('prompt.valve'), W('valve.title'), W('valve.text'),
           [opt(W('valve.shut'), shut, W('valve.shut_r'), once=True, call='open_up')],   # (its wheel turns)
           kicker=W('valve.kicker')))
-    # the Cooling Plant: three steam jets in the floor and three in the ceiling over them, each fired as the other
-    # stops, so a gap is half a second; the chest on the Gyro Hall's side, behind them from the east
-    for y in (23, 24, 25):
-        F.trap('flame', (24, y), period=5.0, on=2.0, damage=12, off='rt_steam_off', phase=(y - 23) * 0.4, tag='floor_jet')
-        F.trap('flame', (24, y), period=5.0, on=2.0, damage=12, off='rt_steam_off', phase=(y - 23) * 0.4 + 2.5,
-               tag='ceiling_jet', **{'from': 'ceiling'})
+    # the Cooling Plant: a grid of jets three deep across the room, between its east door and the chest on the Gyro
+    # Hall's side (Eric, 15 Dec: the one row of them, floor and ceiling in turn, was slipped through), each firing at
+    # waits of its own that cannot be timed, its fire reaching into its neighbours' cells; only the valve stops them
+    for x in (23, 24, 25):
+        for y in (23, 24, 25):
+            F.trap('flame', (x, y), on=1.0, random=[0.2, 0.8], reach=2.6, damage=14, off='rt_steam_off', tag='plant_jet')
     F.sign('sign.coolant', (27, 23), 'w', size=20, color=RED, tag='coolant_sign')      # (nominal once the valve is shut)
     F.put('dead_scavenger', (25, 24), None, face='w')
     F.put('lt_box_wk', (22, 23), 'n', holds=['find:weapon', 'fuel_cell'], tag='plant_chest')
     F.put('barrel', (22, 25), None)
-    F.put('barrel', (23, 23), None)
+    F.put('barrel', (27, 25), None)                                      # (out of the fire, by the east door)
 
 
 # ---------------------------------------------------------------- Security Control, Holding, the Guard Lockers

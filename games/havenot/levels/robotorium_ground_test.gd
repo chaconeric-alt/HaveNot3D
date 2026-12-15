@@ -216,6 +216,9 @@ func _polite_way() -> void:
 	await pick(thing("console"), w("security.standby"))
 	say(refused and was_shut and opened and level.systems.state["gf_guard"] == "stand_by",
 		"the console will not stand the post by for a Reward Card; the dead officer's badge opens the Guard Lockers, and their officer's card stands it by")
+	var title := HudPanels.title_of((thing("console") as Prop).e.get("use", {}))
+	say(not title.contains("{") and title.contains(level.systems.state_name("gf_guard")),
+		"  its title says the post's state as it is now (%s; it showed the placeholder: Eric, 15 Dec)" % title)
 	var back := await take("fuel_cell")
 	say(back >= 3 and int(Game.haul.get("fuel_cell", 0)) >= 3, "  what Loss Prevention took is there to take back (%d)" % back)
 	await _back_past_the_escort(going[0] if not going.is_empty() else null, lift_in)
