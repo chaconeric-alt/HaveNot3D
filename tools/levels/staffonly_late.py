@@ -114,11 +114,12 @@ def _wing(S, k, name=None, styles=None, takes=None):
 
 
 LATER = ('rt_a_', 'rt_staff_badge')                         # Concourse A's things (10 Dec), after the ones before them
+LATEST = ('rt_lp_', 'rt_ret_')                              # the Ground Floor's playtest round (14 Dec), after those
 
 
 def _brought(n):
     """Things in name order, but those a later area brought after the rest, so adding them moved nothing."""
-    return (n.startswith(LATER), n)
+    return (2 if n.startswith(LATEST) else 1 if n.startswith(LATER) else 0, n)
 
 
 def _things(S, rooms_of, ids):
@@ -134,8 +135,10 @@ def _things(S, rooms_of, ids):
         third += [(cx, y + 3) for cx in range(x + 1, x + w - 1)] if h > 4 else []
     per, gap = (3, 1.2) if len(ids) <= 3 * len(cells) else (4, 0.9)
     cells += more + third
-    if len(ids) > per * len(cells):
+    room = per * len(cells)
+    if len(ids) > 2 * room:
         raise SystemExit("staffonly_late.py: more things than the wing's rooms have floor for (%d things, %d cells, %d a cell)" % (len(ids), len(cells), per))
-    for j, n in enumerate(ids):
-        cx, cy = cells[j // per]
-        S.item(n, cx, cy, offset=[round((j % per - (per - 1) / 2) * gap, 2), 0, 0])
+    for j, n in enumerate(ids):                  # past the rows' room, a second line behind the first in each cell from the
+        k = j % room                             # first (the Ground Floor's playtest round, 14 Dec), so nothing moves
+        cx, cy = cells[k // per]
+        S.item(n, cx, cy, offset=[round((k % per - (per - 1) / 2) * gap, 2), 0, 1.3 if j >= room else 0])

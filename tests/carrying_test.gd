@@ -1,7 +1,9 @@
 extends SelfTestPart
 ## Carrying (SPEC.md 5.17), with the game's limits on (the self-test lifts them everywhere else: Debug.carry_anything).
 ## A treasure that does not fit the pack is left where it lies and nothing is paid; with room in the pack it is taken;
-## a weapon found with both hands full goes into the pack; gear is worn, and a backpack makes the pack bigger. Each
+## a weapon found with both hands full goes into the pack; a weapon in hand and one in the pack can be laid down
+## (PlayerDrop), and are not taken back until the player has stepped off them; gear is worn, and a backpack makes the
+## pack bigger. Each
 ## thing is dropped at the player's feet (made while playing). Afterwards the run and the player are put back as they
 ## were, so the parts after it see no change. Runs before pickups, which then takes everything else as before.
 
@@ -17,6 +19,7 @@ func run() -> void:
 	Debug.carry_anything = false
 	await _full_pack()
 	await _hands_full()
+	await _lay_down()
 	await _gear()
 	await _keyring()
 	Debug.carry_anything = true
@@ -54,6 +57,49 @@ func _hands_full() -> void:
 	await frames(40)
 	say(not is_instance_valid(n) and not pl.weapons.has(found) and int(Game.haul.get(item, 0)) == 1,
 		"with both hands full (%s), a weapon found (%s) goes into the pack (pack %d)" % [", ".join(held), found, Carrying.used()])
+
+
+## Laid down from the inventory (Eric's playtesters, 14 Dec): a weapon in hand (not the last) and the one in the pack,
+## each lying a metre ahead, not taken back while the player stands by it, and taken up again when they come back to it.
+func _lay_down() -> void:
+	var list := PlayerDrop.droppable(pl)
+	var hand: Array = list.filter(func(x: Dictionary) -> bool: return x["from"] == "hand")
+	var pack: Array = list.filter(func(x: Dictionary) -> bool: return x["from"] == "pack")
+	if hand.is_empty() or pack.is_empty():
+		say(false, "a weapon in hand and one in the pack to lay down (%d, %d)" % [hand.size(), pack.size()])
+		return
+	var w: String = hand[0]["weapon"]
+	var n_hand := pl.weapons.size()
+	var put := PlayerDrop.drop(pl, hand[0]) and PlayerDrop.drop(pl, pack[0])
+	await frames(40)
+	var lying: Array = get_tree().get_nodes_in_group("pickups").filter(func(p: Node) -> bool:
+		return is_instance_valid(p) and not p.is_queued_for_deletion() and p.d.get("dropped", false))
+	var kept := lying.size() == 2 and not pl.weapons.has(w) and pl.weapons.size() == n_hand - 1 and Game.haul.is_empty()
+	var last := PlayerDrop.droppable(pl).filter(func(x: Dictionary) -> bool: return x["from"] == "hand").is_empty() if pl.weapons.size() == 1 else true
+	var at: Vector3 = (lying[0] as Node3D).global_position if not lying.is_empty() else pl.global_position
+	pl.global_position = _clear_of(at)               # off it (and clear of anything else lying about), then back
+	await frames(20)
+	pl.global_position = at + Vector3(0, 0.05, 0)
+	await frames(20)
+	var back := not lying.is_empty() and not is_instance_valid(lying[0])
+	say(put and kept and last and back, "a weapon in hand (%s) and one in the pack laid down: they lie ahead, not taken back while the player stands by them, and taken up again on coming back" % w)
+	for p in lying:
+		if is_instance_valid(p):
+			p.queue_free()
+
+
+## A spot 2.5 m from `at` on open floor with nothing to pick up within 2 m of it (so stepping there takes nothing).
+func _clear_of(at: Vector3) -> Vector3:
+	for d in [Vector3(2.5, 0, 0), Vector3(-2.5, 0, 0), Vector3(0, 0, 2.5), Vector3(0, 0, -2.5)]:
+		var p: Vector3 = at + d
+		var c := level.cell_of(p)
+		if not level.is_open(c.x, c.y, level.floor_of(at)):
+			continue
+		var near: bool = get_tree().get_nodes_in_group("pickups").any(func(q: Node) -> bool:
+			return is_instance_valid(q) and not q.d.get("dropped", false) and (q as Node3D).global_position.distance_to(p) < 2.0)
+		if not near:
+			return Vector3(p.x, level.floor_y(p) + 0.05, p.z)
+	return at + Vector3(0, 3.0, 0)                   # (up in the air: it falls back on it, which is a coming back too)
 
 
 ## Gear is worn: a backpack makes the pack bigger, and the HUD says so.

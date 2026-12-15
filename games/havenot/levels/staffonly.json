@@ -12532,9 +12532,18 @@
    "blocks": false
   },
   {
-   "prop": "md_microscope",
+   "prop": "md_light_canopy",
    "at": [
     40,
+    127
+   ],
+   "face": "s",
+   "blocks": false
+  },
+  {
+   "prop": "md_microscope",
+   "at": [
+    51,
     127
    ],
    "face": "s",
@@ -12548,7 +12557,29 @@
   {
    "prop": "md_monitor",
    "at": [
-    51,
+    62,
+    127
+   ],
+   "face": "s"
+  },
+  {
+   "prop": "md_neural_chair",
+   "at": [
+    42,
+    127
+   ],
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.13
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "md_neural_display",
+   "at": [
+    53,
     127
    ],
    "face": "s"
@@ -12556,7 +12587,7 @@
   {
    "prop": "md_regen",
    "at": [
-    62,
+    64,
     127
    ],
    "face": "s",
@@ -12570,7 +12601,7 @@
   {
    "prop": "md_sconce",
    "at": [
-    42,
+    44,
     127
    ],
    "face": "s"
@@ -12578,7 +12609,7 @@
   {
    "prop": "md_surgery",
    "at": [
-    53,
+    55,
     127
    ],
    "face": "s",
@@ -12592,7 +12623,7 @@
   {
    "prop": "md_tank",
    "at": [
-    64,
+    66,
     127
    ],
    "face": "s",
@@ -12700,9 +12731,18 @@
    "blocks": false
   },
   {
-   "prop": "aw_intertain",
+   "prop": "aw_half_soldier",
    "at": [
     21,
+    136
+   ],
+   "face": "s",
+   "blocks": false
+  },
+  {
+   "prop": "aw_intertain",
+   "at": [
+    6,
     136
    ],
    "face": "s",
@@ -12716,7 +12756,7 @@
   {
    "prop": "aw_lever",
    "at": [
-    6,
+    23,
     136
    ],
    "face": "s"
@@ -12724,7 +12764,7 @@
   {
    "prop": "aw_light",
    "at": [
-    23,
+    8,
     136
    ],
    "face": "s"
@@ -12732,7 +12772,7 @@
   {
    "prop": "aw_message",
    "at": [
-    8,
+    25,
     136
    ],
    "face": "s",
@@ -12771,7 +12811,7 @@
   {
    "prop": "aw_port",
    "at": [
-    25,
+    10,
     136
    ],
    "face": "s"
@@ -12779,7 +12819,7 @@
   {
    "prop": "aw_requisition",
    "at": [
-    10,
+    27,
     136
    ],
    "face": "s",
@@ -12793,7 +12833,7 @@
   {
    "prop": "aw_scanner",
    "at": [
-    27,
+    12,
     136
    ],
    "face": "s"
@@ -12801,7 +12841,7 @@
   {
    "prop": "aw_security",
    "at": [
-    12,
+    29,
     136
    ],
    "face": "s"
@@ -13192,33 +13232,115 @@
    "blocks": false
   },
   {
-   "prop": "rt_showcase_fountain",
+   "prop": "rt_return_bank",
    "at": [
     51,
     138
    ],
-   "face": "w"
+   "face": "w",
+   "offset": [
+    1.63,
+    0,
+    0.0
+   ],
+   "blocks": false
   },
   {
-   "prop": "rt_showcase_heads",
+   "prop": "rt_return_bank_shut",
    "at": [
     55,
     138
    ],
-   "face": "w"
+   "face": "w",
+   "offset": [
+    1.63,
+    0,
+    0.0
+   ],
+   "blocks": false
   },
   {
-   "prop": "rt_showcase_helix",
+   "prop": "rt_return_door_1",
    "at": [
     59,
     138
    ],
-   "face": "w"
+   "face": "w",
+   "blocks": false
+  },
+  {
+   "prop": "rt_return_door_2",
+   "at": [
+    61,
+    140
+   ],
+   "face": "e",
+   "blocks": false
+  },
+  {
+   "prop": "rt_return_door_3",
+   "at": [
+    64,
+    140
+   ],
+   "face": "e",
+   "blocks": false
+  },
+  {
+   "prop": "rt_security_cage",
+   "at": [
+    67,
+    140
+   ],
+   "face": "e",
+   "blocks": false
+  },
+  {
+   "prop": "rt_showcase_fountain",
+   "at": [
+    37,
+    140
+   ],
+   "face": "e"
+  },
+  {
+   "prop": "rt_showcase_heads",
+   "at": [
+    41,
+    140
+   ],
+   "face": "e"
+  },
+  {
+   "prop": "rt_showcase_helix",
+   "at": [
+    45,
+    140
+   ],
+   "face": "e"
+  },
+  {
+   "prop": "rt_signal_g",
+   "at": [
+    49,
+    140
+   ],
+   "face": "e",
+   "blocks": false
+  },
+  {
+   "prop": "rt_signal_r",
+   "at": [
+    53,
+    140
+   ],
+   "face": "e",
+   "blocks": false
   },
   {
    "prop": "rt_signup_kiosk",
    "at": [
-    61,
+    57,
     140
    ],
    "face": "e",
@@ -13232,12 +13354,12 @@
   {
    "prop": "rt_svelte_booth",
    "at": [
-    64,
+    62,
     140
    ],
-   "face": "e",
+   "face": "w",
    "offset": [
-    -1.03,
+    1.03,
     0,
     0.0
    ],
@@ -13246,12 +13368,12 @@
   {
    "prop": "rt_totem",
    "at": [
-    67,
+    65,
     140
    ],
-   "face": "e",
+   "face": "w",
    "offset": [
-    -1.56,
+    1.56,
     0,
     0.0
    ],
@@ -13260,27 +13382,35 @@
   {
    "prop": "rt_valve",
    "at": [
-    37,
+    68,
     140
    ],
-   "face": "e"
+   "face": "w"
   },
   {
    "prop": "rt_vitrine_svelte",
    "at": [
-    41,
+    39,
     140
    ],
-   "face": "e",
+   "face": "w",
    "blocks": false
+  },
+  {
+   "prop": "rt_wall_hatch",
+   "at": [
+    43,
+    140
+   ],
+   "face": "w"
   },
   {
    "prop": "rt_wall_map",
    "at": [
-    45,
+    47,
     140
    ],
-   "face": "e"
+   "face": "w"
   },
   {
    "actor": "rt_brace",
@@ -14230,6 +14360,78 @@
     1.35,
     0,
     0
+   ]
+  },
+  {
+   "item": "rt_lp_badge",
+   "at": [
+    58,
+    139
+   ],
+   "offset": [
+    -1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_lp_card",
+   "at": [
+    58,
+    139
+   ],
+   "offset": [
+    -0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_ret_coupon",
+   "at": [
+    58,
+    139
+   ],
+   "offset": [
+    0.45,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_ret_gyro",
+   "at": [
+    58,
+    139
+   ],
+   "offset": [
+    1.35,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_ret_mug",
+   "at": [
+    38,
+    137
+   ],
+   "offset": [
+    -1.35,
+    0,
+    1.3
+   ]
+  },
+  {
+   "item": "rt_ret_rock",
+   "at": [
+    38,
+    137
+   ],
+   "offset": [
+    -0.45,
+    0,
+    1.3
    ]
   },
   {

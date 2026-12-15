@@ -17,7 +17,8 @@ attack: from reared, the neck draws back and the blades go up and back (to 0.3 s
 attack2: one blade then the other, a quick pair of cuts (0.25 s, 0.45 s).
 pounce: the neck stretched flat forward, the blades reaching out ahead.
 startle: rearing taller, blades spread, antennae up; and back.
-hurt: the neck jerks back.   die: thrashing, then down on its side, the legs curling in, the tail coiled."""
+hurt: the neck jerks back.   die: thrashing, then down on its side, the legs curling in, the tail coiled on the floor
+  (each bone rolled about its own length, so the coil lies flat: rolled about the model's axis, it stood up on end)."""
 import math
 from mathutils import Matrix, Vector, Euler
 
@@ -81,6 +82,12 @@ def body(flat, amp=0.0, lam=0.9, phase=0.0, head_up=0.0, curl=0.0, side_roll=0.0
     turns = {}
     up = Vector((0, 0, 1))
     roll = Matrix.Rotation(math.radians(side_roll), 3, 'Y')
+
+    def rolled(d):
+        # (rolled onto its side about its own length, each bone, so a body coiled on the floor stays on the floor: rolled
+        # about the model's Y, as it was, the coil stood up on end; Eric's playtesters, 14 Dec, saw it dead in the air)
+        return Matrix.Rotation(math.radians(side_roll), 3, d) @ up if side_roll else up
+
     for n in BWD:                                        # back from the root: straight along +Y, the wave on it
         s = MID[n]
         a = amp * min(1.0, 0.25 + 0.75 * (s - MID['body1']) / max(0.01, MID['tail5'] - MID['body1']))
@@ -88,18 +95,19 @@ def body(flat, amp=0.0, lam=0.9, phase=0.0, head_up=0.0, curl=0.0, side_roll=0.0
         slope = a * k * math.cos(k * s - 2 * math.pi * phase)
         ang = math.atan(slope) + math.radians(curl) * (s - MID['body1']) / 0.3
         d = Vector((math.sin(ang), math.cos(ang), 0.0))
-        turns[n] = roll @ turn_of(n, d, up)
+        turns[n] = turn_of(n, d, rolled(d))
     for i, n in enumerate(FWD):                          # forward from the root: the neck
         s = MID[n]
         k = 2 * math.pi / lam
         a = amp * 0.25
         ang = math.atan(a * k * math.cos(k * s - 2 * math.pi * phase))
-        lay = turn_of(n, Vector((math.sin(-ang), -math.cos(ang), 0.0)), up)      # laid flat ahead
+        flat_d = Vector((math.sin(-ang), -math.cos(ang), 0.0))
+        lay = turn_of(n, flat_d, rolled(flat_d))                                 # laid flat ahead
         if n == 'head' or n == 'neck5':
             lay = Matrix.Rotation(math.radians(-head_up * (1.0 if n == 'head' else 0.5)), 3, 'X') @ lay
         reared = Matrix.Rotation(math.radians(sway * (i + 1) / 6), 3, 'Z') @ \
             Matrix.Rotation(math.radians(-rise * (i + 1) / 6), 3, 'X')
-        turns[n] = roll @ (reared if flat <= 0 else _slerp(reared, lay, flat))
+        turns[n] = roll @ reared if flat <= 0 else _slerp(roll @ reared, lay, flat)
     return turns
 
 

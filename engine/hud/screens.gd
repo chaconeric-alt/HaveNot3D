@@ -278,6 +278,12 @@ func inventory() -> void:
 		box.add_child(b)
 	for b in PlayerDoses.buttons(pl, style, hud.begin_play):      # take a dose carried
 		box.add_child(b)
+	var lay := HFlowContainer.new()                  # lay things down to clear space (PlayerDrop), side by side
+	for b in PlayerDrop.buttons(pl, style, hud.show_inventory):
+		(b as Button).add_theme_font_size_override("font_size", 15)
+		lay.add_child(b)
+	if lay.get_child_count() > 0:
+		box.add_child(lay)
 	_carry_part(str(w.get("carry_keys", "KEYS AND PASSES FOR HERE")), Keyring.here())
 	if LM.game.has("points"):                       # the character's points (Points), wherever they are
 		_carry_part(Points.title().to_upper(), ["%d" % Points.held()])

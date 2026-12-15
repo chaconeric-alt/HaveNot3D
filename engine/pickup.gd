@@ -13,6 +13,7 @@ var _base_y := 0.0
 var _armed := 0.5
 var _rest := false          # lying on a shelf, in a case or on the floor: it does not hover or turn
 var _refused := false       # too much to carry, and said so: not said again until the player steps off it
+var _away := false          # laid down by the player ("dropped"): not taken by touch until they have stepped off it
 
 
 func setup(lv: Level, entry: Dictionary, kit_id: String) -> void:
@@ -22,6 +23,7 @@ func setup(lv: Level, entry: Dictionary, kit_id: String) -> void:
 		d[k] = entry[k]
 	collision_layer = 8
 	collision_mask = 2
+	_away = d.get("dropped", false)
 	var cs := CollisionShape3D.new()
 	var s := SphereShape3D.new()
 	_rest = d.get("rest", false)
@@ -93,14 +95,15 @@ func _process(dt: float) -> void:
 		_vis.position.y = sin(_t * 2.2) * 0.08
 	var pl := Game.player
 	if pl and _armed <= 0.0:
-		if overlaps_body(pl):
+		if overlaps_body(pl) and not _away:
 			_on_body(pl)
-		else:
+		elif not overlaps_body(pl):
 			_refused = false
+			_away = false
 
 
 func _on_body(b: Node) -> void:
-	if b != Game.player or _armed > 0.0 or is_queued_for_deletion() or d.get("placed", false) or caged():
+	if b != Game.player or _armed > 0.0 or _away or is_queued_for_deletion() or d.get("placed", false) or caged():
 		return
 	_take()
 

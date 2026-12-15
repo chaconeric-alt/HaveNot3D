@@ -120,7 +120,9 @@ def composer(F):
 def heavy_fuel(F):
     """Heavy Fuel, the food court, down the court's west side (under the Troll Farm's west gallery): the counter and
     its auto-chef, the menu board, the cans, the charging-pod chairs and low tables across the floor."""
-    F.put('mp_autochef', (30, 9), 'w', tag='autochef', use=T.autochef())
+    F.put('mp_autochef', (30, 8), 'w', tag='autochef', use=T.autochef())        # (off A4's side door at (29, 9): it
+                                                                                  # stood in front of it and robots could not
+                                                                                  # get round; Eric's playtesters, 14 Dec)
     F.put('mp_vendor', (30, 11), 'w', tag='heavy_fuel', broken=True)
     F.put('rt_shop_checkout_one', (31, 10), None, face='e', tag='heavy_fuel',
           use=T.cache('till', 'till', ['chips', 'chips']))
