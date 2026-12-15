@@ -76,6 +76,8 @@ func _process(_dt: float) -> void:
 	if _frame == 5 and args.has("screen"):
 		match str(args["screen"]):
 			"pause": Game.hud.show_pause()
+			"title": Game.hud.show_title()
+			"utilities": Game.hud.show_utilities()
 			"controls": Game.hud.show_controls()
 			"inventory": Game.hud.show_inventory()
 			"keyring": Game.hud.show_keyring()

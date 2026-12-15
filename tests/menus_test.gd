@@ -20,10 +20,12 @@ func run() -> void:
 	var many: Array = []
 	for i in OPTIONS:
 		many.append({"label": "Option %d" % (i + 1), "do": func(): pass})
-	for what in ["title", "pause", "inventory", "weapons", "controls", "end", "panel"]:
+	for what in ["title", "utilities", "pause", "inventory", "weapons", "controls", "end", "panel"]:
 		match what:
 			"title":
 				hud.show_title()
+			"utilities":
+				hud.show_utilities()
 			"pause":
 				hud.show_pause()
 			"inventory":
@@ -41,10 +43,48 @@ func run() -> void:
 		await _check(hud.menu_fit(), what, win)
 		if what == "panel":
 			hud.close_panel()
+	await _title_screen(hud)
 	await _keys_and_sound(hud)
 	hud.begin_play()
 	win.size = was
 	await frames(2)
+
+
+## The title screen (Eric, 15 Dec: "Let's simplify the first screen!"): with the game's sections, the first screen is
+## Restore and New game, Easy, the sections' places and Utilities, and each place starts a level, an installation or a
+## generated place there is; Utilities has a button for every level of the game's menu the sections leave out.
+func _title_screen(hud: Hud) -> void:
+	var ts: Dictionary = LM.game.get("title_screen", {})
+	if ts.is_empty():
+		return
+	var places: Array = HudTitle.new(null).places()
+	var wrong: Array = places.filter(func(p: Array) -> bool: return str(p[0]) == "" or not _starts(str(p[1])))
+	hud.show_title()
+	await frames(2)
+	var first: Array = []
+	_buttons(hud.menu_fit().scroll.get_child(0), first)
+	hud.show_utilities()
+	await frames(2)
+	var util: Array = []
+	_buttons(hud.menu_fit().scroll.get_child(0), util)
+	var texts: Array = util.map(func(b: Button) -> String: return b.text)
+	var on_first: Array = ts.get("sections", []).reduce(func(acc: Array, sec: Dictionary) -> Array:
+		return acc + sec.get("places", []).map(func(p: Dictionary) -> String: return str(p.get("start", ""))), [])
+	var missing: Array = LM.game.get("menu", []).filter(func(id: String) -> bool:
+		var name: String = Installations.name_of(id) if Installations.has(id) else str(LM.levels.get(id, {}).get("name", id))
+		return not on_first.has(id) and not texts.any(func(t: String) -> bool: return t.ends_with(name)))
+	say(wrong.is_empty() and first.size() == places.size() + 4 and missing.is_empty(),
+		"the title screen is Restore, New game, Easy, %d places in %d sections and Utilities (%d buttons), each place something there is%s; Utilities has the other %d levels%s" % [
+		places.size(), ts.get("sections", []).size(), first.size(), "" if wrong.is_empty() else " (not: %s)" % [wrong],
+		LM.game.get("menu", []).size() - on_first.filter(func(id: String) -> bool: return LM.game.get("menu", []).has(id)).size(),
+		"" if missing.is_empty() else " (not: %s)" % [missing]])
+
+
+## Does a title screen's place start something there is: a level (at a way in), or a generated place its generator offers?
+func _starts(t: String) -> bool:
+	if t.begins_with("gen:"):
+		return LM.generators.has(t.substr(4).split(":")[0]) and GeneratedPlaces.label_of(GeneratedPlaces.base(t), "Mixed") != ""
+	return LM.levels.has(t.split("@")[0])
 
 
 ## The Controls screen names the keys of every action the game defines (easy mode's only when it is on); M, pressed,

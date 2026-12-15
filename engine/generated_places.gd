@@ -38,3 +38,34 @@ static func name_of(id: String, any: String) -> String:
 	if bits.size() > 1:
 		return str(LM.game.get("generator_themes", {}).get(bits[1], {}).get("title", bits[1]))
 	return any
+
+
+## A generated place's id without its threat level: "gen:installation:medical:3" is "gen:installation:medical",
+## "gen:installation::3" is "gen:installation" (what the title screen's sections name).
+static func base(id: String) -> String:
+	var bits := id.split(":")
+	if bits.size() > 3:
+		bits = bits.slice(0, 3)
+	while bits.size() > 2 and bits[bits.size() - 1] == "":
+		bits.remove_at(bits.size() - 1)
+	return ":".join(bits)
+
+
+## A generated place (named without a level) at a threat level, if its generator makes its places at one: the id to
+## start ("gen:installation:medical" at 2 is "gen:installation:medical:2"); `threat` 0, the highest opened.
+static func at_threat(id: String, threat := 0) -> String:
+	var gid := id.substr(4).split(":")[0]
+	for p in GeneratedPlaces.of(gid, "", "", threat)["places"]:
+		if GeneratedPlaces.base(str(p[1])) == GeneratedPlaces.base(id):
+			return str(p[1])
+	return id
+
+
+## What a generated place (named without a level) is called on its generator's menu, `any` for one that leaves
+## everything to the seed and offers no name of its own; "" if its generator offers no such place.
+static func label_of(id: String, any: String) -> String:
+	var gid := id.substr(4).split(":")[0]
+	for p in GeneratedPlaces.of(gid, "", any, 0)["places"]:
+		if GeneratedPlaces.base(str(p[1])) == GeneratedPlaces.base(id):
+			return str(p[0])
+	return ""

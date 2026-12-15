@@ -269,6 +269,13 @@ func show_title() -> void:
 	_screens.title()
 
 
+## The title screen's Utilities: the settings, the other levels and places, the benchmark, the controls.
+func show_utilities() -> void:
+	_state = "title"
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_screens.utilities()
+
+
 func begin_play() -> void:
 	_state = "play"
 	_screens.overlay.visible = false

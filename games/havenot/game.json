@@ -478,6 +478,31 @@
   "collections",
   "artilect_asylum"
  ],
+ "title_screen": {
+  "sections": [
+   {"title": "REGISTERED INSTALLATIONS", "places": [
+    {"label": "Home Bunker (Threat 0)", "start": "home"},
+    {"label": "Carbon House (Threat 1-4)", "start": "carbon_house"},
+    {"label": "Robotorium (Threat 1-4)", "start": "robotorium"},
+    {"label": "Anomalous Structure (Threat 1)", "start": "anomalous"},
+    {"label": "Port Liberty (Threat 2)", "start": "port_liberty"},
+    {"label": "Artilect Asylum (Threat 3)", "start": "artilect_asylum"}]},
+   {"title": "UNCATEGORIZED INSTALLATIONS", "places": [
+    {"start": "gen:rooms"},
+    {"start": "gen:rooms:deep"},
+    {"start": "gen:installation"},
+    {"start": "gen:installation:behavioural_lab"},
+    {"start": "gen:installation:medical"},
+    {"start": "gen:installation:reclamation"},
+    {"start": "gen:installation:galleria"},
+    {"start": "gen:installation:waste_site"},
+    {"start": "gen:installation:mausoleum"}]}
+  ],
+  "utilities": "Utilities: other levels, test floors, settings, benchmark, controls",
+  "utilities_title": "UTILITIES",
+  "levels_title": "OTHER LEVELS AND TEST FLOORS",
+  "back": "Back to the title"
+ },
  "character": {"base": 3, "min": 1, "max": 7, "skill_points": 3, "sense_reach": 7,
   "names": ["Dusty", "Rook", "Juniper", "Sable", "Tamsin", "Cobb", "Wren", "Ash", "Marlow", "Vesper", "Kestrel", "Bram"]},
  "damage_types": {

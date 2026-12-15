@@ -1,8 +1,7 @@
 extends RefCounted
-## HudScreens - the full-screen overlays: the title screen (Restore from save and New game, the game's levels and
-## generator themes, the settings' buttons: HudSettings), the pause screen (with Save), and the end of
-## a level (dead or out, the stats, the way home). It only builds them; the HUD decides when (its state), and its signals
-## start levels and save.
+## HudScreens - the full-screen overlays: the title screen and its Utilities (HudTitle), the pause screen (with Save),
+## the controls, what the player carries, and the end of a level (dead or out, the stats, the way home). It only builds
+## them; the HUD decides when (its state), and its signals start levels and save.
 class_name HudScreens
 
 var hud: Hud
@@ -10,7 +9,7 @@ var style: HudStyle
 var overlay: ColorRect
 var box: VBoxContainer
 var fit: HudFit             # centres the box in the window, and scrolls it when it is taller or wider than the window
-var threat := 0             # the threat level chosen for generated places (Threat; 0: the highest the world has opened)
+var title_screen: HudTitle  # the title screen and its Utilities
 
 
 func _init(h: Hud, s: HudStyle) -> void:
@@ -24,6 +23,7 @@ func _init(h: Hud, s: HudStyle) -> void:
 	box.add_theme_constant_override("separation", 14)
 	fit = HudFit.new(box)
 	overlay.add_child(fit)
+	title_screen = HudTitle.new(self)
 
 
 func clear() -> void:
@@ -33,123 +33,13 @@ func clear() -> void:
 	fit.to_top()
 
 
+## The title screen, and its Utilities (HudTitle).
 func title() -> void:
-	clear()
-	overlay.visible = true
-	overlay.color = Color(0, 0, 0, 0.78)
-	var g: Dictionary = LM.game
-	box.add_child(style.label(str(g.get("title", "maze3d")).to_upper(), 84, style.accent))
-	var tag := style.label(g.get("tagline", ""), 20, Color(0.9, 0.9, 0.85))
-	tag.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(tag)
-	box.add_child(_save_row())
-	var settings := HudSettings.new(style)
-	box.add_child(settings.easy_button(g.get("easy", {})))
-	box.add_child(settings.shadows_button())
-	box.add_child(settings.culling_button())
-	for id in g.get("looks", {}):
-		box.add_child(settings.look_button(id, g["looks"][id]))
-	box.add_child(style.label("", 8, Color.WHITE))
-	for id in g.get("menu", LM.levels.keys()):
-		if Installations.has(id):                     # an installation, by its usual way in
-			box.add_child(style.button("▸  " + Installations.name_of(id), func(): hud.start_requested.emit(Installations.start_of(id)), true))
-			continue
-		var lv: Dictionary = LM.levels.get(id, {})
-		box.add_child(style.button(("⌂  " if lv.get("home", false) else "▸  ") + lv.get("name", id), func(): hud.start_requested.emit(id), true))
-	for gid in LM.generators:
-		_generator_grid(gid)
-	box.add_child(style.label("", 8, Color.WHITE))
-	_bench_buttons(g.get("bench", {}))
-	box.add_child(style.label("WASD move · mouse look · click fire · Shift dash · Space jump\nE use · right mouse zoom · 1-9 / wheel weapons · F lamp · Tab map · Esc pause · F9 save · F10 load · F4 speed\nEasy mode: E also names what you look at · P then writes an image prompt for it (console and clipboard)", 15, Color(0.7, 0.75, 0.75)))
+	title_screen.title()
 
 
-## Benchmark and Diagnose (Bench), each saying about how long it takes: a run's measured seconds, its warm-up and
-## about four seconds to build the level (a minute or so a scene for the benchmark).
-func _bench_buttons(bench: Dictionary) -> void:
-	var n: int = bench.get("scenes", []).size()
-	if n == 0:
-		return
-	var mins := ceili(n * (float(bench.get("seconds", Bench.SECONDS)) + Bench.WARM + 12.0) / 60.0)
-	box.add_child(style.button("Benchmark: measure how fast the game runs on this computer (about %d minutes; your save is not touched)" % mins, func(): hud.bench_requested.emit(false)))
-	var d: Dictionary = bench.get("diagnose", {})
-	var runs: int = d.get("levels", []).size() * BenchTrials.ALL.size()
-	if runs > 0:
-		mins = ceili(runs * (float(d.get("seconds", Bench.SECONDS)) + Bench.WARM + 4.0) / 60.0)
-		box.add_child(style.button("Diagnose: find what limits the speed on this computer (about %d minutes; your save is not touched)" % mins, func(): hud.bench_requested.emit(true)))
-
-
-## Restore from save, saying where it comes back to, and New game. A new game replaces the saved world, so when there
-## is one it asks for a second press.
-func _save_row() -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	var w: Dictionary = State.saved()
-	var place := _saved_place(w)
-	var rb := style.button("Restore from save" + ("   (%s)" % place if place != "" else ""), func(): hud.restore_requested.emit(), place != "")
-	rb.disabled = place == ""
-	rb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(rb)
-	var nb := style.button("New game", func(): pass)
-	var asked := [w.is_empty()]                      # (an array, so the press below can change it)
-	nb.pressed.connect(func():
-		if asked[0]:
-			hud.new_game_requested.emit()
-		else:
-			asked[0] = true
-			nb.text = "New game: press again to replace the saved world")
-	row.add_child(nb)
-	return row
-
-
-## Where a saved world comes back to, in words: the level it was saved in, or the bunker; "" with nothing saved.
-func _saved_place(w: Dictionary) -> String:
-	if w.is_empty():
-		return ""
-	var at: Dictionary = w.get("run", {}).get("where", {})
-	var id: String = at.get("id", LM.home_level())
-	if id == "":
-		return ""
-	var name: String = LM.levels.get(id, {}).get("name", id)
-	if id.begins_with("gen:"):
-		name = "a random installation: " + GeneratedPlaces.name_of(id, "Mixed")
-	return "%s, day %d" % [name, int(w.get("world", {}).get("day", 0))]
-
-
-## A generator's places (GeneratedPlaces): mixed, and every theme not kept off the title screen; or what the generator
-## offers itself, under its own heading (the written installations: any, and each archetype). Three across, so a dozen
-## still fit.
-func _generator_grid(gid: String) -> void:
-	var offer := GeneratedPlaces.of(gid, "RANDOM INSTALLATIONS", "Mixed", threat if threat <= Threat.opened() else 0)
-	box.add_child(style.label(offer["title"], 14, Color(0.7, 0.75, 0.75)))
-	if offer.get("threat", false) and Threat.opened() > 1:
-		box.add_child(_threat_row())
-	var grid := GridContainer.new()
-	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 8)
-	grid.add_theme_constant_override("v_separation", 6)
-	box.add_child(grid)
-	var add := func(text: String, target: String) -> void:
-		var bt := style.button(text, func(): hud.start_requested.emit(target))
-		bt.add_theme_font_size_override("font_size", 16)
-		bt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		grid.add_child(bt)
-	for p in offer["places"]:
-		add.call("▸ %s" % p[0], p[1])
-
-
-## A button for each threat level the world has opened (Threat), the one chosen marked; choosing one shows the title
-## again with the places at that level.
-func _threat_row() -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	var now := threat if threat > 0 and threat <= Threat.opened() else Threat.opened()
-	for n in range(1, Threat.opened() + 1):
-		var bt := style.button(("● " if n == now else "") + str(LM.game.get("threat", {}).get("label", "threat %d")) % n, func():
-			threat = n
-			title())
-		bt.add_theme_font_size_override("font_size", 15)
-		row.add_child(bt)
-	return row
+func utilities() -> void:
+	title_screen.utilities()
 
 
 func pause() -> void:
