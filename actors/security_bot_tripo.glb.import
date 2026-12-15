@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dlra0hymyikmp"
-path="res://.godot/imported/ch_arachno.glb-f33291729c9042d0b1e5a690eeeb28bc.scn"
+uid="uid://d2ti6aomcc3mf"
+path="res://.godot/imported/security_bot_tripo.glb-4a6689786ce3000f4a8427f12429af01.scn"
 
 [deps]
 
-source_file="res://actors/ch_arachno.glb"
-dest_files=["res://.godot/imported/ch_arachno.glb-f33291729c9042d0b1e5a690eeeb28bc.scn"]
+source_file="res://actors/security_bot_tripo.glb"
+dest_files=["res://.godot/imported/security_bot_tripo.glb-4a6689786ce3000f4a8427f12429af01.scn"]
 
 [params]
 

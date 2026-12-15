@@ -5257,12 +5257,13 @@
   "ch_arachno": {
    "name": "Light Arachno Sentry",
    "robot": true,
-   "model": "actors/ch_arachno.glb",
+   "model": "actors/security_bot_tripo.glb",
+   "own_materials": true,
    "hp": 200,
    "armor": 0.35,
    "speed": 4.5,
    "accel": 8,
-   "radius": 0.8,
+   "radius": 0.55,
    "height": 1.5,
    "eye": 1.25,
    "mass": 6,
@@ -5292,7 +5293,7 @@
      "recover": 0.3,
      "cooldown": 2.0,
      "range": 30,
-     "muzzle": 1.25,
+     "muzzle": 0.63,
      "spread": 2.2,
      "lead": 0.4,
      "sound": "bolt"
@@ -5300,12 +5301,13 @@
     {
      "type": "ranged",
      "projectile": "shell",
+     "clip": "blast",
      "damage": 26,
      "windup": 0.9,
      "recover": 0.6,
      "cooldown": 9.0,
      "range": 26,
-     "muzzle": 1.25,
+     "muzzle": 0.63,
      "spread": 1.2,
      "lead": 0.6,
      "sound": "shotgun"
@@ -5325,7 +5327,7 @@
     "alert": "servo",
     "die": "crash"
    },
-   "scale": 1.0,
+   "scale": 1.5,
    "walk_rate": 1.0,
    "dormant_clip": "dormant",
    "startle_time": 1.2,

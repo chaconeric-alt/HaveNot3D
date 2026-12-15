@@ -1,6 +1,7 @@
 """actors_carbon2.py - the Carbon House's soldiers and machines (the spec, project doc claude/carbon-house-spec.md,
 4 Dec): the Alpha Soldier in its three bodies (the Rifleman whole, the Brawler with one arm, the Crawler with no legs)
-and the Arachno Sentry, Light and Heavy. Code-built and rigged like the rest (actors2.Build); all face Blender's front
+and the Heavy Arachno Sentry (the Light one wears Eric's Tripo security bot since 14 Dec: adopt_security_bot.py; its
+code-built body here is the Heavy's). Code-built and rigged like the rest (actors2.Build); all face Blender's front
 view (-Y), sizes in metres, the high-tech palette's materials. Each has a "dormant" clip (slumped, or folded in its
 cradle) and a "startle" (jolting up, unfolding), which the engine plays as it wakes."""
 import math
@@ -177,4 +178,4 @@ def arachno_heavy():
 
 
 ACTORS_CARBON2 = {'ch_alpha': alpha, 'ch_alpha_brawler': alpha_brawler, 'ch_alpha_crawler': alpha_crawler,
-                  'ch_arachno': arachno, 'ch_arachno_heavy': arachno_heavy}
+                  'ch_arachno_heavy': arachno_heavy}
