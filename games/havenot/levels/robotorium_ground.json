@@ -3593,9 +3593,22 @@
        }
       ],
       "result": "@rt.ground.security.standby_r",
-      "carrying": "rt_lp_card",
+      "carrying": "rt_lp_badge",
       "missing": "@rt.ground.security.standby_no",
       "once": true
+     },
+     {
+      "label": "@rt.ground.security.guard",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_guard_badge"
+       }
+      ],
+      "result": "@rt.ground.security.guard_r",
+      "carrying": "rt_lp_badge",
+      "missing": "@rt.ground.security.standby_no",
+      "unless": "rt_guard_badge"
      },
      {
       "label": "@rt.ground.security.holding",
@@ -3605,7 +3618,9 @@
         "tag": "holding_door"
        }
       ],
-      "result": "@rt.ground.security.holding_r"
+      "result": "@rt.ground.security.holding_r",
+      "carrying": "rt_lp_badge",
+      "missing": "@rt.ground.security.standby_no"
      },
      {
       "label": "@rt.ground.security.cameras",
@@ -3902,7 +3917,7 @@
        }
       ],
       "result": "@rt.ground.guard.badge_r",
-      "carrying": "rt_lp_badge",
+      "carrying": "rt_lp_card",
       "missing": "@rt.ground.guard.no_badge",
       "once": true
      }

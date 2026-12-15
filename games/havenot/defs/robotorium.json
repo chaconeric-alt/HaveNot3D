@@ -1135,7 +1135,7 @@
    ]
   },
   "rt_lp_badge": {
-   "name": "Loss Prevention ID badge",
+   "name": "Security Manager ID card",
    "kind": "quest",
    "text": "@rt.item.lp_badge",
    "model": "rt_reward_card",

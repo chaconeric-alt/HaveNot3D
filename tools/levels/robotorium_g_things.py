@@ -100,8 +100,9 @@ def depot_and_north(F):
     F.put('locker', (15, 12), 's')
     F.put('mp_bench', (14, 11), None, face='s')
     F.cache('pin_board', (16, 10), 'e', 'notice', 'notice', ['rt_plaque'])
-    # a Loss Prevention officer who never went home, his ID badge on him: it opens the Guard Lockers (Eric's
-    # playtesters, 14 Dec: a customer's card was too easy a way in)
+    # the Security Manager, who never went home, his ID card on him: it works the Security Console, which opens the
+    # Guard Lockers (Eric's playtesters, 14 Dec: a customer's card was too easy a way in; Eric, 15 Dec: a manager, so
+    # there is no confusing him with Loss Prevention)
     F.cache('dead_scavenger', (15, 10), None, 'lp_body', 'lp_body', ['rt_lp_badge'], face='w', tag='lp_body')
     F.sign('sign.month', (16, 9), 'w', size=22, y=2.6)
     F.sign('sign.clean', (13, 11), 'e', size=22, color=STENCIL, plate=NAVY_PLATE)
@@ -223,11 +224,16 @@ def security(F):
     for at in ((14, 23), (15, 23), (15, 24), (15, 25)):         # (the way to the door kept clear: an Arachno is wide)
         F.T.add({"station": "rb_station_knife", "actor": "rt_watch_drone", "at": list(at), "face": "w", "tag": "lp_drone",
                  "needs": LP, "robot_needs": POST, "restock": {"every": 3}})
+    # the console answers to the Security Manager's ID card (from his body in the Staff Lockers): the post stood by and
+    # the doors opened (Eric, 15 Dec: the badge and the cards were confused; the officers' readers take an officer's card)
     F.put('terminal_desk', (13, 24), None, face='s', tag='console', needs=LP, use=panel(
         W('prompt.security'), W('security.title'), W('security.text'), [
             opt(W('security.standby'), [fx('system', system='gf_guard', to='stand_by')], W('security.standby_r'),
-                carrying='rt_lp_card', missing=W('security.standby_no'), once=True),
-            opt(W('security.holding'), [fx('open', tag='holding_door')], W('security.holding_r')),
+                carrying='rt_lp_badge', missing=W('security.standby_no'), once=True),
+            opt(W('security.guard'), [flag('rt_guard_badge')], W('security.guard_r'), carrying='rt_lp_badge',
+                missing=W('security.standby_no'), unless='rt_guard_badge'),
+            opt(W('security.holding'), [fx('open', tag='holding_door')], W('security.holding_r'), carrying='rt_lp_badge',
+                missing=W('security.standby_no')),
             opt(W('security.cameras'), result=W('security.cameras_r'))], kicker=W('security.kicker')))
     F.sign('sign.footfall', (13, 23), 's', size=26, color=RED, y=3.0, count={"from": 41227918, "per_sec": 3})     # (E16)
     F.put('signals_desk', (11, 25), 's')
@@ -250,10 +256,11 @@ def security(F):
     F.put('lt_box_ht', (15, 20), 'n', tag='evidence_locker', holds=['mesh_armor'])
     F.cache('locker', (14, 20), 'n', 'locker', 'locker', ['health', 'health'])
     F.cache('locker', (15, 21), 'e', 'locker', 'locker', ['rt_stunner', 'rt_lp_card'], tag='lp_card_locker')
-    # the reader by the Guard Lockers' door: an officer's ID badge opens it (or the post stood by, as before)
+    # the reader by the Guard Lockers' door: a Loss Prevention Officer's card opens it (the console does for the
+    # manager, and the post stood by, as before)
     F.put('aw_security', (15, 23), 'n', along=-1.4, tag='guard_reader', use=panel(W('prompt.guard_reader'),
           W('guard.title'), W('guard.text'), [opt(W('guard.badge'), [flag('rt_guard_badge')], W('guard.badge_r'),
-                                                  carrying='rt_lp_badge', missing=W('guard.no_badge'), once=True)],
+                                                  carrying='rt_lp_card', missing=W('guard.no_badge'), once=True)],
           kicker=W('guard.kicker')))
     F.cache('pin_board', (14, 21), 'w', 'cap_rack', 'cap', ['rt_cap'])
 
