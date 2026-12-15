@@ -3,6 +3,7 @@ extends SelfTestPart
 ## level spec", Section 2). The player is made to last; one visit, every way through, one after another.
 ##   The place: the account's systems kept from the Gate, the fountains leaking, the garden dark, the air off; the mites
 ##     in the plaza and their maker, the creepers, the Lost Guest, the leech; the fountain shuts the cells it stands on.
+##     The garden's creepers at rest: two puddles on the floor, one a bag of goo hanging from the ceiling.
 ##   The drained counter: the leech clinging by it drains the pharmacy's pill counter dark, and its shelf refuses; the
 ##     leech dead, the counter sells a dose, carried.
 ##   The shut way (no shot fired): a Valued Customer, Old Fashioned opens the staff door; the valves shut the fountains;
@@ -10,7 +11,8 @@ extends SelfTestPart
 ##   The sterile way: a Fizz Mite sample to Doctor Happy, who sterilizes the fountains; a mite made then withers; Dry
 ##     Martini gives purified water; Doctor Happy joins the bunker.
 ##   The garden: Professor Brain gives the Hacking for Miss Absolutely's diagnostic, which opens the garden's back door;
-##     the lighting panel lights the garden and every Velvet Creeper withers; Duchess's module makes a High Roller.
+##     the lighting panel lights the garden, the creeper on the ceiling lets go and drops to the floor, and every Velvet
+##     Creeper withers; Duchess's module makes a High Roller.
 ##   Room 117: the air plant key runs the vents, and the Lost Guest, who needs stale air, dies; the recordings.
 ##   Recruits: Lovelace's pep talk is a condition; she and Fizzy join the bunker.
 ##   Kept: after a save and a restore, the garden lit, the fountains sterile, the vents on, a High Roller; a valve shut
@@ -30,6 +32,7 @@ func run() -> void:
 	Debug.carry_anything = true
 	await frames(20)
 	_place()
+	_creepers_resting()
 	await _drained_counter()
 	await _shut_way()
 	await _sterile_way()
@@ -100,6 +103,21 @@ func _place() -> void:
 			kinds("pl_lost_guest").size(), kinds("pl_neon_leech").size()])
 
 
+## The garden's Velvet Creepers at rest (Eric, 14 Dec): a puddle on the floor (its dormant clip) or a bag of goo
+## hanging from the ceiling (its climb's hang clip).
+func _creepers_resting() -> void:
+	var hanging := 0
+	var puddles := 0
+	for c in kinds("pl_velvet_creeper"):
+		var clip: String = c.anim.current_animation if c.anim else ""
+		if c.surf == 2 and clip == "hang":
+			hanging += 1
+		elif c.surf == 0 and clip == "puddle":
+			puddles += 1
+	say(hanging == 1 and puddles == 2,
+		"the garden's Velvet Creepers at rest: one a bag of goo hanging from the ceiling, two puddles on the floor (%d %d)" % [hanging, puddles])
+
+
 # ---------------------------------------------------------------- the leech and the pill counter
 func _drained_counter() -> void:
 	await frames(40)
@@ -167,14 +185,18 @@ func _garden() -> void:
 	await pick(thing("pl_breaker"), w("breaker.on"))
 	_close()
 	go(Vector2i(10, 5))
-	await frames(360)
+	await frames(90)
+	var dropped := true                              # the light hurts them, and the one on the ceiling lets go of it
+	for c in kinds("pl_velvet_creeper"):
+		dropped = dropped and c.surf != 2
+	await frames(270)
 	var withered := kinds("pl_velvet_creeper").is_empty()
 	await take("pl_etiquette_module")
 	await talk("pl_duchess", w("duchess.module"))
 	_close()
 	var creds := await grab("pl_vip_credentials")
-	say(brain and backdoor and _sys("garden") == "lit" and withered and _sys("tier") == "high_roller" and creds == 1,
-		"the garden: Professor Brain's Hacking runs Miss Absolutely's diagnostic, the back door opens, the lights come up and every creeper withers; Duchess makes a High Roller")
+	say(brain and backdoor and _sys("garden") == "lit" and dropped and withered and _sys("tier") == "high_roller" and creds == 1,
+		"the garden: Professor Brain's Hacking runs Miss Absolutely's diagnostic, the back door opens, the lights come up, the creeper on the ceiling drops and every creeper withers; Duchess makes a High Roller")
 
 
 # ---------------------------------------------------------------- Room 117

@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://dbv4vb5g8jhp0"
-path="res://.godot/imported/pl_velvet_creeper.glb-662e044006311783ba9c3a98bd251b08.scn"
+uid="uid://bq1p6kyuornh7"
+path="res://.godot/imported/velvet_creeper_tripo.glb-54a84e5f5968f7348078b364b60d6ef9.scn"
 
 [deps]
 
-source_file="res://actors/pl_velvet_creeper.glb"
-dest_files=["res://.godot/imported/pl_velvet_creeper.glb-662e044006311783ba9c3a98bd251b08.scn"]
+source_file="res://actors/velvet_creeper_tripo.glb"
+dest_files=["res://.godot/imported/velvet_creeper_tripo.glb-54a84e5f5968f7348078b364b60d6ef9.scn"]
 
 [params]
 

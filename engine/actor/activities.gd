@@ -10,7 +10,7 @@ extends RefCounted
 class_name ActorActivities
 
 ## The names of the order, for `doing` and the trace (the same order as _init's).
-const NAMES := ["dead", "body", "powered down", "whom", "off duty", "no target", "know", "lured", "stealing", "hailing",
+const NAMES := ["dead", "body", "falling", "powered down", "whom", "off duty", "no target", "know", "lured", "stealing", "hailing",
 	"aloof", "lounging", "patrolling", "still", "dancing", "wandering", "stunned", "searching", "shout", "attacking",
 	"climbing", "to the walls", "hunting"]
 
@@ -38,6 +38,7 @@ func _init(actor: ActorCore) -> void:
 	_order.assign([
 		_dead,           # dead: its remains fall and are laid out (ActorRemains)
 		_body,           # (step) what goes on whatever it does: wading, lights, burning skin, flying height, face, swimming
+		_falling,        # off a wall or the ceiling, falling: it falls before anything else (ActorClimb.fall_tick)
 		_powered_down,   # the systems it needs are gone: it does nothing, for good
 		_whom,           # (step) whom it is after: the player, or what ActorFoes picks
 		_off_duty,       # off duty: its own doings (ActorOffDuty), unless it is showing its attacks on a Target
@@ -89,6 +90,17 @@ func _dead() -> bool:
 func _body() -> bool:
 	a.body_tick(dt)
 	return false
+
+
+## Knocked off, or letting go, it falls and turns upright as it does, whatever else is going on: stunned or searching
+## where it hung, it stayed in the air (the garden's creeper, 14 Dec), and a climber still upside down when it reached
+## the floor went through it (the self-test's drill).
+func _falling() -> bool:
+	if a.surf != 3 or a.climb == null:
+		return false
+	a.state = ActorCore.State.CLIMBING
+	a.climb.fall_tick(dt, flat)
+	return true
 
 
 func _powered_down() -> bool:

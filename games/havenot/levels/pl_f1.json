@@ -1533,7 +1533,9 @@
     2,
     3
    ],
-   "tag": "pl_creeper"
+   "tag": "pl_creeper",
+   "perch": "floor",
+   "still": true
   },
   {
    "actor": "pl_velvet_creeper",
@@ -1541,7 +1543,8 @@
     5,
     4
    ],
-   "tag": "pl_creeper"
+   "tag": "pl_creeper",
+   "perch": "ceiling"
   },
   {
    "actor": "pl_velvet_creeper",
@@ -1549,7 +1552,9 @@
     6,
     1
    ],
-   "tag": "pl_creeper"
+   "tag": "pl_creeper",
+   "perch": "floor",
+   "still": true
   },
   {
    "item": "pl_etiquette_module",

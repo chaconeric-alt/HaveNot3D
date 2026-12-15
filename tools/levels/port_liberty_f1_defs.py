@@ -38,10 +38,19 @@ actors = {
                       afflict=dict(poison=1.5))],
         fears={'fountains': 'shut', 'sterilizer': 'on', 'dps': 12},
         sounds=dict(alert='squish', die='squish'), drops=[dict(item='pl_mite_sample', chance=0.25)]),
+    # Eric's Tripo model (tools/blender/adopt_velvet_creeper.py, 14 Dec): it drags itself on its arms, bites close and
+    # whips further off; at rest a puddle on the floor, or a bag of goo hanging from the ceiling that drops and forms up.
     'pl_velvet_creeper': dict(
-        name='Velvet Creeper', talk=creature_talk('creeper'), model='actors/pl_velvet_creeper.glb', kit=K, hp=34, speed=4.8, accel=30,
-        radius=0.5, height=1.2, eye=1.0, sight=4, hearing=5, behavior='chaser', blood=[1.0, 0.35, 0.65],
-        attacks=[dict(type='melee', damage=7, range=2.0, windup=0.35, recover=0.4, cooldown=1.0, knock=1.5, sound='swing')],
+        name='Velvet Creeper', talk=creature_talk('creeper'), model='actors/velvet_creeper_tripo.glb', own_materials=True,
+        scale=2.0, hp=34, speed=4.0, accel=24, radius=0.55, height=1.2, eye=1.0, sight=4, hearing=5, behavior='chaser',
+        blood=[1.0, 0.35, 0.65], walk_rate=1.1,
+        attacks=[dict(type='melee', clip='bite', damage=8, range=1.5, windup=0.32, recover=0.45, cooldown=1.2, knock=1.0, sound='squish'),
+                 dict(type='melee', damage=6, range=2.4, windup=0.4, recover=0.5, cooldown=1.0, knock=1.5, sound='swing')],
+        dormant_clip='puddle', startle_time=1.1, wake_sight=4,
+        climb=dict(ceiling=True, walls=False, perch=0.35, chance=0, wake='drop', hang='hang', fall='fall', land='land',
+                   land_time=1.2, drop_damage=6, off=0.05),
+        jelly=dict(amp=0.005, speed=2.0, freq=12.0, glow=[1.0, 0.35, 0.65], glow_energy=0.3, pulse=0.5, wet=0.7, bubbles=10,
+                   bubble_size=0.3, bubble_rate=0.45),
         fears_light=dict(reach=8, **{'for': 1.5}), fears={'garden': 'lit', 'dps': 10},
         sounds=dict(alert='rt_rustle', die='squish'), drops=[dict(item='pl_fabric', chance=0.3)]),
     'pl_lost_guest': dict(

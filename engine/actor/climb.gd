@@ -4,6 +4,10 @@ extends Node
 ## perch: how often one starts a level waiting on a wall or the ceiling (a level entry can say "perch": "wall" / "ceiling" / "floor").
 ## chance: how often, while hunting on foot and still min_dist away, it takes to the nearest wall instead.
 ## On the ceiling it follows the same route it would walk, and lets go above the player, at a door, or where the ceiling changes height.
+## What only some do (the Velvet Creeper, 14 Dec): "walls": false, never on a wall (it waits on the ceiling, and never
+## climbs); "wake": "drop", woken on the ceiling (or a wall) it lets go at once instead of crawling; "hang": a clip it
+## plays waiting there (ActorClips); "fall": a clip it plays as it falls; "land": a clip it plays where it lands, doing
+## nothing else for "land_time" seconds (it forms up out of the splat).
 ## Where it is is the actor's `surf`: 0 floor · 1 on a wall · 2 on the ceiling · 3 falling off · 4 on foot, heading for a wall.
 class_name ActorClimb
 
@@ -26,7 +30,9 @@ func start_perch() -> void:
 	if where == "":
 		if a.rng.randf() > cl.get("perch", 0.5):
 			return
-		where = "ceiling" if cl.get("ceiling", true) and a.rng.randf() < 0.5 else "wall"
+		where = "ceiling" if cl.get("ceiling", true) and (a.rng.randf() < 0.5 or not cl.get("walls", true)) else "wall"
+	if where == "wall" and not cl.get("walls", true):
+		where = "ceiling"
 	var c := a.level.cell_of(a.position)
 	if a.level.air(c.x, c.y, a.move.storey())["door"] != "":
 		return
@@ -49,6 +55,15 @@ func start_perch() -> void:
 ## Woken on a wall: up to the ceiling, more often than not.
 func on_alert() -> void:
 	_goal_up = d.get("climb", {}).get("ceiling", true) and a.rng.randf() < 0.6
+
+
+## Woken where it waits on the ceiling or a wall, does it let go there and then ("wake": "drop")? If so it has (and
+## falls, and forms up where it lands: fall_tick); true.
+func drop_on_waking() -> bool:
+	if d.get("climb", {}).get("wake", "") != "drop" or not (a.surf == 1 or a.surf == 2):
+		return false
+	drop()
+	return true
 
 
 func _ceil_y(c: Vector2i) -> float:
@@ -86,25 +101,51 @@ func let_go() -> void:
 
 
 func fall_tick(dt: float, flat: Vector3) -> void:
-	a.velocity.y -= Actor.G * dt
-	ActorDrive.ease_to(a, Vector3.ZERO, 4.0, dt)
-	a.pace.slide()
-	var f := flat if flat.length() > 0.1 else Vector3(a.basis.z.x, 0, a.basis.z.z)
-	_orient(Vector3.UP, f if f.length() > 0.05 else Vector3.BACK, 9 * dt)
-	if not (a.is_on_floor() or a.position.y <= a.level.f_min * a.level.H + 0.02):
-		return
+	var cl: Dictionary = d.get("climb", {})
+	if cl.has("fall") and not a.dead:
+		a.play(cl["fall"])
+	if not _floor_at_feet():                         # (before it moves: moving, its body would push it through)
+		a.velocity.y -= Actor.G * dt
+		ActorDrive.ease_to(a, Vector3.ZERO, 4.0, dt)
+		a.pace.slide()
+		var f := flat if flat.length() > 0.1 else Vector3(a.basis.z.x, 0, a.basis.z.z)
+		_orient(Vector3.UP, f if f.length() > 0.05 else Vector3.BACK, 9 * dt)
+		if not (a.is_on_floor() or a.position.y <= a.level.f_min * a.level.H + 0.02):
+			return
 	a.surf = 0
 	var z := Vector3(a.basis.z.x, 0, a.basis.z.z)
 	a.basis = Basis(Vector3.UP, atan2(z.x, z.z))
 	a.velocity = Vector3.ZERO
 	next_t = a.rng.randf_range(4.0, 8.0)
 	if not a.dead:
+		_land(cl)
 		var pl := a.target()
-		var dmg: float = d.get("climb", {}).get("drop_damage", 0.0)
+		var dmg: float = cl.get("drop_damage", 0.0)
 		if dmg > 0.0 and pl and not a.off_duty and a.global_position.distance_to(pl.global_position) < d.get("radius", 0.5) + 1.2:
 			pl.hurt(dmg, {"type": "melee", "from": a.global_position, "by": a, "knock": 3.0})
 		Fx.sparks(a.level, a.global_position + Vector3(0, 0.1, 0), Color(0.5, 0.5, 0.45), 6, 2.5, 0.3, 0.04)
 		LM.sound("step", a.global_position)
+
+
+## Still upside down or on its side, with floor at its feet (put there so, as the self-test's drill does after knocking it
+## off): its body is not under it to stand on, and it would fall through that floor (Staff Only's range has a storey
+## under it: the creeper went down to it, 14 Dec). It is down: on that floor. Upright, it lands on its body as ever.
+func _floor_at_feet() -> bool:
+	if a.global_transform.basis.y.dot(Vector3.UP) > 0.5:
+		return false
+	var p := a.global_position
+	var hit := a.get_world_3d().direct_space_state.intersect_ray(PhysicsRayQueryParameters3D.create(p + Vector3.UP * 0.25, p + Vector3.DOWN * 0.05, 1))
+	if hit.is_empty():
+		return false
+	a.global_position.y = (hit["position"] as Vector3).y
+	return true
+
+
+## Down on the floor: its "land" clip from the start, and it does nothing else for "land_time" seconds.
+func _land(cl: Dictionary) -> void:
+	if cl.has("land") and a.play(cl["land"]):
+		a.anim.seek(0.0)
+		a.stun = maxf(a.stun, cl.get("land_time", 1.0))
 
 
 ## On the floor, hunting, and still a way off: now and then it makes for the nearest wall instead. True when it has.
@@ -134,6 +175,8 @@ func climb_now() -> bool:
 ## stands, not along it (the middle of the wall of a laser's cell is in its beams: the Proving Ground, 12 Dec). False if
 ## its cell has none.
 func _to_wall(here := false) -> bool:
+	if not d["climb"].get("walls", true):
+		return false                                  # it never climbs ("walls": false): it only waits on the ceiling
 	var c := a.level.cell_of(a.global_position)
 	var walls := a.move.walls_at(c)
 	if walls.is_empty():

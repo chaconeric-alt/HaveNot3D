@@ -1,6 +1,6 @@
 extends RefCounted
-## ActorClips - which of its clips an actor plays (ActorCore._play): idle is whatever it does instead (a lounge, standing
-## dormant, swimming); in fluid it swims, moving or not; the def's "clips" maps our names to the model's, and clips made
+## ActorClips - which of its clips an actor plays (ActorCore._play): idle is whatever it does instead (a lounge, hanging
+## from the ceiling, standing dormant, swimming); in fluid it swims, moving or not; the def's "clips" maps our names to the model's, and clips made
 ## elsewhere are told to loop when they are idle or walking. False if the model has no such clip.
 class_name ActorClips
 
@@ -12,6 +12,9 @@ static func play(a: ActorCore, clip: String, speed: float, loop: bool) -> bool:
 	if clip == "idle" and not a.awake and not a.dead:
 		if a.lounge and a.lounge.active():
 			clip = a.lounge.clip()                     # off duty
+			loop = true
+		elif a.surf == 2 and a.d.get("climb", {}).has("hang"):
+			clip = a.d["climb"]["hang"]                # waiting on the ceiling: hanging from it (the Velvet Creeper)
 			loop = true
 		elif a.d.has("dormant_clip") and not a.roused:
 			clip = a.d["dormant_clip"]                 # things that stand switched off until you are close

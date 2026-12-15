@@ -1,7 +1,7 @@
 """actors_port_liberty.py - Port Liberty's creatures and security machines as rigged monsters (the design doc "Port
-Liberty: level spec"). Floor One's: the Fizz Mite, a fist-sized sac of fizzing chemical on six thread legs; the Velvet
-Creeper, a heap of pink velvet tendrils like a fallen curtain; the Lost Guest, a fungal mass grown out of a hotel
-bathrobe. Floor Two's: the Marrow Slug, the Kibble Brood, the collector (a floating debt robot) and the cell patrol. Each
+Liberty: level spec"). Floor One's: the Fizz Mite, a fist-sized sac of fizzing chemical on six thread legs; the Lost
+Guest, a fungal mass grown out of a hotel bathrobe (the Velvet Creeper, once a heap of tendrils here, is Eric's Tripo
+model since 14 Dec: adopt_velvet_creeper.py). Floor Two's: the Marrow Slug, the Kibble Brood, the collector (a floating debt robot) and the cell patrol. Each
 has the clips every monster plays (idle, walk, attack, hurt, die) on a rig of two or three bones, so it breathes,
 sways and lunges rather than sliding about stiff. Their materials are the Port Liberty kit's (their defs say "kit":
 "port_liberty"). Built with build_all.py into actors/.
@@ -46,36 +46,6 @@ def fizz_mite():
     r.clip('die', 0.7, {'sac': [(0, (0, 0, 0), (0, 0, 0), (1, 1, 1)), (0.3, (0, 0, 0), (0, 0, -0.05), (1.3, 1.3, 0.6)),
                                 (0.7, (0, 0, 0), (0, 0, -0.18), (1.5, 1.5, 0.15))]})
     return ob, r
-
-
-def creeper():
-    """The Velvet Creeper: a heap of pink velvet tendrils that sways like a curtain in a draught, rears up as it hunts and
-    lashes forward to strike."""
-    _kit()
-    rnd = random.Random(21)
-    m = Mesh('pl_creeper')
-    m.bone = 'base'
-    m.ball(0.45, at=(0, 0, 0.3), mat='pl_tendril', seg=12, scale=(1.2, 1.1, 0.7))
-    m.bone = 'top'
-    for k in range(9):
-        a = k * 2 * math.pi / 9 + rnd.uniform(-0.2, 0.2)
-        r = rnd.uniform(0.5, 0.9)
-        h = rnd.uniform(0.7, 1.2)
-        m.tube([(0.1 * math.cos(a), 0.1 * math.sin(a), 0.5), (0.3 * math.cos(a), 0.3 * math.sin(a), h),
-                (r * math.cos(a), r * math.sin(a), h * 0.6), (r * 1.1 * math.cos(a), r * 1.1 * math.sin(a), 0.0)],
-               0.05, mat='pl_tendril', seg=6)
-    ob = m.to_object()
-    rig = Rig('pl_creeper_rig')
-    rig.bone('base', (0, 0, 0), (0, 0, 0.4))
-    rig.bone('top', (0, 0, 0.4), (0, 0, 1.1), 'base')
-    rig.build(ob)
-    rig.clip('idle-loop', 3.0, {'top': cyc(3.0, 8, lambda p: (4 * sn(p), 6 * sn(p, 0.25), 0))})
-    rig.clip('walk-loop', 0.8, {'top': cyc(0.8, 6, lambda p: (-8 + 5 * sn(p), 8 * sn(p, 0.25), 0))})
-    rig.clip('attack', 0.7, {'top': [(0, (0, 0, 0)), (0.3, (20, 0, 0)), (0.42, (-35, 0, 0)), (0.7, (0, 0, 0))]})
-    rig.clip('hurt', 0.3, {'top': [(0, (0, 0, 0)), (0.1, (14, 0, 10)), (0.3, (0, 0, 0))]})
-    rig.clip('die', 1.0, {'top': [(0, (0, 0, 0), (0, 0, 0), (1, 1, 1)), (0.5, (30, 0, 20), (0, 0, -0.1), (1.2, 1.2, 0.7)),
-                                  (1.0, (60, 0, 30), (0, 0, -0.35), (1.4, 1.4, 0.35))]})
-    return ob, rig
 
 
 def lost_guest():
@@ -245,6 +215,6 @@ def cell_patrol():
     return ob, r
 
 
-ACTORS_PORT_LIBERTY = {'pl_fizz_mite': fizz_mite, 'pl_velvet_creeper': creeper, 'pl_lost_guest': lost_guest,
+ACTORS_PORT_LIBERTY = {'pl_fizz_mite': fizz_mite, 'pl_lost_guest': lost_guest,
                        'pl_marrow_slug': marrow_slug, 'pl_kibble_brood': kibble_brood, 'pl_collector': collector,
                        'pl_cell_patrol': cell_patrol}

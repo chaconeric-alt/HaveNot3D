@@ -140,8 +140,8 @@ def _salon_and_garden(F):
     F.put('pl_billboard', (1, 2), 'w', pictures={'face': pic('pl_board_moon')})
     F.put('pl_breaker', (8, 3), 'e', tag='pl_breaker', use=term('breaker', [
         opt(W('breaker.on'), [system('garden', 'lit')], W('breaker.on_r'), unless='pl_garden_lit')]))
-    for at in ((2, 3), (5, 4), (6, 1)):
-        F.actor('pl_velvet_creeper', at, tag='pl_creeper')
+    for at, rest in (((2, 3), 'floor'), ((5, 4), 'ceiling'), ((6, 1), 'floor')):     # puddles, and a bag of goo overhead
+        F.actor('pl_velvet_creeper', at, tag='pl_creeper', perch=rest, **({'still': True} if rest == 'floor' else {}))
     F.item('pl_etiquette_module', (3, 1))
     F.item('pl_dose_mend', (1, 5))
 

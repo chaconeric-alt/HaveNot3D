@@ -230,8 +230,8 @@ func alert(how := "told", at: Variant = null) -> void:
 		lounge.caught()
 	if surf == 1:
 		climb.on_alert()
-	var clip := false
-	if d.has("dormant_clip") and stun <= 0.0:        # powering up takes a moment
+	var clip := climb != null and climb.drop_on_waking()     # it lets go, and forms up where it lands (not here)
+	if d.has("dormant_clip") and stun <= 0.0 and not clip:    # powering up takes a moment
 		awake = true
 		if _play("startle"):
 			clip = true
