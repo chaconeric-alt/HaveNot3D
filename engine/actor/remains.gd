@@ -158,7 +158,7 @@ func _come_to_rest() -> void:
 
 
 ## What a death leaves behind, once, as it dies: the kill counted; the blast of one that explodes; what it drops (each
-## a thing made while playing, with its own key); its on_death effects; and the news, to the level's triggers ("clear")
+## a thing made while playing, with its own key; nothing, after a fall to its death from open sky); its on_death effects; and the news, to the level's triggers ("clear")
 ## and as the event actor.died: its key, its kind (the actor id), whether it is a robot, what killed it ("player", the
 ## key of the monster or thing that did, or "") and how (the damage type).
 func leave(info: Dictionary) -> void:
@@ -167,6 +167,8 @@ func leave(info: Dictionary) -> void:
 	if d.has("explode"):
 		Fx.explode(a.level, a.eye(), d["explode"].get("radius", 3.0), d["explode"].get("damage", 20.0), Color(1.0, 0.5, 0.15), a)
 	for dr in d.get("drops", []):
+		if info.get("type", "") == "plunge":           # gone over the edge of open sky (LevelDrops): what it had goes with it
+			break
 		if a.rng.randf() < dr.get("chance", 1.0):
 			var p := Pickup.new()
 			a.level.add_child(p)

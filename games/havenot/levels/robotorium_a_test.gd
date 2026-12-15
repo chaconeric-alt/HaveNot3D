@@ -15,8 +15,11 @@ extends SelfTestPart
 ##   Played (robotorium_a_play.gd): the safe rooms' bolts; the Staff Badge both ways; the Insult Factory tripping, then
 ##     stopped and the fire shutter rising; the warranty calls logged and cancelled; Leadership's manager; the feed cut;
 ##     the Display Shelter opened; the memory cores on the reader and the Counting Room's safe.
+##   The playtest round (robotorium_a_round2.gd; Eric's playtesters, 14 Dec): the demo pods and floor vents that open
+##     behind the player, the first back doors locked from the shop side, the windows onto the Wasteland and its view,
+##     the Shuttle Pad on the open sky and its gusts, the look down into Area X.
 ##   The standard parts that fit (with the draw distances and the occluders, the culling part); then the way out: the A
-##     shutter to Landing Zone 1, and back in through its inner shutter.
+##     shutter to Landing Zone 1, and back in through its inner shutter; then off the pad's edge, the fall that kills.
 
 const STATE := {"a1": "ransacked", "a2": "spared", "a3": "ruined", "a4": "ruined", "a5": "ransacked", "a6": "touched",
 	"a7": "ruined", "a8": "spared", "a9": "touched", "a10": "spared", "a11": "ransacked", "a12": "touched",
@@ -39,7 +42,10 @@ func run() -> void:
 	_playtest_notes()
 	_chatterpillars()
 	await load("res://games/havenot/levels/robotorium_showcases.gd").new(runner, 3).run()
+	var round2 = load("res://games/havenot/levels/robotorium_a_round2.gd").new(runner)      # (untyped: it has fall())
+	await round2.early()                             # the playtest round (14 Dec): fights from behind, while all sleep
 	await load("res://games/havenot/levels/robotorium_a_play.gd").new(runner).run()
+	await round2.run()                               # and the back doors, the outside, Area X
 	if Game.hud.in_panel():
 		Game.hud.close_panel()
 	Game.hud.begin_play()
@@ -58,6 +64,7 @@ func run() -> void:
 		if is_instance_valid(n):
 			n.add_to_group("usable")
 	await _out_and_back()
+	await round2.fall()                              # (last: it ends the run)
 
 
 const FACES := {"n": Vector2(0, -1), "s": Vector2(0, 1), "e": Vector2(1, 0), "w": Vector2(-1, 0)}

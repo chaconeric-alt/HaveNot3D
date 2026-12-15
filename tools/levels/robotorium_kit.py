@@ -11,7 +11,7 @@ import levelkit as lk
 from asylum_kit import msg, flag, fx, opt, panel, read
 
 META = lk.models('robotorium', 'hightech', 'robots', 'loot', 'fittings', 'bunker', 'warbunker', 'executive', 'megaplex', 'works',
-                 'curios', 'agency', 'anomalous', 'arms')
+                 'curios', 'agency', 'anomalous', 'arms', 'grand')
 STENCIL = (0.95, 0.92, 0.82)
 ENAMEL = (1.0, 0.8, 0.35)
 RED = (1.0, 0.3, 0.2)

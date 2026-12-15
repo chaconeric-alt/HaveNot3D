@@ -242,9 +242,9 @@
     "####################.........########################.........#.......##",
     "####################.........########################.........#.......##",
     "####################.........########################.........#.......##",
-    "########################A################################A########I#####",
+    "########################A################################A########S#####",
     "#............................A############A...........................##",
-    "#FFFFFFFFFFFFFFFFFFFFFFFFFFFF##############FFFFFFFFFFFFFFFFFFFFFFFFFFF##",
+    "#PPPPPPPPPPPPPPPPPPPPPPPPPPPP##############PPPPPPPPPPPPPPPPPPPPPPPPPPP##",
     "########################################################################",
     "########################################################################",
     "########################################################################",
@@ -256,6 +256,14 @@
     "################################################################.....###",
     "################################################################......##",
     "################################################################......##",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
     "########################################################################",
     "########################################################################",
     "########################################################################",
@@ -429,8 +437,16 @@
     "#################################......#################################",
     "#################################......#################################",
     "#################################......#################################",
-    "###########################...EEE............###########################",
+    "###########################...HHH............###########################",
     "###########################..................###########################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
     "########################################################################"
    ],
    "rooms": [
@@ -567,6 +583,101 @@
      "dir": "e",
      "from": 2,
      "to": 4
+    }
+   ]
+  },
+  {
+   "level": -2,
+   "map": [
+    "########################################################################",
+    "##############################............##############################",
+    "##############################............##############################",
+    "##############################............##############################",
+    "##############################............##############################",
+    "##############################............##############################",
+    "##############################............##############################",
+    "##############################............##############################",
+    "##############################............##############################",
+    "##############################............##############################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################",
+    "########################################################################"
+   ],
+   "rooms": [
+    {
+     "name": "The Well",
+     "rect": [
+      35,
+      1,
+      2,
+      5
+     ],
+     "style": "rt_core",
+     "height": 3,
+     "lights": {
+      "every": 3,
+      "ox": 1,
+      "oy": 0,
+      "dead": 0.6,
+      "flicker": 0.45,
+      "tint": [
+       0.35,
+       1.0,
+       0.55,
+       0.85
+      ]
+     }
+    },
+    {
+     "name": "Area X",
+     "rect": [
+      30,
+      1,
+      12,
+      9
+     ],
+     "style": "rt_core",
+     "height": 2,
+     "lights": {
+      "every": 3,
+      "ox": 1,
+      "oy": 1,
+      "dead": 0.6,
+      "flicker": 0.45,
+      "tint": [
+       0.35,
+       1.0,
+       0.55,
+       0.85
+      ]
+     }
     }
    ]
   }
@@ -776,6 +887,27 @@
    "to": 4
   }
  ],
+ "sky": {
+  "top": [
+   0.09,
+   0.04,
+   0.22
+  ],
+  "horizon": [
+   1.0,
+   0.5,
+   0.55
+  ],
+  "ground": [
+   0.2,
+   0.08,
+   0.22
+  ],
+  "energy": 1.0,
+  "fog": 0.0
+ },
+ "fall_text": "@rt.a.fall",
+ "far": 4500.0,
  "legend": {
   "A": {
    "door": "door_split"
@@ -794,55 +926,110 @@
    "tag": "shelter_vault"
   },
   "E": {
-   "fluid": true
+   "flag": "rt_a_back_a1",
+   "need": "@rt.a.back.locked",
+   "door": "door_split"
   },
   "F": {
-   "window": true
+   "flag": "rt_a_back_a5",
+   "need": "@rt.a.back.locked",
+   "door": "door_split"
   },
   "G": {
-   "window": "rt_window_smashed"
+   "flag": "rt_a_back_a6",
+   "need": "@rt.a.back.locked",
+   "door": "door_split"
   },
   "H": {
-   "window": "rt_shopfront"
+   "fluid": true
   },
   "I": {
+   "drop": true
+  },
+  "J": {
+   "sky": true
+  },
+  "K": {
+   "door": "door_bk_blast",
+   "flag": "rt_staff_badge",
+   "need": "@rt.a.pad.need",
+   "tag": "pad_door"
+  },
+  "L": {
+   "walls": {
+    "e": "window"
+   }
+  },
+  "M": {
+   "walls": {
+    "w": "window"
+   }
+  },
+  "N": {
+   "walls": {
+    "e": "wall"
+   }
+  },
+  "O": {
+   "walls": {
+    "w": "wall"
+   }
+  },
+  "P": {
+   "window": true
+  },
+  "Q": {
+   "window": "rt_window_smashed"
+  },
+  "R": {
+   "window": "rt_shopfront"
+  },
+  "S": {
    "door": "door_bk_blast",
    "tag": "bolt_retention"
   }
  },
  "map": [
   "########################################################################",
-  "#...#....#....#....#...#.....#.....##.....#.....#...#....#....#........#",
-  "#...#....#....B....#...A.....A.....##.....#.....#...#....#....A........#",
-  "#...#....#....#....A...#.....#.....##.....A.....#...#....#....#........#",
-  "#...##A####B###....##A##.....#.....##.....#.....##A###A#####A##........#",
-  "#...A.........#....#...#.....#.....##.....#.....A.............#........#",
-  "######A##########.####A###A#####A#######A######A######A####A######A#####",
+  "#...#....#....#....#...#.....#....N##O....#.....#...#....#....#........#",
+  "#...#....#....B....#...A.....A....L##M....#.....#...#....#....A........#",
+  "#...#....#....#....A...#.....#....N##M....A.....#...#....#....#........#",
+  "#...##A####B###....##A##.....#....L##M....#.....##A###A#####A##........#",
+  "#...A.........#....#...#.....#....N##O....#.....A.............#........#",
+  "######E##########.####A###A#####A#######A######A######A####A######A#####",
   "#.......#.....#....#.........#............#.........#....#....#.......##",
   "#.......#.....#....#.........#............#.........#....#....#.......##",
   "#.......#.....#....#.........A............A.........#....#....#.......##",
   "#.......#.....#....#.........#............#.........#....#....#.......##",
   "#.......#.....#....#.........#............#.........#....#....#.......##",
   "#.......#.....#....#.........#............#.........#....#....#.......##",
-  "#FGG.GGG#FF.FF#G..F#GGF.G.GFG#............#FF.FFF.FF#H.HH#G.FG#FFF.FFF##",
+  "#PQQ.QQQ#PP.PP#Q..P#QQP.Q.QPQ#............#PP.PPP.PP#R.RR#Q.PQ#PPP.PPP##",
   "#.....................................................................##",
   "#.....................................................................##",
   "#.....................................................................##",
   "#.....................................................................##",
-  "#FFF.FF#HH.HH#FG.GF#FFFFFF.FF#............#FFF.FFF#FGF.GG#FF.FF#FFF.FF##",
+  "#PPP.PP#RR.RR#PQ.QP#PPPPPP.PP#............#PPP.PPP#PQP.QQ#PP.PP#PPP.PP##",
   "#......#.....#.....#.........#............#.......#......#.....#......##",
   "#......#.....#.....#.........#............#.......#......#.....#......##",
   "#......#.....#.....#.........A............A.......#......#.....#......##",
   "#......#.....#.....A.........#............#.......#......#.....#......##",
   "#......#.....#.....#.........#............#.......#......#.....#......##",
   "#......#.....#.....#.........#............#.......#......#.....#......##",
-  "###A#####A#####C########A#####............###A########D#####A######A####",
+  "###F#####G#####C########A#####............###A########D#####A######A####",
   "#.....#.....#.....#...#......#............#....#...#.....#.....#.......#",
   "#.....A.....#.....#...A......#............#....A...#.....#.....#.......#",
   "#.....#.....#.....#...#......#............#....#...#.....#.....#.......#",
   "##A#######A#####C####A####A###............#######A#########A######A#####",
-  "#.................###......###............###.......EEEEE..............#",
-  "########################################################################"
+  "#.................###......###............###.......HHHHH..............#",
+  "###################################K####################################",
+  "IIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIJJJJJJIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIIII",
+  "                               IIJJJJJJII                               ",
+  "                               IIJJJJJJII                               ",
+  "                               IIJJJJJJII                               ",
+  "                               IIJJJJJJII                               ",
+  "                               IIIIIIIIII                               ",
+  "                               IIIIIIIIII                               ",
+  "                                                                        "
  ],
  "rooms": [
   {
@@ -1611,6 +1798,38 @@
      0.16,
      0.7
     ]
+   }
+  },
+  {
+   "name": "The Shuttle Pad",
+   "rect": [
+    33,
+    32,
+    6,
+    5
+   ],
+   "style": "rt_helipad",
+   "height": 3,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 2
+   }
+  },
+  {
+   "name": "Outside the Plate",
+   "rect": [
+    0,
+    32,
+    72,
+    8
+   ],
+   "style": "rt_outside",
+   "height": 3,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 1
    }
   },
   {
@@ -4676,23 +4895,11 @@
    ],
    [
     6,
-    7
+    8
    ],
    [
-    6,
-    5
-   ],
-   [
-    9,
-    5
-   ],
-   [
-    6,
-    5
-   ],
-   [
-    6,
-    7
+    2,
+    9
    ],
    [
     4,
@@ -4701,6 +4908,344 @@
    [
     4,
     13
+   ]
+  ],
+  "on_pad": [
+   [
+    33,
+    32
+   ],
+   [
+    34,
+    32
+   ],
+   [
+    36,
+    32
+   ],
+   [
+    37,
+    32
+   ],
+   [
+    38,
+    32
+   ]
+  ],
+  "overlook_view": [
+   [
+    30,
+    30
+   ],
+   [
+    31,
+    30
+   ],
+   [
+    32,
+    30
+   ],
+   [
+    34,
+    30
+   ],
+   [
+    36,
+    30
+   ],
+   [
+    37,
+    30
+   ],
+   [
+    39,
+    30
+   ],
+   [
+    40,
+    30
+   ],
+   [
+    41,
+    30
+   ]
+  ],
+  "rim_view": [
+   [
+    3,
+    30
+   ],
+   [
+    5,
+    30
+   ],
+   [
+    10,
+    30
+   ],
+   [
+    14,
+    30
+   ],
+   [
+    23,
+    30
+   ],
+   [
+    25,
+    30
+   ],
+   [
+    46,
+    30
+   ],
+   [
+    49,
+    30
+   ],
+   [
+    58,
+    30
+   ],
+   [
+    63,
+    30
+   ],
+   [
+    66,
+    30
+   ],
+   [
+    69,
+    30
+   ]
+  ],
+  "x_round": [
+   [
+    35,
+    2
+   ],
+   [
+    36,
+    2
+   ],
+   [
+    36,
+    4
+   ],
+   [
+    35,
+    4
+   ]
+  ],
+  "x_look_kitchen": [
+   [
+    34,
+    2
+   ],
+   [
+    34,
+    4
+   ]
+  ],
+  "x_look_office": [
+   [
+    37,
+    2
+   ],
+   [
+    37,
+    3
+   ],
+   [
+    37,
+    4
+   ]
+  ],
+  "pods_w1_line": [
+   [
+    14,
+    14
+   ],
+   [
+    14,
+    15
+   ],
+   [
+    14,
+    16
+   ],
+   [
+    14,
+    17
+   ]
+  ],
+  "pods_w2_line": [
+   [
+    24,
+    14
+   ],
+   [
+    24,
+    15
+   ],
+   [
+    24,
+    16
+   ],
+   [
+    24,
+    17
+   ]
+  ],
+  "pods_e1_line": [
+   [
+    56,
+    14
+   ],
+   [
+    56,
+    15
+   ],
+   [
+    56,
+    16
+   ],
+   [
+    56,
+    17
+   ]
+  ],
+  "pods_e2_line": [
+   [
+    68,
+    14
+   ],
+   [
+    68,
+    15
+   ],
+   [
+    68,
+    16
+   ],
+   [
+    68,
+    17
+   ]
+  ],
+  "floor_vent_1_spot": [
+   [
+    3,
+    15
+   ]
+  ],
+  "floor_vent_1_line": [
+   [
+    11,
+    14
+   ],
+   [
+    11,
+    15
+   ],
+   [
+    11,
+    16
+   ],
+   [
+    11,
+    17
+   ]
+  ],
+  "floor_vent_2_spot": [
+   [
+    26,
+    15
+   ]
+  ],
+  "floor_vent_2_line": [
+   [
+    30,
+    14
+   ],
+   [
+    30,
+    15
+   ],
+   [
+    30,
+    16
+   ],
+   [
+    30,
+    17
+   ]
+  ],
+  "floor_vent_3_spot": [
+   [
+    47,
+    16
+   ]
+  ],
+  "floor_vent_3_line": [
+   [
+    51,
+    14
+   ],
+   [
+    51,
+    15
+   ],
+   [
+    51,
+    16
+   ],
+   [
+    51,
+    17
+   ]
+  ],
+  "floor_vent_4_spot": [
+   [
+    54,
+    17
+   ]
+  ],
+  "floor_vent_4_line": [
+   [
+    61,
+    14
+   ],
+   [
+    61,
+    15
+   ],
+   [
+    61,
+    16
+   ],
+   [
+    61,
+    17
+   ]
+  ],
+  "bar_a1": [
+   [
+    6,
+    5
+   ]
+  ],
+  "bar_a5": [
+   [
+    3,
+    26
+   ]
+  ],
+  "bar_a6": [
+   [
+    9,
+    26
    ]
   ],
   "composer_floor": [
@@ -16012,7 +16557,7 @@
    "offset": [
     0.0,
     0,
-    1.22
+    0.32
    ],
    "tag": "telescope",
    "use": {
@@ -16052,7 +16597,7 @@
    "offset": [
     0.0,
     0,
-    1.22
+    0.32
    ],
    "tag": "telescope",
    "use": {
@@ -16080,26 +16625,6 @@
      }
     ]
    }
-  },
-  {
-   "sign": "@rt.a.sign.overlook",
-   "at": [
-    35,
-    30
-   ],
-   "face": "n",
-   "size": 22,
-   "y": 2.8,
-   "color": [
-    1.0,
-    0.8,
-    0.35
-   ],
-   "plate": [
-    0.07,
-    0.09,
-    0.2
-   ]
   },
   {
    "prop": "mp_table",
@@ -20552,9 +21077,1592 @@
     "left": "pictures/rt_win_helix_left.png",
     "right": "pictures/rt_win_helix_right.png"
    }
+  },
+  {
+   "prop": "rt_outer_window",
+   "at": [
+    3,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "rim_window"
+  },
+  {
+   "prop": "rt_outer_window",
+   "at": [
+    5,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "rim_window"
+  },
+  {
+   "prop": "rt_outer_window",
+   "at": [
+    10,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "rim_window"
+  },
+  {
+   "prop": "rt_outer_window",
+   "at": [
+    14,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "rim_window"
+  },
+  {
+   "prop": "rt_outer_window",
+   "at": [
+    23,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "rim_window"
+  },
+  {
+   "prop": "rt_outer_window",
+   "at": [
+    25,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "rim_window"
+  },
+  {
+   "prop": "rt_outer_window",
+   "at": [
+    46,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "rim_window"
+  },
+  {
+   "prop": "rt_outer_window",
+   "at": [
+    49,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "rim_window"
+  },
+  {
+   "prop": "rt_outer_window",
+   "at": [
+    58,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "rim_window"
+  },
+  {
+   "prop": "rt_outer_window",
+   "at": [
+    63,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "rim_window"
+  },
+  {
+   "prop": "rt_outer_window",
+   "at": [
+    66,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "rim_window"
+  },
+  {
+   "prop": "rt_outer_window",
+   "at": [
+    69,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "rim_window"
+  },
+  {
+   "prop": "rt_overlook_glass",
+   "at": [
+    30,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    30,
+    30
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    30,
+    30
+   ],
+   "blocks": false,
+   "level": 2,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass",
+   "at": [
+    31,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    31,
+    30
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    31,
+    30
+   ],
+   "blocks": false,
+   "level": 2,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass",
+   "at": [
+    32,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    32,
+    30
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    32,
+    30
+   ],
+   "blocks": false,
+   "level": 2,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass",
+   "at": [
+    33,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    33,
+    30
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    33,
+    30
+   ],
+   "blocks": false,
+   "level": 2,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass",
+   "at": [
+    34,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    34,
+    30
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    34,
+    30
+   ],
+   "blocks": false,
+   "level": 2,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    35,
+    30
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    35,
+    30
+   ],
+   "blocks": false,
+   "level": 2,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass",
+   "at": [
+    36,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    36,
+    30
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    36,
+    30
+   ],
+   "blocks": false,
+   "level": 2,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass",
+   "at": [
+    37,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    37,
+    30
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    37,
+    30
+   ],
+   "blocks": false,
+   "level": 2,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass",
+   "at": [
+    38,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    38,
+    30
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    38,
+    30
+   ],
+   "blocks": false,
+   "level": 2,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass",
+   "at": [
+    39,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    39,
+    30
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    39,
+    30
+   ],
+   "blocks": false,
+   "level": 2,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass",
+   "at": [
+    40,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    40,
+    30
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    40,
+    30
+   ],
+   "blocks": false,
+   "level": 2,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass",
+   "at": [
+    41,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    41,
+    30
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "prop": "rt_overlook_glass_up",
+   "at": [
+    41,
+    30
+   ],
+   "blocks": false,
+   "level": 2,
+   "face": "n",
+   "tag": "overlook_glass"
+  },
+  {
+   "sign": "@rt.a.sign.overlook",
+   "at": [
+    35,
+    31
+   ],
+   "face": "n",
+   "size": 22,
+   "y": 3.6,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ],
+   "over": true
+  },
+  {
+   "sign": "@rt.a.sign.pad",
+   "at": [
+    35,
+    31
+   ],
+   "face": "s",
+   "size": 20,
+   "y": 3.6,
+   "color": [
+    1.0,
+    0.3,
+    0.2
+   ],
+   "plate": [
+    0.85,
+    0.65,
+    0.08
+   ],
+   "over": true
+  },
+  {
+   "prop": "rt_helipad_marks",
+   "at": [
+    35,
+    34
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    2.0,
+    0,
+    0
+   ],
+   "solid": false,
+   "tag": "pad_marks"
+  },
+  {
+   "prop": "rt_vista_wastes",
+   "at": [
+    35,
+    34
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    2.0,
+    0,
+    0
+   ],
+   "solid": false,
+   "tag": "wasteland",
+   "pictures": {
+    "ground": "pictures/rt_waste_ground.jpg",
+    "ground_near": "pictures/rt_waste_ground_near.jpg",
+    "flank": "pictures/rt_waste_flank.png",
+    "facade_w": "pictures/rt_waste_facade.jpg",
+    "facade_e": "pictures/rt_waste_facade.jpg",
+    "sky_0": "pictures/rt_waste_sky_0.jpg",
+    "peaks_0": "pictures/rt_waste_peaks_0.png",
+    "mesas_0": "pictures/rt_waste_mesas_0.png",
+    "spires_0": "pictures/rt_waste_spires_0.png",
+    "sky_1": "pictures/rt_waste_sky_1.jpg",
+    "peaks_1": "pictures/rt_waste_peaks_1.png",
+    "mesas_1": "pictures/rt_waste_mesas_1.png",
+    "spires_1": "pictures/rt_waste_spires_1.png",
+    "sky_2": "pictures/rt_waste_sky_2.jpg",
+    "peaks_2": "pictures/rt_waste_peaks_2.png",
+    "mesas_2": "pictures/rt_waste_mesas_2.png",
+    "spires_2": "pictures/rt_waste_spires_2.png",
+    "sky_3": "pictures/rt_waste_sky_3.jpg",
+    "peaks_3": "pictures/rt_waste_peaks_3.png",
+    "mesas_3": "pictures/rt_waste_mesas_3.png",
+    "spires_3": "pictures/rt_waste_spires_3.png",
+    "sky_4": "pictures/rt_waste_sky_4.jpg",
+    "peaks_4": "pictures/rt_waste_peaks_4.png",
+    "mesas_4": "pictures/rt_waste_mesas_4.png",
+    "spires_4": "pictures/rt_waste_spires_4.png",
+    "sky_5": "pictures/rt_waste_sky_5.jpg",
+    "peaks_5": "pictures/rt_waste_peaks_5.png",
+    "mesas_5": "pictures/rt_waste_mesas_5.png",
+    "spires_5": "pictures/rt_waste_spires_5.png"
+   }
+  },
+  {
+   "prop": "rt_heli",
+   "at": [
+    36,
+    33
+   ],
+   "blocks": true,
+   "face": "w",
+   "offset": [
+    2.0,
+    0,
+    2.0
+   ],
+   "tag": "shuttle",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.a.prompt.shuttle",
+    "text": "@rt.a.text.shuttle",
+    "loot": [
+     {
+      "item": "rt_a_shuttle_box"
+     },
+     {
+      "item": "health"
+     },
+     {
+      "item": "cells"
+     },
+     {
+      "item": "rt_volt_cola"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "rt_pad_flood",
+   "at": [
+    33,
+    32
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pad_flood"
+  },
+  {
+   "prop": "rt_pad_flood",
+   "at": [
+    38,
+    32
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pad_flood"
+  },
+  {
+   "prop": "rt_pad_flood",
+   "at": [
+    38,
+    36
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "pad_flood"
+  },
+  {
+   "actor": "rt_mallwatch",
+   "at": [
+    34,
+    35
+   ],
+   "faction": "robots",
+   "tag": "pad_guard"
+  },
+  {
+   "prop": "gr_machine_core",
+   "at": [
+    35,
+    6
+   ],
+   "blocks": false,
+   "level": -2,
+   "face": "s",
+   "tag": "x_core",
+   "beyond": true
+  },
+  {
+   "prop": "rt_mannequin_blue",
+   "at": [
+    34,
+    5
+   ],
+   "blocks": false,
+   "level": -2,
+   "face": "s",
+   "tag": "x_figure",
+   "beyond": true
+  },
+  {
+   "prop": "rt_mannequin_pink",
+   "at": [
+    37,
+    5
+   ],
+   "blocks": false,
+   "level": -2,
+   "face": "s",
+   "tag": "x_figure",
+   "beyond": true
+  },
+  {
+   "prop": "rt_mannequin_stylish",
+   "at": [
+    33,
+    6
+   ],
+   "blocks": false,
+   "level": -2,
+   "face": "e",
+   "tag": "x_figure",
+   "beyond": true
+  },
+  {
+   "prop": "rt_mannequin_yellow",
+   "at": [
+    38,
+    6
+   ],
+   "blocks": false,
+   "level": -2,
+   "face": "w",
+   "tag": "x_figure",
+   "beyond": true
+  },
+  {
+   "prop": "rt_mannequin_blue",
+   "at": [
+    33,
+    8
+   ],
+   "blocks": false,
+   "level": -2,
+   "face": "e",
+   "tag": "x_figure",
+   "beyond": true
+  },
+  {
+   "prop": "rt_mannequin_pink",
+   "at": [
+    38,
+    8
+   ],
+   "blocks": false,
+   "level": -2,
+   "face": "w",
+   "tag": "x_figure",
+   "beyond": true
+  },
+  {
+   "prop": "rt_mannequin_stylish",
+   "at": [
+    34,
+    9
+   ],
+   "blocks": false,
+   "level": -2,
+   "face": "n",
+   "tag": "x_figure",
+   "beyond": true
+  },
+  {
+   "prop": "rt_mannequin_yellow",
+   "at": [
+    37,
+    9
+   ],
+   "blocks": false,
+   "level": -2,
+   "face": "n",
+   "tag": "x_figure",
+   "beyond": true
+  },
+  {
+   "prop": "rt_mannequin_stylish",
+   "at": [
+    35,
+    2
+   ],
+   "blocks": false,
+   "level": -2,
+   "face": "e",
+   "solid": false,
+   "tag": "x_walker",
+   "glide": {
+    "route": "x_round",
+    "speed": 0.3
+   },
+   "beyond": true
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    31,
+    3
+   ],
+   "blocks": false,
+   "level": -2,
+   "solid": false,
+   "tag": "x_cables",
+   "beyond": true
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    33,
+    2
+   ],
+   "blocks": false,
+   "level": -2,
+   "solid": false,
+   "tag": "x_cables",
+   "beyond": true
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    40,
+    2
+   ],
+   "blocks": false,
+   "level": -2,
+   "solid": false,
+   "tag": "x_cables",
+   "beyond": true
+  },
+  {
+   "prop": "rt_wreck_cables",
+   "at": [
+    39,
+    7
+   ],
+   "blocks": false,
+   "level": -2,
+   "solid": false,
+   "tag": "x_cables",
+   "beyond": true
+  },
+  {
+   "station": "rt_demo_pod",
+   "actor": "monoid",
+   "at": [
+    8,
+    14
+   ],
+   "face": "s",
+   "shut": true,
+   "wake": 0,
+   "asleep": true,
+   "blocks": true,
+   "faction": "robots",
+   "tag": "pods_w1",
+   "offset": [
+    0,
+    0,
+    -1.17
+   ],
+   "pictures": {
+    "top": "pictures/rt_demo_unit.png"
+   }
+  },
+  {
+   "station": "rt_demo_pod",
+   "actor": "dancer",
+   "at": [
+    7,
+    17
+   ],
+   "face": "n",
+   "shut": true,
+   "wake": 0,
+   "asleep": true,
+   "blocks": true,
+   "faction": "robots",
+   "tag": "pods_w1",
+   "offset": [
+    0,
+    0,
+    1.17
+   ],
+   "pictures": {
+    "top": "pictures/rt_demo_new.png"
+   }
+  },
+  {
+   "station": "rt_demo_pod",
+   "actor": "rt_hfm_pink",
+   "at": [
+    13,
+    17
+   ],
+   "face": "n",
+   "shut": true,
+   "wake": 0,
+   "asleep": true,
+   "blocks": true,
+   "faction": "robots",
+   "tag": "pods_w2",
+   "offset": [
+    0,
+    0,
+    1.17
+   ],
+   "pictures": {
+    "top": "pictures/rt_demo_sleep.png"
+   }
+  },
+  {
+   "station": "rt_demo_pod",
+   "actor": "monoid",
+   "at": [
+    19,
+    14
+   ],
+   "face": "s",
+   "shut": true,
+   "wake": 0,
+   "asleep": true,
+   "blocks": true,
+   "faction": "robots",
+   "tag": "pods_w2",
+   "offset": [
+    0,
+    0,
+    -1.17
+   ],
+   "pictures": {
+    "top": "pictures/rt_demo_unit.png"
+   }
+  },
+  {
+   "station": "rt_demo_pod",
+   "actor": "rt_mallwatch",
+   "at": [
+    52,
+    14
+   ],
+   "face": "s",
+   "shut": true,
+   "wake": 0,
+   "asleep": true,
+   "blocks": true,
+   "faction": "robots",
+   "tag": "pods_e1",
+   "offset": [
+    0,
+    0,
+    -1.17
+   ],
+   "pictures": {
+    "top": "pictures/rt_demo_new.png"
+   }
+  },
+  {
+   "station": "rt_demo_pod",
+   "actor": "dancer",
+   "at": [
+    50,
+    17
+   ],
+   "face": "n",
+   "shut": true,
+   "wake": 0,
+   "asleep": true,
+   "blocks": true,
+   "faction": "robots",
+   "tag": "pods_e1",
+   "offset": [
+    0,
+    0,
+    1.17
+   ],
+   "pictures": {
+    "top": "pictures/rt_demo_unit.png"
+   }
+  },
+  {
+   "station": "rt_demo_pod",
+   "actor": "eggbot",
+   "at": [
+    62,
+    14
+   ],
+   "face": "s",
+   "shut": true,
+   "wake": 0,
+   "asleep": true,
+   "blocks": true,
+   "faction": "robots",
+   "tag": "pods_e2",
+   "offset": [
+    0,
+    0,
+    -1.17
+   ],
+   "pictures": {
+    "top": "pictures/rt_demo_unit.png"
+   }
+  },
+  {
+   "station": "rt_demo_pod",
+   "actor": "rt_hfm_blue",
+   "at": [
+    63,
+    17
+   ],
+   "face": "n",
+   "shut": true,
+   "wake": 0,
+   "asleep": true,
+   "blocks": true,
+   "faction": "robots",
+   "tag": "pods_e2",
+   "offset": [
+    0,
+    0,
+    1.17
+   ],
+   "pictures": {
+    "top": "pictures/rt_demo_sleep.png"
+   }
+  },
+  {
+   "prop": "rt_floor_vent",
+   "at": [
+    3,
+    15
+   ],
+   "blocks": false,
+   "face": "s",
+   "solid": false,
+   "tag": "floor_vent_1"
+  },
+  {
+   "prop": "rt_floor_vent",
+   "at": [
+    26,
+    15
+   ],
+   "blocks": false,
+   "face": "s",
+   "solid": false,
+   "tag": "floor_vent_2"
+  },
+  {
+   "prop": "rt_floor_vent",
+   "at": [
+    47,
+    16
+   ],
+   "blocks": false,
+   "face": "s",
+   "solid": false,
+   "tag": "floor_vent_3"
+  },
+  {
+   "prop": "rt_floor_vent",
+   "at": [
+    54,
+    17
+   ],
+   "blocks": false,
+   "face": "s",
+   "solid": false,
+   "tag": "floor_vent_4"
+  },
+  {
+   "sign": "@rt.a.sign.push_bar",
+   "at": [
+    6,
+    6
+   ],
+   "face": "n",
+   "size": 14,
+   "y": 3.55,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.5,
+    0.06,
+    0.04
+   ],
+   "over": true
+  },
+  {
+   "sign": "@rt.a.sign.push_bar",
+   "at": [
+    3,
+    25
+   ],
+   "face": "s",
+   "size": 14,
+   "y": 3.55,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.5,
+    0.06,
+    0.04
+   ],
+   "over": true
+  },
+  {
+   "sign": "@rt.a.sign.push_bar",
+   "at": [
+    9,
+    25
+   ],
+   "face": "s",
+   "size": 14,
+   "y": 3.55,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.5,
+    0.06,
+    0.04
+   ],
+   "over": true
+  },
+  {
+   "prop": "crate",
+   "at": [
+    1,
+    4
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "unopened",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.a.prompt.unopened",
+    "text": "@rt.a.text.unopened",
+    "loot": [
+     {
+      "item": "rt_a_unopened"
+     },
+     {
+      "item": "cells"
+     },
+     {
+      "item": "cells"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_shelf_hs",
+   "at": [
+    10,
+    5
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.4
+   ],
+   "tag": "lost_found",
+   "holds": [
+    "find:armor",
+    "shells",
+    "rt_a_radio"
+   ]
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    5,
+    26
+   ],
+   "blocks": true,
+   "face": "w",
+   "tag": "hotbox_case",
+   "holds": [
+    "rt_a_vintage_coolant",
+    "find:weapon",
+    "rt_coolant"
+   ]
   }
  ],
  "triggers": [
+  {
+   "on": {
+    "type": "room",
+    "name": "The Shuttle Pad"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.a.pad.first",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "every",
+    "secs": [
+     11,
+     19
+    ]
+   },
+   "do": [
+    {
+     "type": "gust",
+     "dirs": [
+      "s",
+      "e",
+      "w"
+     ],
+     "speed": 3.4,
+     "secs": 1.7,
+     "lead": 1.6,
+     "say": "@rt.a.pad.gust",
+     "sound": "rt_whoosh"
+    }
+   ]
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "overlook_view"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.a.window.overlook",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "rim_view"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.a.window.rim",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "x_look_kitchen"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.a.x.glimpse",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "x_look_office"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.a.x.glimpse_office",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "pods_w1_line"
+   },
+   "do": [
+    {
+     "type": "wake",
+     "tag": "pods_w1"
+    },
+    {
+     "type": "sound",
+     "id": "rt_jingle"
+    },
+    {
+     "type": "message",
+     "text": "@rt.a.ambush.pods_w1",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "pods_w2_line"
+   },
+   "do": [
+    {
+     "type": "wake",
+     "tag": "pods_w2"
+    },
+    {
+     "type": "sound",
+     "id": "rt_jingle"
+    },
+    {
+     "type": "message",
+     "text": "@rt.a.ambush.pods_w2",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "pods_e1_line"
+   },
+   "do": [
+    {
+     "type": "wake",
+     "tag": "pods_e1"
+    },
+    {
+     "type": "sound",
+     "id": "rt_jingle"
+    },
+    {
+     "type": "message",
+     "text": "@rt.a.ambush.pods_e1",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "pods_e2_line"
+   },
+   "do": [
+    {
+     "type": "wake",
+     "tag": "pods_e2"
+    },
+    {
+     "type": "sound",
+     "id": "rt_jingle"
+    },
+    {
+     "type": "message",
+     "text": "@rt.a.ambush.pods_e2",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "floor_vent_1_line"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.a.vent.roaches",
+     "kind": "warn"
+    },
+    {
+     "type": "open",
+     "tag": "floor_vent_1",
+     "delay": 0.8
+    },
+    {
+     "type": "sound",
+     "id": "rt_knock",
+     "delay": 0.8
+    },
+    {
+     "type": "spawn",
+     "tag": "floor_vent_1_spot",
+     "actor": "roach",
+     "count": 4,
+     "delay": 1.0,
+     "as": "floor_vent_1_out"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "floor_vent_2_line"
+   },
+   "do": [
+    {
+     "type": "sound",
+     "id": "chatter_alert",
+     "delay": 0.0
+    },
+    {
+     "type": "message",
+     "text": "@rt.a.vent.typing",
+     "kind": "warn"
+    },
+    {
+     "type": "open",
+     "tag": "floor_vent_2",
+     "delay": 0.8
+    },
+    {
+     "type": "sound",
+     "id": "rt_knock",
+     "delay": 0.8
+    },
+    {
+     "type": "spawn",
+     "tag": "floor_vent_2_spot",
+     "actor": "chatterpillar",
+     "count": 1,
+     "delay": 1.0,
+     "as": "floor_vent_2_out"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "floor_vent_3_line"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.a.vent.roaches",
+     "kind": "warn"
+    },
+    {
+     "type": "open",
+     "tag": "floor_vent_3",
+     "delay": 0.8
+    },
+    {
+     "type": "sound",
+     "id": "rt_knock",
+     "delay": 0.8
+    },
+    {
+     "type": "spawn",
+     "tag": "floor_vent_3_spot",
+     "actor": "roach",
+     "count": 3,
+     "delay": 1.0,
+     "as": "floor_vent_3_out"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "floor_vent_4_line"
+   },
+   "do": [
+    {
+     "type": "sound",
+     "id": "chatter_alert",
+     "delay": 0.0
+    },
+    {
+     "type": "message",
+     "text": "@rt.a.vent.typing",
+     "kind": "warn"
+    },
+    {
+     "type": "open",
+     "tag": "floor_vent_4",
+     "delay": 0.8
+    },
+    {
+     "type": "sound",
+     "id": "rt_knock",
+     "delay": 0.8
+    },
+    {
+     "type": "spawn",
+     "tag": "floor_vent_4_spot",
+     "actor": "chatterpillar",
+     "count": 1,
+     "delay": 1.0,
+     "as": "floor_vent_4_out"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "bar_a1"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_a_back_a1"
+    },
+    {
+     "type": "sound",
+     "id": "rt_breaker"
+    },
+    {
+     "type": "message",
+     "text": "@rt.a.back.bar_a1",
+     "kind": "good"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "bar_a5"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_a_back_a5"
+    },
+    {
+     "type": "sound",
+     "id": "rt_breaker"
+    },
+    {
+     "type": "message",
+     "text": "@rt.a.back.bar_a5",
+     "kind": "good"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "bar_a6"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_a_back_a6"
+    },
+    {
+     "type": "sound",
+     "id": "rt_breaker"
+    },
+    {
+     "type": "message",
+     "text": "@rt.a.back.bar_a6",
+     "kind": "good"
+    }
+   ],
+   "once": true
+  },
   {
    "on": {
     "type": "every",

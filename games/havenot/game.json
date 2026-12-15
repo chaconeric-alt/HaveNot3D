@@ -545,6 +545,7 @@
   "carry_note": "Treasure is sold when you get home, and trophies go to the case; weapons go to the rack, gear to the store. Keys and passes stay on your keyring for good.",
   "too_much": "Too much to carry: %s. Your pack is full.",
   "panel_hit": "You're hit! You step back from the controls to see who is shooting.",
+  "fell": "You fell. It was a long way down.",
   "drop_button": "Lay down: %s", "drop_done": "%s: laid down.", "drop_last": "You keep your last weapon: you'd have nothing to fight with.",
   "stowed": "%s: your hands are full, so it goes in the pack.",
   "worn": "%s: you put it on.",

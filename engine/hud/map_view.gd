@@ -99,7 +99,8 @@ static func zone_sides(lv: Level, p: Vector2i, pf: int) -> Array:
 
 
 ## The colour of an explored cell on floor pf: a way home's own colour (LevelWayHome) over anything but a door; a door
-## in its lock's colour while locked (open ones in `accent`); a lift, a window, a ramp, a balcony, a pool, or the floor.
+## in its lock's colour while locked (open ones in `accent`); a lift, a window, a ramp, a balcony, a pool, open sky, or
+## the floor.
 static func cell_color(lv: Level, p: Vector2i, pf: int, accent: Color) -> Color:
 	var col := Color(0.55, 0.62, 0.66, 0.8)
 	var lc := lv.cell(p.x, p.y, pf)
@@ -114,6 +115,8 @@ static func cell_color(lv: Level, p: Vector2i, pf: int, accent: Color) -> Color:
 		col = Color(0.68, 0.74, 0.8, 0.9)
 	elif lc["fluid"]:
 		col = Color(0.35, 0.6, 0.7, 0.8)
+	elif lc.get("drop", false):                      # open sky: nothing to stand on (LevelDrops)
+		col = Color(0.12, 0.1, 0.2, 0.55)
 	if lc.has("lift"):
 		col = Color(0.5, 1.0, 0.6, 0.95)
 	if lv.way_home.has(Vector3i(p.x, p.y, pf)):

@@ -9,7 +9,8 @@ extends RefCounted
 ## the slab between two storeys where a room stands on top of another (inside the slab the builder draws, between the
 ## lower room's ceiling tiles and the upper room's floor). Windows, doors, cells a slanted face cuts, and the
 ## air of a tall room are open, so they occlude nothing; nor does the rock behind a wall piece that is the wall's face
-## itself (LevelHung.FACE: a showcase, its display in the wall). Each box is drawn in by INSET on every side, so it stays behind
+## itself (LevelHung.FACE: a showcase, its display in the wall), nor, where the level has open sky (LevelDrops), the
+## outside and what is under the sky. Each box is drawn in by INSET on every side, so it stays behind
 ## the walls, floors and ceilings that are drawn on its faces and never hides a thing standing against them.
 ## All of it is one ArrayOccluder3D under one OccluderInstance3D ("Occluders"), made from the data, never baked.
 class_name LevelOccluders
@@ -27,7 +28,7 @@ static func build(ld: LevelData) -> OccluderInstance3D:
 	var top := LevelOccluders.top(ld)
 	var faced := LevelOccluders.faced(ld)
 	for s in range(ld.f_min, top + 1):
-		for r in LevelOccluders.rects(ld.w, ld.h, func(x: int, y: int) -> bool: return not ld.open_s(x, y, s) and not faced.has(Vector3i(x, y, s))):
+		for r in LevelOccluders.rects(ld.w, ld.h, func(x: int, y: int) -> bool: return not ld.open_s(x, y, s) and not faced.has(Vector3i(x, y, s)) and not ld.drops.hides_nothing(x, y, s)):
 			LevelOccluders._box(verts, idx, ld, r, s * ld.H + INSET, (s + 1) * ld.H - INSET)
 			boxes += 1
 		if s > ld.f_min:                             # the slab under a room that stands on another

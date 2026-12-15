@@ -667,6 +667,49 @@
     "shadows": false
    },
    "wall_plain": "wall_mp_tile"
+  },
+  "rt_outside": {
+   "floor": [],
+   "wall": [
+    [
+     "wall_rt_facade",
+     3
+    ],
+    [
+     "wall_rt_facade2",
+     2
+    ],
+    [
+     "wall_rt_facade3",
+     2
+    ]
+   ],
+   "ceiling": [],
+   "wall_plain": "wall_rt_facade"
+  },
+  "rt_helipad": {
+   "floor": [
+    [
+     "floor_rt_deck",
+     3
+    ],
+    [
+     "floor_rt_deck2",
+     2
+    ]
+   ],
+   "wall": [
+    [
+     "wall_rt_facade",
+     3
+    ],
+    [
+     "wall_rt_facade2",
+     2
+    ]
+   ],
+   "ceiling": [],
+   "wall_plain": "wall_rt_facade"
   }
  },
  "models": {

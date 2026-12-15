@@ -32,9 +32,12 @@ WING_OF = {}                    # a monster's or thing's id -> the further wing 
 # and the wrecked store (10 Dec); a wing holds about 39 pieces (staffonly.WING_HOLDS)
 WRECK_IDS = ('rt_wreck_', 'rt_window_smashed')
 WRECK_ENDS = ('_looted', '_fallen', '_smashed', '_wrecked')
+OUTSIDE = ('rt_demo_pod', 'rt_floor_vent', 'rt_outer_window', 'rt_overlook_glass', 'rt_overlook_glass_up', 'rt_vista_wastes',
+           'rt_helipad_marks', 'rt_pad_flood', 'rt_heli')       # Concourse A's playtest round (15 Dec): a wing of their own
 MORE = {'robotorium': [(('rt_store', 'rt_store_soft'), lambda n: n.startswith('rt_shop_') and not n.endswith(WRECK_ENDS)),
                        (('rt_store_wreck',), lambda n: n.startswith(WRECK_IDS) or (n.startswith('rt_shop_') and
-                                                                                   n.endswith(WRECK_ENDS)))]}
+                                                                                   n.endswith(WRECK_ENDS))),
+                       (('rt_outside', 'rt_helipad'), lambda n: n in OUTSIDE)]}
 
 
 def more_wings(kits):
@@ -114,7 +117,8 @@ def _wing(S, k, name=None, styles=None, takes=None):
 
 
 LATER = ('rt_a_', 'rt_staff_badge')                         # Concourse A's things (10 Dec), after the ones before them
-LATEST = ('rt_lp_', 'rt_ret_')                              # the Ground Floor's playtest round (14 Dec), after those
+LATEST = ('rt_lp_', 'rt_ret_', 'rt_a_unopened', 'rt_a_vintage_coolant', 'rt_a_shuttle_box')   # the playtest rounds
+#                                                             (14 Dec: the Ground Floor's, Concourse A's), after those
 
 
 def _brought(n):

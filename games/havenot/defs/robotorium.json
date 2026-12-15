@@ -1953,6 +1953,46 @@
    "bulk": 2,
    "trophy": true
   },
+  "rt_a_unopened": {
+   "name": "Unopened delivery (SIGNATURE REQUIRED)",
+   "kind": "treasure",
+   "model": "rt_toolbox",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.8,
+    0.45
+   ],
+   "value": 110,
+   "bulk": 2
+  },
+  "rt_a_vintage_coolant": {
+   "name": "Vintage coolant (the year of the Collapse)",
+   "kind": "treasure",
+   "model": "rt_capsule",
+   "kit": "robotorium",
+   "glow": [
+    0.4,
+    0.95,
+    1.0
+   ],
+   "value": 90,
+   "bulk": 1,
+   "trophy": true
+  },
+  "rt_a_shuttle_box": {
+   "name": "The shuttle's cash box",
+   "kind": "treasure",
+   "model": "rt_toolbox",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.85,
+    0.3
+   ],
+   "value": 140,
+   "bulk": 2
+  },
   "rt_a_meat_suit": {
    "name": "Meat Suit",
    "kind": "treasure",

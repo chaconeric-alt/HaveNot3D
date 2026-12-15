@@ -113,7 +113,7 @@ func _nid(x: int, y: int, layer: int, f := 0) -> int:
 
 
 func _ground_ok(c: Dictionary) -> bool:
-	if c["solid"] or c["window"] != "":
+	if c["solid"] or c["window"] != "" or c.get("drop", false):      # (a drop is open sky: nothing walks there)
 		return false
 	var r: Dictionary = c["ramp"]
 	return r.is_empty() or min(float(r.get("from", 0)), float(r.get("to", 0))) >= (int(c["f"]) + 1) * ld.H - 0.1

@@ -112,7 +112,7 @@ func _quiet_spot() -> Vector3:
 		for dx in range(-12, 13):
 			var c := here + Vector2i(dx, dy)
 			if not (level.is_open(c.x, c.y, f) and level.is_open(c.x, c.y - 1, f) and level.is_open(c.x + 1, c.y, f)) \
-					or level.is_blocked(c, f) or level.is_blocked(c + Vector2i(1, 0), f):
+					or level.is_blocked(c, f) or level.is_blocked(c + Vector2i(1, 0), f) or level.ld.drops.is_drop(c.x, c.y, f):
 				continue
 			var p := level.center(c, f * level.H + 0.05)
 			if lying.any(func(q: Node3D) -> bool: return q.global_position.distance_to(p) < 6.0):

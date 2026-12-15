@@ -47,7 +47,7 @@ const PROG_LINK := ["id", "from", "to", "name", "corridor", "door"]
 const PROG_RELEASE := ["side", "thing"]
 # Every thing takes these; then the keys of its kind. A thing's kind is the first of these keys it has (as Spawner
 # decides what to make), except that a "trap": "pit" is a pit.
-const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "find", "curio"]     # (find: a place's gear of its threat
+const THING := ["at", "tag", "offset", "face", "level", "restock", "needs", "find", "curio", "beyond"]     # (find: a place's gear of its threat
 	# level; curio: one of the very Have-Not things; both for the test)
 const LEVEL_SYSTEM := ["start", "rooms", "do", "kind", "name", "requires", "trip", "trip_sound", "names", "keep", "forget"]           # a level's systems (SPEC.md 5.25)
 const LEVEL_TALLY := ["name", "cross"]                           # a level's tallies (SPEC.md 5.33)
@@ -62,7 +62,7 @@ const THING_KINDS := {
 	"start": ["start"],
 	"lift": ["lift", "home", "speed", "color", "travel", "lock"],
 	"target": ["target"],
-	"station": ["station", "actor", "shut", "wake", "blocks", "robot_needs", "faction", "hail", "talk", "keep_to"],
+	"station": ["station", "actor", "shut", "wake", "asleep", "blocks", "robot_needs", "faction", "hail", "talk", "keep_to", "pictures"],
 	"maker": ["maker", "every", "zone", "when", "off", "max", "model", "say"],
 	"actor": ["actor", "still", "alert", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
 		"roam", "greet", "faction", "patrol", "keep_to", "hail", "on"],

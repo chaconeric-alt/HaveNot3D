@@ -5,6 +5,8 @@ extends Prop
 ## station's own sensor does (shut ones: only what comes close), it is shot at, it hears gunfire, or a robot near it
 ## raises the alarm. Then the shutter opens and it comes out. An empty station's robot is already out.
 ##   level thing: {"station": "rb_station_custodian", "actor": "custodian", "at": [x, y], "face": "s", "shut": true}
+## With "asleep": true its robot is deep asleep: what it sees and its own side's calls do not wake it, only the level
+## (the "wake" effect), a hit or a noise (gunfire, a klaxon): Concourse A's demo pods, which open behind the player.
 class_name Station
 
 var bot: Actor

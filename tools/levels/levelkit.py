@@ -248,7 +248,9 @@ def unhung(level, meta):
         wall = FACE[t['face']]                       # the side opposite the way it faces
         x, y = t['at']
         dx, dy = step[wall]
-        m = maps[t.get('level', 0)]
+        m = maps.get(t.get('level', 0))
+        if m is None:                                # a storey with no map of its own: a tall room's air, its walls rock
+            continue
         inside = 0 <= y + dy < len(m) and 0 <= x + dx < len(m[0])       # beyond the map's edge is rock
         if inside and m[y + dy][x + dx] != '#':
             out.append((what, (x, y), wall))

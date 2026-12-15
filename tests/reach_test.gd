@@ -1,5 +1,6 @@
 extends SelfTestPart
-## Everything placed can be reached once doors are unlocked, and everything on another storey has a way up.
+## Everything placed can be reached once doors are unlocked, and everything on another storey has a way up; but for a
+## thing marked `beyond`, which is only ever seen (Area X's hall, under Concourse A's glass).
 
 
 func run() -> void:
@@ -16,7 +17,7 @@ func run() -> void:
 	var unreachable := 0
 	var start := level.center(level.start_cell, level.start_level * level.H)
 	for n in level.get_children():
-		if n is Prop or n is Pickup or n is Actor or n is Trap:
+		if (n is Prop or n is Pickup or n is Actor or n is Trap) and not _beyond(n):     # (only ever seen)
 			var c := level.cell_of(n.global_position)
 			var ns := storey(n.global_position)
 			var ok := false
@@ -31,7 +32,8 @@ func run() -> void:
 	var upstairs := 0                                # things on balconies: there has to be a way up that can be walked
 	var stranded := 0                                # (not a climber: on a wall, or stepped off one onto a shelf's top on
 	for n in level.get_children():                   # the way down, it climbs where it likes; nor a flyer, nor a thing on the ceiling)
-		if (n is Prop or n is Pickup or n is Actor) and absf(n.global_position.y) > 2.0 and not (n is Actor and (n.surf != 0 or n.climb != null or n.d.get("mount", "") == "ceiling" or n.move.fly)):
+		if (n is Prop or n is Pickup or n is Actor) and absf(n.global_position.y) > 2.0 and not _beyond(n) \
+				and not (n is Actor and (n.surf != 0 or n.climb != null or n.d.get("mount", "") == "ceiling" or n.move.fly)):
 			upstairs += 1
 			var got: bool = level.reach(start, n.global_position)
 			if not got and n is Prop:                # on a wall: it is reached from in front of it
@@ -45,3 +47,9 @@ func run() -> void:
 		level.block(dp, true)
 	for du in blocked_up:
 		level.block(Vector2i(du.x, du.y), true, du.z)
+
+
+## A thing put where it is only ever seen, never reached (its entry's `beyond`).
+func _beyond(n: Node) -> bool:
+	var entry: Dictionary = n.d if n is Pickup else n.e
+	return entry.get("beyond", false)

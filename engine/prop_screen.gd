@@ -6,7 +6,8 @@ extends RefCounted
 ## A picture with "glow" lights itself (its own colours at that brightness: 1 as a screen shows them), and goes dark
 ## with the prop's power (PropPower: its material is "picture_lit", which the model lists among its "dark"). A place
 ## with "cut" shows only what the picture's alpha keeps (the cut-out cards of a window display that looks deep). A place
-## "turn"ed faces another way than the model's front (a shop header's back, a checkout crown's four sides). Moved
+## "turn"ed faces another way than the model's front (a shop header's back, a checkout crown's four sides). One that is
+## "far" is not fogged and is drawn however far off it is (a painted view out of a window, hundreds of metres off). Moved
 ## out of Prop (7 Dec) to keep it in its budget. SPEC.md 2.3, 4.5.
 class_name PropScreen
 
@@ -74,6 +75,10 @@ static func picture(prop: Prop, slot: String, file: String) -> MeshInstance3D:
 	if sp.get("cut", false):                         # a cut-out: its alpha is its outline (a card of a deep display)
 		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 		m.alpha_scissor_threshold = 0.5
+	if sp.get("far", false):                         # far off out of a window (Concourse A's Wasteland): the level's
+		m.disable_fog = true                         # fog, made for its rooms, would wash it out; and drawn however
+		q.set_meta("far", true)                      # far off it is (LevelCulling); its edges not blended with its
+		m.texture_repeat = false                     # far side's, so cards set side by side meet without a seam
 	q.set_surface_override_material(0, m)            # (not material_override: PropPower swaps surface materials)
 	q.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var b := Basis(Vector3.UP, deg_to_rad(sp.get("turn", 0.0))) * Basis(Vector3.RIGHT, deg_to_rad(sp.get("tilt", 0.0)))

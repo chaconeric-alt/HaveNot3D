@@ -19,6 +19,8 @@ func register(reg: EffectRegistry) -> void:
 	reg.register("lights", lights)
 	reg.register("anger", temper)
 	reg.register("pacify", temper)
+	reg.register("wake", temper)
+	reg.register("gust", func(ef: Dictionary, _c: Dictionary) -> void: level.ld.drops.gust(ef, level.dice("gust")))
 	reg.register("show", show_hide)
 	reg.register("hide", show_hide)
 	reg.register("drop", drop)
@@ -89,12 +91,15 @@ func lights(ef: Dictionary, _ctx: Dictionary) -> void:
 				l.light_color = LM.col(ef["color"])
 
 
-## "anger": off-duty things with that tag turn on you; "pacify": things stand down for good.
+## "anger": off-duty things with that tag turn on you; "pacify": things stand down for good; "wake": things asleep
+## with that tag wake and come for you (one in a station: the station opens first; Concourse A's demo pods).
 func temper(ef: Dictionary, _ctx: Dictionary) -> void:
 	for a in _tagged(ef):
 		if a is Actor and is_instance_valid(a) and not a.dead:
 			if ef["type"] == "anger":
 				a.anger()
+			elif ef["type"] == "wake":
+				a.alert("woken")
 			else:
 				a.stand_down()
 

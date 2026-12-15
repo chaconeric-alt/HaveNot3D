@@ -275,6 +275,39 @@
   "rough": 0.4,
   "shader": "worn"
  },
+ "rt_deck": {
+  "color": [
+   0.36,
+   0.36,
+   0.39
+  ],
+  "grime": 0.5,
+  "metal": 0.12,
+  "rough": 0.7,
+  "shader": "worn"
+ },
+ "rt_deck_paint": {
+  "color": [
+   0.95,
+   0.78,
+   0.12
+  ],
+  "grime": 0.6,
+  "metal": 0.0,
+  "rough": 0.7,
+  "shader": "worn"
+ },
+ "rt_deck_white": {
+  "color": [
+   0.9,
+   0.9,
+   0.86
+  ],
+  "grime": 0.6,
+  "metal": 0.0,
+  "rough": 0.7,
+  "shader": "worn"
+ },
  "rt_duct": {
   "color": [
    0.62,
@@ -310,6 +343,28 @@
   ],
   "energy": 3.0,
   "shader": "glow"
+ },
+ "rt_facade": {
+  "color": [
+   0.16,
+   0.13,
+   0.2
+  ],
+  "grime": 0.5,
+  "metal": 0.3,
+  "rough": 0.55,
+  "shader": "worn"
+ },
+ "rt_facade_d": {
+  "color": [
+   0.07,
+   0.06,
+   0.09
+  ],
+  "grime": 0.6,
+  "metal": 0.2,
+  "rough": 0.7,
+  "shader": "worn"
  },
  "rt_flesh_pale": {
   "color": [
@@ -459,6 +514,17 @@
   ],
   "rough": 0.5,
   "texture": "art/rt_goods_svelte.png"
+ },
+ "rt_heli": {
+  "color": [
+   0.9,
+   0.86,
+   0.78
+  ],
+  "grime": 0.55,
+  "metal": 0.25,
+  "rough": 0.4,
+  "shader": "worn"
  },
  "rt_ink": {
   "color": [
@@ -1404,6 +1470,36 @@
   ],
   "metal": 0.0,
   "rough": 1.0
+ },
+ "rt_win_cyan": {
+  "color": [
+   0.4,
+   0.9,
+   1.0
+  ],
+  "emit": [
+   0.35,
+   0.85,
+   1.0
+  ],
+  "energy": 2.0,
+  "pulse": 0.0,
+  "shader": "glow"
+ },
+ "rt_win_lit": {
+  "color": [
+   1.0,
+   0.72,
+   0.42
+  ],
+  "emit": [
+   1.0,
+   0.66,
+   0.36
+  ],
+  "energy": 2.2,
+  "pulse": 0.0,
+  "shader": "glow"
  },
  "rt_yellow": {
   "color": [

@@ -11,14 +11,18 @@ bricked across behind A3 and its stair goes up and over the wall; rooms fill the
 through them; the rim's floor has fallen in behind Cash 4 Cores; the east rim is flooded.
 
 Rows (y): 1-5 the north back of house, 7-12 the north shops (13 their fronts), 14-17 the arcades, 19-24 the south
-shops (18 their fronts), 26-29 the south back of house, 30 the rim, 31 the outer windows. Columns (x): 1-29 the West
-Arcade, 30-41 the court, 42-69 the East Arcade; the fire shutter on its east wall. The outer windows onto the sky are
-not built yet (they want a backdrop beyond the map's edge).
+shops (18 their fronts), 26-29 the south back of house, 30 the rim, 31 the plate's outer wall (its windows onto the
+Wasteland and the Overlook's glass: robotorium_a_outside.py), 32-39 outside: the open sky along the plate's face and
+round the shuttle pad off the Overlook (Eric's playtesters, 14 Dec). Columns (x): 1-29 the West Arcade, 30-41 the
+court, 42-69 the East Arcade; the fire shutter on its east wall. Under the north back of house, two storeys down, Area
+X: the Well between the Heavy Fuel Kitchen and the Footfall Office drops into it, and their glass looks down
+(robotorium_a_area_x.py).
 """
 import levelkit as lk
 import robotorium_kit as K
 
-W, H = 72, 32
+W, H = 72, 40
+INSIDE = 32                         # rows of the building; those after it are outside
 ARCADE_Y = 14                       # the arcades' first row (four rows)
 BOH = 'rt_core'                     # the back of house: staff rooms
 SERVICE = 'rt_ring'                 # its corridors, the rim and the Undercroft: bare concrete
@@ -71,6 +75,10 @@ BOLTED = {               # the safe rooms' doors: (x, y, storey) -> the bolt's t
     (15, 25, 0): 'bolt_counting', (16, 29, 0): 'bolt_counting',
     (54, 25, 0): 'shelter_vault', (66, 11, 1): 'bolt_retention',
 }
+# the first shops' back doors are locked from the shop side and opened by their push bars from the back of house
+# (Eric's playtesters, 14 Dec: "locked for the first few stores -- only accessible from stores deeper in"):
+# door -> (its flag, the back-of-house cell whose push bar opens it)
+LOCKED_BACK = {(6, 6): ('rt_a_back_a1', (6, 5)), (3, 25): ('rt_a_back_a5', (3, 26)), (9, 25): ('rt_a_back_a6', (9, 26))}
 # the shops' back doors and the other ways between shops and the back of house or the court (the layouts put the fronts)
 BACK = ((6, 6), (22, 6), (26, 6), (47, 6), (54, 6), (59, 6), (66, 6),            # north shops into the corridor's rooms
         (3, 25), (9, 25), (24, 25), (45, 25), (60, 25), (67, 25))                # south shops into their back rooms
@@ -104,7 +112,10 @@ def back_of_house(F):
         elif s == 0:
             F.door(x, y, door='door_bk_blast', tag=tag)
     for x, y in BACK + SIDE + COURT_STAFF:
-        F.door(x, y)
+        if (x, y) in LOCKED_BACK:
+            F.door(x, y, flag=LOCKED_BACK[(x, y)][0], need=K.W('back.locked', 'a'))
+        else:
+            F.door(x, y)
     F.open((17, 6))                                                    # A3's back wall, fallen into the Compactor Room
     F.g[5][14] = '#'                                                   # the corridor, bricked across
     for x in (18, 19, 20):                                             # the rim's floor, fallen in

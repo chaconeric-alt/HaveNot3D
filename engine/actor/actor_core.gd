@@ -223,6 +223,8 @@ func anger() -> void:
 func alert(how := "told", at: Variant = null) -> void:
 	if awake or dead or off_duty or powered_down:
 		return
+	if dock != null and (dock.get("e") as Dictionary).get("asleep", false) and not how in ["woken", "hurt", "pain", "heard"]:
+		return                                       # deep asleep in its station: only the level, a hit or a noise wakes it
 	if dock != null:                                 # in its station: the station opens first, then switches it on
 		dock.release()
 		return
@@ -255,6 +257,8 @@ func eye() -> Vector3:
 
 # ------------------------------------------------------------------ every tick
 func _physics_process(dt: float) -> void:
+	if not dead and global_position.y < level.ld.drops.kill_y():      # over the edge of open sky (LevelDrops)
+		hurt(max_hp * 100.0, {"type": "plunge"})
 	dt = pace.due(dt)                                # far off and calm, it thinks every few ticks (ActorPace)
 	if dt <= 0.0:
 		return

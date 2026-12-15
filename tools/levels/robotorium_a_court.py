@@ -158,10 +158,10 @@ def north_end(F):
 
 
 def overlook(F):
-    """The Overlook: Heavy Fuel's terrace at the court's south end, its two coin telescopes."""
+    """The Overlook: Heavy Fuel's terrace at the court's south end, its two coin telescopes a step back from its glass
+    (robotorium_a_outside.py; its sign is over the Shuttle Pad's door now)."""
     for x in (33, 38):
-        F.put('ag_pedestal', (x, 30), 's', tag='telescope', use=T.telescope())
-    sign(F, 'sign.overlook', (35, 30), 'n', 22, 2.8)
+        F.put('ag_pedestal', (x, 30), 's', out=0.9, tag='telescope', use=T.telescope())
     for x in (31, 40):
         F.put('mp_table', (x, 28), None, tag='terrace', chairs=2)
 

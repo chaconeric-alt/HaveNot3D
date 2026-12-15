@@ -371,7 +371,9 @@ func end(info: Dictionary) -> void:
 	var words: Dictionary = LM.game.get("words", {})
 	if dead:
 		box.add_child(style.label(words.get("death_title", "YOU DIED"), 64, Color(1, 0.3, 0.2)))
-		box.add_child(style.label(words.get("death_text", ""), 19, Color.WHITE))
+		var dt := style.label(str(info.get("text", words.get("death_text", ""))), 19, Color.WHITE)     # (how, when it says: a fall)
+		dt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(dt)
 	else:
 		box.add_child(style.label(str(info.get("title", words.get("end_title", "Level complete"))).to_upper(), 56, style.accent))
 		var t := style.label(info.get("text", ""), 19, Color.WHITE)

@@ -16,6 +16,7 @@ var env: Environment
 var tiles_at: Dictionary = {}    # Vector2i -> [[tile id, where it was laid], ..]: which tile is where (Identify)
 var _boxes: Array = []           # unit cubes that make decks, ramps and railings
 var _rails: Array = []
+var _faced: Dictionary = {}       # the rock behind a piece that is its wall's face (LevelOccluders.faced): a drop puts no wall on it
 
 
 func _init(lv: Node3D, data: LevelData, lit: LevelLights) -> void:
@@ -40,6 +41,7 @@ func make_bodies() -> void:
 # ------------------------------------------------------------------ floors, walls, ceilings
 func build_shell() -> void:
 	var batches: Dictionary = {}       # "tile|cx|cy" -> Array[Transform3D]
+	_faced = LevelOccluders.faced(ld) if ld.drops.any() else {}
 	var styles: Dictionary = ld.kit["styles"]
 	var sunk: float = ld.data.get("fluid", {}).get("level", 0.7)
 	for f in ld.floors:
@@ -78,7 +80,7 @@ func _shell_cell(batches: Dictionary, styles: Dictionary, x: int, y: int, f: int
 	var hh: int = c["height"]
 	var room: String = c["room"]
 	var quarter := ld.rng.randi() % 4 * PI / 2
-	if not c.get("pit", false):                          # a pit has a trapdoor for a floor; a pool's floor is down in the pool
+	if not c.get("pit", false) and not c.get("drop", false):      # a pit has a trapdoor for a floor; a pool's floor is down in the pool; a drop has none
 		# a floor above the lowest is laid 12 mm proud: the walls of a narrower room below reach exactly to its top face, and two faces in one plane flicker
 		_add(batches, ld.pick(st.get("floor")), Transform3D(Basis(Vector3.UP, quarter), p - Vector3(0, sunk if c["fluid"] else (-0.012 if f > ld.f_min else 0.0), 0)), x, y, room)
 	var ceil_tile := ld.pick(ld.ceiling_for(st, room))     # the room's own ceiling, if it has one (glass)
@@ -87,7 +89,8 @@ func _shell_cell(batches: Dictionary, styles: Dictionary, x: int, y: int, f: int
 		var every: int = int(li.get("every", 3))
 		if (x + int(li.get("ox", 0))) % every == 0 and (y + int(li.get("oy", 0))) % every == 0:
 			ceil_tile = li.get("tile", ceil_tile) if ld.rng.randf() >= li.get("dead", 0.0) else li.get("dead_tile", ceil_tile)
-	_ceiling(batches, ceil_tile, x, y, f, p, hh, room, st)
+	if not LevelDrops.open_air(c):                   # open sky: no ceiling (LevelDrops)
+		_ceiling(batches, ceil_tile, x, y, f, p, hh, room, st)
 	var closed: Array = LevelData.DIAG[c["diag"]][0] if c["diag"] != "" else []
 	if c.has("slant"):                               # a wall at any angle (the level's "faces": LevelSlants)
 		closed = c["slant"]["closed"]
@@ -128,6 +131,8 @@ func _walls(batches: Dictionary, c: Dictionary, x: int, y: int, f: int, d: int, 
 	var wp := p + hz * (ld.C / 2 - (0.15 if edge != "" else 0.0))     # a thin wall: each side shows its own face
 	for lv in int(c["height"]):
 		var need: bool = not (edge == "window" and lv == 0) if edge != "" else not ld.open_s(n.x, n.y, f + lv)
+		if LevelDrops.open_air(c) and edge == "":    # open sky: a wall only on a building's outside face (LevelDrops)
+			need = ld.drops.wall_toward(n, f + lv, _faced)
 		if need:
 			var tile := ld.pick(st.get("wall") if lv == 0 else st.get("wall_upper", st.get("wall")))
 			var hung: Variant = ld.hung.get(Vector4i(x, y, f + lv, d))

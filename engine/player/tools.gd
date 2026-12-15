@@ -80,6 +80,9 @@ static func throw(pl: Player, item_id: String) -> bool:
 	var hit := pl.get_world_3d().direct_space_state.intersect_ray(q)
 	var land: Vector3 = (hit["position"] - dir * 0.4) if not hit.is_empty() else from + dir * BAIT_RANGE
 	land.y = lv.floor_y(Vector3(land.x, minf(land.y, from.y), land.z))
+	var lc := lv.cell_of(land)
+	if lv.ld.drops.is_drop(lc.x, lc.y, lv.floor_of(pl.global_position)):
+		land.y = lv.ld.drops.kill_y()            # over the edge of open sky: gone (LevelDrops)
 	PlayerTools._give_up(pl, item_id)
 	Toss.launch(lv, item_id, pl.global_position + Vector3(0, 1.3, 0) + dir * 0.4, land)
 	Game.say(PlayerTools._words("tool_thrown", "%s: thrown.") % str(LM.defs["items"][item_id].get("name", item_id)), "info")

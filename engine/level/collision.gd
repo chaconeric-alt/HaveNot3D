@@ -34,7 +34,7 @@ static func shape(b: StaticBody3D, xf: Transform3D, size: Vector3) -> void:
 func build() -> void:
 	var C := ld.C
 	var H := ld.H
-	box(body, Vector3(ld.w * C / 2, ld.f_min * H - 0.9, ld.h * C / 2), Vector3(ld.w * C, 0.2, ld.h * C))      # under everything: nothing falls out of the world
+	box(body, Vector3(ld.w * C / 2, ld.drops.safety_y(), ld.h * C / 2), Vector3(ld.w * C, 0.2, ld.h * C))      # under everything: nothing falls out of the world (under a fall's death, where there are drops)
 	var sunk: float = ld.data.get("fluid", {}).get("level", 0.7)
 	var top := ld.f_max + 1
 	for f in ld.floors:
@@ -71,13 +71,19 @@ func _rock(top: int) -> void:
 		for y in ld.h:
 			var x := 0
 			while x < ld.w:
-				if not ld.open_s(x, y, s) and _touches_open(x, y, s):
+				if _rock_here(x, y, s):
 					var x0 := x
-					while x < ld.w and not ld.open_s(x, y, s) and _touches_open(x, y, s):
+					while x < ld.w and _rock_here(x, y, s):
 						x += 1
 					box(body, Vector3((x0 + x) * ld.C / 2, s * ld.H + ld.H / 2, y * ld.C + ld.C / 2), Vector3((x - x0) * ld.C, ld.H, ld.C))
 				else:
 					x += 1
+
+
+## Rock that touches air, and so is solid to the touch: not the outside past a building's edge, nor what is under the
+## open sky (LevelDrops: a climber would go up the air there, and a fall would catch on it).
+func _rock_here(x: int, y: int, s: int) -> bool:
+	return not ld.open_s(x, y, s) and _touches_open(x, y, s) and not ld.drops.hides_nothing(x, y, s)
 
 
 func _cell_pieces(x: int, y: int, f: int, sunk: float) -> void:
@@ -127,6 +133,10 @@ func _plane(x: int, y: int, s: int, sunk: float) -> Array:
 	var below := ld.cell_s(x, y, s - 1)
 	if not above.is_empty() and (int(above["f"]) < s or above.get("pit", false)):
 		return []
+	if ld.drops.open_below(x, y, s) and (above.is_empty() or above.get("drop", false)):
+		return []                                        # open sky, and the air under it, all the way down (LevelDrops)
+	if above.is_empty() and not below.is_empty() and LevelDrops.open_air(below):
+		return []                                        # and over it: no lid on the sky
 	if below.is_empty():                                 # rock below: a floor, or a lid on solid rock
 		var drop: float = sunk if (not above.is_empty() and above["fluid"]) else 0.0
 		return [s * ld.H - drop - 0.5, 1.0]

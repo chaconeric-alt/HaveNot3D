@@ -15,6 +15,10 @@ cannot do yet, and the new monsters, models and sounds, come in later phases (th
     robotorium_a_court.py   the arcades and the court
     robotorium_a_back.py    the back of house, the safe rooms, the high road
     robotorium_a_who.py     who lives here
+    robotorium_a_outside.py the windows onto the Wasteland, the view, the Shuttle Pad on the open sky
+    robotorium_a_area_x.py  the look down into Area X
+    robotorium_a_ambush.py  the demo pods and floor vents that open behind you
+    robotorium_a_backtrack.py   the first back doors, locked from the shop side, and what is behind them
     robotorium_a_talk.py    what the panels and people say and do
     robotorium_a_words.py   every line (written into words/robotorium.json)
 
@@ -31,6 +35,10 @@ import robotorium_a_who as who
 import robotorium_showcase_windows as showcases
 import robotorium_a_words as words
 import robotorium_a_talk as T
+import robotorium_a_outside as outside
+import robotorium_a_area_x as area_x
+import robotorium_a_ambush as ambush
+import robotorium_a_backtrack as backtrack
 
 A = 'a'
 
@@ -87,6 +95,8 @@ def build():
     F = K.Floor(P.W, P.H)
     P.court(F)
     P.back_of_house(F)
+    outside.shape(F)                                  # the open sky past the plate's wall, the Shuttle Pad (14 Dec)
+    deep = area_x.shape(F)                            # Area X under the back of house, and the glass over its Well
     bays, wear = S.shops(F)
     stock.place(F, bays)
     up, decks = P.storey_up(F)
@@ -95,6 +105,10 @@ def build():
     back.place(F)
     who.place(F)
     showcases.place(F, showcases.CONCOURSE_A)        # the mall's showcase windows (Eric, 12 Dec)
+    outside.place(F)                                  # Eric's playtesters, 14 Dec: the windows, the view, the pad,
+    area_x.place(F)                                   # the look down into Area X,
+    ambush.place(F)                                   # fights from behind,
+    backtrack.place(F)                                # and the first back doors locked from the shop side
     F.tag('composer_floor', (35, 19), (33, 16), (38, 15))
     F.tag('rim_w', (17, 30), (21, 30))
     F.tag('a12_front', (65, 14), (66, 14), (67, 14))
@@ -109,7 +123,8 @@ def build():
                       "cleaners": {"name": "Cleaners", "hostile": []},
                       "feed": {"name": "The Feed", "hostile": []},
                       "neutral": {"name": "Neutral", "hostile": []}},
-         "systems": systems(), "floors": [up, down], "decks": decks, "ramps": P.RAMPS}
+         "systems": systems(), "floors": [up, down, deep], "decks": decks, "ramps": P.RAMPS,
+         "sky": outside.SKY, "fall_text": w('fall'), "far": outside.FAR}
     return F, L, wear
 
 

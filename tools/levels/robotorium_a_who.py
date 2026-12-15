@@ -94,10 +94,11 @@ def monoids(F):
 
 
 def cleaners(F):
-    """The custodians' beat down the West Arcade and through the custodial wing (two more dock in A2's rack); two
-    scrubbers keep the court."""
-    F.tag('custodial_beat', (3, 15), (16, 15), (27, 16), (16, 16), (4, 16), (4, 13), (4, 10), (6, 7), (6, 5), (9, 5),
-          (6, 5), (6, 7), (4, 10), (4, 13))
+    """The custodians' beat down the West Arcade and into Custodial Supply's shop (two more dock in A2's rack); two
+    scrubbers keep the court. (It went on through A1's back door into the corridor until that door was locked from
+    the shop side: Eric's playtesters, 14 Dec.)"""
+    F.tag('custodial_beat', (3, 15), (16, 15), (27, 16), (16, 16), (4, 16), (4, 13), (4, 10), (6, 8), (2, 9), (4, 10),
+          (4, 13))
     for at in ((16, 15), (27, 16)):
         F.actor('custodian', at, patrol={"route": "custodial_beat", "pause": 3.0}, faction='robots', tag='custodians')
     for at in ((33, 25), (38, 13)):

@@ -129,6 +129,8 @@ func _settle(n: Node) -> void:
 func _lay(g: Node, r: float) -> void:
 	if g is GeometryInstance3D:
 		var gi := g as GeometryInstance3D
+		if gi.has_meta("far"):                       # a far picture (PropScreen): a view hundreds of metres off
+			r = 0.0
 		gi.visibility_range_end = r
 		gi.visibility_range_end_margin = float(spec["margin"]) if r > 0.0 else 0.0
 		gi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_DISABLED

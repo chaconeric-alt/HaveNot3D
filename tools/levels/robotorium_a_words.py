@@ -7,6 +7,7 @@ import json
 import os
 
 from robotorium_a_texts import TEXTS
+from robotorium_a_words_out import LINES as OUT
 
 KICK = 'THE ROBOTORIUM · CONCOURSE A'
 PATH = os.path.join(os.path.dirname(__file__), '..', '..', 'games', 'havenot', 'words', 'robotorium.json')
@@ -366,11 +367,11 @@ LZ1 = {                                                    # Landing Zone 1's wa
 def write():
     with open(PATH, encoding='utf-8') as f:
         words = json.load(f)
-    for k, v in dict(LINES, **TEXTS).items():
+    for k, v in dict(LINES, **TEXTS, **OUT).items():
         words['rt.a.' + k] = v
     for k, v in LZ1.items():
         words['rt.lz1.' + k] = v
     with open(PATH, 'w', encoding='utf-8') as f:
         json.dump(words, f, ensure_ascii=False, indent=1)
         f.write('\n')
-    print('words: %d lines for Concourse A' % (len(LINES) + len(TEXTS) + len(LZ1)))
+    print('words: %d lines for Concourse A' % (len(LINES) + len(TEXTS) + len(OUT) + len(LZ1)))

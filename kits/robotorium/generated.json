@@ -212,6 +212,98 @@
    ],
    "type": "prop"
   },
+  "rt_demo_pod": {
+   "front": 1.1,
+   "light": {
+    "at": [
+     0,
+     2.5,
+     0.2
+    ],
+    "color": [
+     1.0,
+     0.82,
+     0.95
+    ],
+    "energy": 1.1,
+    "range": 4.0
+   },
+   "model": "models/rt_demo_pod.glb",
+   "name": "Demo Pod",
+   "parts": {
+    "left": {
+     "move": [
+      -0.75,
+      0,
+      0
+     ]
+    },
+    "right": {
+     "move": [
+      0.75,
+      0,
+      0
+     ]
+    }
+   },
+   "pictures": {
+    "top": {
+     "at": [
+      0,
+      2.9,
+      0.785
+     ],
+     "glow": 0.95,
+     "size": [
+      1.9,
+      0.3
+     ]
+    }
+   },
+   "shut_box": [
+    0,
+    1.3,
+    0.69,
+    1.6,
+    2.5,
+    0.1
+   ],
+   "solids": [
+    [
+     0,
+     1.55,
+     -0.69,
+     2.0,
+     3.1,
+     0.12
+    ],
+    [
+     -0.9,
+     1.55,
+     0,
+     0.2,
+     3.1,
+     1.5
+    ],
+    [
+     0.9,
+     1.55,
+     0,
+     0.2,
+     3.1,
+     1.5
+    ]
+   ],
+   "sound": "locker",
+   "stand": [
+    0,
+    0,
+    0.05
+   ],
+   "station": true,
+   "time": 0.7,
+   "type": "prop"
+  },
   "rt_door_broken": {
    "light": {
     "at": [
@@ -317,6 +409,24 @@
    },
    "type": "prop"
   },
+  "rt_floor_vent": {
+   "blocks": false,
+   "model": "models/rt_floor_vent.glb",
+   "name": "Floor Vent",
+   "parts": {
+    "grate": {
+     "rot_axis": [
+      1,
+      0,
+      0
+     ],
+     "rot_deg": -105
+    }
+   },
+   "sound": "door_heavy",
+   "time": 0.3,
+   "type": "prop"
+  },
   "rt_fountain": {
    "light": {
     "at": [
@@ -368,6 +478,45 @@
   "rt_hard_hat": {
    "model": "models/rt_hard_hat.glb",
    "type": "item"
+  },
+  "rt_heli": {
+   "blocks": true,
+   "cells": [
+    2,
+    3
+   ],
+   "focus": [
+    -1.3,
+    1.5,
+    -0.2
+   ],
+   "model": "models/rt_heli.glb",
+   "name": "Courtesy Shuttle",
+   "solids": [
+    [
+     0,
+     1.6,
+     -0.0,
+     2.6,
+     2.9,
+     6.0
+    ],
+    [
+     0,
+     2.6,
+     6.0,
+     0.8,
+     1.5,
+     4.0
+    ]
+   ],
+   "type": "prop"
+  },
+  "rt_helipad_marks": {
+   "blocks": false,
+   "model": "models/rt_helipad_marks.glb",
+   "name": "Landing Zone 1-A",
+   "type": "prop"
   },
   "rt_hopper": {
    "model": "models/rt_hopper.glb",
@@ -521,6 +670,55 @@
   "rt_multitool": {
    "model": "models/rt_multitool.glb",
    "type": "item"
+  },
+  "rt_outer_window": {
+   "blocks": false,
+   "model": "models/rt_outer_window.glb",
+   "mount": "wall",
+   "name": "Window onto the Wasteland",
+   "type": "prop",
+   "wall_face": true
+  },
+  "rt_overlook_glass": {
+   "blocks": false,
+   "model": "models/rt_overlook_glass.glb",
+   "mount": "wall",
+   "name": "The Overlook's glass",
+   "type": "prop",
+   "wall_face": true
+  },
+  "rt_overlook_glass_up": {
+   "blocks": false,
+   "model": "models/rt_overlook_glass_up.glb",
+   "mount": "wall",
+   "name": "The Overlook's glass",
+   "type": "prop",
+   "wall_face": true
+  },
+  "rt_pad_flood": {
+   "blocks": false,
+   "light": {
+    "at": [
+     0,
+     4.2,
+     1.2
+    ],
+    "color": [
+     1.0,
+     0.86,
+     0.7
+    ],
+    "energy": 4.0,
+    "range": 26.0
+   },
+   "model": "models/rt_pad_flood.glb",
+   "name": "Pad Floodlight",
+   "solid": [
+    0.5,
+    4.6,
+    0.5
+   ],
+   "type": "prop"
   },
   "rt_plaque": {
    "model": "models/rt_plaque.glb",
@@ -2517,6 +2715,443 @@
    "time": 3.0,
    "type": "prop"
   },
+  "rt_vista_wastes": {
+   "blocks": false,
+   "model": "models/rt_vista_wastes.glb",
+   "name": "The Wasteland",
+   "pictures": {
+    "facade_e": {
+     "at": [
+      360.0,
+      6.0,
+      -9.95
+     ],
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      430,
+      14.0
+     ]
+    },
+    "facade_w": {
+     "at": [
+      -360.0,
+      6.0,
+      -9.95
+     ],
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      430,
+      14.0
+     ]
+    },
+    "flank": {
+     "at": [
+      0,
+      -81.0,
+      -56.188
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      760,
+      184.8
+     ],
+     "tilt": 30
+    },
+    "ground": {
+     "at": [
+      0,
+      -160.0,
+      0
+     ],
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      5600,
+      5600
+     ],
+     "tilt": -90
+    },
+    "ground_near": {
+     "at": [
+      0,
+      -159.7,
+      0
+     ],
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      1200,
+      1200
+     ],
+     "tilt": -90
+    },
+    "mesas_0": {
+     "at": [
+      -938.91,
+      -69.0,
+      -388.91
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      841.9,
+      198.0
+     ],
+     "turn": 67.5
+    },
+    "mesas_1": {
+     "at": [
+      -938.91,
+      -69.0,
+      388.91
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      841.9,
+      198.0
+     ],
+     "turn": 112.5
+    },
+    "mesas_2": {
+     "at": [
+      -388.91,
+      -69.0,
+      938.91
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      841.9,
+      198.0
+     ],
+     "turn": 157.5
+    },
+    "mesas_3": {
+     "at": [
+      388.91,
+      -69.0,
+      938.91
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      841.9,
+      198.0
+     ],
+     "turn": 202.5
+    },
+    "mesas_4": {
+     "at": [
+      938.91,
+      -69.0,
+      388.91
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      841.9,
+      198.0
+     ],
+     "turn": 247.5
+    },
+    "mesas_5": {
+     "at": [
+      938.91,
+      -69.0,
+      -388.91
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      841.9,
+      198.0
+     ],
+     "turn": 292.5
+    },
+    "peaks_0": {
+     "at": [
+      -2219.24,
+      -85.0,
+      -919.24
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      1990.0,
+      670.0
+     ],
+     "turn": 67.5
+    },
+    "peaks_1": {
+     "at": [
+      -2219.24,
+      -85.0,
+      919.24
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      1990.0,
+      670.0
+     ],
+     "turn": 112.5
+    },
+    "peaks_2": {
+     "at": [
+      -919.24,
+      -85.0,
+      2219.24
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      1990.0,
+      670.0
+     ],
+     "turn": 157.5
+    },
+    "peaks_3": {
+     "at": [
+      919.24,
+      -85.0,
+      2219.24
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      1990.0,
+      670.0
+     ],
+     "turn": 202.5
+    },
+    "peaks_4": {
+     "at": [
+      2219.24,
+      -85.0,
+      919.24
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      1990.0,
+      670.0
+     ],
+     "turn": 247.5
+    },
+    "peaks_5": {
+     "at": [
+      2219.24,
+      -85.0,
+      -919.24
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      1990.0,
+      670.0
+     ],
+     "turn": 292.5
+    },
+    "sky_0": {
+     "at": [
+      -2731.37,
+      985.0,
+      -1131.37
+     ],
+     "cut": false,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      2449.2,
+      2630.0
+     ],
+     "turn": 67.5
+    },
+    "sky_1": {
+     "at": [
+      -2731.37,
+      985.0,
+      1131.37
+     ],
+     "cut": false,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      2449.2,
+      2630.0
+     ],
+     "turn": 112.5
+    },
+    "sky_2": {
+     "at": [
+      -1131.37,
+      985.0,
+      2731.37
+     ],
+     "cut": false,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      2449.2,
+      2630.0
+     ],
+     "turn": 157.5
+    },
+    "sky_3": {
+     "at": [
+      1131.37,
+      985.0,
+      2731.37
+     ],
+     "cut": false,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      2449.2,
+      2630.0
+     ],
+     "turn": 202.5
+    },
+    "sky_4": {
+     "at": [
+      2731.37,
+      985.0,
+      1131.37
+     ],
+     "cut": false,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      2449.2,
+      2630.0
+     ],
+     "turn": 247.5
+    },
+    "sky_5": {
+     "at": [
+      2731.37,
+      985.0,
+      -1131.37
+     ],
+     "cut": false,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      2449.2,
+      2630.0
+     ],
+     "turn": 292.5
+    },
+    "spires_0": {
+     "at": [
+      -358.49,
+      -102.5,
+      -148.49
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      321.5,
+      125.0
+     ],
+     "turn": 67.5
+    },
+    "spires_1": {
+     "at": [
+      -358.49,
+      -102.5,
+      148.49
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      321.5,
+      125.0
+     ],
+     "turn": 112.5
+    },
+    "spires_2": {
+     "at": [
+      -148.49,
+      -102.5,
+      358.49
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      321.5,
+      125.0
+     ],
+     "turn": 157.5
+    },
+    "spires_3": {
+     "at": [
+      148.49,
+      -102.5,
+      358.49
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      321.5,
+      125.0
+     ],
+     "turn": 202.5
+    },
+    "spires_4": {
+     "at": [
+      358.49,
+      -102.5,
+      148.49
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      321.5,
+      125.0
+     ],
+     "turn": 247.5
+    },
+    "spires_5": {
+     "at": [
+      358.49,
+      -102.5,
+      -148.49
+     ],
+     "cut": true,
+     "far": true,
+     "glow": 1.0,
+     "size": [
+      321.5,
+      125.0
+     ],
+     "turn": 292.5
+    }
+   },
+   "type": "prop"
+  },
   "rt_vitrine_svelte": {
    "light": {
     "at": [
@@ -2940,5 +3575,26 @@
    "rt_teal": "rt_sc_svelte_accent"
   }
  },
- "tiles": {}
+ "tiles": {
+  "floor_rt_deck": {
+   "kind": "floor",
+   "model": "models/floor_rt_deck.glb"
+  },
+  "floor_rt_deck2": {
+   "kind": "floor",
+   "model": "models/floor_rt_deck2.glb"
+  },
+  "wall_rt_facade": {
+   "kind": "wall",
+   "model": "models/wall_rt_facade.glb"
+  },
+  "wall_rt_facade2": {
+   "kind": "wall",
+   "model": "models/wall_rt_facade2.glb"
+  },
+  "wall_rt_facade3": {
+   "kind": "wall",
+   "model": "models/wall_rt_facade3.glb"
+  }
+ }
 }

@@ -223,6 +223,19 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 		Game.finish({"dead": true, "by": info})
 
 
+## Over the edge of open sky and too far down to live (LevelDrops): dead, whatever armour or health is left. The end
+## screen says so: the level's "fall_text", else the game's word "fell".
+func fell() -> void:
+	if dead:
+		return
+	hp = 0.0
+	dead = true
+	LM.sound("hurt")
+	Game.changed.emit()
+	var words: Dictionary = LM.game.get("words", {})
+	Game.finish({"dead": true, "by": {"type": "plunge"}, "text": str(level.data.get("fall_text", words.get("fell", "You fell.")))})
+
+
 ## E: in easy mode first say what you are looking at, then use what is in front of you.
 func use_focus() -> void:
 	if Game.easy:
@@ -257,6 +270,9 @@ func _physics_process(dt: float) -> void:
 	eye.update_zoom(dt, free and controls.zoom_held() and not movement.dashing() and arms.aim_zooms())
 	arms.steadying = free and controls.zoom_held() and not arms.aim_zooms()
 	movement.step(dt, inp, free, held)
+	if level and global_position.y < level.ld.drops.kill_y():
+		fell()
+		return
 	unstick.step(dt, free)
 	eye.settle(dt)
 	arms.settle(dt)

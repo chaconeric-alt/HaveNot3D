@@ -26,7 +26,8 @@ func setup(player: Player) -> void:
 	cam = Camera3D.new()
 	cam.fov = cfg.get("fov", 84.0)
 	cam.near = 0.04
-	cam.far = 220.0
+	cam.far = float(player.level.data.get("far", 220.0)) if player.level != null else 220.0      # a level that looks out a
+	#                                                    long way (Concourse A's Wasteland) says how far: its "far"
 	cam.current = true
 	add_child(cam)
 	lamp = SpotLight3D.new()

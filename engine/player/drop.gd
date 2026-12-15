@@ -48,7 +48,8 @@ static func drop(pl: Player, what: Dictionary) -> bool:
 	fwd = fwd.normalized() if fwd.length() > 0.01 else Vector3(0, 0, -1)
 	var at := pl.global_position + fwd * AHEAD
 	var c := lv.cell_of(at)
-	if not lv.los(pl.global_position + Vector3(0, 0.5, 0), at + Vector3(0, 0.5, 0)) or not lv.is_open(c.x, c.y, lv.floor_of(at)):
+	if not lv.los(pl.global_position + Vector3(0, 0.5, 0), at + Vector3(0, 0.5, 0)) or not lv.is_open(c.x, c.y, lv.floor_of(at)) \
+			or lv.ld.drops.is_drop(c.x, c.y, lv.floor_of(at)):      # (not over the edge of open sky)
 		at = pl.global_position                      # no room ahead: at their feet
 		c = lv.cell_of(at)
 	at.y = lv.floor_y(at)

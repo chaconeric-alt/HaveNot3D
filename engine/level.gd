@@ -133,11 +133,12 @@ func open_s(x: int, y: int, s: int) -> bool:
 ## What a conveyor belt under `pos` adds to the velocity of whoever stands there (Belt); nothing off one, or on one
 ## that is stopped.
 func belt_push(pos: Vector3) -> Vector3:
+	var wind := ld.drops.gust_push(pos)              # (out in the open air a gust pushes as a belt would: LevelDrops)
 	if belts.is_empty():
-		return Vector3.ZERO
+		return wind
 	var c := cell_of(pos)
 	var b: Variant = belts.get(Vector3i(c.x, c.y, floor_of(pos)))
-	return (b as Belt).push if b != null and (b as Belt).running else Vector3.ZERO
+	return wind + ((b as Belt).push if b != null and (b as Belt).running else Vector3.ZERO)
 
 
 func floor_of(pos: Vector3) -> int:

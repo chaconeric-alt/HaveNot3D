@@ -33,6 +33,7 @@ var start_yaw := 0.0
 var arrivals: Dictionary = {}    # name -> {"cell", "level", "yaw"}: the named ways in ({"start": "<name>"}), where travel arrives
 var hung: Dictionary = {}        # Vector4i(x, y, storey, side): a wall face with a sign or a wall-mounted prop on it, or furniture against it (LevelHung)
 var zones: LevelZones            # the level's "zones": places marked out apart (a danger zone)
+var drops: LevelDrops            # open sky with nothing under it: a fall there kills (LevelDrops)
 var rng := RandomNumberGenerator.new()      # one stream for everything the build picks, so a level always comes out the same
 
 
@@ -66,6 +67,7 @@ func parse() -> void:
 		if e.has("at"):
 			_shaping_thing(e, int(e["at"][0]), int(e["at"][1]))
 	LevelLooks.furnish(self)                 # the furniture in rooms an alternative look restyled takes its models
+	drops = LevelDrops.new(self)
 
 
 func _shaping_thing(e: Dictionary, x: int, y: int) -> void:
@@ -141,6 +143,8 @@ func _read_cell(e: Dictionary, frooms: Array, x: int, y: int, f: int, def_style:
 		c["look"] = look
 	if c["door"] != "" or c["window"] != "":
 		c["height"] = 1
+	if e.get("drop", false) or e.get("sky", false):      # open sky: nothing under it (a drop), or a floor (LevelDrops)
+		c["drop" if e.get("drop", false) else "sky"] = true
 	if not c["ramp"].is_empty():
 		c["ramp"] = {"dir": c["ramp"].get("dir", "n"), "from": float(c["ramp"].get("from", 0)) + f * H, "to": float(c["ramp"].get("to", 2)) + f * H}
 	if c["tag"] != "" and f == 0:
