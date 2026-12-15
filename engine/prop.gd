@@ -327,6 +327,11 @@ func set_screen(text: String) -> void:
 		_label.text = Words.text(text)
 
 
+## Its display's words (null without a display), on the model or on the part that carries them (PropScreen).
+func screen_label() -> Label3D:
+	return _label
+
+
 # ------------------------------------------------------------------ breaking it
 ## Rubble ("breaks"): a blast reaches it though its own bulk stands in the ray's way (Fx.explode).
 func open_to_blast() -> bool:

@@ -4037,16 +4037,12 @@
    "tag": "ret_door_1",
    "use": {
     "type": "locker",
-    "prompt": "@rt.ground.ret.prompt",
+    "prompt": "{w:rt.ground.ret.prompt} 1",
     "text": "@rt.ground.ret.boombox_out",
     "effects": [
      {
       "type": "hide",
       "tag": "ret_lamp_1"
-     },
-     {
-      "type": "hide",
-      "tag": "ret_green_1"
      },
      {
       "type": "message",
@@ -4058,14 +4054,11 @@
      {
       "item": "rt_boombox"
      }
-    ],
-    "when": "rt_ret_1",
-    "locked_prompt": "@rt.ground.ret.locked_prompt",
-    "locked": "@rt.ground.ret.locked"
+    ]
    }
   },
   {
-   "prop": "rt_signal_r",
+   "prop": "rt_signal_g",
    "at": [
     32,
     20
@@ -4078,22 +4071,6 @@
     1.19
    ],
    "tag": "ret_lamp_1"
-  },
-  {
-   "prop": "rt_signal_g",
-   "at": [
-    32,
-    20
-   ],
-   "blocks": false,
-   "hidden": true,
-   "face": "n",
-   "offset": [
-    0.245,
-    1.485,
-    1.19
-   ],
-   "tag": "ret_green_1"
   },
   {
    "prop": "rt_return_door_3",
@@ -4112,16 +4089,12 @@
    "tag": "ret_door_2",
    "use": {
     "type": "locker",
-    "prompt": "@rt.ground.ret.prompt",
+    "prompt": "{w:rt.ground.ret.prompt} 2",
     "text": "@rt.ground.ret.rock_out",
     "effects": [
      {
       "type": "hide",
       "tag": "ret_lamp_2"
-     },
-     {
-      "type": "hide",
-      "tag": "ret_green_2"
      },
      {
       "type": "message",
@@ -4168,16 +4141,12 @@
    "tag": "ret_door_3",
    "use": {
     "type": "locker",
-    "prompt": "@rt.ground.ret.prompt",
+    "prompt": "{w:rt.ground.ret.prompt} 3",
     "text": "@rt.ground.ret.worms_out",
     "effects": [
      {
       "type": "hide",
       "tag": "ret_lamp_3"
-     },
-     {
-      "type": "hide",
-      "tag": "ret_green_3"
      },
      {
       "type": "message",
@@ -4225,16 +4194,12 @@
    "tag": "ret_door_4",
    "use": {
     "type": "locker",
-    "prompt": "@rt.ground.ret.prompt",
+    "prompt": "{w:rt.ground.ret.prompt} 4",
     "text": "@rt.ground.ret.mug_out",
     "effects": [
      {
       "type": "hide",
       "tag": "ret_lamp_4"
-     },
-     {
-      "type": "hide",
-      "tag": "ret_green_4"
      },
      {
       "type": "message",
@@ -4281,16 +4246,12 @@
    "tag": "ret_door_5",
    "use": {
     "type": "locker",
-    "prompt": "@rt.ground.ret.prompt",
+    "prompt": "{w:rt.ground.ret.prompt} 5",
     "text": "@rt.ground.ret.gyro_out",
     "effects": [
      {
       "type": "hide",
       "tag": "ret_lamp_5"
-     },
-     {
-      "type": "hide",
-      "tag": "ret_green_5"
      },
      {
       "type": "message",
@@ -4302,14 +4263,11 @@
      {
       "item": "rt_ret_gyro"
      }
-    ],
-    "when": "rt_ret_5",
-    "locked_prompt": "@rt.ground.ret.locked_prompt",
-    "locked": "@rt.ground.ret.locked"
+    ]
    }
   },
   {
-   "prop": "rt_signal_r",
+   "prop": "rt_signal_g",
    "at": [
     32,
     20
@@ -4322,22 +4280,6 @@
     1.19
    ],
    "tag": "ret_lamp_5"
-  },
-  {
-   "prop": "rt_signal_g",
-   "at": [
-    32,
-    20
-   ],
-   "blocks": false,
-   "hidden": true,
-   "face": "n",
-   "offset": [
-    -0.245,
-    1.155,
-    1.19
-   ],
-   "tag": "ret_green_5"
   },
   {
    "prop": "rt_return_door_2",
@@ -4356,16 +4298,12 @@
    "tag": "ret_door_6",
    "use": {
     "type": "locker",
-    "prompt": "@rt.ground.ret.prompt",
+    "prompt": "{w:rt.ground.ret.prompt} 6",
     "text": "@rt.ground.ret.freshener_out",
     "effects": [
      {
       "type": "hide",
       "tag": "ret_lamp_6"
-     },
-     {
-      "type": "hide",
-      "tag": "ret_green_6"
      },
      {
       "type": "message",
@@ -4419,26 +4357,19 @@
    "tag": "ret_door_7",
    "use": {
     "type": "locker",
-    "prompt": "@rt.ground.ret.prompt",
+    "prompt": "{w:rt.ground.ret.prompt} 7",
     "text": "@rt.ground.ret.defender_out",
     "effects": [
      {
       "type": "hide",
       "tag": "ret_lamp_7"
-     },
-     {
-      "type": "hide",
-      "tag": "ret_green_7"
      }
     ],
-    "actor": "defender",
-    "when": "rt_ret_7",
-    "locked_prompt": "@rt.ground.ret.locked_prompt",
-    "locked": "@rt.ground.ret.locked"
+    "actor": "defender"
    }
   },
   {
-   "prop": "rt_signal_r",
+   "prop": "rt_signal_g",
    "at": [
     32,
     20
@@ -4451,22 +4382,6 @@
     1.19
    ],
    "tag": "ret_lamp_7"
-  },
-  {
-   "prop": "rt_signal_g",
-   "at": [
-    32,
-    20
-   ],
-   "blocks": false,
-   "hidden": true,
-   "face": "n",
-   "offset": [
-    0.245,
-    0.825,
-    1.19
-   ],
-   "tag": "ret_green_7"
   },
   {
    "prop": "rt_return_door_1",
@@ -4485,16 +4400,12 @@
    "tag": "ret_door_8",
    "use": {
     "type": "locker",
-    "prompt": "@rt.ground.ret.prompt",
+    "prompt": "{w:rt.ground.ret.prompt} 8",
     "text": "@rt.ground.ret.spine_out",
     "effects": [
      {
       "type": "hide",
       "tag": "ret_lamp_8"
-     },
-     {
-      "type": "hide",
-      "tag": "ret_green_8"
      },
      {
       "type": "message",
@@ -4541,16 +4452,12 @@
    "tag": "ret_door_9",
    "use": {
     "type": "locker",
-    "prompt": "@rt.ground.ret.prompt",
+    "prompt": "{w:rt.ground.ret.prompt} 9",
     "text": "@rt.ground.ret.coupon_out",
     "effects": [
      {
       "type": "hide",
       "tag": "ret_lamp_9"
-     },
-     {
-      "type": "hide",
-      "tag": "ret_green_9"
      },
      {
       "type": "message",
@@ -4631,69 +4538,6 @@
     "title": "@rt.ground.ret.title",
     "text": "@rt.ground.ret.text",
     "options": [
-     {
-      "label": "@rt.ground.ret.release_1",
-      "effects": [
-       {
-        "type": "flag",
-        "name": "rt_ret_1"
-       },
-       {
-        "type": "hide",
-        "tag": "ret_lamp_1"
-       },
-       {
-        "type": "show",
-        "tag": "ret_green_1"
-       }
-      ],
-      "result": "@rt.ground.ret.released",
-      "points": 10,
-      "missing": "@rt.ground.ret.no_points",
-      "once": true
-     },
-     {
-      "label": "@rt.ground.ret.release_5",
-      "effects": [
-       {
-        "type": "flag",
-        "name": "rt_ret_5"
-       },
-       {
-        "type": "hide",
-        "tag": "ret_lamp_5"
-       },
-       {
-        "type": "show",
-        "tag": "ret_green_5"
-       }
-      ],
-      "result": "@rt.ground.ret.released",
-      "points": 10,
-      "missing": "@rt.ground.ret.no_points",
-      "once": true
-     },
-     {
-      "label": "@rt.ground.ret.release_7",
-      "effects": [
-       {
-        "type": "flag",
-        "name": "rt_ret_7"
-       },
-       {
-        "type": "hide",
-        "tag": "ret_lamp_7"
-       },
-       {
-        "type": "show",
-        "tag": "ret_green_7"
-       }
-      ],
-      "result": "@rt.ground.ret.released",
-      "points": 10,
-      "missing": "@rt.ground.ret.no_points",
-      "once": true
-     },
      {
       "label": "@rt.ground.ret.policy",
       "result": "@rt.ground.ret.policy_r"

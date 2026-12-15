@@ -9,8 +9,8 @@ extends SelfTestPart
 ##   The Server Hall: the racks behind the security cage will not open; thrown with SECURITY on, the cage switch in the
 ##     flooded aisle lifts the cage (it stops nothing once it is up) and the hatches behind the player let four roaches
 ##     out; a rack in there opens.
-##   The Returns Cage: its reader takes the Loss Prevention card; nine lockers, six lamps green and three red; a red one
-##     will not open until the console releases it for the restocking fee, its lamp then green; opened, a locker's lamp
+##   The Returns Cage: its reader takes the Loss Prevention card; nine lockers, all unlocked and their lamps green, each
+##     numbered big on its door, the number swinging with it (Eric, 15 Dec); opened, a locker's lamp
 ##     goes out and what is in it comes out: the boom-box, twelve Receipt Worms, a gas that hurts, a Desktop Defender.
 
 
@@ -133,20 +133,22 @@ func returns() -> void:
 			if (t as Prop).visible:
 				green += 1 if t.e.get("prop", "") == "rt_signal_g" else 0
 				red += 1 if t.e.get("prop", "") == "rt_signal_r" else 0
-	say(green == 6 and red == 3, "  its nine lockers: %d lamps green, %d red" % [green, red])
-	Points.add(40, true)
+	var numbered := range(1, 10).filter(func(n: int) -> bool:
+		var door: Prop = thing("ret_door_%d" % n) as Prop
+		var l: Label3D = door.screen_label() if door != null else null
+		return l != null and l.text == str(n) and l.get_parent() != door and l.pixel_size * l.font_size > 0.1 \
+			and Words.text(door.e.get("use", {}).get("prompt", "")) == "%s %d" % [w("ret.prompt"), n]).size()
+	say(green == 9 and red == 0 and numbered == 9,
+		"  its nine lockers all unlocked, every lamp green (%d green, %d red), each door's number big on the door itself and its prompt saying it (%d of 9; Eric, 15 Dec)" % [green, red, numbered])
 	go(Vector2i(32, 19))
 	var one: Prop = thing("ret_door_1") as Prop
-	one.use(pl)
-	await frames(30)
-	var shut_tight := one.used == 0 and _lying("rt_boombox") == 0
-	await pick(thing("returns_console"), w("ret.release_1"))
-	var lamp_green: bool = (thing("ret_green_1") as Prop).visible and not (thing("ret_lamp_1") as Prop).visible
-	go(Vector2i(32, 19))
+	var label: Label3D = one.screen_label()
+	var shut_at: Vector3 = label.global_position if label != null else Vector3.ZERO
 	one.use(pl)
 	await frames(40)
-	say(shut_tight and lamp_green and one.used == 1 and _lying("rt_boombox") == 1 and not (thing("ret_green_1") as Prop).visible,
-		"  a red one stays shut until the console releases it for the restocking fee; its lamp green, then out as it opens on the boom-box")
+	var swung := label != null and label.global_position.distance_to(shut_at) > 0.1
+	say(one.used == 1 and _lying("rt_boombox") == 1 and not (thing("ret_lamp_1") as Prop).visible and swung,
+		"  locker 1 opens on the boom-box at once, its lamp out, its number swinging open with the door")
 	var worms := kinds("rt_worm").size()
 	(thing("ret_door_3") as Prop).use(pl)
 	await frames(40)
@@ -157,7 +159,6 @@ func returns() -> void:
 	await frames(120)
 	var gas := level.get_children().any(func(c: Node) -> bool: return c is Cloud)
 	var burned := hp0 - pl.hp
-	await pick(thing("returns_console"), w("ret.release_7"))
 	var defenders := kinds("defender").size()
 	go(Vector2i(32, 19))
 	(thing("ret_door_7") as Prop).use(pl)

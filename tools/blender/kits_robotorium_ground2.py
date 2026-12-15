@@ -5,8 +5,8 @@ the Server Hall's security cage that lifts into the ceiling, with the wall hatch
 
 The lockers are 18 by 12 inches (0.44 by 0.28 m inside a frame of 5 cm), three by three on a cabinet, their compartments
 0.66, 0.99 and 1.32 m up; a door's model stands on the floor under it (so what comes out of it falls from where a
-locker's does) and says where the eye picks it out (`focus`) and where its number is lettered (`screen`, on the frame
-beside its hinge). Every piece faces -Y with its back at +Y."""
+locker's does) and says where the eye picks it out (`focus`) and where its number is lettered (`screen`, big on the
+door itself, on its part so it swings with it). Every piece faces -Y with its back at +Y."""
 from mz import Mesh
 
 COLS = (-0.49, 0.0, 0.49)            # the compartments' middles across the bank
@@ -68,7 +68,9 @@ def return_door(row):
                     meta=dict(type='prop', name='Returns Locker', time=0.45, blocks=False,
                               parts={'door': dict(rot_axis=(0, 0, 1), rot_deg=-110)},
                               focus=(0.0, FRONT - 0.03, z),
-                              screen=dict(at=(-0.245, FRONT - 0.003, z), size=(0.05, 0.06))))
+                              # its number, big and yellow on the door itself, swinging with it (Eric, 15 Dec)
+                              screen=dict(at=(-0.05, FRONT - 0.0155, z - 0.02), size=(0.16, 0.16), height=0.14,
+                                          color=(1.0, 0.85, 0.25), part='door')))
     return make
 
 

@@ -30,18 +30,32 @@ static func dress(prop: Prop) -> Label3D:
 	return null
 
 
-static func make(prop: Node3D, sc: Dictionary, text: String) -> Label3D:
+## The display's words: a lit label `at` the model's place, as wide as its `size`. A model's screen may say how tall
+## its letters stand (`height`, metres; 6 cm if not), their `color`, and the moving `part` it is lettered on, which
+## carries the words with it as it moves (a locker's number on its door; Eric, 15 Dec).
+static func make(prop: Prop, sc: Dictionary, text: String) -> Label3D:
 	var l := Label3D.new()
 	l.text = text
 	l.font_size = 28
-	l.pixel_size = 0.0022
-	l.width = sc["size"][0] / 0.0022 * 0.9
+	l.pixel_size = float(sc.get("height", 0.0616)) / 28.0
+	l.width = sc["size"][0] / l.pixel_size * 0.9
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	l.modulate = Color(0.5, 1.0, 0.9)
+	l.modulate = LM.col(sc.get("color"), Color(0.5, 1.0, 0.9))
 	l.shaded = false
 	l.position = LM.vec(sc["at"]) + Vector3(0, 0, 0.012)
 	l.rotation.x = deg_to_rad(sc.get("tilt", 0.0))
-	prop.add_child(l)
+	var part: Node3D = LM.find_node(prop.inst, str(sc["part"])) if sc.has("part") and prop.inst else null
+	if part == null:
+		prop.add_child(l)
+		return l
+	var to_part := Transform3D()                     # the part's place in the prop, its parents' over its own
+	var n: Node = part
+	while n != null and n != prop:
+		if n is Node3D:
+			to_part = (n as Node3D).transform * to_part
+		n = n.get_parent()
+	l.transform = to_part.affine_inverse() * l.transform
+	part.add_child(l)
 	return l
 
 
