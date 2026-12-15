@@ -60,7 +60,9 @@ func _hands_full() -> void:
 
 
 ## Laid down from the inventory (Eric's playtesters, 14 Dec): a weapon in hand (not the last) and the one in the pack,
-## each lying a metre ahead, not taken back while the player stands by it, and taken up again when they come back to it.
+## each lying a metre ahead, not taken back while the player stands by them, and taken up again when they come back to
+## it. Done on a quiet floor (nothing lying about or living near it: a step there takes nothing and wakes nobody), and
+## the player put back after.
 func _lay_down() -> void:
 	var list := PlayerDrop.droppable(pl)
 	var hand: Array = list.filter(func(x: Dictionary) -> bool: return x["from"] == "hand")
@@ -68,6 +70,13 @@ func _lay_down() -> void:
 	if hand.is_empty() or pack.is_empty():
 		say(false, "a weapon in hand and one in the pack to lay down (%d, %d)" % [hand.size(), pack.size()])
 		return
+	var was := pl.global_position
+	var was_yaw := pl.rotation.y
+	var spot := _quiet_spot()
+	if spot != Vector3.INF:
+		pl.global_position = spot
+		pl.rotation.y = 0.0                          # facing north: they go a metre north, the step aside is east
+		await frames(3)
 	var w: String = hand[0]["weapon"]
 	var n_hand := pl.weapons.size()
 	var put := PlayerDrop.drop(pl, hand[0]) and PlayerDrop.drop(pl, pack[0])
@@ -77,7 +86,7 @@ func _lay_down() -> void:
 	var kept := lying.size() == 2 and not pl.weapons.has(w) and pl.weapons.size() == n_hand - 1 and Game.haul.is_empty()
 	var last := PlayerDrop.droppable(pl).filter(func(x: Dictionary) -> bool: return x["from"] == "hand").is_empty() if pl.weapons.size() == 1 else true
 	var at: Vector3 = (lying[0] as Node3D).global_position if not lying.is_empty() else pl.global_position
-	pl.global_position = _clear_of(at)               # off it (and clear of anything else lying about), then back
+	pl.global_position = at + Vector3(2.9, 0.05, 0)  # a step aside, out of their reach, and back
 	await frames(20)
 	pl.global_position = at + Vector3(0, 0.05, 0)
 	await frames(20)
@@ -86,20 +95,34 @@ func _lay_down() -> void:
 	for p in lying:
 		if is_instance_valid(p):
 			p.queue_free()
+	pl.global_position = was
+	pl.rotation.y = was_yaw
+	await frames(3)
 
 
-## A spot 2.5 m from `at` on open floor with nothing to pick up within 2 m of it (so stepping there takes nothing).
-func _clear_of(at: Vector3) -> Vector3:
-	for d in [Vector3(2.5, 0, 0), Vector3(-2.5, 0, 0), Vector3(0, 0, 2.5), Vector3(0, 0, -2.5)]:
-		var p: Vector3 = at + d
-		var c := level.cell_of(p)
-		if not level.is_open(c.x, c.y, level.floor_of(at)):
-			continue
-		var near: bool = get_tree().get_nodes_in_group("pickups").any(func(q: Node) -> bool:
-			return is_instance_valid(q) and not q.d.get("dropped", false) and (q as Node3D).global_position.distance_to(p) < 2.0)
-		if not near:
-			return Vector3(p.x, level.floor_y(p) + 0.05, p.z)
-	return at + Vector3(0, 3.0, 0)                   # (up in the air: it falls back on it, which is a coming back too)
+## The middle of an open cell near the player, its neighbours north and east open too, with nothing lying within 6 m
+## of it and nothing living within 14 m: where laying things down and stepping aside disturb nothing. INF for none.
+func _quiet_spot() -> Vector3:
+	var here := level.cell_of(pl.global_position)
+	var f := level.floor_of(pl.global_position)
+	var lying: Array = get_tree().get_nodes_in_group("pickups").filter(func(p: Node) -> bool: return is_instance_valid(p))
+	var best := Vector3.INF
+	var bd := INF
+	for dy in range(-12, 13):
+		for dx in range(-12, 13):
+			var c := here + Vector2i(dx, dy)
+			if not (level.is_open(c.x, c.y, f) and level.is_open(c.x, c.y - 1, f) and level.is_open(c.x + 1, c.y, f)) \
+					or level.is_blocked(c, f) or level.is_blocked(c + Vector2i(1, 0), f):
+				continue
+			var p := level.center(c, f * level.H + 0.05)
+			if lying.any(func(q: Node3D) -> bool: return q.global_position.distance_to(p) < 6.0):
+				continue
+			if level.actors.any(func(a: Node) -> bool: return is_instance_valid(a) and not a.dead and (a as Node3D).global_position.distance_to(p) < 14.0):
+				continue
+			if absf(dx) + absf(dy) < bd:
+				bd = absf(dx) + absf(dy)
+				best = p
+	return best
 
 
 ## Gear is worn: a backpack makes the pack bigger, and the HUD says so.
