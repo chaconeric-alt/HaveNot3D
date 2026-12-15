@@ -4836,7 +4836,7 @@
    }
   },
   {
-   "prop": "restraint_chair",
+   "prop": "md_neural_chair",
    "at": [
     15,
     19
@@ -4844,16 +4844,17 @@
    "blocks": false,
    "face": "s",
    "offset": [
-    0.0,
+    2.0,
     0,
-    -1.22
+    0
    ],
+   "tag": "evaluation_chair",
    "use": {
     "type": "terminal",
     "prompt": "Sit in the evaluation chair",
     "kicker": "The Carbon House",
     "title": "LOYALTY EVALUATION",
-    "text": "A screen comes on in front of the chair: three questions. The answers are on every wall of this sector.",
+    "text": "The crown comes down round your brow and the lights swing in. On the wall in front of you a brain lights up, its frontal lobe amber under a reticle: three questions. The answers are on every wall of this sector.",
     "options": [
      {
       "label": "\"Who feeds you?\"  The Citadel feeds me.",
@@ -4914,6 +4915,63 @@
      "width": 190
     }
    }
+  },
+  {
+   "prop": "md_light_canopy",
+   "at": [
+    15,
+    19
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    2.0,
+    0,
+    -0.2
+   ],
+   "tag": "evaluation_lights"
+  },
+  {
+   "prop": "md_neural_display",
+   "at": [
+    15,
+    20
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    2.0,
+    0,
+    0.0
+   ],
+   "tag": "neural_display"
+  },
+  {
+   "prop": "iv_stand",
+   "at": [
+    16,
+    19
+   ],
+   "blocks": false,
+   "offset": [
+    -0.6,
+    0,
+    -0.9
+   ]
+  },
+  {
+   "prop": "md_cart",
+   "at": [
+    16,
+    18
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.35,
+    0,
+    0.0
+   ]
   },
   {
    "prop": "aw_message",
@@ -5256,7 +5314,7 @@
    }
   },
   {
-   "prop": "restraint_chair",
+   "prop": "md_neural_chair",
    "at": [
     25,
     21
@@ -5266,19 +5324,34 @@
    "offset": [
     0.0,
     0,
-    1.22
+    0.95
    ],
+   "tag": "conversion_chair"
+  },
+  {
+   "prop": "aw_half_soldier",
+   "at": [
+    25,
+    21
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    0.95
+   ],
+   "tag": "conversion",
    "use": {
     "type": "cache",
     "prompt": "Take the implant from the half-made soldier",
-    "text": "A soldier half built on a steel table, wires everywhere, and in its open skull a gleaming implant.",
+    "text": "An Alpha Soldier half built in the conversion chair, its legs not fitted yet and wires spilling from the sockets, its skull lifted open on a hinge, and in it a gleaming implant.",
     "loot": [
      {
       "item": "ch_implant"
      }
     ]
-   },
-   "tag": "conversion"
+   }
   },
   {
    "prop": "morgue_drawers",
@@ -5636,12 +5709,16 @@
         "to": "off"
        },
        {
+        "type": "pacify",
+        "tag": "console_turret"
+       },
+       {
         "type": "message",
         "text": "SECURITY CONTROL: OPERATOR LOGGED IN.",
         "kind": "good"
        }
       ],
-      "result": "The board comes alive under your hands. Somewhere above, a door to the Inner Ring unlocks.",
+      "result": "The board comes alive under your hands. Overhead, the turret swings away from you and folds into its housing. Somewhere above, a door to the Inner Ring unlocks.",
       "once": true,
       "unless": "ch_security_taken"
      }
@@ -8751,6 +8828,10 @@
    },
    "do": [
     {
+     "type": "hide",
+     "tag": "conversion"
+    },
+    {
      "type": "spawn",
      "tag": "conversion_table",
      "actor": "ch_alpha_crawler",
@@ -8758,7 +8839,7 @@
     },
     {
      "type": "message",
-     "text": "The thing on the table jerks. Its hand finds your sleeve.",
+     "text": "The thing in the chair jerks, and drags itself out of it. Its hand finds your sleeve.",
      "kind": "warn"
     }
    ],

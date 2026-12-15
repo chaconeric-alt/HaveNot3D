@@ -77,6 +77,21 @@
   "pulse": 0.25,
   "shader": "glow"
  },
+ "md_glow_w": {
+  "color": [
+   1.0,
+   0.97,
+   0.9
+  ],
+  "emit": [
+   1.0,
+   0.96,
+   0.88
+  ],
+  "energy": 2.4,
+  "pulse": 0.02,
+  "shader": "glow"
+ },
  "md_graphite": {
   "color": [
    0.19,

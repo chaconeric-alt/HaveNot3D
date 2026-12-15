@@ -217,6 +217,12 @@
    ],
    "source": "Fallen_Alpha_Soldier.glb",
    "name": "Fallen Alpha Soldier"
+  },
+  "aw_half_soldier": {
+   "model": "models/ext/aw_half_soldier.glb",
+   "type": "prop",
+   "name": "Half-Made Soldier",
+   "source": "alpha_tripo.glb"
   }
  }
 }

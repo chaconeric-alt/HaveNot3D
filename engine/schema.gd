@@ -74,7 +74,7 @@ const THING_KINDS := {
 	"rebuild": ["rebuild", "as"],
 	"trap": ["trap", "off", "phase", "ignore", "cycle", "heights", "damage", "axis", "period", "on", "color", "hear", "quiet",
 		"trip", "effects", "delay", "volleys", "interval", "cooldown", "height", "radius", "blast", "cloud", "time",
-		"hidden", "rearm", "model", "warn", "afflict", "pulse", "near", "door", "knock", "bare"],
+		"hidden", "rearm", "model", "warn", "afflict", "pulse", "near", "door", "knock", "bare", "from"],
 	"belt": ["belt", "speed", "model", "off"],
 	"sign": ["sign", "size", "color", "y", "out", "width", "plain", "count", "plate", "painted", "over", "room", "hang"],
 	"light": ["light", "y", "flicker", "shadows"],

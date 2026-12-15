@@ -526,6 +526,137 @@
    "model": "models/rt_plaque.glb",
    "type": "item"
   },
+  "rt_ret_gyro": {
+   "model": "models/rt_ret_gyro.glb",
+   "type": "item"
+  },
+  "rt_ret_mug": {
+   "model": "models/rt_ret_mug.glb",
+   "type": "item"
+  },
+  "rt_ret_rock": {
+   "model": "models/rt_ret_rock.glb",
+   "type": "item"
+  },
+  "rt_return_bank": {
+   "model": "models/rt_return_bank.glb",
+   "name": "Returns Locker Bank",
+   "solid": [
+    1.6,
+    1.78,
+    0.5
+   ],
+   "type": "prop"
+  },
+  "rt_return_bank_shut": {
+   "model": "models/rt_return_bank_shut.glb",
+   "name": "Returns Locker Bank (out of service)",
+   "solid": [
+    1.6,
+    1.78,
+    0.5
+   ],
+   "type": "prop"
+  },
+  "rt_return_door_1": {
+   "blocks": false,
+   "focus": [
+    0.0,
+    0.66,
+    0.28
+   ],
+   "model": "models/rt_return_door_1.glb",
+   "name": "Returns Locker",
+   "parts": {
+    "door": {
+     "rot_axis": [
+      0,
+      1,
+      0
+     ],
+     "rot_deg": -110
+    }
+   },
+   "screen": {
+    "at": [
+     -0.245,
+     0.66,
+     0.253
+    ],
+    "size": [
+     0.05,
+     0.06
+    ]
+   },
+   "time": 0.45,
+   "type": "prop"
+  },
+  "rt_return_door_2": {
+   "blocks": false,
+   "focus": [
+    0.0,
+    0.99,
+    0.28
+   ],
+   "model": "models/rt_return_door_2.glb",
+   "name": "Returns Locker",
+   "parts": {
+    "door": {
+     "rot_axis": [
+      0,
+      1,
+      0
+     ],
+     "rot_deg": -110
+    }
+   },
+   "screen": {
+    "at": [
+     -0.245,
+     0.99,
+     0.253
+    ],
+    "size": [
+     0.05,
+     0.06
+    ]
+   },
+   "time": 0.45,
+   "type": "prop"
+  },
+  "rt_return_door_3": {
+   "blocks": false,
+   "focus": [
+    0.0,
+    1.32,
+    0.28
+   ],
+   "model": "models/rt_return_door_3.glb",
+   "name": "Returns Locker",
+   "parts": {
+    "door": {
+     "rot_axis": [
+      0,
+      1,
+      0
+     ],
+     "rot_deg": -110
+    }
+   },
+   "screen": {
+    "at": [
+     -0.245,
+     1.32,
+     0.253
+    ],
+    "size": [
+     0.05,
+     0.06
+    ]
+   },
+   "time": 0.45,
+   "type": "prop"
+  },
   "rt_reward_card": {
    "model": "models/rt_reward_card.glb",
    "type": "item"
@@ -533,6 +664,62 @@
   "rt_scanner": {
    "model": "models/rt_scanner.glb",
    "type": "item"
+  },
+  "rt_security_cage": {
+   "blocks": false,
+   "cells": [
+    2,
+    2
+   ],
+   "clears": true,
+   "model": "models/rt_security_cage.glb",
+   "name": "Security Cage",
+   "parts": {
+    "cage": {
+     "move": [
+      0,
+      2.2,
+      0
+     ]
+    }
+   },
+   "solids": [
+    [
+     0,
+     1.45,
+     3.7,
+     7.5,
+     2.9,
+     0.12
+    ],
+    [
+     0,
+     1.45,
+     -3.7,
+     7.5,
+     2.9,
+     0.12
+    ],
+    [
+     -3.7,
+     1.45,
+     0,
+     0.12,
+     2.9,
+     7.5
+    ],
+    [
+     3.7,
+     1.45,
+     0,
+     0.12,
+     2.9,
+     7.5
+    ]
+   ],
+   "sound": "door_heavy",
+   "time": 2.5,
+   "type": "prop"
   },
   "rt_shop_arch_rack": {
    "model": "models/rt_shop_arch_rack.glb",
@@ -2077,6 +2264,18 @@
    "type": "prop",
    "wall_face": true
   },
+  "rt_signal_g": {
+   "blocks": false,
+   "model": "models/rt_signal_g.glb",
+   "name": "Signal Lamp",
+   "type": "prop"
+  },
+  "rt_signal_r": {
+   "blocks": false,
+   "model": "models/rt_signal_r.glb",
+   "name": "Signal Lamp",
+   "type": "prop"
+  },
   "rt_signup_kiosk": {
    "light": {
     "at": [
@@ -2464,6 +2663,24 @@
   "rt_volt_cola": {
    "model": "models/rt_volt_cola.glb",
    "type": "item"
+  },
+  "rt_wall_hatch": {
+   "blocks": false,
+   "model": "models/rt_wall_hatch.glb",
+   "mount": "wall",
+   "name": "Service Hatch",
+   "parts": {
+    "cover": {
+     "rot_axis": [
+      1,
+      0,
+      0
+     ],
+     "rot_deg": 95
+    }
+   },
+   "time": 0.35,
+   "type": "prop"
   },
   "rt_wall_map": {
    "blocks": false,

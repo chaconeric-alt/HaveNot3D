@@ -1,7 +1,9 @@
 extends TrapKind
 ## The flame jet: a grille in the floor (the kit model trap_vent) that roars up a pillar of fire for "on" seconds
 ## (1.5) of every "period" (4). For the last 0.6 s before it fires a pilot flame flickers in it: the warning. The fire
-## burns within 1.4 m of it, up to 3.5 m high ("damage", 10, fire, every quarter second).
+## burns within 1.4 m of it, up to 3.5 m high ("damage", 10, fire, every quarter second). With "from": "ceiling" the
+## grille is in the ceiling over the cell and the fire roars down it, burning the same column (the Robotorium's Cooling
+## Plant: two layers, floor and ceiling, timed against each other; Eric's playtesters, 14 Dec).
 class_name TrapFlame
 
 const PILOT := 0.6
@@ -11,17 +13,25 @@ var _fire: CPUParticles3D
 
 
 func build(kit_id: String) -> void:
-	trap.add_child(LM.spawn_model(kit_id, "trap_vent"))
+	var down: bool = str(e.get("from", "floor")) == "ceiling"
+	var grille := LM.spawn_model(kit_id, "trap_vent")
+	trap.add_child(grille)
+	var top := 0.0
+	if down:                                         # its grille turned over in the ceiling over the cell
+		var c: Vector2i = trap.cell_pos
+		top = trap.level.ceiling_y(c.x, c.y, trap.storey) - trap.global_position.y if trap.is_inside_tree() else trap.level.H
+		grille.rotation.x = PI
+		grille.position.y = top
 	trap.light.light_color = Color(1.0, 0.5, 0.12)
-	trap.light.position.y = 1.2
+	trap.light.position.y = top - 1.2 if down else 1.2
 	_fire = CPUParticles3D.new()
 	_fire.amount = 60
 	_fire.lifetime = 0.55
-	_fire.direction = Vector3.UP
+	_fire.direction = Vector3.DOWN if down else Vector3.UP
 	_fire.spread = 10.0
 	_fire.initial_velocity_min = 5.0
 	_fire.initial_velocity_max = 8.0
-	_fire.gravity = Vector3(0, 2.0, 0)
+	_fire.gravity = Vector3(0, -2.0 if down else 2.0, 0)
 	_fire.scale_amount_min = 1.5
 	_fire.scale_amount_max = 4.0
 	_fire.color_ramp = _ramp()
@@ -32,7 +42,7 @@ func build(kit_id: String) -> void:
 	q.material = m
 	_fire.mesh = q
 	_fire.emitting = false
-	_fire.position.y = 0.1
+	_fire.position.y = top - 0.1 if down else 0.1
 	trap.add_child(_fire)
 
 

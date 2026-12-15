@@ -1134,6 +1134,82 @@
     0.8
    ]
   },
+  "rt_lp_badge": {
+   "name": "Loss Prevention ID badge",
+   "kind": "quest",
+   "text": "@rt.item.lp_badge",
+   "model": "rt_reward_card",
+   "kit": "robotorium",
+   "glow": [
+    0.4,
+    0.6,
+    1.0
+   ]
+  },
+  "rt_lp_card": {
+   "name": "Loss Prevention Officer card",
+   "kind": "quest",
+   "text": "@rt.item.lp_card",
+   "model": "rt_reward_card",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.3,
+    0.25
+   ]
+  },
+  "rt_ret_gyro": {
+   "name": "Balance Engine (desk model, gold-plated)",
+   "kind": "treasure",
+   "value": 70,
+   "bulk": 1,
+   "model": "rt_ret_gyro",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.85,
+    0.35
+   ]
+  },
+  "rt_ret_mug": {
+   "name": "Mug: WORLD'S BEST OWNER",
+   "kind": "treasure",
+   "value": 1,
+   "bulk": 1,
+   "model": "rt_ret_mug",
+   "kit": "robotorium",
+   "glow": [
+    0.9,
+    0.9,
+    0.8
+   ]
+  },
+  "rt_ret_rock": {
+   "name": "Pet rock",
+   "kind": "treasure",
+   "value": 0,
+   "bulk": 1,
+   "model": "rt_ret_rock",
+   "kit": "robotorium",
+   "glow": [
+    0.7,
+    0.7,
+    0.7
+   ]
+  },
+  "rt_ret_coupon": {
+   "name": "Hug coupon (unused)",
+   "kind": "treasure",
+   "value": 0,
+   "bulk": 1,
+   "model": "rt_chit",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.6,
+    0.75
+   ]
+  },
   "rt_scanner": {
    "name": "Handheld scanner",
    "kind": "treasure",

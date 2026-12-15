@@ -22,12 +22,13 @@ REGIONS = {
     'body': (512, 384, 160, 320), 'keypad': (672, 384, 128, 96), 'lock': (672, 480, 64, 64), 'wave': (736, 480, 64, 64),
     'plate1': (512, 704, 256, 32), 'plate2': (512, 736, 256, 32), 'plate3': (512, 768, 256, 32), 'stripe': (512, 800, 256, 64),
     'studs': (0, 704, 256, 256), 'acoustic': (256, 704, 256, 256), 'bars': (672, 544, 160, 96), 'sign': (768, 864, 256, 128),
+    'neuro': (768, 704, 256, 160), 'plate4': (512, 864, 256, 32), 'plate5': (512, 896, 256, 32),     # the neural suite
 }
 
 # flat colours for the small parts that would otherwise each be a material (mz.ATLAS; clinic_parts.ATLAS): 32 px each
 SWATCH = {'cyan': (102, 242, 230), 'amber': (255, 184, 77), 'red': (255, 77, 64), 'vial_c': (89, 217, 209),
           'vial_w': (178, 198, 198), 'vial_r': (230, 107, 92), 'black': (13, 13, 13), 'steel': (148, 150, 153),
-          'mattress': (102, 135, 112)}
+          'mattress': (102, 135, 112), 'white': (255, 248, 232)}          # (white: the surgical lights' lenses)
 REGIONS.update({'sw_' + n: (832 + 32 * (i % 6), 544 + 32 * (i // 6), 32, 32) for i, n in enumerate(SWATCH)})
 
 IVORY, IVORY_D, SAGE, SAGE_D = (226, 214, 190), (196, 182, 156), (124, 152, 122), (72, 102, 82)
@@ -172,6 +173,70 @@ def brain(img, d, b, rnd):
     scanlines(img, b)
 
 
+def _smooth(pts, n=3):
+    """Chaikin's corner cutting, n times round a closed outline: a few points become a soft curve."""
+    for _ in range(n):
+        out = []
+        for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
+            out += [(0.75 * ax + 0.25 * bx, 0.75 * ay + 0.25 * by), (0.25 * ax + 0.75 * bx, 0.25 * ay + 0.75 * by)]
+        pts = out
+    return pts
+
+
+BRAIN = [(64, 150), (66, 118), (88, 84), (126, 60), (176, 46), (228, 46), (274, 58), (310, 84), (334, 118), (340, 156),
+         (328, 188), (300, 200), (262, 194), (236, 208), (200, 218), (160, 216), (126, 206), (106, 190), (102, 178), (84, 176),
+         (66, 168)]
+FRONTAL = [(76, 150), (76, 118), (96, 88), (130, 66), (178, 54), (198, 60), (188, 100), (180, 140), (172, 166), (136, 172),
+           (106, 172), (90, 166)]
+FOLDS = [[(206, 48), (198, 80), (192, 112), (184, 142), (176, 168)],                  # the central sulcus
+         [(108, 184), (150, 172), (196, 162), (236, 152), (262, 132)],               # the lateral fissure
+         [(232, 52), (226, 84), (222, 116), (216, 146)], [(262, 64), (252, 96), (256, 128), (286, 152)],
+         [(300, 92), (292, 124), (312, 150)], [(150, 196), (190, 186), (230, 178)], [(150, 60), (146, 96), (156, 126)],
+         [(112, 84), (120, 112), (110, 142)]]
+
+
+def neuro(img, d, b, rnd):
+    """The neural display that faces the chair (the Carbon House's Indoctrination Centre): a brain seen from the side,
+    nose to the left, its folds traced in cyan and the frontal lobe the Citadel wants lit amber under a reticle, the
+    trace of its waves under it and a compliance reading. Drawn at twice the size and brought down, so its curves
+    are smooth."""
+    from PIL import Image, ImageDraw
+    x0, y0, x1, y1 = b
+    w, h = x1 - x0, y1 - y0
+    big = Image.new('RGB', (w * 2, h * 2), GLASS)
+    g = ImageDraw.Draw(big)
+    tissue = (12, 56, 58)
+    g.rounded_rectangle((6, 6, w * 2 - 8, h * 2 - 8), 18, outline=CYAN_D, width=5)
+    g.polygon([(238, 196), (252, 204), (244, 266), (222, 266), (220, 206)], fill=tissue, outline=CYAN)     # the stem
+    g.ellipse((236, 186, 334, 244), fill=tissue, outline=CYAN, width=5)          # the cerebellum, under the back
+    for k in range(4):
+        g.arc((244, 194 + k * 9, 326, 240 + k * 2), 15, 165, fill=CYAN_D, width=3)
+    brain = _smooth(BRAIN)
+    g.polygon(brain, fill=tissue)
+    g.polygon(_smooth(FRONTAL), fill=(150, 98, 30))
+    g.polygon(_smooth([(x + (130 - x) * 0.18, y + (120 - y) * 0.18) for x, y in FRONTAL]), fill=AMBER)
+    for k, f in enumerate(FOLDS):
+        g.line(f, fill=(150, 98, 30) if k >= 6 else CYAN if k < 2 else CYAN_D, width=5 if k < 2 else 4, joint='curve')
+    g.line(brain + brain[:1], fill=CYAN, width=6, joint='curve')
+    rx0, ry0 = 132, 116                                                          # the reticle on the lit lobe
+    g.ellipse((rx0 - 40, ry0 - 40, rx0 + 40, ry0 + 40), outline=(255, 110, 90), width=4)
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        g.line([(rx0 + dx * 28, ry0 + dy * 28), (rx0 + dx * 54, ry0 + dy * 54)], fill=(255, 110, 90), width=4)
+    g.line([(rx0 + 36, ry0 - 26), (300, 30), (366, 30)], fill=AMBER, width=3)    # its label, and the readings
+    fit(g, 'COMPLIANCE\nCENTRE', BIG, (372, 18, 496, 80), AMBER, most=40)
+    fit(g, 'LOYALTY  97%', BIG, (362, 112, 500, 150), CYAN, most=36)
+    for k in range(9):
+        hh = 14 + (k * 37) % 46
+        g.rectangle((364 + k * 15, 236 - hh, 374 + k * 15, 236), fill=CYAN if k != 6 else (255, 110, 90))
+    pts = []                                                                      # its waves, along the bottom
+    for k in range(120):
+        t = k / 119
+        pts.append((30 + t * 450, 290 + 12 * math.sin(t * 38) * math.sin(t * 5 + 0.6) + 5 * math.sin(t * 91)))
+    g.line(pts, fill=CYAN, width=4, joint='curve')
+    img.paste(big.resize((w, h), Image.LANCZOS), (x0, y0))
+    scanlines(img, b)
+
+
 def xray(img, d, b, rnd):
     """A body scanned: a skeleton drawn in cyan, the lungs beside it."""
     screen(img, d, b, rnd)
@@ -217,7 +282,8 @@ def nurse(img, d, b, rnd):
 def main():
     from PIL import Image, ImageDraw
     import clinic_paint
-    paint = dict(ecg=ecg, pills=pills, dna=dna, person=person, vitals=vitals, cams=cams, brain=brain, xray=xray, nurse=nurse)
+    paint = dict(ecg=ecg, pills=pills, dna=dna, person=person, vitals=vitals, cams=cams, brain=brain, xray=xray, nurse=nurse,
+                 neuro=neuro)
     paint.update(clinic_paint.PAINT)
     paint.update({'sw_' + n: (lambda c: lambda img, d, b, rnd: d.rectangle(b, fill=c))(c) for n, c in SWATCH.items()})
     img = Image.new('RGB', (SIZE, SIZE), GRAPHITE)

@@ -32,13 +32,19 @@ def command(C):
     C.put('dead_scavenger', (27, 20), None, use=dict(type='cache', prompt='Search the Surgeon',
           text='The Surgeon, under the lamp that fell on him, his gown burned to his back. A key card on a lanyard.',
           loot=[dict(item='ch_keycard_officer'), dict(item='ch_serum')]))
-    C.cache('restraint_chair', (25, 21), 's', 'Take the implant from the half-made soldier',
-            'A soldier half built on a steel table, wires everywhere, and in its open skull a gleaming implant.',
-            ['ch_implant'], tag='conversion')
+    # the conversion chair, and the half-made soldier in it (Eric's playtesters, 14 Dec: the note promised one, and the
+    # chair was too plain for the room): the soldier is a model of its own, in the chair's place facing its way
+    chair = C.put('md_neural_chair', (25, 21), 's', tag='conversion_chair')
+    C.put('aw_half_soldier', (25, 21), None, face=chair['face'], offset=chair['offset'], tag='conversion',
+          use=dict(type='cache', prompt='Take the implant from the half-made soldier',
+                   text='An Alpha Soldier half built in the conversion chair, its legs not fitted yet and wires spilling '
+                        'from the sockets, its skull lifted open on a hinge, and in it a gleaming implant.',
+                   loot=[dict(item='ch_implant')]))
     C.tag('conversion_table', (25, 20))
     C.trigger(dict(type='event', name='item.taken', item='ch_implant'),
-              [fx('spawn', tag='conversion_table', actor='ch_alpha_crawler', count=1),
-               msg('The thing on the table jerks. Its hand finds your sleeve.', 'warn')], once=True)
+              [fx('hide', tag='conversion'), fx('spawn', tag='conversion_table', actor='ch_alpha_crawler', count=1),
+               msg('The thing in the chair jerks, and drags itself out of it. Its hand finds your sleeve.', 'warn')],
+              once=True)
     # the Morgue: two drawers hold Crawlers
     for (x, y) in ((30, 12), (32, 12)):
         C.put('morgue_drawers', (x, y), 'n')
@@ -81,9 +87,12 @@ def _security(C):
     layers = [dict(show='traps', symbol='device', label='security device'),
               dict(show='actors', faction=BASE, symbol='robot', label='robot or soldier'),
               dict(show='actors', not_faction=BASE, sensed=True, symbol='monster', label='monster (where the sensors see)')]
-    take = [opt('Take control of the base', [flag(TAKEN), sector_off(4), msg('SECURITY CONTROL: OPERATOR LOGGED IN.', 'good')],
-                once=True, unless=TAKEN, result='The board comes alive under your hands. Somewhere above, a door '
-                'to the Inner Ring unlocks.')]
+    # (the ceiling turret is the console's own: it answers to whoever holds the board, and stands down for them; Eric's
+    # playtesters, 14 Dec, were shot from overhead while at the console and could not see by what)
+    take = [opt('Take control of the base', [flag(TAKEN), sector_off(4), fx('pacify', tag='console_turret'),
+                                              msg('SECURITY CONTROL: OPERATOR LOGGED IN.', 'good')],
+                once=True, unless=TAKEN, result='The board comes alive under your hands. Overhead, the turret swings '
+                'away from you and folds into its housing. Somewhere above, a door to the Inner Ring unlocks.')]
     # the sector map (a panel module, map_board): the House drawn whole, a row per sector; the world goes on behind it
     C.put('terminal_desk', (23, 12), 'n', screen='SECTORS', tag='console_a', use=panel('Use the sector console',
           'SECTOR DEFENSES', '', take, kicker=KICK, panel='map_board', world='runs', size='wide',

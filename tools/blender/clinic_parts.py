@@ -29,6 +29,7 @@ MATS = {
     'md_glow_c':  dict(color=(0.4, 0.95, 0.9), emit=(0.32, 0.93, 0.88), energy=2.2, shader='glow', pulse=0.03),
     'md_glow_a':  dict(color=(1.0, 0.72, 0.3), emit=(1.0, 0.66, 0.22), energy=2.0, shader='glow', pulse=0.03),
     'md_glow_r':  dict(color=(1.0, 0.3, 0.25), emit=(1.0, 0.22, 0.16), energy=2.2, shader='glow', pulse=0.25),
+    'md_glow_w':  dict(color=(1.0, 0.97, 0.9), emit=(1.0, 0.96, 0.88), energy=2.4, shader='glow', pulse=0.02),
     'md_vial_c':  dict(color=(0.35, 0.85, 0.82), metal=0.0, rough=0.1, emit=(0.15, 0.6, 0.58), energy=0.7),
     'md_vial_w':  dict(color=(0.82, 0.9, 0.9), metal=0.0, rough=0.1, emit=(0.35, 0.42, 0.42), energy=0.5),
     'md_vial_r':  dict(color=(0.9, 0.42, 0.36), metal=0.0, rough=0.1, emit=(0.6, 0.2, 0.15), energy=0.6),
@@ -46,7 +47,7 @@ def _swatch(region):
 # a machine is then ivory, sage, coral, graphite, brass, glass and the picture, about seven materials as Marco's
 # budgets ask, not the fifteen it was.
 ATLAS = {m: (to, _swatch('sw_' + r)) for m, to, r in (
-    ('md_glow_c', 'md_lit', 'cyan'), ('md_glow_a', 'md_lit', 'amber'), ('md_glow_r', 'md_lit', 'red'),
+    ('md_glow_c', 'md_lit', 'cyan'), ('md_glow_a', 'md_lit', 'amber'), ('md_glow_r', 'md_lit', 'red'), ('md_glow_w', 'md_lit', 'white'),
     ('md_vial_c', 'md_lit', 'vial_c'), ('md_vial_w', 'md_lit', 'vial_w'), ('md_vial_r', 'md_lit', 'vial_r'),
     ('md_rubber', 'md_print', 'black'), ('md_steel', 'md_print', 'steel'), ('md_mattress', 'md_print', 'mattress'))}
 

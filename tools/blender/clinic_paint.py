@@ -140,4 +140,6 @@ def sign(img, d, b, rnd):
 PAINT = {'cross': _cross(IVORY, CORAL), 'cross_sage': _cross(SAGE, IVORY), 'fluid': fluid, 'body': body, 'keypad': keypad,
          'lock': lock, 'wave': wave, 'stripe': stripe, 'studs': studs, 'acoustic': acoustic, 'bars': bars, 'sign': sign,
          'plate1': _plate('PROPERTY OF THE MINISTRY OF WELLNESS'), 'plate2': _plate('STERILE FIELD · DO NOT TOUCH'),
-         'plate3': _plate('TREATMENT IS NOT OPTIONAL')}
+         'plate3': _plate('TREATMENT IS NOT OPTIONAL'),
+         'plate4': _plate('CITADEL NEURAL SYSTEMS · NC-9 · DO NOT LOOK AWAY'),
+         'plate5': _plate('CONVERSION CHAIR CX-7 · SUBJECT FACES DISPLAY')}

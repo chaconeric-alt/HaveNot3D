@@ -17,17 +17,11 @@ var _open := 0.0
 var _open_target := 0.0
 var _label: Label3D
 var _lockmat: StandardMaterial3D
-var _walk: Dictionary = {}
-var _walk_left := 0
-var _walk_cool := 0.0
-var _side := 0.0
-var _bar: Node3D
-var _bar_rest := Vector3.ZERO
 var _rattle := 0.0
 var _layer_was := 0
 var _lights: Array = []
-var _hp0 := 0.0                 # its health as placed, and its arch's charges: the memory keeps what it has lost
-var _charges0 := -1
+var _hp0 := 0.0                 # its health as placed: the memory keeps what it has lost
+var arch: PropArch              # a scanner arch's walking through it (its "walk"), or null
 var power: PropPower             # how it looks without the level's power, if it runs on it (its model's "dark", "hum")
 
 
@@ -39,7 +33,7 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	meta = LM.model_meta(kit, e["prop"])
 	_lockmat = StandardMaterial3D.new()
 	_lockmat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	_glow(Door.OPEN_COLOR)
+	glow(Door.OPEN_COLOR)
 	var dress := LM.scheme(kit, e["prop"], str(e.get("scheme", "")))     # a shop's colours (the kit's schemes)
 	dress["lock"] = _lockmat
 	inst = LM.spawn_model(kit, e["prop"], dress)
@@ -47,8 +41,8 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	if e.has("tip"):
 		_tip(e["tip"])
 	_add_solids()
-	if meta.has("walk") or e.has("walk"):      # a scanner arch: something happens when you walk through
-		_setup_arch()
+	if meta.has("walk") or e.has("walk"):      # a scanner arch: something happens when you walk through (PropArch)
+		arch = PropArch.new(self)
 	collision_layer = 1
 	collision_mask = 0
 	if meta.has("solid") and e.get("solid", true):
@@ -89,7 +83,7 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	if e.get("hidden", false):                       # not there until a "show" effect on its tag
 		_hide_now.call_deferred()
 	_label = PropScreen.dress(self)                  # its pictures, and its display's words (PropScreen)
-	set_process(not _spin.is_empty() or not _parts.is_empty() or not _walk.is_empty())
+	set_process(not _spin.is_empty() or not _parts.is_empty() or arch != null)
 
 
 
@@ -117,19 +111,8 @@ func _add_solid() -> void:
 	add_child(cs)
 
 
-## A scanner arch: the model's "walk", with the placement's fields over it; its lights in its colour; its sweeping bar.
-func _setup_arch() -> void:
-	_walk = meta.get("walk", {}).duplicate(true)
-	for k in e.get("walk", {}):
-		_walk[k] = e["walk"][k]
-	_walk_left = int(_walk.get("charges", -1))
-	_charges0 = _walk_left
-	_glow(LM.col(_walk.get("color"), Door.OPEN_COLOR))
-	_bar = LM.find_node(inst, "scanbar")
-	if _bar:
-		_bar_rest = _bar.position
-
-func _glow(c: Color, k := 2.5) -> void:
+## The colour its lock-coloured surfaces glow (an arch's lights).
+func glow(c: Color, k := 2.5) -> void:
 	_lockmat.albedo_color = Color(c.r * k, c.g * k, c.b * k)
 
 
@@ -137,8 +120,8 @@ func _process(dt: float) -> void:
 	for s in _spin:
 		if power == null or power.on:
 			s[0].rotate_y(s[1] * dt)
-	if not _walk.is_empty():
-		_walk_tick(dt)
+	if arch != null:
+		arch.tick(dt)
 	if e.get("rattle", false) and used == 0 and Game.player:
 		# something inside wants out: the door shivers now and then, if you are near enough to notice
 		_rattle -= dt
@@ -178,68 +161,20 @@ func moves() -> bool:
 
 ## What happens when it is walked through (a scanner arch's "walk"), or {} if it is not an arch.
 func walk_spec() -> Dictionary:
-	return _walk
+	return arch.spec if arch != null else {}
 
 
-## An arch that would react to being walked through now: not cooling down from the last time, and not a used-up
-## "once" arch.
+## An arch that would react to being walked through now (PropArch.ready).
 func walk_ready() -> bool:
-	return not _walk.is_empty() and _walk_cool <= 0.0 and not (_walk.get("once", false) and used > 0)
-
-# ------------------------------------------------------------------ walking through it (arches)
-func _walk_tick(dt: float) -> void:
-	_walk_cool -= dt
-	var pl: Node3D = Game.player
-	if pl == null or not is_instance_valid(pl) or pl.dead:
-		return
-	var lp: Vector3 = global_transform.affine_inverse() * pl.global_position
-	var op: Array = meta.get("opening", [1.25, 2.9])
-	var inside: bool = abs(lp.x) < op[0] and lp.y < op[1]
-	var was := _side
-	_side = signf(lp.z) if abs(lp.z) > 0.05 else _side
-	if not inside or was == 0.0 or was == _side or abs(lp.z) > 1.5:
-		return
-	# they have just crossed the plane of the arch
-	if _walk_cool > 0.0 or (_walk.get("once", false) and used > 0):
-		return
-	_walk_cool = _walk.get("cooldown", 2.0)
-	var ctx := {"at": global_position, "prop": self}
-	_sweep()
-	if _walk_left == 0:
-		Game.say(_walk.get("empty_text", "Nothing happens."), "info")
-		return
-	var need: String = _walk.get("need", "")
-	if (need == "hurt" and pl.hp >= pl.max_hp) or (need == "armed" and pl.weapons.size() <= 1) or (_walk.has("when") and not Game.has_flag(_walk["when"])) \
-			or (_walk.has("unless") and Game.has_flag(_walk["unless"])):
-		if _walk.has("idle_text"):
-			Game.say(_walk["idle_text"], "info")
-		LM.sound("click", global_position)
-		return
-	var cost: int = int(_walk.get("cost", 0))
-	if cost > 0:
-		if Game.credits < cost:
-			Game.run_effects(_walk.get("fail"), ctx)
-			Fx.sparks(level, pl.global_position + Vector3(0, 1.0, 0), LM.col(_walk.get("color")), 14, 5.0)
-			return
-		Game.add_credits(-cost)
-	used += 1
-	if _walk_left > 0:
-		_walk_left -= 1
-		if _walk_left == 0:
-			_glow(Color(0.25, 0.25, 0.28), 1.0)
-	LM.sound(_walk.get("sound", "use"), global_position)
-	Fx.flash(level, global_position + Vector3(0, 1.6, 0), LM.col(_walk.get("color")), 4.0, 7.0, 0.4)
-	Game.run_effects(_walk.get("effects"), ctx)
-	if tag != "":
-		level.notify("walk", tag)
+	return arch != null and arch.ready()
 
 
-func _sweep() -> void:
-	if _bar == null:
-		return
-	var tw := _bar.create_tween()
-	tw.tween_property(_bar, "position:y", _bar_rest.y - meta.get("opening", [1.25, 2.9])[1] + 0.25, 0.35)
-	tw.tween_property(_bar, "position:y", _bar_rest.y, 0.35)
+## Where the player's eye picks it out to use it: its model's "focus" ([x, y, z] in the model: a small locker door in a
+## bank of nine), or 1.2 m over where it stands.
+func focus_point() -> Vector3:
+	if meta.get("focus") is Array:
+		return global_transform * LM.vec(meta["focus"])
+	return global_position + Vector3(0, 1.2, 0)
 
 
 ## "hidden": true and the effects show / hide. A thing that is shown comes up through the floor.
@@ -280,9 +215,8 @@ func _tip(t: Array) -> void:
 func set_enabled(on: bool) -> void:
 	if power != null:
 		power.set_on(on and not e.get("broken", false))       # burnt out: dark and still whatever the power does
-	if not on and not _walk.is_empty():
-		_walk_left = 0
-		_glow(Color(0.25, 0.25, 0.28), 1.0)
+	if not on and arch != null:
+		arch.spend_all()
 
 
 # ------------------------------------------------------------------ using it
@@ -341,8 +275,8 @@ func remember() -> Dictionary:
 		r["shown"] = visible
 	if e.has("hp") and hp != _hp0:
 		r["hp"] = hp
-	if not _walk.is_empty() and _walk_left != _charges0:
-		r["charges"] = _walk_left
+	if arch != null and arch.left != arch.charges0:
+		r["charges"] = arch.left
 	for c in ["Glide", "Remake"]:
 		if has_node(c):
 			r.merge(get_node(c).remember())
@@ -358,13 +292,14 @@ func recall(r: Dictionary) -> void:
 		_open = 0.999                                # all but there: it settles open on its next frame, without a sound
 		_open_target = 1.0
 		set_process(true)
+		_clear.call_deferred(true)
 	if r.has("shown"):
 		(_show_now if r["shown"] else _hide_now).call_deferred()      # after its own hiding, queued as it was placed
 	if r.has("hp"):
 		hp = float(r["hp"])
-	if r.has("charges"):
-		_walk_left = int(r["charges"])
-		if _walk_left == 0:
+	if r.has("charges") and arch != null:
+		arch.left = int(r["charges"])
+		if arch.left == 0:
 			set_enabled(false)
 
 
@@ -372,6 +307,19 @@ func recall(r: Dictionary) -> void:
 func open_up(k := 1.0) -> void:
 	_open_target = k
 	set_process(true)
+	_clear(k > 0.5)
+
+
+## A model with "clears" (a security cage that lifts) stops nothing while it is open: its solids off, its cells free.
+func _clear(open: bool) -> void:
+	if not meta.get("clears", false):
+		return
+	for c in get_children():
+		if c is CollisionShape3D:
+			c.disabled = open
+	if e.get("blocks", meta.has("solid") and meta["solid"][0] >= 1.4):
+		for q in LevelData.footprint(Vector2i(int(e["at"][0]), int(e["at"][1])), meta, e.get("face", "s")):
+			level.block(q, not open, int(e.get("level", 0)))
 
 
 func set_screen(text: String) -> void:

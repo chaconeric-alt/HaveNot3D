@@ -27,6 +27,7 @@ import kits_robotorium_retail3 as RETAIL3
 import kits_robotorium_apparel as APPAREL
 import kits_robotorium_wreck as WRECK
 import kits_robotorium_debris as DEBRIS
+import kits_robotorium_ground2 as GROUND2
 import robotorium_wreck_parts as WRECK_PARTS
 import robotorium_retail_parts as RETAIL_PARTS
 import robotorium_schemes as SCHEMES
@@ -382,6 +383,7 @@ for _r in (RETAIL, RETAIL2, RETAIL3, APPAREL):  # the shop fixtures, their goods
     PROPS.update(_r.PROPS)                      # the clothing stores' racks and their clothes, kits_robotorium_apparel.py)
 PROPS.update(WRECK.PROPS)                       # and after the apocalypse: looted, smashed, fallen (kits_robotorium_wreck.py)
 PROPS.update(DEBRIS.PROPS)                      # with the floors' debris and the ceilings' (kits_robotorium_debris.py)
+PROPS.update(GROUND2.PROPS)                     # the Returns Cage's lockers, the Server Hall's cage (kits_robotorium_ground2.py)
 MATS.update(WRECK_PARTS.MATS)
 MATS.update(RETAIL_PARTS.MATS)
 MATS.update(SCHEMES.materials())                # the shops' colour schemes: their materials, and the kit's `schemes`

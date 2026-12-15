@@ -54,19 +54,22 @@ F.door(18, 7, flag='world:rt_lift3', **SHUT)                   # the Lobby 3 shu
 F.door(19, 7, flag='world:rt_lift3', **SHUT)
 F.door(33, 27, flag='world:rt_lift2', **SHUT)                  # Lobby 2's, until Lift 2 is powered (LZ2)
 F.door(17, 11)                                                 # the Staff Lockers
-F.door(21, 11)                                                 # Dispatch
+F.door(20, 11)                                                 # Dispatch, off the spoke (its door stood in rock till 14 Dec:
+F.open((21, 11))                                               # Eric's playtesters found it cut off), a step in
 F.door(13, 15)                                                 # Maintenance Control: north
 F.door(10, 17)                                                 # ... west
 F.door(21, 17)                                                 # ... to the Server Hall
 F.door(18, 19, door='door_bk_blast')                           # ... to the Gyro Hall: heavy
 F.door(28, 18)                                                 # the Server Hall to the east leg
-F.door(21, 24, door='door_bk_blast')                           # the Gyro Hall to the Cooling Plant: heavy
+F.door(21, 24, door='door_bk_blast', flag='rt_steam_off', need=W('cooling.need'))     # the Gyro Hall to the Cooling Plant:
+                                                               # shut till the Master Valve, beside it, is (14 Dec)
 F.door(28, 24)                                                 # the Cooling Plant to the east leg
 F.door(8, 22)                                                  # the Custodial Depot
 F.door(30, 19, door='door_shear', flag='rt_cage_open', need=W('cage.need'), tag='cage_door')
 F.door(13, 26)                                                 # Security Control, left ajar
 F.door(12, 22, door='door_bk_blast', sealed=True, tag='holding_door')     # Holding's cell door
-F.door(14, 22, door='door_bk_blast', flag='rt_post_done', needs={'gf_security': 'on'}, need=W('text.evidence_need'))      # the Guard Lockers: the evidence
+F.door(14, 22, door='door_bk_blast', flag=['rt_post_done', 'rt_guard_badge'], needs={'gf_security': 'on'},
+       need=W('text.evidence_need'))                           # the Guard Lockers: the evidence; an officer's badge or the post down
 F.window((10, 23), (10, 24), (10, 25))                         # Security Control's windows on the west leg
 F.door(18, 28, door='door_ex_double')                          # Receiving's doors
 F.door(19, 28, door='door_ex_double')

@@ -100,6 +100,7 @@ func tick() -> void:
 		return
 	if float(pl.hp) < _hp - 0.01 and str(Game.interaction.spec.get("hurt", "close")) != "stay":
 		_close.call()
+		Game.say(Wagers.words("panel_hit", "You're hit."), "bad")      # the flash, the panel gone: say why (Eric's playtesters, 14 Dec)
 		return
 	_hp = float(pl.hp)
 

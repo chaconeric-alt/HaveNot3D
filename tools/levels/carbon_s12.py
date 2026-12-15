@@ -175,9 +175,16 @@ def quarters(C):
                    'with a lighter someone left in it.'),
                opt('"Whom do you serve?"  Myself.', [fx('hurt', amount=15), fx('alarm', radius=20)], once=True,
                    result='DISLOYALTY DETECTED. CORRECTIVE MEASURE APPLIED. The chair bites.')]
-    C.put('restraint_chair', (15, 19), 'n', use=panel('Sit in the evaluation chair', 'LOYALTY EVALUATION',
-          'A screen comes on in front of the chair: three questions. The answers are on every wall of this sector.',
-          loyalty, kicker=KICK, picture=SEAL))
+    # the chair in the middle of the room under its canopy of six lights, facing the neural display on the south wall
+    # (Eric's playtesters, 14 Dec); the way in is the north door, so the player comes up behind it
+    C.put('md_neural_chair', (15, 19), None, face='s', offset=[2.0, 0, 0], tag='evaluation_chair', use=panel(
+          'Sit in the evaluation chair', 'LOYALTY EVALUATION', 'The crown comes down round your brow and the lights '
+          'swing in. On the wall in front of you a brain lights up, its frontal lobe amber under a reticle: three '
+          'questions. The answers are on every wall of this sector.', loyalty, kicker=KICK, picture=SEAL))
+    C.put('md_light_canopy', (15, 19), None, face='s', offset=[2.0, 0, -0.2], tag='evaluation_lights')
+    C.put('md_neural_display', (15, 20), 's', along=2.0, tag='neural_display')
+    C.put('iv_stand', (16, 19), None, offset=[-0.6, 0, -0.9])
+    C.put('md_cart', (16, 18), 'e')
     C.put('aw_message', (16, 18), 'n')
     C.sign('THE CITADEL FEEDS YOU · THE CITADEL KEEPS YOU', (8, 15), 'e', size=26, plain=True, color=STENCIL)
     C.trap('laser', (17, 16), damage=20, ignore=[BASE], pulse=True, needs={'def_2': 'active'}, tag='quarters_laser')

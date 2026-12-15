@@ -34,6 +34,7 @@ func run() -> void:
 	await _vault()
 	await _camera()
 	await _board()
+	await _chairs()
 
 
 ## While it is left (Regrow, the installation's "regrow"; Eric's playtesters, 5 Dec): on a made-up memory with every
@@ -151,6 +152,9 @@ func _egress_and_console() -> void:
 	await frames(3)
 	say(took and Game.has_flag(TAKEN) and _sys("def_4") == "off" and gas and not vent.enabled,
 		"  taking Security Control's console sets the place's cleared flag (Threat 2 opens) and stands the Gas Hall down")
+	var tur: Actor = thing("console_turret") as Actor
+	say(tur != null and (tur.dead or tur.off_duty),
+		"  and its ceiling turret, the console's own, stands down for the console's operator (Eric's playtesters, 14 Dec)")
 	go(Vector2i(24, 12))
 	await frames(90)
 	say(door(24, 11).is_passable(), "  and the door to the Inner Ring opens")
@@ -313,5 +317,58 @@ func _board() -> void:
 	var some := m.count("monster")
 	say(not get_tree().paused and was != now and cool.begins_with("Klaxon  ") and none == 0,
 		"the sector console is the sector map: the world runs on, Sector 2 reads %s at once (was %s), a klaxon cools down (%s), no monsters show with every sector off (%d with them back on)" % [now, was, cool, some])
+	if not hud.in_panel():                          # (a monster about may have closed it already)
+		c.use(pl)
+		await frames(3)
+	var open := hud.in_panel()
+	pl.hurt(5.0, {"type": "kinetic"})
+	await frames(2)
+	var said: bool = Game.run_log.entries.any(func(e): return str(e.get("text", "")).begins_with("You're hit"))
+	say(open and not hud.in_panel() and said,
+		"  a hit while at the sector map closes it, and says so: the playtest's unexplained flashes of damage (Eric, 14 Dec)")
 	if hud.in_panel():
 		hud.close_panel()
+
+
+## The Indoctrination Centre and the Cybernetics Theatre (Eric's playtesters, 14 Dec): the evaluation chair stands in the
+## middle of its room under a canopy of six surgical lights, facing the neural display on the wall, which faces it; the
+## Theatre's conversion chair holds the half-made soldier the note promised, and taking its implant takes the soldier
+## out of the chair as the Crawler.
+func _chairs() -> void:
+	var chair: Node3D = thing("evaluation_chair")
+	var lights: Node3D = thing("evaluation_lights")
+	var screen: Node3D = thing("neural_display")
+	if chair == null or lights == null or screen == null:
+		say(false, "the Indoctrination Centre has its chair, its canopy of lights and its neural display")
+		return
+	var mid := (level.center(Vector2i(15, 19)) + level.center(Vector2i(16, 19))) / 2.0
+	var to_screen := screen.global_position - chair.global_position
+	to_screen.y = 0.0
+	var middle := Vector2(chair.global_position.x - mid.x, chair.global_position.z - mid.z).length() < 0.3
+	var over := Vector2(lights.global_position.x - chair.global_position.x, lights.global_position.z - chair.global_position.z)
+	var hung := over.length() < 0.5 and lights.global_position.y > level.H - 0.2
+	var faces := chair.global_transform.basis.z.dot(to_screen.normalized()) > 0.95 and \
+		screen.global_transform.basis.z.dot(-to_screen.normalized()) > 0.95
+	say(middle and hung and faces, "the Indoctrination Centre's chair stands in the middle of its room under the canopy of lights, facing the neural display %.1f m away, which faces it" % to_screen.length())
+	var soldier: Node3D = thing("conversion")
+	var seat: Node3D = thing("conversion_chair")
+	if soldier == null or seat == null:
+		say(false, "the Cybernetics Theatre's conversion chair has its half-made soldier")
+		return
+	var sat := soldier.global_position.distance_to(seat.global_position) < 0.05 and \
+		soldier.global_transform.basis.z.dot(seat.global_transform.basis.z) > 0.99 and soldier.visible
+	var before := kinds("ch_alpha_crawler").size()
+	if Game.hud.in_panel():
+		Game.hud.close_panel()
+	pl.global_position = seat.global_position + seat.global_transform.basis.z * 1.6
+	soldier.use(pl)
+	await frames(40)
+	var took := 0
+	for c in level.get_children():                  # taken with E, as a player reaching over the leg rest would
+		if c is Pickup and is_instance_valid(c) and str((c as Pickup).d.get("item", "")) == "ch_implant":
+			(c as Pickup).use(pl)
+			took += 1
+	await frames(10)
+	say(sat and took >= 1 and not soldier.visible and kinds("ch_alpha_crawler").size() == before + 1,
+		"  the Theatre's conversion chair holds the half-made soldier; its implant taken, the soldier is gone from the chair and a Crawler is out of it")
+

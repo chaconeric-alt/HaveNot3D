@@ -71,6 +71,8 @@ func door(ef: Dictionary, _ctx: Dictionary) -> void:
 	for d in _tagged(ef):
 		if d is Door:
 			d.command(ef["type"])
+		elif d is Prop and ef["type"] in ["open", "close"]:      # a prop's moving parts: a security cage lifted
+			(d as Prop).open_up(1.0 if ef["type"] == "open" else 0.0)
 
 
 ## "room": "*" is every room; "floor": n keeps it to one storey.

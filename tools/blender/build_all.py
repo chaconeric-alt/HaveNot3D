@@ -56,6 +56,8 @@ def conv_meta(meta):
         out['pictures'] = {k: dict(v, at=g(v['at']), size=list(v['size'])) for k, v in out['pictures'].items()}
     if 'muzzle' in out:
         out['muzzle'] = g(out['muzzle'])
+    if 'focus' in out:           # where the eye picks it out to use it (Prop.focus_point)
+        out['focus'] = g(out['focus'])
     if 'solid' in out:
         out['solid'] = list(out['solid'])
     if 'solids' in out:          # [x, z(up), y, w, h, d] given as Blender x, height-centre, y -> Godot centre + size

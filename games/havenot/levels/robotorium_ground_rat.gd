@@ -66,8 +66,10 @@ func _out_of_reach() -> void:
 		went = went or rat.steal.after() == buried
 		await frames(1)
 	buried.queue_free()
-	var crate: Node3D = level.spawn_thing({"prop": "crate", "blocks": false}, Vector2i(18, 31))
-	var boxed: Node3D = level.spawn_thing({"item": "rt_locket", "rest": true}, Vector2i(18, 31))
+	# (in a cell within its reach, 6 m: a cell further off was found only if its wandering happened to bring it near,
+	# and how it wanders changed with what else the floor holds; 14 Dec)
+	var crate: Node3D = level.spawn_thing({"prop": "crate", "blocks": false}, Vector2i(17, 31))
+	var boxed: Node3D = level.spawn_thing({"item": "rt_locket", "rest": true}, Vector2i(17, 31))
 	var first := -1
 	var gave_up := -1
 	for f in 1500:

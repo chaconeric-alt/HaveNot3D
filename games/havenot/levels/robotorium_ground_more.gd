@@ -14,6 +14,8 @@ extends SelfTestPart
 ##   The Wet Floor sign (E10): set down (G), the Scrubbers' routes keep out of its cell; taken up again with E.
 ##   The cookies (E11): thrown into a room of roaches, they go to them and feed, leaving the player alone, until eaten.
 ##   The rat (E12): robotorium_ground_rat.gd.
+##   The play-test round of 14 Dec (Dispatch, the Cooling Plant's two layers of jets, the Server Hall's cage, the
+##     Returns Cage's lockers): robotorium_ground_returns.gd.
 
 
 func run() -> void:
@@ -23,7 +25,13 @@ func run() -> void:
 	await _crate()
 	await _footfall()
 	await _water()
+	var round14: SelfTestPart = load("res://games/havenot/levels/robotorium_ground_returns.gd").new(runner)
+	await round14.cooling()                          # (the jets, the chest and the door, before the valve is turned)
 	await _valve()
+	await round14.door_after()
+	round14.dispatch()
+	await round14.cage()
+	await round14.returns()
 	await _signs()
 	_approach()
 	await _kiosks()
@@ -125,7 +133,7 @@ func _water() -> void:
 	await frames(70)
 	say(bare and level.systems.state["gf_security"] == "on" and hp0 - pl.hp >= 10.0,
 		"the Server Hall's live water draws no plates (%d bare) and, with SECURITY on, hurts (%d)" % [traps.size(), hp0 - pl.hp])
-	go(Vector2i(24, 18))
+	go(Vector2i(26, 18))                              # (out of the water, and clear of the security cage)
 	_tough()
 
 
@@ -134,7 +142,7 @@ func _valve() -> void:
 	var valve := thing("valve")
 	var wheel: Node3D = valve.find_child("wheel", true, false) if valve else null
 	var rest: Quaternion = wheel.quaternion if wheel else Quaternion()
-	go(Vector2i(26, 25))
+	go(Vector2i(20, 25))                              # (in the Gyro Hall, by the door to the plant: 14 Dec)
 	await frames(3)
 	valve.use(pl)
 	await frames(2)

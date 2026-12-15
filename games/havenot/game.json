@@ -544,6 +544,7 @@
   "keyring_title": "KEY RING", "keyring_card": "%s key card", "keyring_none": "Nothing yet: no keys, no passes, no cards.",
   "carry_note": "Treasure is sold when you get home, and trophies go to the case; weapons go to the rack, gear to the store. Keys and passes stay on your keyring for good.",
   "too_much": "Too much to carry: %s. Your pack is full.",
+  "panel_hit": "You're hit! You step back from the controls to see who is shooting.",
   "stowed": "%s: your hands are full, so it goes in the pack.",
   "worn": "%s: you put it on.",
   "carry_weapons": "Your weapons side by side",

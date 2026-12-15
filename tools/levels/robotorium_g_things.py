@@ -1,12 +1,13 @@
 """robotorium_g_things.py - what stands, waits and lies on the Robotorium's Ground Floor (robotorium_ground.py lays out
 the rooms; this puts things in them), wing by wing: the dock and Receiving; the Depot, the lockers and Dispatch; the
 core (Maintenance Control, the Server Hall, the Gyro Hall, the Cooling Plant, Security Control, Holding and the Guard
-Lockers); the Returns Cage and the lobbies; the mall kiosks are robotorium_g_kiosks.py. Every line of text is a key
-into words/robotorium.json (W).
+Lockers); the Returns Cage and the lobbies; the mall kiosks are robotorium_g_kiosks.py, the Returns Cage's lockers and
+console robotorium_g_returns.py. Every line of text is a key into words/robotorium.json (W).
 """
 from robotorium_kit import W, msg, flag, fx, opt, panel, KICK, CYAN, RED, PINK, STENCIL, DARK
 from robotorium_kit import NAVY_PLATE, RED_PLATE, YELLOW_PLATE
 import robotorium_g_kiosks as kiosks
+import robotorium_g_returns as returns
 LOGO = {"file": "pictures/rt_rewards_logo.png", "height": 100}          # Rewards' letterhead (tools/pictures/robotorium_pictures.py)
 CARD = {"file": "pictures/rt_reward_card.png", "at": "side", "width": 200}      # the card, as a new member is shown it
 
@@ -99,6 +100,9 @@ def depot_and_north(F):
     F.put('locker', (15, 12), 's')
     F.put('mp_bench', (14, 11), None, face='s')
     F.cache('pin_board', (16, 10), 'e', 'notice', 'notice', ['rt_plaque'])
+    # a Loss Prevention officer who never went home, his ID badge on him: it opens the Guard Lockers (Eric's
+    # playtesters, 14 Dec: a customer's card was too easy a way in)
+    F.cache('dead_scavenger', (15, 10), None, 'lp_body', 'lp_body', ['rt_lp_badge'], face='w', tag='lp_body')
     F.sign('sign.month', (16, 9), 'w', size=22, y=2.6)
     F.sign('sign.clean', (13, 11), 'e', size=22, color=STENCIL, plate=NAVY_PLATE)
     # Dispatch
@@ -134,16 +138,31 @@ def core(F):
     F.cache('wk_bench', (20, 18), 'e', 'workbench', 'workbench', ['rt_multitool', 'fuel_cell', 'fuel_cell'])
     F.put('rt_hopper', (14, 17), None, tag='hopper',
           use=dict(type='read', prompt=W('prompt.hopper'), kicker=KICK, title=W('sign.hopper'), text=W('text.hopper')))
-    # the Server Hall: racks in aisles, the Footfall Mirror, the flooded aisle live with SECURITY
-    for x in (23, 25):
-        for y in (17, 19):
-            F.cache('server_rack', (x, y), None, 'racks', 'racks', ['rt_blade'], face='e')
+    # the Server Hall: the valuable racks behind a security cage, one outside it with a blade in it so the player knows
+    # what the cage keeps; the cage lifts on SECURITY power from its switch down in the flooded aisle, live with SECURITY
+    # (Eric's playtesters, 14 Dec: nothing drew anyone into the water); as it lifts, two hatches in the north wall drop
+    # open behind the player and the roaches asleep behind them come out
+    F.put('rt_security_cage', (23, 18), None, tag='server_cage', blocks=True)
+    caged = dict(type='cache', prompt=W('prompt.racks'), text=W('text.racks'), when='rt_cage_up',
+                 locked_prompt=W('prompt.caged'), locked=W('text.caged'))
+    for at in ((23, 18), (24, 18), (23, 19), (24, 19)):
+        F.put('server_rack', at, None, face='e', use=dict(caged, loot=[dict(item='rt_blade'), dict(item='rt_blade')]))
+    F.cache('server_rack', (25, 17), None, 'racks', 'racks', ['rt_blade'], face='e', tag='sample_rack')
     F.cache('server_rack', (27, 16), 'e', 'mirror', 'mirror', ['rt_drive'], lit=True)
     F.sign('sign.mirror', (27, 17), 'w', size=20, color=CYAN, y=2.8)
     for x in range(22, 28):
         F.trap('shock', (x, 21), damage=10, period=0.5, needs=LP, bare=True)        # live water, no plates (E17)
-    for at in ((24, 18), (26, 20), (22, 19)):
-        F.actor('roach', at, perch='ceiling' if at[0] == 24 else 'floor', faction=MONSTERS)
+    lift = [opt(W('cage.lift'), [fx('open', tag='server_cage'), flag('rt_cage_up'), fx('open', tag='ambush_hatch'),
+                                 fx('spawn', tag='ambush', actor='roach', count=4, delay=0.6)],
+                W('cage.lift_r'), needs=LP, once=True, close=True)]
+    F.put('aw_lever', (24, 21), 's', tag='cage_switch', use=panel(W('prompt.cage_switch'), W('cage.switch_title'),
+          W('cage.switch_text'), lift, kicker=W('cage.switch_kicker')))
+    F.sign('sign.cage', (23, 21), 'n', size=22, color=RED, y=2.6)
+    for x in (23, 25):
+        F.put('rt_wall_hatch', (x, 16), 'n', tag='ambush_hatch')
+    F.tag('ambush', (23, 16), (25, 16))
+    for at in ((25, 18), (26, 20), (22, 19)):
+        F.actor('roach', at, perch='ceiling' if at[0] == 25 else 'floor', faction=MONSTERS)
     F.T.add({"prop": "floor_grate", "at": [26, 16], "blocks": False, "solid": False,
              "restock": {"every": 3, "max": 6, "makes": ["roach"]}}) if 'floor_grate' in F.T.meta else None
     # the Gyro Hall: the Balance Engine under the point, Brace by the door
@@ -165,16 +184,21 @@ def core(F):
             "options": [opt(W('brace.machine'), result=W('brace.machine_r')), opt(W('brace.report'), result=W('brace.report_r'))]}
     F.T.add({"station": "rb_station_custodian", "actor": "rt_brace", "at": [17, 20], "face": "s", "tag": "brace",
              "keep_to": "gyro", "hail": hail, "talk": talk})
-    # the Cooling Plant: three steam jets and the valve
-    for y in (23, 24, 25):
-        F.trap('flame', (24, y), period=5.0, on=2.0, damage=12, off='rt_steam_off', phase=(y - 23) * 0.4)
+    # the Master Valve, here in the Gyro Hall by the door to the Cooling Plant, which stays shut until it is hauled shut
+    # (Eric's playtesters, 14 Dec: the plant was too easy)
     shut = [flag('rt_steam_off'), fx('sign', tag='coolant_sign', text=W('sign.coolant_off'))]     # (the status screen too)
-    F.put('rt_valve', (27, 25), 'e', tag='valve', use=panel(W('prompt.valve'), W('valve.title'), W('valve.text'),
+    F.put('rt_valve', (20, 25), 'e', tag='valve', use=panel(W('prompt.valve'), W('valve.title'), W('valve.text'),
           [opt(W('valve.shut'), shut, W('valve.shut_r'), once=True, call='open_up')],   # (its wheel turns)
           kicker=W('valve.kicker')))
+    # the Cooling Plant: three steam jets in the floor and three in the ceiling over them, each fired as the other
+    # stops, so a gap is half a second; the chest on the Gyro Hall's side, behind them from the east
+    for y in (23, 24, 25):
+        F.trap('flame', (24, y), period=5.0, on=2.0, damage=12, off='rt_steam_off', phase=(y - 23) * 0.4, tag='floor_jet')
+        F.trap('flame', (24, y), period=5.0, on=2.0, damage=12, off='rt_steam_off', phase=(y - 23) * 0.4 + 2.5,
+               tag='ceiling_jet', **{'from': 'ceiling'})
     F.sign('sign.coolant', (27, 23), 'w', size=20, color=RED, tag='coolant_sign')      # (nominal once the valve is shut)
     F.put('dead_scavenger', (25, 24), None, face='w')
-    F.put('lt_box_wk', (25, 25), 's', holds=['find:weapon', 'fuel_cell'])
+    F.put('lt_box_wk', (22, 23), 'n', holds=['find:weapon', 'fuel_cell'], tag='plant_chest')
     F.put('barrel', (22, 25), None)
     F.put('barrel', (23, 23), None)
 
@@ -185,7 +209,7 @@ def security(F):
             "talk": {"kicker": W('lp.kicker'), "open": [W('lp.open')], "sound": "rt_pleasant",
                      "options": [
                          opt(W('lp.card'), [fx('park', tag='lp', at='lp_escort'), fx('pacify', tag='lp_drone'),
-                                            flag('rt_post_done'), msg(W('lp.escort'), 'good')], W('lp.card_r'),
+                                            flag('rt_lp_calm'), msg(W('lp.escort'), 'good')], W('lp.card_r'),
                              carrying='rt_reward_card', missing=W('no_card'), close=True),
                          opt(W('lp.browsing'), [flag('rt_lp_warned')], W('lp.browsing_r'), unless='rt_lp_warned'),
                          opt(W('lp.work'), [flag('rt_lp_warned')], W('lp.work_r'), unless='rt_lp_warned'),
@@ -202,7 +226,7 @@ def security(F):
     F.put('terminal_desk', (13, 24), None, face='s', tag='console', needs=LP, use=panel(
         W('prompt.security'), W('security.title'), W('security.text'), [
             opt(W('security.standby'), [fx('system', system='gf_guard', to='stand_by')], W('security.standby_r'),
-                when='rt_post_done', missing=W('security.standby_no'), once=True),
+                carrying='rt_lp_card', missing=W('security.standby_no'), once=True),
             opt(W('security.holding'), [fx('open', tag='holding_door')], W('security.holding_r')),
             opt(W('security.cameras'), result=W('security.cameras_r'))], kicker=W('security.kicker')))
     F.sign('sign.footfall', (13, 23), 's', size=26, color=RED, y=3.0, count={"from": 41227918, "per_sec": 3})     # (E16)
@@ -225,19 +249,22 @@ def security(F):
     # the Guard Lockers: the evidence locker, and the free lockers
     F.put('lt_box_ht', (15, 20), 'n', tag='evidence_locker', holds=['mesh_armor'])
     F.cache('locker', (14, 20), 'n', 'locker', 'locker', ['health', 'health'])
-    F.cache('locker', (15, 21), 'e', 'locker', 'locker', ['rt_stunner'])
+    F.cache('locker', (15, 21), 'e', 'locker', 'locker', ['rt_stunner', 'rt_lp_card'], tag='lp_card_locker')
+    # the reader by the Guard Lockers' door: an officer's ID badge opens it (or the post stood by, as before)
+    F.put('aw_security', (15, 23), 'n', along=-1.4, tag='guard_reader', use=panel(W('prompt.guard_reader'),
+          W('guard.title'), W('guard.text'), [opt(W('guard.badge'), [flag('rt_guard_badge')], W('guard.badge_r'),
+                                                  carrying='rt_lp_badge', missing=W('guard.no_badge'), once=True)],
+          kicker=W('guard.kicker')))
     F.cache('pin_board', (14, 21), 'w', 'cap_rack', 'cap', ['rt_cap'])
 
 
 # ---------------------------------------------------------------- the Returns Cage, the lobbies, the ring
 def lobbies(F):
     F.put('aw_security', (29, 20), 'e', tag='cage_reader', use=panel(W('prompt.cage'), W('cage.title'), W('cage.text'),
-          [opt(W('cage.reader'), [flag('rt_cage_open')], W('cage.reader_r'), carrying='rt_reward_card', missing=W('no_card'),
+          [opt(W('cage.reader'), [flag('rt_cage_open')], W('cage.reader_r'), carrying='rt_lp_card', missing=W('cage.no_lp'),
                once=True)], kicker=W('cage.kicker')))
     F.sign('sign.returns', (29, 18), 'w', size=24, plate=NAVY_PLATE)
-    F.put_on_face('lt_shelf_bk', (33, 19), holds=['rt_boombox', 'rt_spine', 'health'])     # along the pyramid's face
-    F.put('lt_shelf_bk', (32, 20), 's', use=dict(type='read', prompt=W('prompt.parcels'), kicker=KICK,
-          title=W('cage.kicker'), text=W('cage.tags')))
+    returns.place(F)                                                     # the lockers and their console
     # Lobby 1: Lift 1, its call panel, the sign-up kiosk
     F.T.add({"lift": [0], "at": [1, 29], "needs": {"gf_lifts": "on"}, "color": [1.0, 0.75, 0.35],
              "travel": {"level": "robotorium_lz1", "arrive": "lift", "way": "up", "show": "lift_ride", "text": W('lift.text')}})

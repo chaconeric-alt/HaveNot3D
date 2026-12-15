@@ -9,8 +9,9 @@ extends SelfTestPart
 ##     their treasure in the evidence box, out of the haul and the credits; joining Rewards at the kiosk pays 25 points,
 ##     exactly the price of release.
 ##   The polite way: Loss Prevention, sent home by the detention, talks again; the Reward Card shown, the Arachnos are
-##     walked off to Lobby 1 and the drones stand down; the console stands the post by, the
-##     evidence room opens, and what was taken is there to take back.
+##     walked off to Lobby 1 and the drones stand down, but the console will not stand the post by for a customer's card
+##     (Eric's playtesters, 14 Dec); the dead officer's ID badge from the Staff Lockers opens the Guard Lockers at their
+##     reader, the officer's card in there stands the post by, and what was taken is there to take back.
 ##   Brace: with the hard hat from the Staff Lockers, the Safety Officer talks and does not fight.
 ##   The spam: subscribed at the sign-up kiosk, a Rewards broadcast comes, and its noise wakes a sleeper 10 m off.
 ##   Phase 2 (robotorium_ground_more.gd): the ring, the roar, the crate, the footfall, the live water, the Wet Floor
@@ -197,8 +198,8 @@ func _polite_way() -> void:
 	await frames(600)
 	var lp := _actors("lp")
 	var drones := _actors("lp_drone")
-	say(lp.size() == 2 and lp.all(func(a: Actor) -> bool: return a.off_duty) and Game.has_flag("rt_post_done"),
-		"the Reward Card shown: the Arachnos stand down and walk the player to the lift")
+	say(lp.size() == 2 and lp.all(func(a: Actor) -> bool: return a.off_duty) and not Game.has_flag("rt_post_done"),
+		"the Reward Card shown: the Arachnos stand down and walk the player to the lift (the post not stood by)")
 	say(drones.all(func(a: Actor) -> bool: return a.off_duty or a.dead), "  and the drones are recalled")
 	var posts: Array = level.tags["lp_escort"].map(func(c: Variant) -> Vector2i: return Vector2i(c[0], c[1]))
 	var going := lp.filter(func(a: Actor) -> bool: return a.od != null and a.od.parked and posts.has(level.cell_of(a.od.post)))
@@ -207,12 +208,32 @@ func _polite_way() -> void:
 	say(going.size() == 2 and own and not posts.has(lift_in),
 		"  and they are off to Lobby 1, to stand by the lift, each on a cell of its own and neither where the lift sets the player down (%d of 2)" % going.size())
 	await pick(thing("console"), w("security.standby"))
-	say(level.systems.state["gf_guard"] == "stand_by", "the console stands the guard post by")
+	var refused: bool = level.systems.state["gf_guard"] == "on_duty"
 	var ev := door(14, 22)
-	say(ev != null and not shut(ev), "  and the evidence room opens")
+	var was_shut := ev != null and shut(ev)
+	await _badge_and_card()
+	var opened := ev != null and not shut(ev)
+	await pick(thing("console"), w("security.standby"))
+	say(refused and was_shut and opened and level.systems.state["gf_guard"] == "stand_by",
+		"the console will not stand the post by for a Reward Card; the dead officer's badge opens the Guard Lockers, and their officer's card stands it by")
 	var back := await take("fuel_cell")
 	say(back >= 3 and int(Game.haul.get("fuel_cell", 0)) >= 3, "  what Loss Prevention took is there to take back (%d)" % back)
 	await _back_past_the_escort(going[0] if not going.is_empty() else null, lift_in)
+
+
+## The Loss Prevention officer's ID badge from his body in the Staff Lockers, held to the Guard Lockers' reader; the
+## officer's card from the locker in there.
+func _badge_and_card() -> void:
+	thing("lp_body").use(pl)
+	await frames(30)
+	await take("rt_lp_badge")
+	await pick(thing("guard_reader"), w("guard.badge"))
+	go(Vector2i(14, 23))
+	await frames(90)
+	pl.global_position = level.center(Vector2i(15, 21), 0.05)
+	thing("lp_card_locker").use(pl)
+	await frames(30)
+	await take("rt_lp_card")
 
 
 ## An Arachno standing on Lift 1's way in (where the escort sent them before 7 Dec, and an old save keeps them): ridden
