@@ -3249,14 +3249,19 @@
    "blocks": false
   },
   {
-   "station": "rb_station_plodder",
+   "station": "rb_station_watch",
    "actor": "rt_mallwatch",
    "at": [
     11,
-    24
+    25
    ],
-   "face": "e",
+   "face": "n",
    "tag": "lp",
+   "offset": [
+    1.0,
+    0,
+    1.05
+   ],
    "needs": {
     "gf_security": "on"
    },
@@ -3369,14 +3374,19 @@
    }
   },
   {
-   "station": "rb_station_plodder",
+   "station": "rb_station_watch",
    "actor": "rt_mallwatch",
    "at": [
-    11,
-    23
+    12,
+    25
    ],
-   "face": "e",
+   "face": "n",
    "tag": "lp",
+   "offset": [
+    -0.1,
+    0,
+    1.05
+   ],
    "needs": {
     "gf_security": "on"
    },
@@ -3652,14 +3662,14 @@
    "prop": "signals_desk",
    "at": [
     11,
-    25
+    23
    ],
    "blocks": false,
-   "face": "n",
+   "face": "s",
    "offset": [
     0.0,
     0,
-    1.3
+    -1.3
    ]
   },
   {

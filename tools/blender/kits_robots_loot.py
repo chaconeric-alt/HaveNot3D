@@ -114,6 +114,10 @@ def rb_station_eggbot():
     return bay('rb_station_eggbot', 2.7, 2.6, 2.6)
 
 
+def rb_station_watch():           # the small sentry's (the security bot, 1.1 m): the heavy bay cut down to its size (Eric, 15 Dec)
+    return bay('rb_station_watch', 1.8, 1.7, 1.75, body='rb_heavy', wall=0.18, heavy=True)
+
+
 def rb_station_dancer():
     """The spinning robot's: a cylinder. The front third of the drum turns round behind the rest to open it."""
     R0, h, n = 1.7, 3.3, 18
@@ -321,7 +325,8 @@ LOOT_MATS['rb_plate'] = ROBOT_MATS['rb_plate']
 LOOT_MATS['rb_charge'] = ROBOT_MATS['rb_charge']
 
 STATION_NAMES = {'custodian': 'Custodian Station (cube)', 'plodder': 'Plodder Station (heavy)', 'monoid': 'Monoid Station', 'deadbot': 'Deadbot Rack',
-                 'eggbot': 'Eggbot Dock', 'dancer': 'Dancer Station (drum)', 'knife': 'Knife Fighter Perch', 'defender': 'Desktop Defender Kennel'}
+                 'eggbot': 'Eggbot Dock', 'dancer': 'Dancer Station (drum)', 'knife': 'Knife Fighter Perch', 'defender': 'Desktop Defender Kennel',
+                 'watch': 'Watch Cradle (small sentry)'}
 
 
 def _named(fn, name):

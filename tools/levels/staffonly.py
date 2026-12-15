@@ -422,6 +422,9 @@ for i, what in enumerate(order):
                 placed.add(STATIONS[a])
                 actors_used.add(a)
                 j += 2
+        for k, shut in enumerate((False, True)):     # the security bot's small cradle (the Robotorium's, Eric 15 Dec), on the far wall
+            T.append({"station": "rb_station_watch", "actor": "rt_mallwatch", "at": [x0 + 1 + 2 * k, y0 + 5], "face": "n", "shut": shut})
+        placed.add('rb_station_watch')
         sign("ROBOT DEPOT\nopen, and shut", x0 + 15, y0 + 5, 'n', size=40, color=(0.4, 1.0, 0.6))
     elif what == 'NEST':
         corridor(b, side, 'corridor', 'The Nest')

@@ -9870,6 +9870,26 @@
    }
   },
   {
+   "station": "rb_station_watch",
+   "actor": "rt_mallwatch",
+   "at": [
+    2,
+    104
+   ],
+   "face": "n",
+   "shut": false
+  },
+  {
+   "station": "rb_station_watch",
+   "actor": "rt_mallwatch",
+   "at": [
+    4,
+    104
+   ],
+   "face": "n",
+   "shut": true
+  },
+  {
    "sign": "ROBOT DEPOT\nopen, and shut",
    "face": "n",
    "color": [

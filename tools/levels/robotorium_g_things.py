@@ -218,9 +218,11 @@ def security(F):
                          opt(W('lp.work'), [fx('detain')], W('lp.again'), when='rt_lp_warned', close=True),
                          opt(W('lp.human'), [fx('hail', group='lp', to='fight')], W('lp.human_r'), close=True)]},
             "ignored": [msg(W('lp.shoplifter'), 'warn')]}
-    for at, face in (((11, 24), 'e'), ((11, 23), 'e')):
-        F.T.add({"station": "rb_station_plodder", "actor": "rt_mallwatch", "at": list(at), "face": face, "tag": "lp",
-                 "needs": LP, "robot_needs": POST, "hail": hail})
+    # the Mall Watch Arachnos' cradles: cut down to the security bot's size, side by side against the south wall, clear
+    # of the windows on the west and of the doorway (Eric, 15 Dec: the heavy bays were too big and stood in the windows)
+    for at, off in (((11, 25), 1.0), ((12, 25), -0.1)):
+        F.T.add({"station": "rb_station_watch", "actor": "rt_mallwatch", "at": list(at), "face": 'n', "tag": "lp",
+                 "offset": [off, 0, 1.05], "needs": LP, "robot_needs": POST, "hail": hail})
     for at in ((14, 23), (15, 23), (15, 24), (15, 25)):         # (the way to the door kept clear: an Arachno is wide)
         F.T.add({"station": "rb_station_knife", "actor": "rt_watch_drone", "at": list(at), "face": "w", "tag": "lp_drone",
                  "needs": LP, "robot_needs": POST, "restock": {"every": 3}})
@@ -236,7 +238,7 @@ def security(F):
                 missing=W('security.standby_no')),
             opt(W('security.cameras'), result=W('security.cameras_r'))], kicker=W('security.kicker')))
     F.sign('sign.footfall', (13, 23), 's', size=26, color=RED, y=3.0, count={"from": 41227918, "per_sec": 3})     # (E16)
-    F.put('signals_desk', (11, 25), 's')
+    F.put('signals_desk', (11, 23), 'n')                                 # (against the north wall: the cradles have the south)
     F.cache('footlocker', (12, 23), 'n', 'drawer', 'drawer', ['rt_drawer'])     # (clear of the way to the door: two Arachnos jammed there)
     F.reading('pin_board', (14, 25), 's', 'clipboard', 'clipboard', W('story.shift'))
     F.sign('sign.smile', (9, 22), 'w', size=24, color=CYAN, y=2.4, plate=NAVY_PLATE)          # beside the windows, not across them

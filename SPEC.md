@@ -187,6 +187,7 @@ Robots that are not out on patrol wait in a **station**: a bay with a lit ceilin
 | Deadbot | `rb_station_deadbot` | a rusted rack |
 | Eggbot | `rb_station_eggbot` | a low dock |
 | Desktop Defender | `rb_station_defender` | a waist-high kennel with a flap |
+| Mall Watch Arachno (the security bot) | `rb_station_watch` | the heavy bay cut down to a small sentry's size (1.75 m): the Robotorium's Security Control (Eric, 15 Dec) |
 
 A station model is an ordinary prop built SHUT, with a part named `shutter` in `parts` (how it moves to open), `solids` for its walls, `"shut_box": [x, y, z, w, h, d]` (what the shutter stops while it is down: sight, shots, the player), `"stand"` (where the robot stands, from the middle of the cell) and a `light`. `engine/station.gd` (`Station extends Prop`). Placing one: section 4.6.
 
