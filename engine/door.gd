@@ -178,7 +178,7 @@ func _someone_near() -> bool:
 	if is_locked() or personnel:
 		return false
 	for a in level.actors:
-		if is_instance_valid(a) and not a.dead and (a.awake or (a.off_duty and a.going_somewhere()) or a.going_home()) and a.global_position.distance_to(global_position) < 3.4:      # ... or off duty and going somewhere, or home
+		if is_instance_valid(a) and not a.dead and (a.awake or (a.off_duty and a.going_somewhere()) or a.going_home() or a.on_its_way()) and a.global_position.distance_to(global_position) < 3.4:      # ... or off duty and going somewhere, or home, or a follower on its way
 			return true
 	return false
 

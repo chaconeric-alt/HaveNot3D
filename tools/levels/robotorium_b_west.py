@@ -91,8 +91,9 @@ def sheep(F):
     F.put('rt_shop_checkout', (18, 6), None, face='s', tag='pharmacy',
           use=dict(type='cache', prompt=w('prompt.pharmacy'), text=w('text.pharmacy'),
                    loot=[dict(item='rt_volt_cola'), dict(item='health')] + [dict(item='rt_sleep_cart')] * 4))
-    for at in ((17, 5), (19, 7)):
-        F.actor('rt_sheep', at, off_duty=True, tag='sheep')
+    for i, at in enumerate(((17, 5), (19, 7))):         # fed a sleep cartridge, one follows the player (ActorFollow)
+        tag = 'sheep%d' % (i + 1)
+        F.actor('rt_sheep', at, off_duty=True, tag=tag, talk=T.sheep_talk(tag))
     sign(F, 'sheep', (17, 11), 's', 24, 3.4, list(CYAN), over=True)
 
 

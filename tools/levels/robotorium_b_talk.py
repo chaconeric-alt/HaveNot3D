@@ -51,8 +51,10 @@ def checkpoint_walk():
 
 
 # ---------------------------------------------------------------- the Spa
-FREE_SPA = [fx('turn', tag='spa_virtuous', to='freed'), fx('wake', tag='spa_virtuous'), flag('rt_b_spa_free'),
-            msg(w('spa.free'), 'good')]
+FOLLOW = {"keep": 3.5, "leash": 16, "lost": 2.0,             # the freed Virtuous follow the player (ActorFollow)
+          "says": {k: w('follow.' + k) for k in ('open', 'come', 'wait', 'stuck')}}
+FREE_SPA = [fx('turn', tag='spa_virtuous', to='freed'), fx('wake', tag='spa_virtuous'),
+            fx('follow', tag='spa_virtuous', **FOLLOW), flag('rt_b_spa_free'), msg(w('spa.free'), 'good')]
 
 
 def spa_breaker():
@@ -233,3 +235,15 @@ def filing_hail(tag):
                                  opt(w('filing.back'), [fx('hail', group=tag, to='fight')], w('filing.back_r'),
                                      close=True)]},
             "ignored": [msg(w('filing.ignored'), 'warn')]}
+
+
+# ---------------------------------------------------------------- the Dispensary's sheep
+def sheep_talk(tag):
+    """An electric sheep: fed a sleep cartridge, it follows the player (it has no attacks: it only follows)."""
+    return {"kicker": w('sheep.kicker'), "open": [w('sheep.open')], "prompt": w('prompt.sheep'),
+            "options": [{"label": w('sheep.feed'), "with": ["rt_sleep_cart"], "result": w('sheep.feed_r'), "close": True,
+                         "effects": [fx('take', item='rt_sleep_cart'),
+                                     fx('follow', tag=tag, keep=2.0, leash=8,
+                                        says={"open": w('sheep.follow_open'), "come": w('sheep.baa'),
+                                              "wait": w('sheep.baa'), "stuck": w('sheep.baa')})]},
+                        {"label": w('sheep.pat'), "result": w('sheep.pat_r')}]}

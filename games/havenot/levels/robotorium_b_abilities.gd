@@ -8,7 +8,8 @@ extends RefCounted
 ##     lamp shot out, it is dark for good (ActorSpotter);
 ##   - the shopfronts' glass: shot, a pane breaks, its cell open to walk and shoot through; a rocket's blast beside
 ##     another shatters it (glass takes three times from a blast) (Pane);
-##   - the Electric Sheep Dispensary's counter has four sleep cartridges (Burst, thrown with G).
+##   - the Electric Sheep Dispensary's counter has four sleep cartridges (Burst, thrown with G); fed one, an electric
+##     sheep follows the player (ActorFollow).
 class_name RobotoriumBAbilities
 
 var t: SelfTestPart
@@ -162,3 +163,10 @@ func sheep() -> void:
 	var got := await t.take("rt_sleep_cart")
 	t.say(int(Game.haul.get("rt_sleep_cart", 0)) == 4 and PlayerTools.kind("rt_sleep_cart") == "bait",
 		"four sleep cartridges from the Electric Sheep Dispensary's counter, to throw (G) (%d)" % got)
+	var sheep := _one("sheep1")
+	var fed: bool = await t.pick(sheep, Words.text("@rt.b.sheep.feed"))
+	var start := pl.global_position
+	t.go(Vector2i(17, 13))                            # out onto the Promenade
+	var came := await _until(func() -> bool: return sheep.global_position.distance_to(pl.global_position) < 5.0, 900)
+	t.say(fed and sheep.follower != null and int(Game.haul.get("rt_sleep_cart", 0)) == 3 and came >= 0
+		and start != pl.global_position, "an electric sheep fed a sleep cartridge follows the player out of the Dispensary")

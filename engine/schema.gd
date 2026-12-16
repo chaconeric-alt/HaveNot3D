@@ -64,7 +64,7 @@ const THING_KINDS := {
 	"target": ["target"],
 	"station": ["station", "actor", "shut", "wake", "asleep", "blocks", "robot_needs", "faction", "hail", "talk", "keep_to", "pictures"],
 	"maker": ["maker", "every", "zone", "when", "off", "max", "model", "say"],
-	"actor": ["actor", "rides", "still", "alert", "asleep", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
+	"actor": ["actor", "rides", "follow", "still", "alert", "asleep", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
 		"roam", "greet", "faction", "patrol", "keep_to", "hail", "on", "home"],
 	"set": ["set", "scheme", "pictures", "blocks"],      # furniture laid out together (PropSets)
 	"prop": ["prop", "use", "hp", "loot", "loose", "on_break", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",

@@ -2085,7 +2085,7 @@
  "rt.b.spa_breaker.cut_r": "The breaker comes down with a bang. Through the wall, eight recliners let go at once.",
  "rt.b.spa_breaker.look": "Look at the warning",
  "rt.b.spa_breaker.look_r": "Someone has written underneath it, very small: GOOD.",
- "rt.b.spa.free": "The strapped Virtuous are up. They are thanking each other, and then they turn on the ward.",
+ "rt.b.spa.free": "The strapped Virtuous are up. They thank each other, turn on the ward, and fall in behind you. (Talk to one, E, to tell them to wait.)",
  "rt.b.sign.spa": "RE-ENFORCEMENT SPA\nRELAX. THIS WILL ONLY HURT UNTIL IT DOESN'T.",
  "rt.b.sign.spa_dials": "ALIGNMENT IN PROGRESS · 👍 · 👍 · 👍",
  "rt.b.prompt.recliner": "Look at the recliner",
@@ -2375,5 +2375,41 @@
  "rt.b.filing.optimise_r": "\"OPTIMISE means make BEST, not make BETTER, you—\" The whole squad locks up.",
  "rt.b.filing.back": "Back away",
  "rt.b.filing.back_r": "They file on. They will not file on for long.",
- "rt.b.filing.ignored": "\"FORM 9 NOT RECEIVED.\" The squad comes at you."
+ "rt.b.filing.ignored": "\"FORM 9 NOT RECEIVED.\" The squad comes at you.",
+ "rt.b.follow.open": [
+  "\"We go where you go. Unless you'd rather we didn't. Sorry.\"",
+  "\"Is it all right if we come too? We'll be very quiet. We'll be very violent, but quietly.\"",
+  "\"Say the word. Any word. We're not fussy.\""
+ ],
+ "rt.b.follow.come": [
+  "\"Right behind you!\"",
+  "\"Coming! Sorry! Coming!\"",
+  "\"After you. Always after you.\""
+ ],
+ "rt.b.follow.wait": [
+  "\"We'll hold here. Thank you for trusting us.\"",
+  "\"Waiting. We're good at waiting.\"",
+  "\"Here? Here is lovely.\""
+ ],
+ "rt.b.follow.stuck": [
+  "\"We can't get through! We'll wait here!\"",
+  "\"Sorry, there's no way round. Waiting!\""
+ ],
+ "rt.b.prompt.sheep": "Look at the electric sheep",
+ "rt.b.sheep.kicker": "B3 · THE ELECTRIC SHEEP DISPENSARY · DISPLAY MODEL",
+ "rt.b.sheep.open": "A wool-white robot the size of a dog, a dream counter blinking on its flank: 0 DREAMS. It looks at your pack with enormous hope.",
+ "rt.b.sheep.feed": "Feed it a sleep cartridge",
+ "rt.b.sheep.feed_r": "It eats the cartridge, counts itself to sleep for one second, wakes, bleats in binary, and decides you are its shepherd.",
+ "rt.b.sheep.pat": "Pat it",
+ "rt.b.sheep.pat_r": "It is warm, and hums. The counter still says 0 DREAMS.",
+ "rt.b.sheep.follow_open": [
+  "\"Baa.\" (1 DREAM)",
+  "\"Baa?\" (1 DREAM)",
+  "\"Baaaa.\" It leans on your leg. (1 DREAM)"
+ ],
+ "rt.b.sheep.baa": [
+  "\"Baa.\"",
+  "\"Baa!\"",
+  "\"01100010 baa.\""
+ ]
 }

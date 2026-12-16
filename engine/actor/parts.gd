@@ -51,5 +51,8 @@ static func add_all(a: ActorCore) -> void:
 		a.add_part(ActorCatcher.new())
 	if a.e.get("rides") is Dictionary:              # a part of something bigger that it rides on (16 Dec)
 		a.add_part(ActorRider.new())
+	var fv: Variant = a.e.get("follow")
+	if fv is Dictionary or fv is bool and fv:        # an ally that follows the player (16 Dec)
+		ActorFollow.make(a, fv, true)
 	if a.d.get("spine") is Dictionary:              # a long body that follows its front (a skeleton modifier)
 		a.spine = ActorSpine.attach(a, LM.find_type(a.vis, "Skeleton3D") as Skeleton3D, a.d["spine"])

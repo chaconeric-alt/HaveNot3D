@@ -96,6 +96,11 @@ func remember() -> Dictionary:
 		r["parked"] = [od.post.x, od.post.y, od.post.z]
 	if steal:
 		r.merge(steal.remember())                    # what it was carrying home
+	if follower:
+		r["follow"] = follower.remember()            # following or waiting, where (ActorFollow)
+	var turned := get_node_or_null("Turned") as ActorTurned
+	if turned != null and turned.forever:
+		r["side"] = side_now                         # turned for good: of that side on the next visit too
 	return r
 
 
@@ -119,6 +124,10 @@ func recall(r: Dictionary) -> void:
 		remove_from_group("usable")
 	if steal:
 		steal.recall(r)
+	if r.has("side"):
+		ActorTurned.turn(self, str(r["side"]), 0.0, true, true)
+	if r.has("follow"):
+		ActorFollow.recall(self, r["follow"])
 	if r.has("parked"):                              # it was sent away, and got there while the player was gone
 		var to := Vector3(float(r["parked"][0]), float(r["parked"][1]), float(r["parked"][2]))
 		park(to)
@@ -239,6 +248,12 @@ func going_home() -> bool:
 	return acts != null and acts.homing
 
 
+## A follower on its way to its place behind the player, or to where it was told to wait (ActorFollow): a door opens
+## for it.
+func on_its_way() -> bool:
+	return follower != null and follower.moving()
+
+
 ## Where an off-duty thing was put, and goes back to.
 func post() -> Vector3:
 	return od.post if od else home
@@ -320,14 +335,37 @@ func talk() -> Dictionary:
 
 
 func prompt() -> String:
+	if follower != null and not dead:
+		return follower.prompt()                     # a follower is told to follow or wait, whatever it is doing
 	if talker == null or (not off_duty and (awake or (foes != null and foes.angry))):
 		return ""                                    # a neutral is talked to only while it is calm
 	return talker.prompt()
 
 
 func use(_player: Node) -> void:
-	if talker:
+	if follower != null and not dead:
+		follower.talk()
+	elif talker:
 		talker.use()
+
+
+## Its follower panel's (ActorFollow): follow the player, wait here; and the same told to every follower in the level.
+func follow_me() -> void:
+	if follower:
+		follower.follow_me()
+
+
+func wait_here() -> void:
+	if follower:
+		follower.wait_here()
+
+
+func all_follow() -> void:
+	ActorFollow.everyone(level, true)
+
+
+func all_wait() -> void:
+	ActorFollow.everyone(level, false)
 
 
 func use_again() -> void:

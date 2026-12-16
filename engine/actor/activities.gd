@@ -11,7 +11,7 @@ class_name ActorActivities
 
 ## The names of the order, for `doing` and the trace (the same order as _init's).
 const NAMES := ["dead", "body", "falling", "powered down", "whom", "off duty", "no target", "know", "lured", "stealing", "hailing",
-	"aloof", "lounging", "patrolling", "homing", "still", "dancing", "wandering", "stunned", "searching", "shout", "attacking",
+	"following", "aloof", "lounging", "patrolling", "homing", "still", "dancing", "wandering", "stunned", "searching", "shout", "attacking",
 	"climbing", "to the walls", "hunting"]
 
 ## The activities in which nothing goes on that a tick's time matters to: far off, it may think every few ticks
@@ -38,7 +38,7 @@ var _idle: Array[Callable] = []    # the not-awake ones, aloof to wandering: als
 func _init(actor: ActorCore) -> void:
 	a = actor
 	search = ActorSearch.new(actor)
-	_idle.assign([_aloof, _lounging, _patrolling, _homing, _still, _dancing, _wandering])
+	_idle.assign([_following, _aloof, _lounging, _patrolling, _homing, _still, _dancing, _wandering])
 	_order.assign([
 		_dead,           # dead: its remains fall and are laid out (ActorRemains)
 		_body,           # (step) what goes on whatever it does: wading, lights, burning skin, flying height, face, swimming
@@ -51,7 +51,8 @@ func _init(actor: ActorCore) -> void:
 		_lured,          # a bait: to it, and it feeds (ActorLure)
 		_stealing,       # something lying about to steal, or home with it (ActorSteal)
 		_hailing,        # it walks up and speaks before it fights (ActorHail)
-	] + _idle + [        # not awake: keeping its distance, lounging, its beat, home, standing, dancing, pottering about
+	] + _idle + [        # not awake: following the player, keeping its distance, lounging, its beat, home, standing,
+	                     # dancing, pottering about
 		_stunned,        # startled, or picking itself up
 		_searching,      # awake, not in contact: to where it heard or lost them, and it looks round (ActorSearch)
 		_shout,          # (step) hunting: it barks and aims
@@ -179,6 +180,15 @@ func _hailing() -> bool:
 ## Not awake: its state from _know (dormant or idle). With nobody to fight, these are what it does whatever it knows.
 func _sleepy() -> bool:
 	return a.state == ActorCore.State.DORMANT or a.state == ActorCore.State.IDLE
+
+
+## A follower with nobody to fight (or not yet awake to one): to its place behind the player, or where it was told to
+## wait (ActorFollow).
+func _following() -> bool:
+	if not _sleepy() or a.follower == null:
+		return false
+	a.follower.tick(dt)
+	return true
 
 
 func _aloof() -> bool:

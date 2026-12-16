@@ -22,6 +22,7 @@ func register(reg: EffectRegistry) -> void:
 	reg.register("blind", blind)
 	reg.register("daze", daze)
 	reg.register("turn", turn)
+	reg.register("follow", follow)
 	reg.register("pacify", temper)
 	reg.register("wake", temper)
 	reg.register("gust", func(ef: Dictionary, _c: Dictionary) -> void: level.ld.drops.gust(ef, level.dice("gust")))
@@ -140,6 +141,23 @@ func turn(ef: Dictionary, _ctx: Dictionary) -> void:
 	for a in _tagged(ef):
 		if a is Actor and is_instance_valid(a) and not a.dead:
 			ActorTurned.turn(a, str(ef.get("to", "")), float(ef.get("secs", 0.0)), not ef.has("secs"))
+
+
+## Actors with that tag follow the player ("to": "follow", the default), wait where they stand ("wait"), or are
+## followers no more ("stop"); the rest of the effect is their "follow" (keep, leash, lost, says): ActorFollow.
+func follow(ef: Dictionary, _ctx: Dictionary) -> void:
+	var to := str(ef.get("to", "follow"))
+	var spec := ef.duplicate()
+	for k in ["type", "tag", "to", "delay"]:
+		spec.erase(k)
+	for a in _tagged(ef):
+		if not (a is Actor) or not is_instance_valid(a) or a.dead:
+			continue
+		if to == "stop":
+			if a.follower:
+				a.follower.stop()
+		else:
+			ActorFollow.make(a, spec, to != "wait")
 
 
 ## Actors with that tag have their searchlight put out for good (ActorSpotter), as if it were shot.

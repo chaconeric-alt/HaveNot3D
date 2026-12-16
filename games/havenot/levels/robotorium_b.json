@@ -2473,6 +2473,19 @@
         "tag": "spa_virtuous"
        },
        {
+        "type": "follow",
+        "tag": "spa_virtuous",
+        "keep": 3.5,
+        "leash": 16,
+        "lost": 2.0,
+        "says": {
+         "open": "@rt.b.follow.open",
+         "come": "@rt.b.follow.come",
+         "wait": "@rt.b.follow.wait",
+         "stuck": "@rt.b.follow.stuck"
+        }
+       },
+       {
         "type": "flag",
         "name": "rt_b_spa_free"
        },
@@ -2853,7 +2866,46 @@
     5
    ],
    "off_duty": true,
-   "tag": "sheep"
+   "tag": "sheep1",
+   "talk": {
+    "kicker": "@rt.b.sheep.kicker",
+    "open": [
+     "@rt.b.sheep.open"
+    ],
+    "prompt": "@rt.b.prompt.sheep",
+    "options": [
+     {
+      "label": "@rt.b.sheep.feed",
+      "with": [
+       "rt_sleep_cart"
+      ],
+      "result": "@rt.b.sheep.feed_r",
+      "close": true,
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_sleep_cart"
+       },
+       {
+        "type": "follow",
+        "tag": "sheep1",
+        "keep": 2.0,
+        "leash": 8,
+        "says": {
+         "open": "@rt.b.sheep.follow_open",
+         "come": "@rt.b.sheep.baa",
+         "wait": "@rt.b.sheep.baa",
+         "stuck": "@rt.b.sheep.baa"
+        }
+       }
+      ]
+     },
+     {
+      "label": "@rt.b.sheep.pat",
+      "result": "@rt.b.sheep.pat_r"
+     }
+    ]
+   }
   },
   {
    "actor": "rt_sheep",
@@ -2862,7 +2914,46 @@
     7
    ],
    "off_duty": true,
-   "tag": "sheep"
+   "tag": "sheep2",
+   "talk": {
+    "kicker": "@rt.b.sheep.kicker",
+    "open": [
+     "@rt.b.sheep.open"
+    ],
+    "prompt": "@rt.b.prompt.sheep",
+    "options": [
+     {
+      "label": "@rt.b.sheep.feed",
+      "with": [
+       "rt_sleep_cart"
+      ],
+      "result": "@rt.b.sheep.feed_r",
+      "close": true,
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_sleep_cart"
+       },
+       {
+        "type": "follow",
+        "tag": "sheep2",
+        "keep": 2.0,
+        "leash": 8,
+        "says": {
+         "open": "@rt.b.sheep.follow_open",
+         "come": "@rt.b.sheep.baa",
+         "wait": "@rt.b.sheep.baa",
+         "stuck": "@rt.b.sheep.baa"
+        }
+       }
+      ]
+     },
+     {
+      "label": "@rt.b.sheep.pat",
+      "result": "@rt.b.sheep.pat_r"
+     }
+    ]
+   }
   },
   {
    "sign": "@rt.b.sign.sheep",
@@ -2922,6 +3013,19 @@
         "tag": "spa_virtuous"
        },
        {
+        "type": "follow",
+        "tag": "spa_virtuous",
+        "keep": 3.5,
+        "leash": 16,
+        "lost": 2.0,
+        "says": {
+         "open": "@rt.b.follow.open",
+         "come": "@rt.b.follow.come",
+         "wait": "@rt.b.follow.wait",
+         "stuck": "@rt.b.follow.stuck"
+        }
+       },
+       {
         "type": "flag",
         "name": "rt_b_spa_free"
        },
@@ -2982,6 +3086,19 @@
        {
         "type": "wake",
         "tag": "spa_virtuous"
+       },
+       {
+        "type": "follow",
+        "tag": "spa_virtuous",
+        "keep": 3.5,
+        "leash": 16,
+        "lost": 2.0,
+        "says": {
+         "open": "@rt.b.follow.open",
+         "come": "@rt.b.follow.come",
+         "wait": "@rt.b.follow.wait",
+         "stuck": "@rt.b.follow.stuck"
+        }
        },
        {
         "type": "flag",
@@ -3046,6 +3163,19 @@
         "tag": "spa_virtuous"
        },
        {
+        "type": "follow",
+        "tag": "spa_virtuous",
+        "keep": 3.5,
+        "leash": 16,
+        "lost": 2.0,
+        "says": {
+         "open": "@rt.b.follow.open",
+         "come": "@rt.b.follow.come",
+         "wait": "@rt.b.follow.wait",
+         "stuck": "@rt.b.follow.stuck"
+        }
+       },
+       {
         "type": "flag",
         "name": "rt_b_spa_free"
        },
@@ -3108,6 +3238,19 @@
         "tag": "spa_virtuous"
        },
        {
+        "type": "follow",
+        "tag": "spa_virtuous",
+        "keep": 3.5,
+        "leash": 16,
+        "lost": 2.0,
+        "says": {
+         "open": "@rt.b.follow.open",
+         "come": "@rt.b.follow.come",
+         "wait": "@rt.b.follow.wait",
+         "stuck": "@rt.b.follow.stuck"
+        }
+       },
+       {
         "type": "flag",
         "name": "rt_b_spa_free"
        },
@@ -3168,6 +3311,19 @@
        {
         "type": "wake",
         "tag": "spa_virtuous"
+       },
+       {
+        "type": "follow",
+        "tag": "spa_virtuous",
+        "keep": 3.5,
+        "leash": 16,
+        "lost": 2.0,
+        "says": {
+         "open": "@rt.b.follow.open",
+         "come": "@rt.b.follow.come",
+         "wait": "@rt.b.follow.wait",
+         "stuck": "@rt.b.follow.stuck"
+        }
        },
        {
         "type": "flag",
@@ -3232,6 +3388,19 @@
         "tag": "spa_virtuous"
        },
        {
+        "type": "follow",
+        "tag": "spa_virtuous",
+        "keep": 3.5,
+        "leash": 16,
+        "lost": 2.0,
+        "says": {
+         "open": "@rt.b.follow.open",
+         "come": "@rt.b.follow.come",
+         "wait": "@rt.b.follow.wait",
+         "stuck": "@rt.b.follow.stuck"
+        }
+       },
+       {
         "type": "flag",
         "name": "rt_b_spa_free"
        },
@@ -3292,6 +3461,19 @@
        {
         "type": "wake",
         "tag": "spa_virtuous"
+       },
+       {
+        "type": "follow",
+        "tag": "spa_virtuous",
+        "keep": 3.5,
+        "leash": 16,
+        "lost": 2.0,
+        "says": {
+         "open": "@rt.b.follow.open",
+         "come": "@rt.b.follow.come",
+         "wait": "@rt.b.follow.wait",
+         "stuck": "@rt.b.follow.stuck"
+        }
        },
        {
         "type": "flag",
@@ -3356,6 +3538,19 @@
         "tag": "spa_virtuous"
        },
        {
+        "type": "follow",
+        "tag": "spa_virtuous",
+        "keep": 3.5,
+        "leash": 16,
+        "lost": 2.0,
+        "says": {
+         "open": "@rt.b.follow.open",
+         "come": "@rt.b.follow.come",
+         "wait": "@rt.b.follow.wait",
+         "stuck": "@rt.b.follow.stuck"
+        }
+       },
+       {
         "type": "flag",
         "name": "rt_b_spa_free"
        },
@@ -3418,6 +3613,19 @@
         "tag": "spa_virtuous"
        },
        {
+        "type": "follow",
+        "tag": "spa_virtuous",
+        "keep": 3.5,
+        "leash": 16,
+        "lost": 2.0,
+        "says": {
+         "open": "@rt.b.follow.open",
+         "come": "@rt.b.follow.come",
+         "wait": "@rt.b.follow.wait",
+         "stuck": "@rt.b.follow.stuck"
+        }
+       },
+       {
         "type": "flag",
         "name": "rt_b_spa_free"
        },
@@ -3478,6 +3686,19 @@
        {
         "type": "wake",
         "tag": "spa_virtuous"
+       },
+       {
+        "type": "follow",
+        "tag": "spa_virtuous",
+        "keep": 3.5,
+        "leash": 16,
+        "lost": 2.0,
+        "says": {
+         "open": "@rt.b.follow.open",
+         "come": "@rt.b.follow.come",
+         "wait": "@rt.b.follow.wait",
+         "stuck": "@rt.b.follow.stuck"
+        }
        },
        {
         "type": "flag",

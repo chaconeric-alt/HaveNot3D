@@ -6,7 +6,8 @@ extends SelfTestPart
 ##   Qualia: blank cartridges from the stockroom charged at the Installer.
 ##   The checkpoint: walked through carrying a cartridge, the player is infected: Compliance at war, the lockdown, its
 ##     shutters across the Promenade; the monitoring desk lifts it, and reclassifies the hardliners: the truce broken.
-##   The Spa: its breaker cut, the eight Virtuous strapped in it are up and fighting.
+##   The Spa: its breaker cut, the eight Virtuous strapped in it are up and fighting, and follow the player; told to
+##     wait, they hold where they are.
 ##   Sorry, given a cartridge, stages a sit-in: the Decanter floor's squads go out to the yard.
 ##   The Princess: praised three times and given a gem, she opens the back door.
 ##   The Decanter stopped: its maker makes no more, and the Eggernaut stands down; the Brain Cradle, its own way.
@@ -139,6 +140,14 @@ func _spa() -> void:
 	var up := _tagged("spa_virtuous").filter(func(a: Actor) -> bool: return a.awake).size()
 	say(up == 8 and level.systems.state.get("b_spa", "") == "off" and Factions.hostile("freed", "compliance"),
 		"  they are up (%d), and at war with their ward" % up)
+	var freed := _tagged("spa_virtuous")
+	say(freed.all(func(a: Actor) -> bool: return a.follower != null and a.follower.following),
+		"  and they follow the player (%d)" % freed.filter(func(a: Actor) -> bool: return a.follower != null).size())
+	await frames(240)
+	var near := freed.filter(func(a: Actor) -> bool: return a.global_position.distance_to(pl.global_position) < 16.0).size()
+	var told := await pick(freed[0], ActorFollow.word("follow_all_wait", "Everyone: wait here"))
+	say(near >= 4 and told and _tagged("spa_virtuous").all(func(a: Actor) -> bool: return not a.follower.following),
+		"  they come out to the player (%d near), and told to wait (E: everyone), they hold where they are" % near)
 
 
 # ---------------------------------------------------------------- Sorry's sit-in

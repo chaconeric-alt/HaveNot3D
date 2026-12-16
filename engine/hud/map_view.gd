@@ -129,14 +129,17 @@ static func cell_color(lv: Level, p: Vector2i, pf: int, accent: Color) -> Color:
 	return col
 
 
-## Anything hostile the player has seen: a red signal.
+## Anything hostile the player has seen: a red signal. The player's followers, seen or not: green dots.
 func _draw_seen(lv: Level, pl: Node3D, s: float, pc: Vector2, mid: Vector2) -> void:
 	var beat := fmod(Debug.now_msec() * 0.001, 1.2) / 1.2
 	for a in lv.actors:
-		if not is_instance_valid(a) or a.dead or not a.seen or absf(a.global_position.y - pl.global_position.y) > lv.H * 1.6:
+		if not is_instance_valid(a) or a.dead or not (a.seen or a.follower) or absf(a.global_position.y - pl.global_position.y) > lv.H * 1.6:
 			continue
 		var at2 := mid + (Vector2(a.global_position.x, a.global_position.z) / lv.C - pc) * s
 		if at2.x < 4 or at2.y < 4 or at2.x > size.x - 4 or at2.y > size.y - 4:
+			continue
+		if a.follower:
+			draw_circle(at2, 3.5, Color(0.35, 1.0, 0.5) if a.follower.following else Color(0.35, 0.75, 0.5))
 			continue
 		var red := Color(1.0, 0.16, 0.12)
 		draw_arc(at2, 2.0 + beat * (7.0 if a.awake else 4.0), 0, TAU, 16, Color(red.r, red.g, red.b, 0.9 * (1.0 - beat)), 2.0)

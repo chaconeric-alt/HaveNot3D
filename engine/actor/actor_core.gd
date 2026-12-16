@@ -71,6 +71,7 @@ var cloak: ActorCloak
 var field: ActorField             # a power field that takes hits first ("field")
 var side_now := ""                # a side it has been turned to for a while (ActorTurned), else ""
 var spotter: ActorSpotter         # a searchlight whose sight is its side's ("spots")
+var follower: ActorFollow         # it follows the player (its entry's "follow", or the "follow" effect)
 var mending: ActorMending         # it mends, or gets up again ("regen", "rises")
 var steal: ActorSteal             # a thief ("steals"): it takes things lying about home to its nest
 var lured: ActorLure              # drawn to a bait (Bait): added the first time one lures it
@@ -316,8 +317,8 @@ func attacking() -> bool:
 
 # ------------------------------------------------------------------ being hurt, and dying
 func hurt(amount: float, info: Dictionary = {}) -> void:
-	if dead:
-		return
+	if dead or follower and info.get("by") == Game.player:
+		return                                       # (the player's shots and blasts do a follower no harm)
 	if field:
 		amount = field.soak(amount, str(info.get("type", "")))      # its power field takes what it can first
 	amount *= DamageTypes.taken(d.get("takes", {}), str(info.get("type", "")))

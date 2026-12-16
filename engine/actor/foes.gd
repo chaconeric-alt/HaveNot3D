@@ -14,6 +14,9 @@ extends Node
 ## An actor it could not get at, on the floor above or below (out of a blow's reach up or down, when it cannot shoot,
 ## fly or climb), is not one it fights: a Custodian does not stand under a roach asleep on the gallery for ever while
 ## the player goes by (Concourse A's machines and creatures at war, 15 Dec). The player it goes after as ever.
+## A follower (ActorFollow) is the player's: the player's enemies are its own as well as its side's, and it is theirs;
+## it never fights the player or another follower; it takes on nothing beyond its leash of the player (or of where it
+## waits), and lets go of what it has not seen for its "lost" seconds, or that has gone beyond its leash.
 class_name ActorFoes
 
 const LOOK_EVERY := 0.25
@@ -26,6 +29,7 @@ var faction := ""
 var angry := false                # a neutral the player hurt: at war with the player from now on
 var _foe: Node3D = null
 var _t := 0.0
+var _unseen := 0.0                # a follower: seconds it has not seen what it is after
 
 
 ## Does this actor need one? (Its faction is at war with others in this level, or not at war with the player; or the
@@ -77,8 +81,13 @@ func _physics_process(dt: float) -> void:
 
 
 func _choose() -> void:
+	if a.follower != null and a.attacks == null:
+		_foe = null                                  # a follower with no attacks (a pet) only follows
+		return
 	if not _alive(_foe) or _foe != Game.player and not _gets_at(_foe):
 		_foe = null                                  # gone, or out of its reach on another floor
+	if a.follower != null and _foe != null and not _still_after(_foe):
+		_foe = null                                  # a follower: beyond its leash, or lost
 	var sight: float = a.senses.sight()
 	var near: Array = []
 	for c in _enemies():
@@ -104,9 +113,33 @@ func _enemies() -> Array:
 	if at_war_with_player() and _alive(Game.player):
 		out.append(Game.player)
 	for o in a.level.actors:
-		if o != a and _alive(o) and not (o as Actor).off_duty and Factions.hostile(faction, Factions.of(o)) and _gets_at(o):
-			out.append(o)
+		if o != a and _alive(o) and not (o as Actor).off_duty and _hostile_to(o) and _gets_at(o):
+			if a.follower == null or a.follower.may_fight(o):
+				out.append(o)
 	return out
+
+
+## Is it at war with `o`: their sides at war; a follower of the player's and one at war with the player either way;
+## never two followers.
+func _hostile_to(o: Actor) -> bool:
+	if a.follower != null and o.follower != null:
+		return false
+	if Factions.hostile(faction, Factions.of(o)):
+		return true
+	if o.follower != null:
+		return at_war_with_player()                  # the player's followers are the player's
+	return a.follower != null and Factions.hostile(Factions.of(o), Factions.PLAYER) and not o.off_duty
+
+
+## A follower keeps after `n` while it is within its leash and seen lately.
+func _still_after(n: Node3D) -> bool:
+	if not a.follower.may_fight(n):
+		return false
+	if _sees(n):
+		_unseen = 0.0
+		return true
+	_unseen += LOOK_EVERY
+	return _unseen < a.follower.lost_after()
 
 
 ## It could get at `o`: it shoots, flies or climbs, or `o` is near enough its own height for a blow.
@@ -117,7 +150,7 @@ func _gets_at(o: Node3D) -> bool:
 
 
 func at_war_with_player() -> bool:
-	return angry or Factions.hostile(faction, Factions.PLAYER)
+	return a.follower == null and (angry or Factions.hostile(faction, Factions.PLAYER))
 
 
 ## It was hurt by `by`: an enemy is turned on; its own side is not; the player makes a neutral an enemy.
@@ -125,11 +158,11 @@ func hurt_by(by: Variant) -> void:
 	if not (by is Node3D) or not is_instance_valid(by) or by == a:
 		return
 	if by == Game.player:
-		if faction != Factions.PLAYER and not at_war_with_player():
+		if a.follower == null and faction != Factions.PLAYER and not at_war_with_player():
 			angry = true
 			_turn_on(Game.player)
 		return
-	if by is Actor and Factions.hostile(faction, Factions.of(by)) and _alive(by):
+	if by is Actor and _hostile_to(by) and _alive(by):
 		_turn_on(by)
 
 
@@ -141,6 +174,7 @@ func _sees(n: Node3D) -> bool:
 func _turn_on(n: Node3D) -> void:
 	if n != _foe:
 		_foe = n
+		_unseen = 0.0
 		a.senses.reset()
 
 

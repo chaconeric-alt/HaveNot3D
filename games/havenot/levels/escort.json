@@ -1,0 +1,200 @@
+{
+ "id": "escort",
+ "name": "The Escort (followers)",
+ "kit": "omni",
+ "style": "corridor",
+ "intro": "Three of them, and they go where you go.",
+ "ambient_energy": 0.75,
+ "legend": {
+  "+": {
+   "door": "door_split"
+  }
+ },
+ "map": [
+  "##########################",
+  "#........#########......##",
+  "#........#########......##",
+  "#........+.......+......##",
+  "#........######.##......##",
+  "#........######.##......##",
+  "#........######.##########",
+  "###############.##########",
+  "###############+##########",
+  "##......................##",
+  "##......................##",
+  "##......................##",
+  "##......................##",
+  "##......................##",
+  "##......................##",
+  "##########################"
+ ],
+ "rooms": [
+  {
+   "name": "The Muster",
+   "rect": [
+    1,
+    1,
+    8,
+    6
+   ],
+   "style": "lab"
+  },
+  {
+   "name": "The Corridor",
+   "rect": [
+    10,
+    3,
+    6,
+    5
+   ],
+   "style": "corridor"
+  },
+  {
+   "name": "The Far Room",
+   "rect": [
+    2,
+    9,
+    22,
+    6
+   ],
+   "style": "storage"
+  },
+  {
+   "name": "The Den",
+   "rect": [
+    18,
+    1,
+    6,
+    5
+   ],
+   "style": "storage"
+  }
+ ],
+ "factions": {
+  "escort": {
+   "name": "The Escort",
+   "hostile": []
+  }
+ },
+ "things": [
+  {
+   "start": true,
+   "face": "n",
+   "at": [
+    4,
+    5
+   ]
+  },
+  {
+   "sign": "THE ESCORT\nwho follows whom",
+   "face": "s",
+   "color": [
+    0.4,
+    1.0,
+    0.6
+   ],
+   "size": 56,
+   "y": 3.0,
+   "at": [
+    4,
+    1
+   ]
+  },
+  {
+   "actor": "eggbot",
+   "at": [
+    2,
+    2
+   ],
+   "faction": "escort",
+   "tag": "escort",
+   "follow": {
+    "keep": 3.0,
+    "leash": 14,
+    "lost": 2.0
+   }
+  },
+  {
+   "actor": "eggbot",
+   "at": [
+    7,
+    2
+   ],
+   "faction": "escort",
+   "tag": "escort",
+   "follow": {
+    "keep": 3.0,
+    "leash": 14,
+    "lost": 2.0
+   }
+  },
+  {
+   "actor": "eggbot",
+   "at": [
+    2,
+    6
+   ],
+   "faction": "escort",
+   "tag": "escort",
+   "follow": {
+    "keep": 3.0,
+    "leash": 14,
+    "lost": 2.0
+   }
+  },
+  {
+   "actor": "eggbot",
+   "at": [
+    8,
+    6
+   ],
+   "faction": "escort",
+   "tag": "recruit",
+   "still": true
+  },
+  {
+   "actor": "roach",
+   "at": [
+    20,
+    2
+   ],
+   "tag": "den",
+   "perch": "floor",
+   "asleep": true
+  },
+  {
+   "actor": "roach",
+   "at": [
+    22,
+    4
+   ],
+   "tag": "den",
+   "perch": "floor",
+   "asleep": true
+  },
+  {
+   "actor": "roach",
+   "at": [
+    22,
+    13
+   ],
+   "tag": "far",
+   "perch": "floor",
+   "asleep": true,
+   "still": true
+  },
+  {
+   "item": "health",
+   "at": [
+    12,
+    3
+   ]
+  }
+ ],
+ "objectives": [
+  {
+   "text": "Take them with you."
+  }
+ ],
+ "triggers": []
+}

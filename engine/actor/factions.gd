@@ -39,7 +39,14 @@ static func table() -> Dictionary:
 	return _table
 
 
-## Does the level being played place allies of the player? Then its enemies fight them too (ActorFoes).
+## An ally made in play (a follower: ActorFollow): the player's enemies fight it too, from now on in this level.
+static func note_ally() -> void:
+	Factions.table()
+	_allies = true
+
+
+## Does the level being played place allies of the player (or has one been made in play)? Then its enemies fight them
+## too (ActorFoes).
 static func allies_here() -> bool:
 	Factions.table()
 	return _allies
