@@ -107,6 +107,15 @@
    "gain": 0.35,
    "lowpass": 0.4
   },
+  "climb": {
+   "freq": 150,
+   "to": 80,
+   "dur": 0.3,
+   "noise": 0.85,
+   "decay": 6,
+   "gain": 0.45,
+   "lowpass": 0.3
+  },
   "pickup": {
    "freq": 660,
    "to": 1320,

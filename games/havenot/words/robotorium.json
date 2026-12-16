@@ -1707,5 +1707,8 @@
  "rt.a.lock.lock": "Lock this door",
  "rt.a.lock.unlock": "Unlock this door",
  "rt.a.lock.locked": "LOCKED. The bolts go home with a clunk. Nothing that walks gets through this door until you unlock it, and neither do you.",
- "rt.a.lock.unlocked": "UNLOCKED. The bolts slide back. Have a productive day."
+ "rt.a.lock.unlocked": "UNLOCKED. The bolts slide back. Have a productive day.",
+ "rt.a.rubble.zone": "The Rubble",
+ "rt.a.rubble.stirs": "The heap ahead shifts and clicks. Something under the rubble has heard you, and it is coming out.",
+ "rt.a.rubble.more": "Something else squirms out of the rubble."
 }

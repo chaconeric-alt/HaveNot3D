@@ -20,6 +20,8 @@ extends SelfTestPart
 ##     the Shuttle Pad on the open sky and its gusts, the look down into Area X.
 ##   The third round (robotorium_a_refuge_test.gd; Eric's playtesters, 15 Dec): the back rooms' locks, a refuge
 ##     played (a Monoid gives up at the locked doors and goes home), the Composer's feed and its halt; the cart's words.
+##   The rubble across the East Arcade (robotorium_a_rubble_test.gd): its crags climbed a terrace at a time, what comes
+##     out of it, a Custodian over its slope, the maker at its foot.
 ##   The standard parts that fit (with the draw distances and the occluders, the culling part); then the way out: the A
 ##     shutter to Landing Zone 1, and back in through its inner shutter; then off the pad's edge, the fall that kills.
 
@@ -48,6 +50,7 @@ func run() -> void:
 	await round2.early()                             # the playtest round (14 Dec): fights from behind, while all sleep
 	var round3 = load("res://games/havenot/levels/robotorium_a_refuge_test.gd").new(self)
 	await round3.run()                               # the third (15 Dec): the refuges, the Composer's feed
+	await load("res://games/havenot/levels/robotorium_a_rubble_test.gd").new(self).run()      # and its rubble, climbed
 	await load("res://games/havenot/levels/robotorium_a_play.gd").new(runner).run()
 	await round3.after_play()                        # (the feed halted with the Factory)
 	await round2.run()                               # and the back doors, the outside, Area X

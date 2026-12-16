@@ -908,6 +908,26 @@
  },
  "fall_text": "@rt.a.fall",
  "far": 4500.0,
+ "zones": [
+  {
+   "id": "rubble",
+   "name": "@rt.a.rubble.zone",
+   "rects": [
+    [
+     53,
+     14,
+     12,
+     4
+    ]
+   ],
+   "level": 0,
+   "color": [
+    0.9,
+    0.6,
+    0.25
+   ]
+  }
+ ],
  "legend": {
   "A": {
    "door": "door_split"
@@ -5212,6 +5232,58 @@
    [
     67,
     14
+   ]
+  ],
+  "rubble_holes": [
+   [
+    57,
+    14
+   ],
+   [
+    57,
+    15
+   ],
+   [
+    61,
+    14
+   ],
+   [
+    61,
+    15
+   ]
+  ],
+  "rubble_line": [
+   [
+    57,
+    14
+   ],
+   [
+    57,
+    15
+   ],
+   [
+    57,
+    16
+   ],
+   [
+    57,
+    17
+   ],
+   [
+    62,
+    14
+   ],
+   [
+    62,
+    15
+   ],
+   [
+    62,
+    16
+   ],
+   [
+    62,
+    17
    ]
   ]
  },
@@ -23474,6 +23546,45 @@
      "@rt.a.lock.unlocked"
     ]
    }
+  },
+  {
+   "prop": "rt_rubble_crags",
+   "at": [
+    58,
+    14
+   ],
+   "blocks": true,
+   "face": "s",
+   "solid": false,
+   "tag": "rubble_crags"
+  },
+  {
+   "prop": "rt_rubble_ramp",
+   "at": [
+    58,
+    16
+   ],
+   "blocks": false,
+   "face": "s",
+   "solid": false,
+   "tag": "rubble_ramp"
+  },
+  {
+   "maker": [
+    "roach",
+    "rt_worm",
+    "roach"
+   ],
+   "at": [
+    57,
+    16
+   ],
+   "every": 20,
+   "zone": "rubble",
+   "when": "rt_a_rubble_stirs",
+   "max": 3,
+   "say": "@rt.a.rubble.more",
+   "tag": "rubble_maker"
   }
  ],
  "triggers": [
@@ -24004,6 +24115,52 @@
      "count": 1,
      "delay": 1.0,
      "as": "floor_vent_2_out"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "rubble_line"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_a_rubble_stirs"
+    },
+    {
+     "type": "message",
+     "text": "@rt.a.rubble.stirs",
+     "kind": "warn"
+    },
+    {
+     "type": "sound",
+     "id": "chatter_alert"
+    },
+    {
+     "type": "spawn",
+     "tag": "rubble_holes",
+     "actor": "roach",
+     "count": 3,
+     "delay": 0.6,
+     "as": "rubble_out"
+    },
+    {
+     "type": "spawn",
+     "tag": "rubble_holes",
+     "actor": "rt_worm",
+     "count": 2,
+     "delay": 1.6,
+     "as": "rubble_out"
+    },
+    {
+     "type": "spawn",
+     "tag": "rubble_holes",
+     "actor": "chatterpillar",
+     "count": 1,
+     "delay": 2.8,
+     "as": "rubble_out"
     }
    ],
    "once": true

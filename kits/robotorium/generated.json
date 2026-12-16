@@ -923,6 +923,45 @@
    "model": "models/rt_reward_card.glb",
    "type": "item"
   },
+  "rt_rubble_crags": {
+   "cells": [
+    3,
+    2
+   ],
+   "collide": [
+    "core"
+   ],
+   "light": {
+    "at": [
+     0,
+     5.2,
+     0
+    ],
+    "color": [
+     1.0,
+     0.6,
+     0.3
+    ],
+    "energy": 0.7,
+    "pulse": 0.35,
+    "range": 9.0
+   },
+   "model": "models/rt_rubble_crags.glb",
+   "name": "The Rubble: Its Crags",
+   "type": "prop"
+  },
+  "rt_rubble_ramp": {
+   "cells": [
+    3,
+    2
+   ],
+   "collide": [
+    "core"
+   ],
+   "model": "models/rt_rubble_ramp.glb",
+   "name": "The Rubble: Its Slope",
+   "type": "prop"
+  },
   "rt_scanner": {
    "model": "models/rt_scanner.glb",
    "type": "item"

@@ -396,6 +396,17 @@
   "rough": 0.85,
   "shader": "flesh"
  },
+ "rt_girder": {
+  "color": [
+   0.42,
+   0.12,
+   0.08
+  ],
+  "grime": 0.55,
+  "metal": 0.55,
+  "rough": 0.55,
+  "shader": "worn"
+ },
  "rt_glow_fail": {
   "color": [
    0.85,
@@ -663,13 +674,13 @@
  },
  "rt_rebar": {
   "color": [
-   0.3,
-   0.13,
-   0.06
+   0.32,
+   0.17,
+   0.09
   ],
-  "grime": 0.9,
-  "metal": 0.4,
-  "rough": 0.8,
+  "grime": 0.6,
+  "metal": 0.6,
+  "rough": 0.75,
   "shader": "worn"
  },
  "rt_red": {

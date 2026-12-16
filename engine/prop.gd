@@ -49,6 +49,10 @@ func setup(lv: Level, entry: Dictionary, kit: String) -> void:
 	collision_mask = 0
 	if meta.has("solid") and e.get("solid", true):
 		_add_solid()
+	for part in meta.get("collide", []):                       # parts whose own shape is solid (a heap of rubble's slopes
+		var mi := LM.find_node(inst, str(part)) as MeshInstance3D       # and ledges: climbed, walked over)
+		if mi != null:
+			mi.create_trimesh_collision()
 	var l: Light3D = null
 	var powered: bool = meta.has("dark") or meta.get("hum") is Dictionary
 	var dead: bool = e.get("broken", false) and not powered          # burnt out and on no power of the level's: never lit

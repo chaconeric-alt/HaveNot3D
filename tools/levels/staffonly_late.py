@@ -29,8 +29,9 @@ NEWER_MORE = {'port_liberty': [(('pl_atrium', 'pl_affections', 'pl_salon', 'pl_g
 WING_OF = {}                    # a monster's or thing's id -> the further wing it stands in (from NEWER_MORE's defs files)
 # a late kit's wings after its first, after every other wing: the styles and the pieces each took in since its first
 # was laid, so the first moved nothing: the Robotorium's shop fixtures and shop styles (9 Dec), then the shops' wreckage
-# and the wrecked store (10 Dec); a wing holds about 39 pieces (staffonly.WING_HOLDS)
-WRECK_IDS = ('rt_wreck_', 'rt_window_smashed')
+# and the wrecked store (10 Dec), with Concourse A's mountain of rubble (15 Dec); a wing holds about 39 pieces
+# (staffonly.WING_HOLDS)
+WRECK_IDS = ('rt_wreck_', 'rt_window_smashed', 'rt_rubble_')
 WRECK_ENDS = ('_looted', '_fallen', '_smashed', '_wrecked')
 OUTSIDE = ('rt_demo_pod', 'rt_floor_vent', 'rt_outer_window', 'rt_overlook_glass', 'rt_overlook_glass_up', 'rt_vista_wastes',
            'rt_helipad_marks', 'rt_pad_flood', 'rt_heli')       # Concourse A's playtest round (15 Dec): a wing of their own

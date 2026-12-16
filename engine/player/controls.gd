@@ -59,6 +59,11 @@ func jump_pressed() -> bool:
 	return Input.is_action_just_pressed("jump")
 
 
+## Held: in the air, a ledge within reach is climbed (PlayerClimb).
+func jump_held() -> bool:
+	return Input.is_action_pressed("jump")
+
+
 func fire_held() -> bool:
 	return Input.is_action_pressed("fire") and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
 

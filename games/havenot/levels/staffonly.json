@@ -15151,9 +15151,27 @@
    "blocks": true
   },
   {
-   "prop": "rt_shop_cabinet_smashed",
+   "prop": "rt_rubble_crags",
    "at": [
     48,
+    145
+   ],
+   "face": "s",
+   "blocks": false
+  },
+  {
+   "prop": "rt_rubble_ramp",
+   "at": [
+    50,
+    145
+   ],
+   "face": "s",
+   "blocks": false
+  },
+  {
+   "prop": "rt_shop_cabinet_smashed",
+   "at": [
+    52,
     145
    ],
    "face": "s",
@@ -15167,7 +15185,7 @@
   {
    "prop": "rt_shop_case_smashed",
    "at": [
-    50,
+    54,
     145
    ],
    "face": "s",
@@ -15181,7 +15199,7 @@
   {
    "prop": "rt_window_smashed",
    "at": [
-    52,
+    56,
     145
    ],
    "face": "s",
@@ -15190,7 +15208,7 @@
   {
    "prop": "rt_wreck_lamp_dangling",
    "at": [
-    54,
+    58,
     145
    ],
    "face": "s",
@@ -15204,7 +15222,7 @@
   {
    "prop": "rt_wreck_lamp_fallen",
    "at": [
-    56,
+    60,
     145
    ],
    "face": "s",
@@ -15218,7 +15236,7 @@
   {
    "prop": "rt_wreck_spill",
    "at": [
-    58,
+    62,
     145
    ],
    "face": "s",
@@ -15232,7 +15250,7 @@
   {
    "prop": "rt_wreck_trolley",
    "at": [
-    60,
+    64,
     145
    ],
    "face": "s",

@@ -1,6 +1,7 @@
 extends Node
-## PlayerMovement - how the body moves: walking (slower in sniper mode and in water), the dash, jumping, gravity,
-## standing still while something holds you, falling when dead, and footsteps. The config tunes it:
+## PlayerMovement - how the body moves: walking (slower in sniper mode and in water), the dash, jumping, climbing onto
+## a ledge (PlayerClimb), gravity, standing still while something holds you, falling when dead, and footsteps. The
+## config tunes it:
 ##   "speed": 8.5, "jump": 7.6, "dash_cooldown": 0.85, "zoom_speed": 0.22 (fraction of speed when zoomed in).
 class_name PlayerMovement
 
@@ -10,6 +11,7 @@ const DASH_TIME := 0.17
 var pl: Player
 var cfg: Dictionary
 var bob := 0.0                    # the walking cycle: the camera and the gun in hand bob with it
+var climb: PlayerClimb            # pulling up onto a ledge (jump at one)
 var _dash_t := 0.0
 var _dash_cool := 0.0
 var _dash_dir := Vector3.ZERO
@@ -19,6 +21,7 @@ var _step := 0.0
 func setup(player: Player) -> void:
 	pl = player
 	cfg = player.cfg
+	climb = PlayerClimb.new(player)
 
 
 ## In the middle of a dash (you cannot be hurt by anything but a blast, and cannot zoom).
@@ -28,6 +31,8 @@ func dashing() -> bool:
 
 ## One frame of moving. inp is the move keys (x: right, y: back); free is false when frozen or held.
 func step(dt: float, inp: Vector2, free: bool, held: bool) -> void:
+	if climb.step(dt):                                           # pulling up onto a ledge: the climb places the body
+		return
 	var dir := (pl.global_transform.basis * Vector3(inp.x, 0, inp.y))
 	dir.y = 0
 	dir = dir.normalized()
@@ -55,10 +60,12 @@ func step(dt: float, inp: Vector2, free: bool, held: bool) -> void:
 		pl.velocity.x = move_toward(pl.velocity.x, dir.x * speed, acc * dt)
 		pl.velocity.z = move_toward(pl.velocity.z, dir.z * speed, acc * dt)
 	if pl.is_on_floor():
-		if free and pl.controls.jump_pressed():
+		if free and pl.controls.jump_pressed() and not climb.grab():      # a ledge in front: climbed, not jumped at
 			pl.velocity.y = cfg.get("jump", 7.6) * Conditions.mul(pl, "jump")
 	else:
 		pl.velocity.y -= GRAVITY * dt
+		if free and not held and pl.controls.jump_held() and climb.grab():      # in the air, one within reach
+			return
 	if held:
 		pl.velocity = Vector3.ZERO
 	var carry := pl.level.belt_push(pl.global_position) if pl.level and pl.is_on_floor() and not held else Vector3.ZERO

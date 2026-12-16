@@ -30,6 +30,7 @@ import kits_robotorium_debris as DEBRIS
 import kits_robotorium_ground2 as GROUND2
 import kits_robotorium_outside as OUTSIDE
 import kits_robotorium_refuge as REFUGE
+import kits_robotorium_rubble as RUBBLE
 import robotorium_wreck_parts as WRECK_PARTS
 import robotorium_retail_parts as RETAIL_PARTS
 import robotorium_schemes as SCHEMES
@@ -425,6 +426,8 @@ PROPS.update(GROUND2.PROPS)                     # the Returns Cage's lockers, th
 PROPS.update(OUTSIDE.PROPS)                     # Concourse A's demo pods, vents, windows, view and helipad (kits_robotorium_outside.py)
 PROPS.update(REFUGE.PROPS)                      # Concourse A's door locks and the Insult Composer's scoreboard (15 Dec)
 MATS.update(REFUGE.MATS)
+PROPS.update(RUBBLE.PROPS)                      # the mountain of rubble across the East Arcade, climbed (15 Dec)
+MATS.update(RUBBLE.MATS)
 MATS.update(OUTSIDE.MATS)
 MATS.update(WRECK_PARTS.MATS)
 MATS.update(RETAIL_PARTS.MATS)
