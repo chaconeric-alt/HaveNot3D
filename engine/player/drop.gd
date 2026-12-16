@@ -55,11 +55,12 @@ static func drop(pl: Player, what: Dictionary) -> bool:
 	at.y = lv.floor_y(at)
 	match str(what.get("from", "")):
 		"hand":
-			var keep: Array = pl.weapons.filter(func(w: Variant) -> bool: return str(w) != str(what["weapon"]))
-			if keep.is_empty():
+			if pl.weapons.size() <= 1:
 				Game.say(PlayerDrop._words("drop_last", "You keep your last weapon."), "info")
 				return false
-			pl.arms.carry(keep, pl.arms.rounds_held())
+			PlayerStow.put_away(pl.arms, str(what["weapon"]))     # its loaded rounds back into the ammunition carried
+			if pl.arms.in_hand() == "":               # the one drawn laid down: the first still ready is drawn
+				pl.arms.equip(0)
 		"worn":
 			pl.gear.erase(str(what["id"]))
 			var d: Dictionary = LM.defs["items"].get(str(what["id"]), {})

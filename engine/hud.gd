@@ -135,7 +135,8 @@ func refresh() -> void:
 		+ ("   ✚%d" % pl.meds.packs.size() if not pl.meds.packs.is_empty() else "") + ("   EASY" if Game.easy else "") \
 		+ ("\n" + Conditions.shown(pl) if Conditions.shown(pl) != "" else "")      # the chemicals working, and the seconds each has left
 	var w: Dictionary = pl.weapon()
-	_weapon.text = str(w.get("name", "")).to_upper()
+	_weapon.text = str(w.get("name", "")).to_upper() if not w.is_empty() or pl.weapons.is_empty() \
+		else str(LM.game.get("words", {}).get("hands_empty", "HANDS EMPTY (wheel to draw)"))
 	var carried := "∞" if w.get("ammo") == null else str(pl.ammo.get(w.get("ammo"), 0))
 	var mag: int = -1 if w.is_empty() else pl.arms.in_magazine()      # a gun with a magazine: what is loaded | what is carried
 	var hot := "" if w.is_empty() else ("HOT  " if pl.arms.trigger.hot(pl.weapons[pl.current]) else ("…  " if pl.arms.trigger.charging() else ""))
@@ -308,7 +309,8 @@ func show_keyring() -> void:
 func show_weapons(ids: Array = [], from := 0) -> void:
 	var pl := Game.player as Player
 	if ids.is_empty() and pl != null and not pl.weapons.is_empty():
-		ids = [pl.weapons[pl.current]] + pl.weapons.filter(func(x: Variant) -> bool: return x != pl.weapons[pl.current])
+		var held := pl.arms.in_hand()
+		ids = ([held] if held != "" else []) + pl.weapons.filter(func(x: Variant) -> bool: return x != held)
 	_overlay("weapons", _screens.weapons.bind(ids, from))
 
 

@@ -1,6 +1,6 @@
 extends Node
-## PlayerControls - the mouse and keys. Events (looking, the wheel and 1-9 for weapons, R to reload, E, F for the lamp,
-## G for a tool or bait, P in easy mode) are
+## PlayerControls - the mouse and keys. Events (looking, the wheel and 1-9 for weapons, B to put the gun drawn in the
+## pack, R to reload, E, F for the lamp, G for a tool or bait, P in easy mode) are
 ## handled as they come; what is held down (move keys, dash, jump, fire, right button to zoom) is read when the
 ## player's frame asks. The mouse only aims and fires while it is captured (not over a panel).
 class_name PlayerControls
@@ -19,11 +19,11 @@ func _unhandled_input(ev: InputEvent) -> void:
 		pl.eye.turn(ev.relative)
 		pl.arms.sway(ev.relative)
 	elif ev is InputEventMouseButton and ev.pressed:
-		var n: int = pl.weapons.size()
+		var n: int = pl.weapons.size()                # the guns ready, round and round; from empty hands, the first or the last
 		if ev.button_index == MOUSE_BUTTON_WHEEL_UP:
-			pl.arms.equip((pl.current + 1) % max(1, n))
+			pl.arms.equip(0 if pl.current < 0 else (pl.current + 1) % max(1, n))
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-			pl.arms.equip((pl.current - 1 + n) % max(1, n))
+			pl.arms.equip(n - 1 if pl.current < 0 else (pl.current - 1 + n) % max(1, n))
 	elif ev is InputEventKey and ev.pressed and not ev.echo:
 		if ev.keycode >= KEY_1 and ev.keycode <= KEY_9 and ev.keycode - KEY_1 < pl.weapons.size():
 			pl.arms.equip(ev.keycode - KEY_1)
@@ -45,6 +45,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 			pl.eye.toggle_lamp()
 		elif ev.is_action("tool"):                     # G: set down or throw the last tool or bait used (PlayerTools)
 			PlayerTools.use_last(pl)
+		elif ev.is_action("stow"):                     # B: the gun drawn into the pack, the hands left empty (PlayerStow)
+			PlayerStow.stow(pl)
 
 
 func move_vector() -> Vector2:

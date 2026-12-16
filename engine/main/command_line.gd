@@ -54,9 +54,11 @@ func _process(_dt: float) -> void:
 			main.player.pitch = deg_to_rad(float(args["pitch"]))
 		if args.has("nohud"):
 			main.hud.visible = false
-		if args.has("wield"):                       # --wield=<weapon>: given it, and it in hand
-			main.player.give_weapon(str(args["wield"]))
-			main.player.equip(main.player.weapons.find(str(args["wield"])))
+		if args.has("wield"):                       # --wield=<weapon>[,<weapon>...]: given them, the last in hand
+			var ws: PackedStringArray = str(args["wield"]).split(",")
+			for wid in ws:
+				main.player.give_weapon(wid)
+			main.player.equip(main.player.weapons.find(ws[ws.size() - 1]))
 		if args.has("swing") and "," in str(args["swing"]):      # --swing=<chop|slash>,<seconds>: the hand held that far into one
 			var sw: PackedStringArray = str(args["swing"]).split(",")
 			main.player.arms.melee.hold_at(sw[0], float(sw[1]))

@@ -1,8 +1,9 @@
 extends Area3D
 ## Pickup - anything you take by walking into it: treasure, health, armour, ammunition, key cards, weapons, gear. One
 ## set down to stay ("placed": a Wet Floor sign, PlayerTools) is taken up with E instead.
-## Defined in a game's defs (items) and placed by a level. What goes in the pack (treasure, a weapon found with both
-## hands full, gear for a place already worn) must fit, or it is left where it lies (Carrying, SPEC.md 5.17).
+## Defined in a game's defs (items) and placed by a level. What goes in the pack (treasure, gear for a place already
+## worn) must fit, or it is left where it lies (Carrying, SPEC.md 5.17). A weapon found with every hand full asks what to
+## do (PlayerHandsFull), and the choice takes it with take_in_hand or take_into_pack.
 class_name Pickup
 
 var level: Level
@@ -14,6 +15,7 @@ var _armed := 0.5
 var _rest := false          # lying on a shelf, in a case or on the floor: it does not hover or turn
 var _refused := false       # too much to carry, and said so: not said again until the player steps off it
 var _away := false          # laid down by the player ("dropped"): not taken by touch until they have stepped off it
+var _offered := false       # a weapon with every hand full, and asked what to do: not asked again until they step off it
 
 
 func setup(lv: Level, entry: Dictionary, kit_id: String) -> void:
@@ -100,6 +102,7 @@ func _process(dt: float) -> void:
 		elif not overlaps_body(pl):
 			_refused = false
 			_away = false
+			_offered = false
 
 
 func _on_body(b: Node) -> void:
@@ -138,6 +141,11 @@ func _take() -> void:
 	var name: String = d.get("name", d.get("id", "something"))
 	var goes := ""                                   # where it goes, for what the pack holds: Carrying.place_for
 	var fits: bool = d.get("kind") == "fitting" and pl.arms.fit.fits(str(d.get("item", "")), pl.weapons)      # a box magazine for a gun carried
+	if _hands_full(pl):                              # a new gun with every hand full: ask (the world waits)
+		if not _offered:
+			_offered = true
+			PlayerHandsFull.offer(pl, self)
+		return
 	if d.get("kind", "treasure") in ["treasure", "gear"] or (d.get("kind") == "fitting" and not fits) \
 			or (d.get("kind") == "weapon" and not pl.weapons.has(d.get("weapon", ""))):
 		goes = Carrying.place_for(pl, d)
@@ -175,12 +183,8 @@ func _take() -> void:
 			Game.give_key(d.get("color", "red"))
 			Game.say("%s card. Somebody's whole career, once." % str(d.get("color", "red")).capitalize(), "key")
 		"weapon":
-			if goes == "pack":
-				_stow()
-				Game.say(_words("stowed", "%s: in the pack.") % name, "key")
-			else:
-				pl.give_weapon(d.get("weapon", ""))
-				Game.say(name, "key")
+			pl.give_weapon(d.get("weapon", ""))      # into a free hand, drawn (a full hand asked first: _hands_full)
+			Game.say(name, "key")
 		"fitting":                                   # fitted to its gun for life, if it is carried; else in the pack
 			if fits:
 				pl.arms.fit.fit(str(d.get("item", "")), pl.weapons)
@@ -198,6 +202,36 @@ func _take() -> void:
 			else:
 				_stow()
 				Game.say(_words("stowed", "%s: in the pack.") % name, "key")
+	_taken()
+
+
+## A gun not carried, found with every hand full (and the game counting hands).
+func _hands_full(pl: Player) -> bool:
+	return d.get("kind") == "weapon" and not pl.weapons.has(d.get("weapon", "")) and Carrying.limited() \
+		and pl.weapons.size() >= Carrying.slots(pl.gear)
+
+
+## Chosen with every hand full (PlayerHandsFull): the gun into a hand, at place `at` on the wheel, drawn, with the
+## ammunition found with it.
+func take_in_hand(at: int) -> void:
+	if is_queued_for_deletion():
+		return
+	Game.player.arms.give_weapon(str(d.get("weapon", "")), at)
+	Game.say(str(d.get("name", "")), "key")
+	_taken()
+
+
+## ... or into the pack, as anything that goes there (its bulk).
+func take_into_pack() -> void:
+	if is_queued_for_deletion():
+		return
+	_stow()
+	Game.say(_words("stowed", "%s: in the pack.") % str(d.get("name", "")), "key")
+	_taken()
+
+
+## Taken: its sound, points, effects, flag and tag, said on the bus, and gone.
+func _taken() -> void:
 	LM.sound(d.get("sound", "pickup"))
 	if int(d.get("points", 0)) != 0:               # the character's points (Points: Reward Points)
 		Points.add(int(d["points"]))

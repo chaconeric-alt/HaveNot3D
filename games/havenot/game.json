@@ -561,9 +561,16 @@
   "lamp": true,
   "level": 1
  },
- "carrying": {"slots": 2, "pack": 12, "ammo_start": 0.5, "ammo_free": 0.25, "meds": 3, "doses": 4},
+ "carrying": {"slots": 4, "pack": 12, "ammo_start": 0.5, "ammo_free": 0.25, "meds": 3, "doses": 4},
  "words": {
-  "carry_title": "WHAT YOU CARRY", "carry_button": "What you carry   (I)", "carry_hand": "IN HAND", "carry_worn": "WORN",
+  "carry_title": "WHAT YOU CARRY", "carry_button": "What you carry   (I)", "carry_hand": "READY (mouse wheel)", "carry_worn": "WORN",
+  "hands_empty": "HANDS EMPTY (wheel to draw)", "stow_none": "Nothing in hand to put away.",
+  "stow_cannot": "The %s does not go in the pack.", "stow_full": "No room in the pack for the %s.",
+  "stow_done": "%s: in the pack. Hands empty.", "take_out_button": "Take out: %s",
+  "take_out_full": "Every hand is full: put one in the pack first (B).", "take_out_done": "%s: ready.",
+  "full_kicker": "FOUND", "full_text": "Every hand is full. Pack: %d of %d.", "full_in_hand": "In hand: %s.",
+  "full_swap_pack": "Take the %s; put your %s in the pack", "full_swap_drop": "Drop your %s; take the %s",
+  "full_to_pack": "Put the %s in the pack",
   "carry_pack": "PACK", "carry_keys": "KEYS AND PASSES FOR HERE", "carry_back": "Back   (I or Esc)",
   "carry_more": "On your key ring as well: %d from %d other places.", "carry_keyring": "Key ring   (K)",
   "keyring_title": "KEY RING", "keyring_card": "%s key card", "keyring_none": "Nothing yet: no keys, no passes, no cards.",

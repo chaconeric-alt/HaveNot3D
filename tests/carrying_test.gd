@@ -1,7 +1,8 @@
 extends SelfTestPart
 ## Carrying (SPEC.md 5.17), with the game's limits on (the self-test lifts them everywhere else: Debug.carry_anything).
 ## A treasure that does not fit the pack is left where it lies and nothing is paid; with room in the pack it is taken;
-## a weapon found with both hands full goes into the pack; a weapon in hand and one in the pack can be laid down
+## the guns ready and the pack (CarryingWeapons: four hands, a gun found with every hand full asks what to do, B puts
+## the gun drawn in the pack, one is taken out again); a weapon in hand and one in the pack can be laid down
 ## (PlayerDrop), and are not taken back until the player has stepped off them; gear is worn, and a backpack makes the
 ## pack bigger. Each
 ## thing is dropped at the player's feet (made while playing). Afterwards the run and the player are put back as they
@@ -18,7 +19,7 @@ func run() -> void:
 	var gear_was: Array = pl.gear.duplicate()
 	Debug.carry_anything = false
 	await _full_pack()
-	await _hands_full()
+	await CarryingWeapons.new(self).run()
 	await _lay_down()
 	await _gear()
 	await _keyring()
@@ -43,20 +44,6 @@ func _full_pack() -> void:
 	Game.haul.clear()
 	await frames(4)
 	say(not is_instance_valid(n) and int(Game.haul.get(t, 0)) == 1 and Game.credits > credits, "  with room made, it is taken (pack %d of %d)" % [Carrying.used(), Carrying.capacity(pl.gear)])
-
-
-## With both hands full, a weapon found goes into the pack, not into a hand.
-func _hands_full() -> void:
-	var item := _item("weapon")
-	var found: String = LM.defs["items"][item]["weapon"]
-	var held: Array = LM.defs.get("weapons", {}).keys().filter(func(w: String) -> bool: return w != found).slice(0, Carrying.slots(pl.gear))
-	pl.arms.weapons = held
-	pl.equip(0)
-	Game.haul.clear()
-	var n := _drop(item)
-	await frames(40)
-	say(not is_instance_valid(n) and not pl.weapons.has(found) and int(Game.haul.get(item, 0)) == 1,
-		"with both hands full (%s), a weapon found (%s) goes into the pack (pack %d)" % [", ".join(held), found, Carrying.used()])
 
 
 ## Laid down from the inventory (Eric's playtesters, 14 Dec): a weapon in hand (not the last) and the one in the pack,

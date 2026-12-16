@@ -2,7 +2,9 @@ extends Node
 ## PlayerWeapons - what the player carries and fires: the weapons (ids into defs/weapons), ammo by kind, the one in
 ## hand and its model in the camera's hand, its kick (recoil, and the view's climb), and firing: hitscan rays or
 ## projectiles, with spread, pellets and fall-off as the weapon's def says, or a blow (PlayerMelee). A gun with a
-## magazine fires from it and reloads (PlayerMagazines). A shot is heard by every actor in the level.
+## magazine fires from it and reloads (PlayerMagazines). A shot is heard by every actor in the level. The hands can be
+## empty (`current` -1: a gun put in the pack with B, PlayerStow, which also takes one out of the hands), the guns
+## still ready on the wheel; `in_hand()` is the gun drawn, "" for none.
 class_name PlayerWeapons
 
 const NOISE := 30.0              # metres a shot carries, for a weapon whose def does not say (its "noise"; 0 is silent)
@@ -10,7 +12,7 @@ const MAX_CLIMB := 20.0          # degrees the view can climb with a burst: past
 var pl: Player
 var weapons: Array = []
 var ammo: Dictionary = {}
-var current := 0
+var current := 0                  # the gun drawn, an index into `weapons`; -1, the hands empty
 var recoil := 0.0
 var climb := 0.0                  # radians the view has climbed with the last shots (a weapon's `climb`), sinking back
 var mags: PlayerMagazines         # the rounds loaded in each gun with a magazine, and reloading
@@ -51,24 +53,26 @@ func carry(ws: Array, am: Dictionary) -> void:
 	mags.loaded = {}
 	current = 0
 	if weapons.is_empty():
-		for m in [_vm, _vm2]:
-			if m:
-				m.queue_free()
-		_vm = null
-		_vm2 = null
-		Game.changed.emit()
+		disarm()
 	else:
 		equip(0)
 
 
 func weapon() -> Dictionary:
-	if weapons.is_empty():
+	if in_hand() == "":
 		return {}
 	return fit.def_of(weapons[current])
 
 
+## The gun drawn, "" with the hands empty.
+func in_hand() -> String:
+	return str(weapons[current]) if current >= 0 and current < weapons.size() else ""
+
+
+## Draw the i-th gun ready; below 0, or none ready, the hands are left empty.
 func equip(i: int) -> void:
-	if weapons.is_empty():
+	if weapons.is_empty() or i < 0:
+		disarm()
 		return
 	current = clampi(i, 0, weapons.size() - 1)
 	mags.stop()
@@ -79,53 +83,43 @@ func equip(i: int) -> void:
 		if m:
 			m.queue_free()
 	var w := weapon()
-	_vm = _hand_model(w, Vector3.ZERO)
-	_vm2 = _hand_model(w, Vector3(-2.0 * LM.vec(w.get("hold"), Vector3(0.26, 0, 0)).x, 0, 0)) if w.get("pair", false) else null   # a pair: the other hand's
+	_vm = PlayerHandModel.make(pl, w, Vector3.ZERO)
+	_vm2 = PlayerHandModel.make(pl, w, Vector3(-2.0 * LM.vec(w.get("hold"), Vector3(0.26, 0, 0)).x, 0, 0)) if w.get("pair", false) else null   # a pair: the other hand's
 	_switch = 1.0
 	Game.changed.emit()
 
 
-## The gun's model in the hand (seen by the camera, not lit by your own lamp: layer 2), `at` from the right hand.
-func _hand_model(w: Dictionary, at: Vector3) -> Node3D:
-	var m := LM.spawn_model(w.get("kit", pl.level.kit_id), w.get("model", ""))
-	m.rotation.y = PI
-	m.scale = Vector3.ONE * w.get("scale", 1.0)
-	m.position = at
-	pl.hold.add_child(m)
-	_no_shadow(m)
-	_layer(m, 2)
-	return m
+## The hands empty (a gun put in the pack, the last one laid down): nothing drawn; the wheel or 1 to 9 draws one again.
+func disarm() -> void:
+	current = -1
+	mags.stop()
+	trigger.stop()
+	for m in [_vm, _vm2]:
+		if m:
+			m.queue_free()
+	_vm = null
+	_vm2 = null
+	Game.changed.emit()
 
 
-func _layer(n: Node, mask: int) -> void:
-	if n is VisualInstance3D:
-		n.layers = mask
-	for c in n.get_children():
-		_layer(c, mask)
-
-
-func _no_shadow(n: Node) -> void:
-	if n is GeometryInstance3D:
-		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	for c in n.get_children():
-		_no_shadow(c)
-
-
-func give_weapon(id: String) -> void:
+## A gun taken ready (found, or out of the pack), at place `at` on the wheel (the end if -1), and drawn; `with_ammo`,
+## the ammunition found with it (its def's `pickup_ammo`). One already ready gives its ammunition, or makes a pair.
+func give_weapon(id: String, at := -1, with_ammo := true) -> void:
 	if id == "" or weapons.has(id):
 		var w := LM.get_def("weapons", id)
 		if id != "" and fit.pair(id):                # the same one-handed gun again, and Two Guns: a pair
 			Game.say(str(LM.game.get("words", {}).get("paired", "%s: a pair now, one in each hand.")) % str(w.get("name", id)), "key")
-			if weapons[current] == id:
+			if in_hand() == id:
 				equip(current)
-		if w.has("ammo") and w["ammo"] != null:
+		if w.has("ammo") and w["ammo"] != null and with_ammo:
 			add_ammo(w["ammo"], int(w.get("pickup_ammo", 10)))
 		return
-	weapons.append(id)
+	var i := weapons.size() if at < 0 or at > weapons.size() else at
+	weapons.insert(i, id)
 	var w2 := LM.get_def("weapons", id)
-	if w2.get("ammo") != null:
+	if w2.get("ammo") != null and with_ammo:
 		add_ammo(w2["ammo"], int(w2.get("pickup_ammo", 10)))
-	equip(weapons.size() - 1)
+	equip(i)
 
 
 ## Something takes ammunition from the gun in hand (a latcher's theft): up to n of its kind, none if it takes none.
@@ -160,24 +154,24 @@ func cooled() -> bool:
 	if _cool > 0.0:
 		return false
 	var w := weapon()
-	return not (PlayerMagazines.has_mag(w) and mags.reloading(weapons[current]) and not mags.can_fire(weapons[current], w))
+	return not (PlayerMagazines.has_mag(w) and mags.reloading(in_hand()) and not mags.can_fire(in_hand(), w))
 
 
 ## R: reload the gun in hand, if it has a magazine with room in it and ammo to fill it.
 func reload() -> bool:
 	var w := weapon()
-	return PlayerMagazines.has_mag(w) and mags.start(weapons[current], w)
+	return PlayerMagazines.has_mag(w) and mags.start(in_hand(), w)
 
 
 ## Shots in the magazine of the gun in hand; -1 for a gun without one.
 func in_magazine() -> int:
 	var w := weapon()
-	return mags.shots(weapons[current], w) if PlayerMagazines.has_mag(w) else -1
+	return mags.shots(in_hand(), w) if PlayerMagazines.has_mag(w) else -1
 
 
 ## Is the gun in hand being reloaded?
 func is_reloading() -> bool:
-	return not weapons.is_empty() and mags.reloading(weapons[current])
+	return in_hand() != "" and mags.reloading(in_hand())
 
 
 ## How far the view is kicked up this frame, in radians: the last shot's kick and the climb of the shots before.
@@ -203,7 +197,7 @@ func aim_zooms() -> bool:
 
 ## Q: charge the gun in hand's next shot (`hot_shot`, PlayerTrigger). False if it cannot be.
 func charge() -> bool:
-	return not weapons.is_empty() and not pl.safe() and trigger.charge(weapons[current], weapon())
+	return in_hand() != "" and not pl.safe() and trigger.charge(in_hand(), weapon())
 
 
 ## The spread the next shot of `w` would have, in radians: wider with recoil, tighter with a laser's beam (PlayerSights);
@@ -260,8 +254,8 @@ func step(dt: float, zoom: float, bob: float, pressing: bool) -> void:
 	var w := weapon()
 	var hp_off := LM.vec(w.get("hold"), Vector3(0.26, -0.24, -0.5))
 	if not w.is_empty():
-		mags.tick(dt, weapons[current], w)
-		trigger.tick(dt, weapons[current], w)
+		mags.tick(dt, in_hand(), w)
+		trigger.tick(dt, in_hand(), w)
 	var r := mags.pose()                             # reloading: the gun dips, tips and comes back
 	pl.hold.position = melee.step(dt) + hp_off + Vector3(-_sway.x + cos(bob) * 0.012, _sway.y + abs(sin(bob)) * 0.014 - _switch * 0.4 - zoom * 0.5 - r * 0.16, recoil * 0.07)      # zoomed: the gun drops out of the scope's view
 	pl.hold.visible = zoom < 0.85
@@ -299,7 +293,7 @@ func _empty(kind: String, change := true) -> void:
 ## with a wait of its own. False if it has none, or cannot fire now.
 func fire_alt() -> bool:
 	var aid: Variant = weapon().get("alt")
-	if aid == null or pl.safe() or _alt_cool > 0.0 or mags.reloading(weapons[current]):
+	if aid == null or pl.safe() or _alt_cool > 0.0 or mags.reloading(in_hand()):
 		return false
 	var a := LM.get_def("weapons", str(aid))
 	var cool := _cool
@@ -311,7 +305,7 @@ func fire_alt() -> bool:
 
 func fire(w: Dictionary, wid := "") -> bool:
 	if wid == "":
-		wid = weapons[current]
+		wid = in_hand()
 	if not _take_shot(w, wid):
 		trigger.end_burst()
 		return false
@@ -359,7 +353,7 @@ func _take_shot(w: Dictionary, wid: String) -> bool:
 	var per: int = int(w.get("per_shot", 1))
 	if kind != null:
 		if ammo.get(kind, 0) < per:
-			_empty(kind, wid == weapons[current])         # a mount out of its ammunition leaves the gun in hand
+			_empty(kind, wid == in_hand())                # a mount out of its ammunition leaves the gun in hand
 			return false
 		ammo[kind] -= per
 	return true

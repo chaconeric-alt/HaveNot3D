@@ -75,7 +75,7 @@ func step(dt: float) -> Vector3:
 	if not _blow.is_empty() and _t >= due:
 		var b := _blow
 		_blow = {}
-		if pl.arms.weapons.size() > pl.arms.current and pl.arms.weapons[pl.arms.current] == b["wid"]:
+		if pl.arms.in_hand() == b["wid"]:
 			_land(b["w"], b["wid"], b["mul"])
 	var p := pose_at(_style, _t)
 	shift = p[0]

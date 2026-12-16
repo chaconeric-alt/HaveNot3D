@@ -74,7 +74,7 @@ const CONTROLS := [
 	["MOVING", [["Move", "move_forward move_left move_back move_right"], ["Look around", "=Mouse"], ["Jump", "jump"],
 		["Dash", "dash"]]],
 	["FIGHTING", [["Fire", "fire"], ["Aim (zoom in)", "=Hold the right mouse button"],
-		["Change weapon", "=1 to 9, or the mouse wheel"], ["Reload", "reload"], ["Use a med pack", "med"], ["Charge the next shot", "hot_shot"], ["Fire the gun's mount", "alt_fire"],
+		["Change weapon", "=1 to 9, or the mouse wheel"], ["Put the weapon in hand in the pack", "stow"], ["Reload", "reload"], ["Use a med pack", "med"], ["Charge the next shot", "hot_shot"], ["Fire the gun's mount", "alt_fire"],
 		["Lock on (smart sight, aiming)", "lock"]]],
 	["USING THINGS", [["Use, open, talk, pick up", "use"], ["Lamp on or off", "flashlight"],
 		["Set down or throw your last tool or bait", "tool"], ["Map: small or large", "map"],
@@ -149,12 +149,13 @@ func inventory() -> void:
 	var pl: Player = Game.player
 	var w: Dictionary = LM.game.get("words", {})
 	box.add_child(style.label(str(w.get("carry_title", "WHAT YOU CARRY")), 44, style.accent))
-	var hand: Array = []
+	var hand: Array = []                             # the guns ready on the wheel, the one drawn marked
 	for wid in pl.weapons:
 		var wd := LM.get_def("weapons", wid)
 		var am: Variant = wd.get("ammo")
-		hand.append(str(wd.get("name", wid)) + ("" if am == null else "   %d %s" % [int(pl.ammo.get(am, 0)), am]))
-	_carry_part(str(w.get("carry_hand", "IN HAND")), hand)
+		hand.append(("▸ " if wid == pl.arms.in_hand() else "   ") + str(wd.get("name", wid)) + ("" if am == null else "   %d %s" % [int(pl.ammo.get(am, 0)), am]))
+	var ready := "   %d / %d" % [pl.weapons.size(), Carrying.slots(pl.gear)] if Carrying.limited() else ""
+	_carry_part(str(w.get("carry_hand", "IN HAND")) + ready, hand)
 	_carry_part(str(w.get("carry_worn", "WORN")), pl.gear.map(func(id: Variant) -> String: return _item_name(str(id))))
 	var pack: Array = []
 	for id in Game.haul:
@@ -167,6 +168,8 @@ func inventory() -> void:
 	for b in PlayerTools.buttons(pl, style, hud.begin_play):      # set down or throw a tool or bait carried
 		box.add_child(b)
 	for b in PlayerDoses.buttons(pl, style, hud.begin_play):      # take a dose carried
+		box.add_child(b)
+	for b in PlayerStow.buttons(pl, style, hud.show_inventory):   # take a gun out of the pack, ready (PlayerStow)
 		box.add_child(b)
 	var lay := HFlowContainer.new()                  # lay things down to clear space (PlayerDrop), side by side
 	for b in PlayerDrop.buttons(pl, style, hud.show_inventory):

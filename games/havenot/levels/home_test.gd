@@ -2,8 +2,8 @@ extends SelfTestPart
 ## The bunker's own test (it runs instead of the standard parts): every piece of furniture that does something does it,
 ## what is brought home is banked and put on show, the robot is repaired only with the parts, furnishings can be bought,
 ## put down, taken back, and are there after a reload, the vault door opens, the lift has somewhere to go, and the rack
-## is the loadout: the lift takes what the character chose, as far as two hands hold it, and a sling from the outfitter
-## makes three; a new scavenger is made at the ledger (an origin, the mutations rolled and rolled again, skill points)
+## is the loadout: the lift takes what the character chose, as far as four hands hold it, and a sling from the outfitter
+## makes five; a new scavenger is made at the ledger (an origin, the mutations rolled and rolled again, skill points)
 ## and is that character from then on; healing costs time at the bed or money at the medical station, and coming home
 ## hurt the bunker asks which (home_healing.gd); ammunition comes home, goes out with the guns and is bought at the
 ## outfitter (home_ammo.gd); med packs are bought at the medical station, go out and come back, and heal on H
@@ -100,10 +100,10 @@ func _coming_home() -> void:
 	say(hm.shown_count() == 0, "an empty bunker shows nothing on the rack, the stand or in the case")
 	say(not hm.can_repair() and not hm.repair(), "the robot cannot be repaired without the parts")
 	say(not (hm.robot is Actor) and hm.robot != null, "  and is a wreck in the cradle")
-	Profile.bank(500, ["handgun", "scattergun", "plasma"], 50.0, {"circuit": 3, "fuel_cell": 2, "crystal": 2, "statuette": 1, "chips": 4})
+	Profile.bank(500, ["handgun", "scattergun", "plasma", "arc", "varja"], 50.0, {"circuit": 3, "fuel_cell": 2, "crystal": 2, "statuette": 1, "chips": 4})
 	hm.show_off()
 	await frames(2)
-	say(hm.shown_count() == 3 + 1 + 3, "what is brought home goes on show: 3 weapons, a vest, 3 trophies (%d things)" % hm.shown_count())
+	say(hm.shown_count() == 5 + 1 + 3, "what is brought home goes on show: 5 weapons, a vest, 3 trophies (%d things)" % hm.shown_count())
 	say(hm.can_repair() and hm.repair(), "with 3 circuit boards and 2 fuel cells the robot is repaired")
 	await frames(5)
 	say(hm.robot is Actor and (hm.robot as Actor).off_duty and Profile.count("circuit") == 0, "  it is up, it is off duty, and the parts are used")
@@ -170,7 +170,8 @@ func _furnishing() -> Array:
 	return saved
 
 
-## The vault door rolls open; the lift has somewhere to go and takes what was brought home, as far as two hands hold it.
+## The vault door rolls open; the lift has somewhere to go and takes what was brought home, as far as four hands hold it
+## (five guns came home: Eric, 15 Dec, four ready on the mouse wheel).
 func _vault_and_lift() -> void:
 	var hm: Home = level.home
 	var vault := Vector2i(-1, -1)
@@ -189,8 +190,8 @@ func _vault_and_lift() -> void:
 	await _lift_targets(hm)
 	Debug.carry_anything = false                     # the game's own limits, for the armoury
 	var cfg := _outfit()
-	say(cfg["weapons"] == ["handgun", "scattergun"] and cfg["armor"] == 50.0 and cfg["ammo"]["shells"] > 0,
-		"leaving by the lift takes what was brought home, as far as two hands hold it: %s, armour %d, %s" % [cfg["weapons"], cfg["armor"], cfg["ammo"]])
+	say(Carrying.slots([]) == 4 and cfg["weapons"] == ["handgun", "scattergun", "plasma", "arc"] and cfg["armor"] == 50.0 and cfg["ammo"]["shells"] > 0,
+		"leaving by the lift takes what was brought home, as far as four hands hold it: %s, armour %d, %s" % [cfg["weapons"], cfg["armor"], cfg["ammo"]])
 	await _loadout()
 	Debug.carry_anything = true
 
@@ -244,14 +245,14 @@ func _lift_threat(hm: Home) -> void:
 		"  its written installations at the highest threat level opened (3), or at one chosen below it (2); one not opened (5) is not offered (%d places)" % at_top.size())
 
 
-## The rack is the loadout: choose within two hands; a sling bought from the outfitter makes three; come home with that
+## The rack is the loadout: choose within four hands; a sling bought from the outfitter makes five; come home with that
 ## load and it is the load next time.
 func _loadout() -> void:
 	var hm: Home = level.home
 	Profile.leave("scattergun")
-	say(Profile.carry("plasma") and not Profile.carry("scattergun"), "at the rack: the scattergun left, the plasma musket taken; a third gun does not fit two hands")
+	say(Profile.carry("varja") and not Profile.carry("scattergun"), "at the rack: the scattergun left, the Varja taken; a fifth gun does not fit four hands")
 	var cfg := _outfit()
-	say(cfg["weapons"] == ["handgun", "plasma"] and cfg["ammo"]["cells"] > 0 and cfg["ammo"]["shells"] == 0, "  and the lift takes that: %s, %s" % [cfg["weapons"], cfg["ammo"]])
+	say(cfg["weapons"] == ["handgun", "plasma", "arc", "varja"] and cfg["ammo"]["cells"] > 0 and cfg["ammo"]["shells"] == 0, "  and the lift takes that: %s, %s" % [cfg["weapons"], cfg["ammo"]])
 	hm.use_prop(null, "rack")
 	await frames(2)
 	say(Game.hud.in_panel(), "  the rack shows it, with a line to change each")
@@ -264,14 +265,14 @@ func _loadout() -> void:
 	Profile.d["credits"] = 1000
 	say(sling >= 0 and hm.armoury.buy(sling) and not hm.armoury.buy(sling) and Profile.d["gear"].has("sling"), "the outfitter sells a sling, once (%d cr left)" % int(Profile.d["credits"]))
 	Profile.wear("sling")
-	say(Profile.carry("scattergun"), "  worn, it holds a third gun")
+	say(Profile.carry("scattergun"), "  worn, it holds a fifth gun")
 	cfg = _outfit()
-	say(cfg["weapons"].size() == 3 and cfg["gear"] == ["sling"], "  and the lift takes all three and the sling: %s" % [cfg["weapons"]])
+	say(cfg["weapons"].size() == 5 and cfg["gear"] == ["sling"], "  and the lift takes all five and the sling: %s" % [cfg["weapons"]])
 	Profile.bank(0, cfg["weapons"], 50.0, {}, cfg["gear"])
 	var again := _outfit()
 	say(again["weapons"] == cfg["weapons"] and again["gear"] == ["sling"], "coming home with that load, it is the load next time")
 	Profile.take_off("sling")
-	say(Profile.load_of()["weapons"] == ["handgun", "plasma"], "  without the sling, the gun chosen last stays behind")
+	say(Profile.load_of()["weapons"] == ["handgun", "plasma", "arc", "varja"], "  without the sling, the gun chosen last stays behind")
 	_armourer(hm)
 
 
@@ -281,7 +282,7 @@ func _worn_here(hm: Home) -> void:
 	var loaded: int = pl.arms.in_magazine()
 	for i in 10:
 		pl.arms.step(1.0 / 60.0, 0.0, 0.0, true)       # the trigger held for a sixth of a second
-	say(pl.weapons == ["handgun", "plasma"] and pl.arms.in_magazine() == loaded and loaded > 0,
+	say(pl.weapons == ["handgun", "plasma", "arc", "varja"] and pl.arms.in_magazine() == loaded and loaded > 0,
 		"  in the bunker you hold what the rack says (%s), and the trigger does nothing here (%d loaded)" % [pl.weapons, pl.arms.in_magazine()])
 	var with_vest: float = _outfit()["armor"]
 	hm.use_prop(null, "armor")
@@ -375,8 +376,8 @@ func _still_there(saved: Array) -> void:
 		"wounds not healed go with the character: a quarter hurt, they come in at %d of %d (and, not home from a run, are not asked)" % [pl.hp, pl.max_hp])
 	Profile.set_wounds(0.0)
 	var hm: Home = level.home
-	say(hm != null and hm.placed_count() == saved.size() and hm.robot is Actor and hm.shown_count() == 7 and Game.credits == int(Profile.d["credits"]),
-		"after coming back in: the furnishings, the robot, the rack and the credits are as they were left")
+	say(hm != null and hm.placed_count() == saved.size() and hm.robot is Actor and hm.shown_count() == 5 + 1 + 3 and Game.credits == int(Profile.d["credits"]),
+		"after coming back in: the furnishings, the robot, the rack (5 guns, the vest, 3 trophies) and the credits are as they were left")
 	var c: Dictionary = State.character()
 	say(c.get("origin") == "hyena" and bool(c.get("made", false)) and pl.max_hp == 80.0 and not hm.creation.wanted(),
 		"  and the scavenger made at the ledger is still a %s, with %d health; the ledger no longer asks" % [CharacterSheet.origin_name(c), pl.max_hp])

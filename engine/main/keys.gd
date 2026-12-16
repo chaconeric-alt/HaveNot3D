@@ -1,14 +1,15 @@
 extends RefCounted
 ## MainKeys - the actions the game is played with and the keys and buttons that make them (Main defines them once,
 ## at boot). Keys that do one thing outside play (F4 the performance readout, F9 and F10 save and restore, the
-## lighting tests' F1 to F3) are read by the node they belong to, not defined here. The pause screen's Controls list
+## lighting tests' F1 to F3; the bunker's decorating keys, B among them, where B does nothing else) are read by the node
+## they belong to, not defined here. The pause screen's Controls list
 ## (HudScreens.controls) reads the keys from here, so it says what the keys are now.
 class_name MainKeys
 
 const KEYS := {"move_forward": [KEY_W, KEY_UP], "move_back": [KEY_S, KEY_DOWN], "move_left": [KEY_A], "move_right": [KEY_D],
 	"jump": [KEY_SPACE], "dash": [KEY_SHIFT], "use": [KEY_E], "flashlight": [KEY_F], "map": [KEY_TAB],
 	"image_prompt": [KEY_P], "inventory": [KEY_I], "keyring": [KEY_K], "mute": [KEY_M], "tool": [KEY_G], "log": [KEY_L], "reload": [KEY_R], "med": [KEY_H], "hot_shot": [KEY_Q],
-	"alt_fire": [KEY_V], "lock": [KEY_T]}
+	"alt_fire": [KEY_V], "lock": [KEY_T], "stow": [KEY_B]}
 
 
 static func define() -> void:
