@@ -939,12 +939,12 @@
     ],
     "color": [
      1.0,
-     0.6,
-     0.3
+     0.55,
+     0.28
     ],
-    "energy": 0.7,
+    "energy": 1.4,
     "pulse": 0.35,
-    "range": 9.0
+    "range": 13.0
    },
    "model": "models/rt_rubble_crags.glb",
    "name": "The Rubble: Its Crags",
@@ -958,6 +958,20 @@
    "collide": [
     "core"
    ],
+   "light": {
+    "at": [
+     -0.4,
+     4.7,
+     1.6
+    ],
+    "color": [
+     1.0,
+     0.4,
+     0.7
+    ],
+    "energy": 0.9,
+    "range": 8.0
+   },
    "model": "models/rt_rubble_ramp.glb",
    "name": "The Rubble: Its Slope",
    "type": "prop"

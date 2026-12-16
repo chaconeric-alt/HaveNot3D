@@ -20,6 +20,7 @@ from mz import Mesh, T, R
 MATS = {
     'rt_rebar': dict(color=(0.32, 0.17, 0.09), metal=0.6, rough=0.75, shader='worn', grime=0.6),
     'rt_girder': dict(color=(0.42, 0.12, 0.08), metal=0.55, rough=0.55, shader='worn', grime=0.55),
+    'rt_ember': dict(color=(1.0, 0.32, 0.05), emit=(1.0, 0.28, 0.04), energy=3.2, shader='glow', pulse=0.6, flicker=0.25),
 }
 L = 6.0                     # half its length along the arcade
 STEP = 1.1                  # a terrace over the one below
@@ -90,6 +91,28 @@ def _cables(m, rng, n, x0, x1, y0, y1, z_end):
                 (x + rng.uniform(-0.5, 0.5), y + rng.uniform(-0.5, 0.5), end)], 0.02, mat='rubber', seg=4)
 
 
+def _embers(m, rng, spots):
+    """Fires still smouldering in its cracks: glowing lumps tucked where slabs meet, breathing and failing."""
+    for x, y, z in spots:
+        for _ in range(rng.randint(2, 4)):
+            r = rng.uniform(0.07, 0.17)
+            m.ball(r, at=(x + rng.uniform(-0.3, 0.3), y + rng.uniform(-0.3, 0.3), z), seg=5, mat='rt_ember',
+                   scale=(1.0, 1.0, 0.55))
+
+
+def _fascia(m, at, rot):
+    """A shop's fascia come down with the ceiling, leaning on the heap's face, its neon still lit: what the eye finds
+    first down the arcade (Eric's playtesters: "a fairly awesome visual indicating the extreme destruction"). Its face
+    is its local -X."""
+    m.push(T(*at) @ R(*rot))
+    m.box((0.14, 3.6, 1.0), mat='rt_navy', bevel=0.03)
+    for z, ln, y in ((0.42, 3.4, 0.0), (-0.42, 2.1, -0.6)):    # its neon tubes, top and bottom, one snapped short
+        m.box((0.05, ln, 0.05), at=(-0.09, y, z), mat='rt_glow_pk')
+    for k in range(5):                                 # its lettering, bars of light (the mall's brands are pictures)
+        m.box((0.04, 0.42, 0.34), at=(-0.09, -1.3 + k * 0.62, 0.0), mat='glow_cyan' if k != 3 else 'rt_glow_fail')
+    m.pop()
+
+
 def crags():
     rng = random.Random('rt_rubble_crags')
     core = Mesh('core')
@@ -119,8 +142,13 @@ def crags():
             m.box((0.2, 1.4, 0.18), at=(s * (EDGES[0] + 0.08), y, 0.78), rot=(0, s * 8, 0), mat='rt_concrete')
     m.box((3.2, 0.12, 0.7), at=(0.4, 2.4, 4.4), rot=(0, -22, 8), mat='rt_navy')        # a shop's fallen sign
     m.box((2.6, 0.02, 0.18), at=(0.4, 2.33, 4.45), rot=(0, -22, 8), mat='rt_glow_fail')
+    _fascia(m, (-(EDGES[0] + 0.45), -2.6, 0.55), (0, 18, -24))                          # on the west face, off the way up
+    _fascia(m, (EDGES[1] + 0.4, -1.0, STEP + 0.52), (0, 18, 200))                       # on the east, up a terrace
+    _embers(m, rng, [(-EDGES[0] + 0.3, -3.2, STEP + 0.05), (-EDGES[1] + 0.3, 2.4, 2 * STEP + 0.05),
+                     (EDGES[1] - 0.3, -3.0, 2 * STEP + 0.05), (EDGES[0] - 0.3, 2.0, STEP + 0.05),
+                     (-1.2, 2.5, TOP + 0.4), (1.8, 2.5, TOP + 1.2), (-3.5, 2.5, 2.6), (0.2, -3.3, TOP + 0.05)])
     _cables(m, rng, 10, -L, L, -3.5, 3.5, 3.6)
-    return P(m, core, 'The Rubble: Its Crags', [3, 2], light=dict(color=(1.0, 0.6, 0.3), energy=0.7, range=9.0,
+    return P(m, core, 'The Rubble: Its Crags', [3, 2], light=dict(color=(1.0, 0.55, 0.28), energy=1.4, range=13.0,
                                                                    at=(0, 0, 5.2), pulse=0.35))
 
 
@@ -155,7 +183,9 @@ def ramp():
     m.box((0.7, 0.05, 1.2), at=(-0.4, -1.95, TOP + 0.62), rot=(80, 0, 25), mat='rt_glow_fail')
     _robot_bits(m, rng, 3.8, -0.6, height(3.8))
     _cables(m, rng, 6, -L, L, -2.5, 3.5, 3.6)
-    return P(m, core, 'The Rubble: Its Slope', [3, 2])
+    _embers(m, rng, [(x, y, height(x) + 0.03) for x, y in ((-2.8, -1.8), (2.4, 2.2), (3.6, -1.5), (-0.6, 0.8))])
+    return P(m, core, 'The Rubble: Its Slope', [3, 2], light=dict(color=(1.0, 0.4, 0.7), energy=0.9, range=8.0,
+                                                                  at=(-0.4, -1.6, TOP + 1.4)))
 
 
 PROPS = {'rt_rubble_crags': crags, 'rt_rubble_ramp': ramp}

@@ -330,6 +330,22 @@
   "rough": 1.0,
   "shader": "worn"
  },
+ "rt_ember": {
+  "color": [
+   1.0,
+   0.32,
+   0.05
+  ],
+  "emit": [
+   1.0,
+   0.28,
+   0.04
+  ],
+  "energy": 3.2,
+  "flicker": 0.25,
+  "pulse": 0.6,
+  "shader": "glow"
+ },
  "rt_eye_red": {
   "color": [
    1.0,
