@@ -4,6 +4,8 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-12-15
 
+- **GitHub's self-test runs on every push again** (Eric, 15 Dec: "I set the GitHub back to public so we can run GitHub test on any commit for now. I will make it private when we're ready to do the sound settings"). `.github/workflows/selftest.yml` runs on every push and pull request, and by hand, as before; public, its runs cost nothing. Made private, it goes back to main only (its header says how).
+
 - **Four weapons ready on the mouse wheel; B puts one in the pack; a choice when every hand is full** (Eric, 15 Dec: "The character should be able to select between up to 4 carried weapons at once by turning the mouse wheel ... There should be a key to place a selected weapon in the backpack, leaving the character disarmed ... If they do have 4 weapons ready they should get a screen"; branch `weapon-slots`).
   - *Four hands*: HaveNot's `carrying.slots` is 4 (it was 2). The gun sling and the Third Arm mutation still add one each. A gun found with a hand free is taken and drawn, as before.
   - *Empty hands* (engine, `PlayerWeapons`): `current` -1 and `in_hand()` "", `disarm()`, `give_weapon(id, at, with_ammo)` (a gun readied at a place on the wheel). The wheel from empty hands draws the first or the last. The HUD says "HANDS EMPTY". The hand's model is `PlayerHandModel` (`engine/player/hand_model.gd`), out of `PlayerWeapons`.
