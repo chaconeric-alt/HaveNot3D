@@ -77,6 +77,7 @@ func _static_checks() -> void:
 ## The arsenal's ladder (the weapons plan, after Doom): every gun that uses ammunition keeps up at least 1.75 times
 ## the starter gun's damage a second, with its reloads (its damage, pellets and a projectile's blast, at its sustained
 ## rate), and no other gun of no ammunition (the Mall Watch Stunner, whose shot stuns) keeps up more than the starter.
+## A tool that hurts nothing at all (the Tagger Gun: its paint blinds a robot's eye) is no rung of the ladder.
 func _ladder() -> void:
 	var starter: String = str(LM.game.get("player", {}).get("weapons", ["handgun"])[0])
 	var base := _per_second(LM.get_def("weapons", starter))
@@ -88,6 +89,8 @@ func _ladder() -> void:
 			continue
 		var w: Dictionary = LM.get_def("weapons", id)
 		var r := _per_second(w) / base
+		if r <= 0.0:
+			continue
 		if w.get("ammo") == null:
 			free_most = maxf(free_most, r)
 		elif r < least:
