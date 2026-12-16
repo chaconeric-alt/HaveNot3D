@@ -11,6 +11,7 @@ from robotorium_a_words_out import LINES as OUT
 from robotorium_a_insults import WORDS as INSULTS
 from robotorium_a_refuge import WORDS as REFUGE
 from robotorium_a_rubble import WORDS as RUBBLE
+from robotorium_a_caveout import WORDS as CAVEOUT
 
 KICK = 'THE ROBOTORIUM · CONCOURSE A'
 PATH = os.path.join(os.path.dirname(__file__), '..', '..', 'games', 'havenot', 'words', 'robotorium.json')
@@ -54,7 +55,6 @@ LINES = {
     'factory.kicker': "THE INSULT FACTORY",
     'feed.rage': "The doomscrollers' screens go black. They turn round, slowly, and they look at you.",
     'fire.rises': "Far down the East Arcade, the fire shutter grinds up and stays up.",
-    'lz2.not_built': "Landing Zone 2 is not built yet. (The way on is here when it is.)",
     # ------------------------------------------------------------ the ways in and out
     'prompt.lz1': "Back through the A shutter to Landing Zone 1",
     'prompt.staff_door': "Use the staff door",
@@ -70,7 +70,7 @@ LINES = {
     'fire.lift': "Try to lift it",
     'fire.lift_r': "It drops on your fingers. FIRE SHUTTER: DROPPING. FIRE IS NOT A CUSTOMER.",
     'fire.through': "Go through, to Landing Zone 2",
-    'fire.through_r': "The shutter is up. Beyond it the arcade runs on into the dark.",
+    'fire.through_r': "The shutter is up. You duck under it, into the corner of the plate.",
     'prompt.lz2_door': "Use the staff door to Landing Zone 2",
     'lz2_door.title': "STAFF DOOR · LANDING ZONE 2",
     'lz2_door.text': "The end of the Eye in the Sky. STAFF ONLY. A badge reader, and past it Landing Zone 2.",
@@ -370,11 +370,11 @@ LZ1 = {                                                    # Landing Zone 1's wa
 def write():
     with open(PATH, encoding='utf-8') as f:
         words = json.load(f)
-    for k, v in dict(LINES, **TEXTS, **OUT, **INSULTS, **REFUGE, **RUBBLE).items():
+    for k, v in dict(LINES, **TEXTS, **OUT, **INSULTS, **REFUGE, **RUBBLE, **CAVEOUT).items():
         words['rt.a.' + k] = v
     for k, v in LZ1.items():
         words['rt.lz1.' + k] = v
     with open(PATH, 'w', encoding='utf-8') as f:
         json.dump(words, f, ensure_ascii=False, indent=1)
         f.write('\n')
-    print('words: %d lines for Concourse A' % (len(LINES) + len(TEXTS) + len(OUT) + len(INSULTS) + len(REFUGE) + len(RUBBLE) + len(LZ1)))
+    print('words: %d lines for Concourse A' % (len(LINES) + len(TEXTS) + len(OUT) + len(INSULTS) + len(REFUGE) + len(RUBBLE) + len(CAVEOUT) + len(LZ1)))

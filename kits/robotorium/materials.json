@@ -214,13 +214,14 @@
  },
  "rt_chitin": {
   "color": [
-   0.07,
-   0.06,
-   0.06
+   0.24,
+   0.2,
+   0.16
   ],
-  "metal": 0.35,
-  "rough": 0.22,
-  "shader": "flesh"
+  "grime": 0.4,
+  "metal": 0.25,
+  "rough": 0.3,
+  "shader": "worn"
  },
  "rt_chitin_hi": {
   "color": [
@@ -592,6 +593,16 @@
   ],
   "metal": 0.4,
   "rough": 0.12
+ },
+ "rt_lagging": {
+  "color": [
+   0.86,
+   0.6,
+   0.52
+  ],
+  "grime": 0.5,
+  "rough": 0.95,
+  "shader": "worn"
  },
  "rt_lamp_dead": {
   "color": [
@@ -1454,6 +1465,27 @@
   "metal": 1.0,
   "rough": 0.12,
   "shader": "worn"
+ },
+ "rt_silk": {
+  "color": [
+   0.86,
+   0.84,
+   0.76
+  ],
+  "grime": 0.3,
+  "rough": 0.9,
+  "shader": "worn"
+ },
+ "rt_skyglass": {
+  "alpha": 0.35,
+  "color": [
+   0.55,
+   0.62,
+   0.72
+  ],
+  "metal": 0.2,
+  "rough": 0.08,
+  "shader": "glass"
  },
  "rt_steel": {
   "color": [

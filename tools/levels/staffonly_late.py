@@ -1,5 +1,5 @@
 """staffonly_late.py - the kits Staff Only took in last: the Exalted Cup's cafe, the Clinic, the War Bunker (Dec 2026)
-the Robotorium (6 Dec) and Port Liberty (14 Dec). Each has a wing after everything before it, so adding one moved nothing already on the
+the Robotorium (6 Dec; its latest wing, Landing Zone 2 and Concourse B, 16 Dec) and Port Liberty (14 Dec). Each has a wing after everything before it, so adding one moved nothing already on the
 floor: its rooms and furniture (staffonly.kit_wing), its monsters wandering its rooms, and, for a kit that brings its
 monsters and things in a defs file of its own (the Robotorium's defs/robotorium.json), those things on the floor of its
 rooms, three to a cell along the row under their north walls.
@@ -26,6 +26,11 @@ NEWER_MORE = {'port_liberty': [(('pl_atrium', 'pl_affections', 'pl_salon', 'pl_g
                                (('pl_bar', 'pl_pharmacy', 'pl_plaza', 'pl_landing'), lambda n: n in F1_BLUE, 'port_liberty_f1.json'),
                                (('pl_casino', 'pl_arcade', 'pl_vip'), lambda n: n in F2_GREEN, None),
                                (('pl_life', 'pl_iv', 'pl_waste', 'pl_cells', 'pl_auction'), lambda n: n in F2_RED, 'port_liberty_f2.json')]}
+# the Robotorium's latest wing (16 Dec), after every wing before it, so adding it moved nothing: Landing Zone 2's and
+# Concourse B's pieces and Concourse A's hole in the roof, and the monsters and things of defs/robotorium_b.json
+LZ2B = ('rt_cocoon', 'rt_key_switch', 'rt_roof_hole', 'rt_catwalk_fallen', 'rt_walk_broken')
+LAST = {'robotorium': [(('rt_ops', 'rt_cooling', 'rt_machine', 'rt_boutique', 'rt_atrium', 'rt_lobby', 'rt_core', 'rt_service',
+                         'rt_ring'), lambda n: n in LZ2B, 'robotorium_b.json')]}      # (nine rooms: 25 monsters)
 WING_OF = {}                    # a monster's or thing's id -> the further wing it stands in (from NEWER_MORE's defs files)
 # a late kit's wings after its first, after every other wing: the styles and the pieces each took in since its first
 # was laid, so the first moved nothing: the Robotorium's shop fixtures and shop styles (9 Dec), then the shops' wreckage
@@ -48,6 +53,11 @@ def more_wings(kits):
         [k + '+' * (i + 1) for k in NEWER_MORE if k in kits for i in range(len(NEWER_MORE[k]))]
 
 
+def last_wings(kits):
+    """The names of the LAST wings, laid after everything, the lounge's wing too ('robotorium++++')."""
+    return [_last_name(k, i) for k in LAST if k in kits for i in range(len(LAST[k]))]
+
+
 def first_wings(kits):
     """The late kits whose wings come before the further wings: all but NEWER."""
     return [k for k in kits if k not in NEWER]
@@ -58,8 +68,16 @@ def later_styles(k):
 
 
 def in_later_wing(k, n):
-    return any(takes(n) for (_, takes) in MORE.get(k, [])) or any(takes(n) for (_, takes, _) in NEWER_MORE.get(k, []))
-OWN_DEFS = {'robotorium': [('defs', 'robotorium.json')],                  # kit -> its own defs files
+    return any(takes(n) for (_, takes) in MORE.get(k, [])) or any(takes(n) for (_, takes, _) in NEWER_MORE.get(k, [])) \
+        or any(takes(n) for (_, takes, _) in LAST.get(k, []))
+
+
+def _last_name(k, i):
+    """The name of a kit's LAST wing i: after its MORE wings ('robotorium++++')."""
+    return k + '+' * (len(MORE.get(k, [])) + i + 1)
+
+
+OWN_DEFS = {'robotorium': [('defs', 'robotorium.json'), ('defs', 'robotorium_b.json')],      # kit -> its own defs files
             'port_liberty': [('defs', 'port_liberty.json'), ('defs', 'port_liberty_f1.json'), ('defs', 'port_liberty_f2.json')]}
 
 
@@ -71,7 +89,8 @@ def own_defs(load, game_dir, kits):
             continue
         for path in paths:
             d = load(game_dir, *path)
-            wing = next((kid + '+' * (i + 1) for i, w in enumerate(NEWER_MORE.get(kid, [])) if w[2] == path[-1]), None)
+            wing = next((kid + '+' * (i + 1) for i, w in enumerate(NEWER_MORE.get(kid, [])) if w[2] == path[-1]), None) \
+                or next((_last_name(kid, i) for i, w in enumerate(LAST.get(kid, [])) if w[2] == path[-1]), None)
             for aid, a in d.get('actors', {}).items():
                 actors[aid] = a
                 kit_of[aid] = kid
@@ -98,6 +117,14 @@ def lay(S):
         if k in S.LATE_KITS:
             for i, (styles, takes, _) in enumerate(wings):
                 _wing(S, k, k + '+' * (i + 1), list(styles), takes)
+
+
+def lay_last(S):
+    """The LAST wings, after the lounge's: Landing Zone 2's and Concourse B's (16 Dec)."""
+    for k, wings in LAST.items():
+        if k in S.LATE_KITS:
+            for i, (styles, takes, _) in enumerate(wings):
+                _wing(S, k, _last_name(k, i), list(styles), takes)
 
 
 def _wing(S, k, name=None, styles=None, takes=None):

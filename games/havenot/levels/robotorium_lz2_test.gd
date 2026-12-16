@@ -1,0 +1,239 @@
+extends SelfTestPart
+## Landing Zone 2, played by script (it runs instead of the standard parts; the design doc's tab "4-5 Landing Zone 2
+## and Concourse B: area spec", sections 4 and 6). The player is made to last.
+##   The place: its four ways in (from A's fire shutter and its staff door, Lift 2, and back from B), the Ledge and the
+##     balcony under the sky, the gallery round the lounge reached up its stair, the balcony up the Ledge's.
+##   The quiet way and the cocoon: the cocoon burned before a call, its plate dropped; Lubricant, Plain bought at Heavy
+##     Fuel and the winding gear oiled; the car comes up in silence with nothing woken. Then down to the Ground Floor and
+##     back, the level's memory forgotten: a first visit again.
+##   The Long Ride, the loud way: the call panel; at 10 s the planters' roaches awake, at 15 s the first vent bursts,
+##     at 20 s the cocoon hatches the Gamma, at 50 s the car is up and two stragglers come; it opens only when the last
+##     of them is dead.
+##   Alastair: the ride down to the Ground Floor's Lobby 2 behind its show, Lift 2 powered for good (a world flag), the
+##     lobby's shutter open; Lift 2 back up.
+##   The second key: alone, key switch 1 springs back; the Monoids bribed, a Virtuous signalled through the glass and
+##     Alastair asked, each goes to key switch 2; the two keys together, the airlock opens.
+##   The screening: a Qualia Cartridge from the lockbox, and the chamber turns caustic, Compliance at war.
+##   Captured: taken in (the level's detention), weapons in the confiscation locker, the cell sealed; the remorse capsule
+##     lets them out for 25 points, the locker gives the guns back.
+##   Screening off at the booth, and through, cartridge and all, into Concourse B.
+## Then the standard movement part.
+
+
+func replaces_standard() -> bool:
+	return true
+
+
+func w(key: String) -> String:
+	return Words.text("@rt.lz2." + key)
+
+
+func _tough() -> void:
+	pl.max_hp = 100000.0
+	pl.hp = pl.max_hp
+
+
+func run() -> void:
+	_tough()
+	Debug.carry_anything = true
+	await frames(20)
+	_place()
+	await _quiet_way()
+	await _fresh_visit()
+	await _long_ride()
+	await _alastair()
+	await _second_key()
+	await _screening()
+	await _captured()
+	await _through()
+	await runner.part("movement").run()
+
+
+func _ride_actors() -> Array:
+	return (level.things_by_tag.get("ride", []) as Array).filter(func(a: Variant) -> bool:
+		return is_instance_valid(a) and a is Actor and not a.dead)
+
+
+func _kill(list: Array) -> void:
+	for a in list:
+		if is_instance_valid(a) and not a.dead:
+			a.hurt(999999.0, {})
+
+
+func _wait_level(id: String) -> void:
+	var n := 0
+	while (main.level_id() != id or main.travelling()) and n < 1200:
+		await frames(1)
+		n += 1
+	await frames(3)
+	level = main.level
+	pl = main.player
+	_tough()
+
+
+## How many pickups of that kind lie in the level.
+func _lying(kind: String) -> int:
+	return level.get_children().filter(func(n: Node) -> bool:
+		return n is Pickup and is_instance_valid(n) and not n.is_queued_for_deletion() and n.d.get("item", "") == kind).size()
+
+
+# ---------------------------------------------------------------- the quiet way, and the cocoon burned
+func _quiet_way() -> void:
+	var cocoon: Prop = thing("cocoon")
+	cocoon.hurt(500.0, {"type": "fire"})
+	await frames(20)
+	say(Game.has_flag("rt_lz2_cocoon_burned") and _lying("rt_gamma_plate") == 1,
+		"the cocoon burned before any call: the Gamma dies in it, its chitin plate drops")
+	Points.add(10, true)
+	say(await pick(thing("heavy_fuel"), w("fuel.oil")), "Lubricant, Plain bought at the Heavy Fuel kiosk")
+	await frames(40)
+	await take("rt_oil_plain")
+	say(await pick(thing("gear"), w("gear.oil")) and Game.has_flag("rt_lz2_oiled") and not Carrying.carries(pl, "rt_oil_plain"),
+		"  and worked into Lift 2's winding gear")
+	say(await pick(thing("call_panel"), w("call.call")) and Game.has_flag("rt_lz2_called") and not Game.has_flag("rt_lz2_loud"),
+		"the car called, quiet")
+	await frames(51 * 60)
+	var awake := _ride_actors().filter(func(a: Actor) -> bool: return a.awake).size()
+	say(Game.has_flag("rt_lz2_car") and not door(20, 2).is_locked() and awake == 0 and _ride_actors().size() == 9
+		and kinds("rt_gamma").is_empty(), "  the car comes up in silence and opens, nothing woken (%d awake)" % awake)
+
+
+## Down to the Ground Floor and back with the level forgotten: Landing Zone 2 as on a first visit.
+func _fresh_visit() -> void:
+	main.travel("robotorium_ground", "lift2")
+	await _wait_level("robotorium_ground")
+	State.forget_level("robotorium_lz2")
+	main.travel("robotorium_lz2", "a")
+	await _wait_level("robotorium_lz2")
+	say(main.level_id() == "robotorium_lz2" and not Game.has_flag("rt_lz2_oiled") and thing("cocoon") != null
+		and _ride_actors().size() == 9 and door(20, 2).is_locked(), "a first visit again: the cocoon whole, the car below")
+
+
+# ---------------------------------------------------------------- the place
+func _place() -> void:
+	var ways := ["a", "staff", "lift", "b"]
+	var found := ways.filter(func(k: String) -> bool: return not level.arrival(k).is_empty())
+	say(found.size() == ways.size() and int(level.arrival("staff").get("level", 0)) == 1,
+		"four ways in: from A's fire shutter and staff door (on storey 1), Lift 2, and back from B (%s)" % str(found))
+	say(level.cell(1, 21, 0).get("sky", false) and level.cell(13, 21, 0).get("sky", false)
+		and level.cell(20, 19, 1).get("sky", false) and not level.cell(10, 9, 0).get("sky", false),
+		"the Ledge and the smoking balcony are under the sky; the lounge is not")
+	var up := level.path(level.center(Vector2i(10, 12)), level.center(Vector2i(8, 4), 4.0))
+	say(not up.is_empty() and absf(up[-1].y - 4.0) < 1.0, "the gallery round the lounge is reached up its stair (%s)"
+		% (str(up[-1]) if not up.is_empty() else "no way"))
+	var ledge := level.path(level.center(Vector2i(2, 12)), level.center(Vector2i(20, 19), 4.0))
+	say(not ledge.is_empty() and absf(ledge[-1].y - 4.0) < 1.0, "the balcony is reached along the Ledge and up its stair")
+	say(thing("cocoon") != null and thing("cocoon").visible and _ride_actors().size() == 9,
+		"the cocoon hangs over the fountain; six roaches asleep in the planters, three worms in the dead till (%d)"
+		% _ride_actors().size())
+	say(door(20, 2).is_locked() and not Factions.hostile("compliance", "player"),
+		"Lift 2's doors shut, the car below; Compliance is at war with nobody")
+
+
+# ---------------------------------------------------------------- the Long Ride
+func _long_ride() -> void:
+	var start := _ride_actors().size()
+	say(await pick(thing("call_panel"), w("call.call")) and Game.has_flag("rt_lz2_loud"), "the car called, the loud way")
+	await frames(11 * 60)
+	var awake := _ride_actors().filter(func(a: Actor) -> bool: return a.awake).size()
+	say(awake >= 6, "at 10 s the lounge wakes (%d awake)" % awake)
+	await frames(5 * 60)
+	say(_ride_actors().size() >= start + 4, "at 15 s the first vent bursts (%d ride monsters)" % _ride_actors().size())
+	await frames(5 * 60)
+	say(kinds("rt_gamma").size() == 1 and not thing("cocoon").visible, "at 20 s the cocoon hatches the Gamma")
+	_kill(_ride_actors())
+	await frames(31 * 60)
+	say(Game.has_flag("rt_lz2_car_due") and not Game.has_flag("rt_lz2_car") and door(20, 2).is_locked(),
+		"at 50 s the car is up, its doors shut on a lobby with monsters in it (due %s, car %s, locked %s, %d about)"
+		% [Game.has_flag("rt_lz2_car_due"), Game.has_flag("rt_lz2_car"), door(20, 2).is_locked(), _ride_actors().size()])
+	var last := _ride_actors()
+	_kill(last)
+	await frames(30)
+	say(last.size() >= 2 and Game.has_flag("rt_lz2_car") and not door(20, 2).is_locked(),
+		"the last of them dead (%d stragglers), the doors open" % last.size())
+
+
+# ---------------------------------------------------------------- Alastair, down and back
+func _alastair() -> void:
+	var shows: Array = []
+	var seen := func(p: Dictionary) -> void: shows.append(p.get("show", ""))
+	Events.on("travel.show", seen)
+	say(await pick(thing("alastair"), w("alastair.ride")), "Alastair: ride down and back")
+	await _wait_level("robotorium_ground")
+	say(main.level_id() == "robotorium_ground" and shows.has("lift2_down") and State.has_flag("world:rt_lift2")
+		and level.cell_of(pl.global_position) == level.arrival("lift2").get("cell"),
+		"  down to the Ground Floor's Lobby 2 behind its show, Lift 2 powered for good (%s)" % str(shows))
+	say(not door(33, 27).is_locked(), "  Lobby 2's shutter is open: the first shortcut home")
+	go(Vector2i(35, 28))
+	await frames(5)
+	go(Vector2i(37, 28))
+	await _wait_level("robotorium_lz2")
+	say(main.level_id() == "robotorium_lz2" and shows.has("lift2_ride") and Game.has_flag("rt_lz2_car"),
+		"  and back up behind its own show, the car waiting")
+	Events.off("travel.show", seen)
+
+
+# ---------------------------------------------------------------- the second key
+func _second_key() -> void:
+	var k1 := thing("key1")
+	say(await pick(k1, w("key1.turn")) and not Game.has_flag("rt_lz2_open"), "alone, key switch 1 springs back")
+	Points.add(20, true)
+	var pts := Points.held()
+	say(await pick(thing("smoker"), w("monoids.bribe_pts")) and Game.has_flag("rt_lz2_k2_monoid") and Points.held() == pts - 20,
+		"the Monoids on the balcony, bribed with 20 points, send one to key switch 2")
+	say(await pick(thing("glass_panel"), w("glass.flash")) and Game.has_flag("rt_lz2_k2_virtuous"),
+		"a Virtuous robot, signalled through the glass, goes to it on its side")
+	say(await pick(thing("alastair"), w("alastair.key")) and Game.has_flag("rt_lz2_k2_alastair"),
+		"Alastair goes to key switch 2")
+	say(await pick(k1, w("key1.turn")) and Game.has_flag("rt_lz2_open")
+		and level.systems.state.get("lz2_quarantine", "") == "on", "  the two keys together: the airlock opens")
+
+
+# ---------------------------------------------------------------- the screening
+func _screening() -> void:
+	await pick(thing("lockbox"), "Open")
+	await frames(40)
+	await take("rt_qualia")
+	say(Carrying.carries(pl, "rt_qualia"), "a Qualia Cartridge from the lockbox")
+	var hp := pl.hp
+	say(await pick(thing("airlock"), w("airlock.go")) and Game.has_flag("rt_lz2_infected")
+		and not Game.has_flag("rt_lz2_clean") and main.level_id() == "robotorium_lz2",
+		"carrying it, the chamber reads INFECTION DETECTED and does not let the player through")
+	await frames(30)
+	say(pl.hp < hp and Factions.hostile("compliance", "player"), "  the spray burns (%.0f) and Compliance goes to war"
+		% (hp - pl.hp))
+
+
+# ---------------------------------------------------------------- captured
+func _captured() -> void:
+	var guns := pl.weapons.size()
+	Game.run_effects([{"type": "detain"}])
+	await frames(150)
+	var cell := level.cell_of(pl.global_position)
+	say(level.tags["q_cell"].has(cell) and door(22, 18).sealed and pl.weapons.is_empty()
+		and Game.has_flag("stowed:confiscation"),
+		"taken in: the player wakes in the Quarantine Cell (%s), sealed in, %d weapons in the locker" % [cell, guns])
+	_tough()
+	Points.add(30, true)
+	var pts := Points.held()
+	say(await pick(thing("remorse"), w("remorse.take")) and not door(22, 18).sealed and Points.held() == pts - 25,
+		"a capsule of complimentary remorse: the door opens, 25 points kept (%d to %d)" % [pts, Points.held()])
+	go(Vector2i(19, 18))
+	await frames(5)
+	say(await pick(thing("confiscation"), w("confiscation.take")) and pl.weapons.size() == guns,
+		"the confiscation locker gives the weapons back (%d)" % pl.weapons.size())
+	var box := thing("q_evidence")
+	var seized := (level.get_children().filter(func(n: Node) -> bool:
+		return n is Pickup and n.d.get("item", "") == "rt_qualia" and n.global_position.distance_to(box.global_position) < 4.0)).size()
+	await take("rt_qualia")
+	say(seized == 1 and Carrying.carries(pl, "rt_qualia"), "the cartridge was taken as evidence, and is taken back from the bin")
+	Game.run_effects([{"type": "peace", "side": "compliance", "on": "player"}])
+
+
+# ---------------------------------------------------------------- through, cartridge and all
+func _through() -> void:
+	say(await pick(thing("booth"), w("booth.screening")) and Game.has_flag("rt_lz2_screen_off"),
+		"the booth's screening switch hacked off")
+	say(Carrying.carries(pl, "rt_qualia") and await pick(thing("airlock"), w("airlock.go")), "into the chamber with the cartridge")
+	await _wait_level("robotorium_b")
+	say(main.level_id() == "robotorium_b", "  and through into Concourse B")

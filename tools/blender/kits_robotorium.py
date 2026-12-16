@@ -31,6 +31,8 @@ import kits_robotorium_ground2 as GROUND2
 import kits_robotorium_outside as OUTSIDE
 import kits_robotorium_refuge as REFUGE
 import kits_robotorium_rubble as RUBBLE
+import kits_robotorium_caveout as CAVEOUT
+import kits_robotorium_lz2 as LZ2
 import robotorium_wreck_parts as WRECK_PARTS
 import robotorium_retail_parts as RETAIL_PARTS
 import robotorium_schemes as SCHEMES
@@ -428,6 +430,10 @@ PROPS.update(REFUGE.PROPS)                      # Concourse A's door locks and t
 MATS.update(REFUGE.MATS)
 PROPS.update(RUBBLE.PROPS)                      # the mountain of rubble across the East Arcade, climbed (15 Dec)
 MATS.update(RUBBLE.MATS)
+PROPS.update(CAVEOUT.PROPS)                     # the hole the rubble fell through, open to the sky (16 Dec)
+MATS.update(CAVEOUT.MATS)
+PROPS.update(LZ2.PROPS)                         # Landing Zone 2's cocoon and key switches (16 Dec)
+MATS.update(LZ2.MATS)
 MATS.update(OUTSIDE.MATS)
 MATS.update(WRECK_PARTS.MATS)
 MATS.update(RETAIL_PARTS.MATS)

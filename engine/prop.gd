@@ -117,6 +117,15 @@ func _add_solid() -> void:
 	add_child(cs)
 
 
+## Broken: the fact on the bus ("prop.broken": its key, model, tag and the kind of hurt), and its "on_break" effects
+## (Landing Zone 2's cocoon burned with the Gamma inside it: the hatching that would have come does not).
+func _broken(info: Dictionary) -> void:
+	Events.emit("prop.broken", {"key": level.key_of(self), "prop": str(e.get("prop", "")), "tag": str(e.get("tag", "")),
+		"how": str(info.get("type", ""))})
+	if e.get("on_break") is Array:
+		Game.run_effects(e["on_break"], {"prop": self})
+
+
 ## The colour its lock-coloured surfaces glow (an arch's lights).
 func glow(c: Color, k := 2.5) -> void:
 	_lockmat.albedo_color = Color(c.r * k, c.g * k, c.b * k)
@@ -331,6 +340,7 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 	if hp > 0.0:
 		return
 	remove_from_group("breakable")
+	_broken(info)
 	var pos := global_position + Vector3(0, 0.6, 0)
 	level.block(level.cell_of(global_position), false)
 	if e.has("explode"):

@@ -14,7 +14,7 @@ const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale",
 	"height", "center", "eye", "fly", "mount", "still", "sight", "hearing", "wake_sight", "behavior", "keep", "attacks",
 	"flee_below", "flee_text", "barks", "bark_color", "drops", "explode", "sounds", "blood", "clips", "walk_rate",
 	"footfall", "dormant_clip", "startle_time", "startle_text", "lounge", "climb", "aim", "screen", "gait", "bob", "swim",
-	"own_materials", "model_yaw", "model_y", "jelly", "touch", "equalizer", "dance", "trail", "talk", "faction",
+	"own_materials", "model_yaw", "model_y", "jelly", "tint", "touch", "equalizer", "dance", "trail", "talk", "faction",
 	"sides", "split", "fears_light", "makes", "cloak", "drain", "stolen_item", "seals_doors", "regen", "rises", "steals", "avoids",
 	"aloof", "run", "spine", "fears", "drains"]
 const ITEM := ["name", "kind", "value", "amount", "ammo", "color", "weapon", "model", "kit", "scale", "glow", "sound",
@@ -67,7 +67,7 @@ const THING_KINDS := {
 	"actor": ["actor", "still", "alert", "asleep", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
 		"roam", "greet", "faction", "patrol", "keep_to", "hail", "on", "home"],
 	"set": ["set", "scheme", "pictures", "blocks"],      # furniture laid out together (PropSets)
-	"prop": ["prop", "use", "hp", "loot", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
+	"prop": ["prop", "use", "hp", "loot", "on_break", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
 		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip", "broken",
 		"breaks", "unstable", "glide", "pictures", "remake", "scheme", "watch", "feed"],
 	"item": ["item", "y", "rest", "placed", "dropped"],           # and any item def key, to override it for this one

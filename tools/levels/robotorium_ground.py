@@ -121,6 +121,10 @@ L["detention"] = {"by": ["mallwatch"], "cell": "holding", "evidence": "evidence_
                   "text": W('detained'), "do": [fx('seal', tag='holding_door')]}
 
 things.place(F)
+# Lift 2, up to Landing Zone 2 once its attendant has ridden it down (16 Dec): Lobby 2's shutter opens on the same flag
+F.T.add({"lift": [0], "at": [37, 28], "color": [1.0, 0.75, 0.35], "lock": {"flag": ["world:rt_lift2"], "need": W('lift2.need')},
+         "travel": {"level": "robotorium_lz2", "arrive": "lift", "way": "up", "show": "lift2_ride", "text": W('lift2.text')}})
+F.T.add({"start": "lift2", "at": [36, 28], "face": "w"})
 
 F.trigger({"type": "room", "name": "Maintenance Control"}, [flag('rt_found_maintenance'), msg(W('hopper.knock')),
           fx('sound', id='rt_knock')], once=True)

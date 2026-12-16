@@ -64,7 +64,7 @@ func _crossed(pl: Node3D) -> void:
 		return
 	var need: String = spec.get("need", "")
 	if (need == "hurt" and pl.hp >= pl.max_hp) or (need == "armed" and pl.weapons.size() <= 1) or (spec.has("when") and not Game.has_flag(spec["when"])) \
-			or (spec.has("unless") and Game.has_flag(spec["unless"])):
+			or (spec.has("unless") and Game.has_flag(spec["unless"])) or not Interaction.carried_as_asked(spec):
 		if spec.has("idle_text"):
 			Game.say(spec["idle_text"], "info")
 		LM.sound("click", prop.global_position)

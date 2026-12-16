@@ -8,7 +8,7 @@ door, the core reader, and the safe rooms' bolts. Every line is a key into words
 from robotorium_kit import W, msg, flag, fx, opt, panel, read
 
 A = 'a'
-NOT_BUILT = 'robotorium_a_lz2'                    # (no such level yet: the way east says so instead of going)
+LZ2 = 'robotorium_lz2'                              # Landing Zone 2, east of the fire shutter (16 Dec)
 
 
 def w(key):
@@ -46,18 +46,20 @@ def staff_door_lz1():
 
 
 def fire_shutter():
-    """The fire shutter keeps dropping while the Insult Factory composes; stopped, it stays up. Landing Zone 2 is not
-    built yet: the way says so."""
+    """The fire shutter keeps dropping while the Insult Factory composes; stopped, it stays up, and the way on is into
+    Landing Zone 2's Fire Shutter Vestibule."""
     return panel(w('prompt.fire_shutter'), w('fire.title'), w('fire.text'), [
         opt(w('fire.lift'), result=w('fire.lift_r'), unless='rt_a_shutter_up'),
-        opt(w('fire.through'), [msg(w('lz2.not_built'), 'warn')], w('fire.through_r'), when='rt_a_shutter_up')],
+        opt(w('fire.through'), [fx('travel', level=LZ2, arrive='a')], w('fire.through_r'), when='rt_a_shutter_up',
+            close=True)],
         kicker=w('kicker'))
 
 
 def lz2_staff_door():
     """The east Eye in the Sky's end: the staff door into Landing Zone 2, with the badge."""
     return panel(w('prompt.lz2_door'), w('lz2_door.title'), w('lz2_door.text'), [
-        opt(w('lz2_door.go'), [msg(w('lz2.not_built'), 'warn')], w('lz2_door.go_r'), when='rt_staff_badge'),
+        opt(w('lz2_door.go'), [fx('travel', level=LZ2, arrive='staff')], w('lz2_door.go_r'), when='rt_staff_badge',
+            close=True),
         opt(w('staff_door.no_badge'), result=w('staff_door.no_badge_r'), unless='rt_staff_badge')], kicker=w('kicker'))
 
 

@@ -23,6 +23,9 @@ func run() -> void:
 	for ev in log:
 		if ev[0] == "flag.set":
 			flags[ev[1]["name"]] = true
+	for ev in all:                                   # a world flag is seen everywhere: it may have been set, and said,
+		if ev[0] == "flag.set" and str(ev[1]["name"]).begins_with("world:"):    # in a level the run left before this one
+			flags[ev[1]["name"]] = true
 	var set_now: Array = Game.flags.keys() + State.flags_for("world:").keys()
 	var unsaid: Array = set_now.filter(func(f: String) -> bool: return not flags.has(f))
 	say(unsaid.is_empty(), "every flag set was announced (%d flags%s)" % [set_now.size(), "" if unsaid.is_empty() else "; not: %s" % ", ".join(unsaid)])

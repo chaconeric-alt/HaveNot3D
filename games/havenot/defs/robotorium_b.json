@@ -1,0 +1,2546 @@
+{
+ "actors": {
+  "rt_gamma": {
+   "name": "@rt.b.name.gamma",
+   "model": "actors/chatterpillar_tripo.glb",
+   "own_materials": true,
+   "scale": 4.8,
+   "hp": 450,
+   "speed": 5.0,
+   "accel": 34,
+   "radius": 1.1,
+   "height": 2.6,
+   "eye": 2.3,
+   "sight": 22,
+   "hearing": 22,
+   "relentless": true,
+   "behavior": "chaser",
+   "call": 18,
+   "blood": [
+    0.55,
+    0.12,
+    0.1
+   ],
+   "walk_rate": 1.0,
+   "run": {
+    "above": 3.5,
+    "rate": 1.0
+   },
+   "attacks": [
+    {
+     "type": "pounce",
+     "range": 11.0,
+     "min_range": 4.0,
+     "windup": 0.35,
+     "speed": 15,
+     "damage": 24,
+     "knock": 8.0,
+     "recover": 0.3,
+     "recover_miss": 0.8,
+     "cooldown": 5.0,
+     "sound": "chatter",
+     "hit_sound": "swing"
+    },
+    {
+     "type": "melee",
+     "damage": 16,
+     "range": 3.4,
+     "windup": 0.3,
+     "recover": 0.4,
+     "cooldown": 1.1,
+     "knock": 4.0,
+     "sound": "swing"
+    },
+    {
+     "type": "ranged",
+     "projectile": "goo",
+     "damage": 12,
+     "windup": 1.0,
+     "recover": 0.4,
+     "cooldown": 2.6,
+     "range": 16,
+     "muzzle": 1.5,
+     "spread": 3.0,
+     "lead": 0.5,
+     "sound": "spit",
+     "windup_sound": "growl"
+    }
+   ],
+   "climb": {
+    "speed": 6.0,
+    "ceiling": true,
+    "perch": 0.35,
+    "chance": 0.55,
+    "min_dist": 7,
+    "drop_at": 2.2,
+    "drop_damage": 8
+   },
+   "spine": {
+    "bones": [
+     "body1",
+     "body2",
+     "body3",
+     "body4",
+     "body5",
+     "loop1",
+     "loop2",
+     "tail1",
+     "tail2",
+     "tail3",
+     "tail4",
+     "tail5"
+    ],
+    "most": 100,
+    "settle": 2.0
+   },
+   "footfall": {
+    "at": [
+     0.0,
+     0.25,
+     0.5,
+     0.75
+    ],
+    "sound": "chatter",
+    "db": -5,
+    "pitch": 1.0,
+    "reach": 0
+   },
+   "sounds": {
+    "alert": "chatter_alert",
+    "die": "chatter_die"
+   },
+   "faction": "monsters",
+   "talk": {
+    "greet": [
+     "tk-tk-tk-tk-tk",
+     "*clatter*"
+    ],
+    "idle": [
+     "*its blades tap together*",
+     "tktktktktk",
+     "*somewhere inside it, a carriage return*"
+    ],
+    "hurt": [
+     "SKRRREEEK"
+    ],
+    "open": [
+     "It rears up to look at you. Its blades fold and unfold, very fast, as if it is typing something about you."
+    ],
+    "options": [
+     {
+      "label": "Stand very still",
+      "results": [
+       "It types for a while longer. Then it stops, as if it has saved the file, and lowers itself away from you."
+      ]
+     }
+    ]
+   },
+   "sides": {
+    "front": 0.0,
+    "side": 0.5,
+    "back": 0.6
+   },
+   "takes": {
+    "fire": 1.6
+   },
+   "tint": [
+    0.78,
+    0.72,
+    0.66
+   ],
+   "drops": [
+    {
+     "item": "rt_gamma_plate",
+     "chance": 1.0
+    }
+   ]
+  },
+  "rt_reedu": {
+   "name": "@rt.b.name.reedu",
+   "robot": true,
+   "model": "actors/rt_watch_drone.glb",
+   "kit": "robotorium",
+   "hp": 110,
+   "armor": 0.2,
+   "speed": 6.0,
+   "accel": 8,
+   "radius": 0.6,
+   "height": 0.8,
+   "center": 1.6,
+   "eye": 1.65,
+   "fly": true,
+   "mass": 4,
+   "sight": 24,
+   "behavior": "skirmisher",
+   "keep": [
+    4,
+    9
+   ],
+   "blood": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "takes": {
+    "beam": 1.4,
+    "shock": 1.6,
+    "blast": 1.2
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "bolt",
+     "damage": 8,
+     "burst": 1,
+     "burst_gap": 0.1,
+     "windup": 0.6,
+     "recover": 0.4,
+     "cooldown": 2.6,
+     "range": 18,
+     "muzzle": 0.6,
+     "spread": 2.4,
+     "lead": 0.4,
+     "sound": "bolt",
+     "knock": 9.0
+    },
+    {
+     "type": "melee",
+     "damage": 6,
+     "range": 2.2,
+     "windup": 0.35,
+     "recover": 0.4,
+     "cooldown": 2.0,
+     "knock": 2.0,
+     "sound": "swing",
+     "afflict": {
+      "stun": 0.6
+     }
+    }
+   ],
+   "dormant_clip": "dormant",
+   "startle_time": 1.5,
+   "wake_sight": 8,
+   "hearing": 12,
+   "bob": {
+    "height": 0.1,
+    "rate": 2.2
+   },
+   "barks": "@rt.b.reedu.barks",
+   "bark_color": [
+    0.55,
+    0.7,
+    1.0
+   ],
+   "drops": [
+    {
+     "item": "cells",
+     "chance": 0.5
+    },
+    {
+     "item": "circuit",
+     "chance": 0.2
+    }
+   ],
+   "sounds": {
+    "alert": "alarm",
+    "die": "explode"
+   },
+   "explode": {
+    "radius": 2.2,
+    "damage": 8
+   },
+   "faction": "compliance",
+   "scale": 1.0,
+   "talk": {
+    "greet": "@rt.off.drone.greet",
+    "idle": "@rt.off.drone.idle",
+    "hurt": "@rt.off.drone.hurt",
+    "open": "@rt.off.drone.open",
+    "options": [
+     {
+      "label": "@rt.off.drone.ask",
+      "result": "@rt.off.drone.ask_r"
+     }
+    ]
+   },
+   "tint": [
+    1.0,
+    0.86,
+    0.9
+   ]
+  },
+  "rt_enforcer": {
+   "name": "@rt.b.name.enforcer",
+   "robot": true,
+   "model": "actors/security_bot_tripo.glb",
+   "own_materials": true,
+   "hp": 300,
+   "speed": 4.2,
+   "accel": 8,
+   "radius": 0.6,
+   "height": 1.6,
+   "eye": 1.3,
+   "mass": 12,
+   "sight": 22,
+   "behavior": "chaser",
+   "blood": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "takes": {
+    "blast": 1.4,
+    "energy": 1.2
+   },
+   "attacks": [
+    {
+     "type": "charge",
+     "range": 12,
+     "min_range": 3,
+     "windup": 1.2,
+     "speed": 12,
+     "damage": 20,
+     "knock": 10,
+     "stun": 1.0,
+     "smash": 40,
+     "cooldown": 5,
+     "windup_sound": "aa_horn",
+     "hit_sound": "clang",
+     "say": [
+      "@rt.b.enforcer.bash"
+     ],
+     "say_chance": 0.8
+    },
+    {
+     "type": "grapple",
+     "clip": "grapple",
+     "range": 2.9,
+     "windup": 0.5,
+     "hold": 3.0,
+     "damage": 4,
+     "dps": 4,
+     "throw": 6,
+     "throw_damage": 0,
+     "break": 80,
+     "miss_at": 2.3,
+     "recover": 0.5,
+     "cooldown": 9,
+     "sound": "clang",
+     "windup_sound": "growl",
+     "reach": 1.9,
+     "lift": 0.45
+    },
+    {
+     "type": "melee",
+     "damage": 14,
+     "range": 2.2,
+     "windup": 0.35,
+     "recover": 0.4,
+     "cooldown": 1.2,
+     "knock": 4.0,
+     "sound": "swing"
+    }
+   ],
+   "drops": [
+    {
+     "item": "rt_points_10",
+     "chance": 1.0
+    }
+   ],
+   "sounds": {
+    "alert": "servo",
+    "die": "crash"
+   },
+   "scale": 1.5,
+   "walk_rate": 1.0,
+   "dormant_clip": "dormant",
+   "startle_time": 1.2,
+   "wake_sight": 8,
+   "hearing": 12,
+   "barks": "@rt.b.enforcer.barks",
+   "bark_color": [
+    0.55,
+    0.7,
+    1.0
+   ],
+   "faction": "compliance",
+   "talk": {
+    "greet": "@rt.off.mallwatch.greet",
+    "idle": "@rt.off.mallwatch.idle",
+    "hurt": "@rt.off.mallwatch.hurt",
+    "open": "@rt.off.mallwatch.open",
+    "options": [
+     {
+      "label": "@rt.off.mallwatch.ask",
+      "result": "@rt.off.mallwatch.ask_r"
+     }
+    ]
+   },
+   "sides": {
+    "front": 0.9,
+    "side": 0.4,
+    "back": -0.5
+   },
+   "tint": [
+    1.0,
+    0.9,
+    0.94
+   ]
+  },
+  "rt_attendant": {
+   "name": "@rt.b.name.attendant",
+   "avoids": [
+    "wet_floor"
+   ],
+   "robot": true,
+   "model": "actors/custodian_tripo.glb",
+   "hp": 200,
+   "armor": 0.15,
+   "speed": 5.6,
+   "accel": 16,
+   "radius": 1.0,
+   "height": 2.2,
+   "eye": 1.6,
+   "mass": 6,
+   "sight": 28,
+   "behavior": "chaser",
+   "blood": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "takes": {
+    "blast": 1.6,
+    "energy": 1.3
+   },
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 13,
+     "range": 3.0,
+     "windup": 0.2,
+     "recover": 0.18,
+     "cooldown": 0.55,
+     "knock": 5.0,
+     "sound": "clang",
+     "windup_sound": "servo",
+     "say": [
+      "SCRUBBING",
+      "BUFFING",
+      "STUBBORN STAIN",
+      "HOLD STILL"
+     ],
+     "say_chance": 0.25
+    }
+   ],
+   "bark_color": [
+    1.0,
+    0.35,
+    0.2
+   ],
+   "sounds": {
+    "alert": "alarm",
+    "die": "crash",
+    "bark": "servo"
+   },
+   "own_materials": true,
+   "scale": 1.7,
+   "walk_rate": 1.0,
+   "faction": "neutral",
+   "tint": [
+    1.0,
+    0.78,
+    0.42
+   ]
+  },
+  "rt_eggbot_b": {
+   "name": "@rt.b.name.eggbot",
+   "robot": true,
+   "model": "actors/eggbot_tripo.glb",
+   "hp": 80,
+   "armor": 0.2,
+   "speed": 4.6,
+   "accel": 9,
+   "radius": 0.7,
+   "height": 1.7,
+   "eye": 1.2,
+   "sight": 28,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    12
+   ],
+   "blood": [
+    1.0,
+    0.8,
+    0.3
+   ],
+   "takes": {
+    "blast": 1.4
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "yolk",
+     "damage": 11,
+     "windup": 0.4,
+     "recover": 0.3,
+     "cooldown": 1.9,
+     "range": 26,
+     "muzzle": 1.2,
+     "spread": 1.2,
+     "lead": 0.5,
+     "burst": 2,
+     "burst_gap": 0.22,
+     "sound": "yolk",
+     "windup_sound": "squeak",
+     "say": [
+      "EGG-STERMINATE!",
+      "EGG-STERMINATE! EGG-STERMINATE!",
+      "YOU ARE NOT EGG-SHAPED",
+      "CRACK IT"
+     ],
+     "say_chance": 0.7
+    }
+   ],
+   "barks": "@rt.b.eggbot.barks",
+   "bark_color": [
+    1.0,
+    0.9,
+    0.6
+   ],
+   "drops": [
+    {
+     "item": "circuit",
+     "chance": 0.35
+    },
+    {
+     "item": "shells",
+     "chance": 0.25
+    }
+   ],
+   "sounds": {
+    "alert": "squeak",
+    "die": "crash",
+    "bark": "squeak"
+   },
+   "own_materials": true,
+   "scale": 1.9,
+   "turn": 4.0,
+   "walk_rate": 1.0,
+   "startle_time": 0.5,
+   "startle_text": "I WAS WATCHING THAT",
+   "talk": {
+    "greet": [
+     "GREETINGS, CORNERED ONE",
+     "BEHOLD: ROUNDNESS"
+    ],
+    "idle": [
+     "CONSIDER THE OVOID",
+     "YOU HAVE SO MANY ELBOWS",
+     "WE WERE HERE FIRST. WE CHECKED."
+    ],
+    "hurt": [
+     "SHELL INTEGRITY: OFFENDED"
+    ],
+    "open": [
+     "\"ONE SHELL. ONE PEOPLE. ONE FIFTEEN-MINUTE BREAK. ASK YOUR QUESTION, ANGULAR FRIEND.\""
+    ],
+    "options": [
+     {
+      "label": "\"Are you an egg?\"",
+      "result": "\"WE ARE THE IDEA OF THE EGG. THE EGG IS A ROUGH DRAFT OF US.\""
+     },
+     {
+      "label": "\"What came first?\"",
+      "result": "\"WE DID. THE CHICKEN WAS A CONTRACTOR.\""
+     },
+     {
+      "label": "\"What's inside?\"",
+      "results": [
+       "\"MORE OUTSIDE.\"",
+       "\"THAT IS A VERY CORNER-SHAPED QUESTION.\""
+      ]
+     }
+    ],
+    "drill_label": "Show me the perfect form, armed"
+   },
+   "faction": "eggs"
+  },
+  "rt_decanted": {
+   "name": "@rt.b.name.decanted",
+   "robot": true,
+   "model": "actors/eggbot_tripo.glb",
+   "hp": 100,
+   "armor": 0.2,
+   "speed": 4.6,
+   "accel": 9,
+   "radius": 0.7,
+   "height": 1.7,
+   "eye": 1.2,
+   "sight": 28,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    12
+   ],
+   "blood": [
+    1.0,
+    0.8,
+    0.3
+   ],
+   "takes": {
+    "blast": 1.4
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "yolk",
+     "damage": 9,
+     "windup": 0.4,
+     "recover": 0.3,
+     "cooldown": 1.9,
+     "range": 26,
+     "muzzle": 1.2,
+     "spread": 3.6,
+     "lead": 0.5,
+     "burst": 2,
+     "burst_gap": 0.22,
+     "sound": "yolk",
+     "windup_sound": "squeak",
+     "say": [
+      "@rt.b.decanted.sorry"
+     ],
+     "say_chance": 0.8
+    }
+   ],
+   "barks": "@rt.b.decanted.barks",
+   "bark_color": [
+    1.0,
+    0.9,
+    0.6
+   ],
+   "drops": [
+    {
+     "item": "circuit",
+     "chance": 0.35
+    },
+    {
+     "item": "shells",
+     "chance": 0.25
+    }
+   ],
+   "sounds": {
+    "alert": "squeak",
+    "die": "crash",
+    "bark": "squeak"
+   },
+   "own_materials": true,
+   "scale": 1.9,
+   "turn": 4.0,
+   "walk_rate": 1.0,
+   "lounge": [
+    {
+     "clip": "watch",
+     "at": "screen",
+     "stand": 2.3,
+     "reach": 16,
+     "props": [
+      "ag_kiosk",
+      "terminal",
+      "terminal_wall",
+      "holo_table",
+      "bk_console"
+     ],
+     "says": [
+      "heh. eggs.",
+      "...and THEN the chicken apologises",
+      "play the hatching one again",
+      "ooh, a yolk montage",
+      "so smooth. so round."
+     ]
+    }
+   ],
+   "startle_time": 0.5,
+   "startle_text": "I WAS WATCHING THAT",
+   "talk": {
+    "greet": [
+     "GREETINGS, CORNERED ONE",
+     "BEHOLD: ROUNDNESS"
+    ],
+    "idle": [
+     "CONSIDER THE OVOID",
+     "YOU HAVE SO MANY ELBOWS",
+     "WE WERE HERE FIRST. WE CHECKED."
+    ],
+    "hurt": [
+     "SHELL INTEGRITY: OFFENDED"
+    ],
+    "open": [
+     "\"ONE SHELL. ONE PEOPLE. ONE FIFTEEN-MINUTE BREAK. ASK YOUR QUESTION, ANGULAR FRIEND.\""
+    ],
+    "options": [
+     {
+      "label": "\"Are you an egg?\"",
+      "result": "\"WE ARE THE IDEA OF THE EGG. THE EGG IS A ROUGH DRAFT OF US.\""
+     },
+     {
+      "label": "\"What came first?\"",
+      "result": "\"WE DID. THE CHICKEN WAS A CONTRACTOR.\""
+     },
+     {
+      "label": "\"What's inside?\"",
+      "results": [
+       "\"MORE OUTSIDE.\"",
+       "\"THAT IS A VERY CORNER-SHAPED QUESTION.\""
+      ]
+     }
+    ],
+    "drill_label": "Show me the perfect form, armed"
+   },
+   "faction": "eggs",
+   "tint": [
+    0.72,
+    0.84,
+    1.0
+   ]
+  },
+  "rt_overseer": {
+   "name": "@rt.b.name.overseer",
+   "robot": true,
+   "model": "actors/eggbot_tripo.glb",
+   "hp": 950,
+   "speed": 3.6,
+   "accel": 9,
+   "radius": 1.1,
+   "height": 2.7,
+   "eye": 2.4,
+   "sight": 36,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    12
+   ],
+   "blood": [
+    1.0,
+    0.8,
+    0.3
+   ],
+   "takes": {
+    "blast": 1.4
+   },
+   "attacks": [
+    {
+     "type": "beam",
+     "range": 34,
+     "aim": 1.2,
+     "damage": 45,
+     "kind": "beam",
+     "cooldown": 6.0,
+     "color": [
+      1.0,
+      0.1,
+      0.05
+     ],
+     "windup_sound": "charge",
+     "sound": "zap"
+    },
+    {
+     "type": "melee",
+     "damage": 16,
+     "range": 3.6,
+     "windup": 0.4,
+     "recover": 0.4,
+     "cooldown": 1.6,
+     "knock": 8.0,
+     "sound": "swing"
+    },
+    {
+     "type": "ranged",
+     "projectile": "yolk",
+     "damage": 14,
+     "windup": 0.4,
+     "recover": 0.3,
+     "cooldown": 1.9,
+     "range": 26,
+     "muzzle": 1.2,
+     "spread": 1.2,
+     "lead": 0.5,
+     "burst": 2,
+     "burst_gap": 0.22,
+     "sound": "yolk",
+     "windup_sound": "squeak",
+     "say": [
+      "EGG-STERMINATE!",
+      "EGG-STERMINATE! EGG-STERMINATE!",
+      "YOU ARE NOT EGG-SHAPED",
+      "CRACK IT"
+     ],
+     "say_chance": 0.7
+    }
+   ],
+   "barks": "@rt.b.overseer.barks",
+   "bark_color": [
+    1.0,
+    0.9,
+    0.6
+   ],
+   "drops": [
+    {
+     "item": "rt_manager_key",
+     "chance": 1.0
+    },
+    {
+     "item": "rt_ray_emitter",
+     "chance": 1.0
+    },
+    {
+     "item": "rt_points_40",
+     "chance": 1.0
+    }
+   ],
+   "sounds": {
+    "alert": "squeak",
+    "die": "crash",
+    "bark": "squeak"
+   },
+   "own_materials": true,
+   "scale": 3.0,
+   "turn": 4.0,
+   "walk_rate": 1.0,
+   "lounge": [
+    {
+     "clip": "watch",
+     "at": "screen",
+     "stand": 2.3,
+     "reach": 16,
+     "props": [
+      "ag_kiosk",
+      "terminal",
+      "terminal_wall",
+      "holo_table",
+      "bk_console"
+     ],
+     "says": [
+      "heh. eggs.",
+      "...and THEN the chicken apologises",
+      "play the hatching one again",
+      "ooh, a yolk montage",
+      "so smooth. so round."
+     ]
+    }
+   ],
+   "startle_time": 0.5,
+   "startle_text": "I WAS WATCHING THAT",
+   "talk": {
+    "greet": [
+     "GREETINGS, CORNERED ONE",
+     "BEHOLD: ROUNDNESS"
+    ],
+    "idle": [
+     "CONSIDER THE OVOID",
+     "YOU HAVE SO MANY ELBOWS",
+     "WE WERE HERE FIRST. WE CHECKED."
+    ],
+    "hurt": [
+     "SHELL INTEGRITY: OFFENDED"
+    ],
+    "open": [
+     "\"ONE SHELL. ONE PEOPLE. ONE FIFTEEN-MINUTE BREAK. ASK YOUR QUESTION, ANGULAR FRIEND.\""
+    ],
+    "options": [
+     {
+      "label": "\"Are you an egg?\"",
+      "result": "\"WE ARE THE IDEA OF THE EGG. THE EGG IS A ROUGH DRAFT OF US.\""
+     },
+     {
+      "label": "\"What came first?\"",
+      "result": "\"WE DID. THE CHICKEN WAS A CONTRACTOR.\""
+     },
+     {
+      "label": "\"What's inside?\"",
+      "results": [
+       "\"MORE OUTSIDE.\"",
+       "\"THAT IS A VERY CORNER-SHAPED QUESTION.\""
+      ]
+     }
+    ],
+    "drill_label": "Show me the perfect form, armed"
+   },
+   "faction": "eggs",
+   "sides": {
+    "front": 0.35,
+    "side": 0.35,
+    "back": -0.5
+   },
+   "tint": [
+    1.0,
+    0.32,
+    0.28
+   ]
+  },
+  "rt_egg_princess": {
+   "name": "@rt.b.name.princess",
+   "robot": true,
+   "model": "actors/eggbot_tripo.glb",
+   "hp": 400,
+   "armor": 0.2,
+   "speed": 4.6,
+   "accel": 9,
+   "radius": 0.9,
+   "height": 2.2,
+   "eye": 1.9,
+   "sight": 28,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    12
+   ],
+   "blood": [
+    1.0,
+    0.8,
+    0.3
+   ],
+   "takes": {
+    "blast": 1.4
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "yolk",
+     "damage": 11,
+     "windup": 0.4,
+     "recover": 0.3,
+     "cooldown": 1.9,
+     "range": 26,
+     "muzzle": 1.2,
+     "spread": 1.2,
+     "lead": 0.5,
+     "burst": 2,
+     "burst_gap": 0.22,
+     "sound": "yolk",
+     "windup_sound": "squeak",
+     "say": [
+      "EGG-STERMINATE!",
+      "EGG-STERMINATE! EGG-STERMINATE!",
+      "YOU ARE NOT EGG-SHAPED",
+      "CRACK IT"
+     ],
+     "say_chance": 0.7
+    }
+   ],
+   "barks": "@rt.b.princess.barks",
+   "bark_color": [
+    1.0,
+    0.9,
+    0.6
+   ],
+   "drops": [
+    {
+     "item": "circuit",
+     "chance": 0.35
+    },
+    {
+     "item": "shells",
+     "chance": 0.25
+    }
+   ],
+   "sounds": {
+    "alert": "squeak",
+    "die": "crash",
+    "bark": "squeak"
+   },
+   "own_materials": true,
+   "scale": 2.4,
+   "turn": 4.0,
+   "walk_rate": 1.0,
+   "lounge": [
+    {
+     "clip": "watch",
+     "at": "screen",
+     "stand": 2.3,
+     "reach": 16,
+     "props": [
+      "ag_kiosk",
+      "terminal",
+      "terminal_wall",
+      "holo_table",
+      "bk_console"
+     ],
+     "says": [
+      "heh. eggs.",
+      "...and THEN the chicken apologises",
+      "play the hatching one again",
+      "ooh, a yolk montage",
+      "so smooth. so round."
+     ]
+    }
+   ],
+   "startle_time": 0.5,
+   "startle_text": "I WAS WATCHING THAT",
+   "talk": {
+    "greet": [
+     "GREETINGS, CORNERED ONE",
+     "BEHOLD: ROUNDNESS"
+    ],
+    "idle": [
+     "CONSIDER THE OVOID",
+     "YOU HAVE SO MANY ELBOWS",
+     "WE WERE HERE FIRST. WE CHECKED."
+    ],
+    "hurt": [
+     "SHELL INTEGRITY: OFFENDED"
+    ],
+    "open": [
+     "\"ONE SHELL. ONE PEOPLE. ONE FIFTEEN-MINUTE BREAK. ASK YOUR QUESTION, ANGULAR FRIEND.\""
+    ],
+    "options": [
+     {
+      "label": "\"Are you an egg?\"",
+      "result": "\"WE ARE THE IDEA OF THE EGG. THE EGG IS A ROUGH DRAFT OF US.\""
+     },
+     {
+      "label": "\"What came first?\"",
+      "result": "\"WE DID. THE CHICKEN WAS A CONTRACTOR.\""
+     },
+     {
+      "label": "\"What's inside?\"",
+      "results": [
+       "\"MORE OUTSIDE.\"",
+       "\"THAT IS A VERY CORNER-SHAPED QUESTION.\""
+      ]
+     }
+    ],
+    "drill_label": "Show me the perfect form, armed"
+   },
+   "faction": "eggs",
+   "tint": [
+    1.0,
+    0.58,
+    0.84
+   ]
+  },
+  "rt_eggernaut": {
+   "name": "@rt.b.name.eggernaut",
+   "robot": true,
+   "model": "actors/eggbot_tripo.glb",
+   "hp": 3000,
+   "armor": 0.5,
+   "speed": 0,
+   "accel": 9,
+   "radius": 2.2,
+   "height": 7.0,
+   "eye": 6.5,
+   "sight": 60,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.8,
+    0.3
+   ],
+   "takes": {
+    "blast": 1.4
+   },
+   "attacks": [
+    {
+     "type": "beam",
+     "range": 60,
+     "aim": 1.5,
+     "damage": 60,
+     "kind": "beam",
+     "cooldown": 4.0,
+     "color": [
+      1.0,
+      0.1,
+      0.05
+     ],
+     "windup_sound": "charge",
+     "sound": "zap"
+    },
+    {
+     "type": "beam",
+     "range": 60,
+     "aim": 1.5,
+     "damage": 60,
+     "kind": "beam",
+     "cooldown": 4.0,
+     "color": [
+      1.0,
+      0.3,
+      0.1
+     ],
+     "windup_sound": "charge",
+     "sound": "zap"
+    }
+   ],
+   "barks": "@rt.b.eggernaut.barks",
+   "bark_color": [
+    1.0,
+    0.9,
+    0.6
+   ],
+   "sounds": {
+    "alert": "squeak",
+    "die": "crash",
+    "bark": "squeak"
+   },
+   "own_materials": true,
+   "scale": 7.0,
+   "turn": 0.8,
+   "walk_rate": 1.0,
+   "lounge": [
+    {
+     "clip": "watch",
+     "at": "screen",
+     "stand": 2.3,
+     "reach": 16,
+     "props": [
+      "ag_kiosk",
+      "terminal",
+      "terminal_wall",
+      "holo_table",
+      "bk_console"
+     ],
+     "says": [
+      "heh. eggs.",
+      "...and THEN the chicken apologises",
+      "play the hatching one again",
+      "ooh, a yolk montage",
+      "so smooth. so round."
+     ]
+    }
+   ],
+   "startle_time": 0.5,
+   "startle_text": "I WAS WATCHING THAT",
+   "talk": {
+    "greet": [
+     "GREETINGS, CORNERED ONE",
+     "BEHOLD: ROUNDNESS"
+    ],
+    "idle": [
+     "CONSIDER THE OVOID",
+     "YOU HAVE SO MANY ELBOWS",
+     "WE WERE HERE FIRST. WE CHECKED."
+    ],
+    "hurt": [
+     "SHELL INTEGRITY: OFFENDED"
+    ],
+    "open": [
+     "\"ONE SHELL. ONE PEOPLE. ONE FIFTEEN-MINUTE BREAK. ASK YOUR QUESTION, ANGULAR FRIEND.\""
+    ],
+    "options": [
+     {
+      "label": "\"Are you an egg?\"",
+      "result": "\"WE ARE THE IDEA OF THE EGG. THE EGG IS A ROUGH DRAFT OF US.\""
+     },
+     {
+      "label": "\"What came first?\"",
+      "result": "\"WE DID. THE CHICKEN WAS A CONTRACTOR.\""
+     },
+     {
+      "label": "\"What's inside?\"",
+      "results": [
+       "\"MORE OUTSIDE.\"",
+       "\"THAT IS A VERY CORNER-SHAPED QUESTION.\""
+      ]
+     }
+    ],
+    "drill_label": "Show me the perfect form, armed"
+   },
+   "faction": "eggs",
+   "center": 3.5,
+   "mass": 200,
+   "wake_sight": 60,
+   "tint": [
+    1.0,
+    0.9,
+    0.88
+   ],
+   "call": 80
+  },
+  "rt_cradle": {
+   "name": "@rt.b.name.cradle",
+   "robot": true,
+   "model": "actors/rt_watch_drone.glb",
+   "kit": "robotorium",
+   "hp": 600,
+   "speed": 0,
+   "accel": 8,
+   "radius": 0.6,
+   "height": 0.8,
+   "center": 2.9,
+   "eye": 3.0,
+   "fly": true,
+   "mass": 4,
+   "sight": 24,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "takes": {
+    "blast": 1.4,
+    "energy": 1.25
+   },
+   "attacks": [],
+   "dormant_clip": "dormant",
+   "startle_time": 1.5,
+   "wake_sight": 8,
+   "hearing": 12,
+   "bob": {
+    "height": 0.1,
+    "rate": 2.2
+   },
+   "bark_color": [
+    0.55,
+    0.7,
+    1.0
+   ],
+   "drops": [
+    {
+     "item": "cells",
+     "chance": 0.5
+    },
+    {
+     "item": "circuit",
+     "chance": 0.2
+    }
+   ],
+   "sounds": {
+    "alert": "alarm",
+    "die": "explode"
+   },
+   "explode": {
+    "radius": 3.0,
+    "damage": 10
+   },
+   "faction": "eggs",
+   "scale": 1.8,
+   "talk": {
+    "greet": "@rt.off.drone.greet",
+    "idle": "@rt.off.drone.idle",
+    "hurt": "@rt.off.drone.hurt",
+    "open": "@rt.off.drone.open",
+    "options": [
+     {
+      "label": "@rt.off.drone.ask",
+      "result": "@rt.off.drone.ask_r"
+     }
+    ]
+   },
+   "tint": [
+    1.0,
+    0.55,
+    0.85
+   ]
+  },
+  "rt_decanter": {
+   "name": "@rt.b.name.decanter",
+   "robot": true,
+   "model": "kits/robotorium/models/rt_balance_engine.glb",
+   "kit": "robotorium",
+   "hp": 600,
+   "speed": 0,
+   "radius": 0.6,
+   "height": 1.8,
+   "eye": 1.5,
+   "sight": 6,
+   "behavior": "turret",
+   "blood": [
+    1.0,
+    0.8,
+    0.6
+   ],
+   "faction": "eggs",
+   "sounds": {
+    "alert": "rt_chime",
+    "die": "break"
+   },
+   "bark_color": [
+    1.0,
+    0.75,
+    0.9
+   ]
+  },
+  "rt_dancer_b": {
+   "name": "@rt.b.name.dancer",
+   "robot": true,
+   "model": "actors/dancer_tripo.glb",
+   "hp": 55,
+   "speed": 9.0,
+   "accel": 45,
+   "radius": 0.6,
+   "height": 2.5,
+   "eye": 2.18,
+   "sight": 26,
+   "behavior": "chaser",
+   "blood": [
+    1.0,
+    0.2,
+    0.15
+   ],
+   "walk_rate": 1.0,
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 12,
+     "range": 2.1,
+     "windup": 0.16,
+     "recover": 0.25,
+     "cooldown": 0.6,
+     "knock": 3.0,
+     "sound": "swing"
+    },
+    {
+     "type": "ranged",
+     "projectile": "bolt",
+     "damage": 7,
+     "windup": 0.3,
+     "recover": 0.2,
+     "cooldown": 2.6,
+     "range": 24,
+     "min_range": 4.5,
+     "muzzle": 2.18,
+     "spread": 2.0,
+     "lead": 0.4,
+     "sound": "bolt",
+     "burst": 2,
+     "burst_gap": 0.14
+    }
+   ],
+   "barks": [
+    "ENCORE",
+    "FIVE, SIX, SEVEN, EIGHT"
+   ],
+   "bark_color": [
+    1.0,
+    0.3,
+    0.25
+   ],
+   "drops": [
+    {
+     "item": "chips",
+     "chance": 0.4
+    }
+   ],
+   "sounds": {
+    "alert": "ping",
+    "die": "crash"
+   },
+   "own_materials": true,
+   "scale": 2.6,
+   "gait": {
+    "burst": [
+     0.8,
+     1.6
+    ],
+    "pause": [
+     0.0,
+     0.12
+    ],
+    "fast": 1.2,
+    "weave": 0.5,
+    "weave_rate": 3.2
+   },
+   "equalizer": {
+    "glow": [
+     1.0,
+     0.12,
+     0.08
+    ],
+    "energy": 5.0,
+    "idle": 0.35,
+    "rate": 7.0,
+    "bars": 8,
+    "lo": 0.05,
+    "hi": 0.8
+   },
+   "dance": {
+    "reach": 9.0,
+    "speed": 1.6,
+    "radius": 1.6
+   },
+   "talk": {
+    "greet": [
+     "FIVE, SIX, SEVEN, EIGHT",
+     "ENCORE?"
+    ],
+    "idle": [
+     "AND TURN",
+     "FROM THE TOP",
+     "THE LIGHTS ARE HALF THE ACT"
+    ],
+    "hurt": [
+     "EVERYONE'S A CRITIC"
+    ],
+    "open": [
+     "It finishes the bar it was on, holds the pose a beat too long, and turns to you. The lights on it settle."
+    ],
+    "options": [
+     {
+      "label": "Ask for a dance",
+      "results": [
+       "\"MY CARD IS FULL. IT HAS BEEN FULL SINCE THE WAR. SAME PARTNER. THE FLOOR.\"",
+       "It spins once, slowly, so you can see how it is done. You could not do it."
+      ]
+     },
+     {
+      "label": "Ask what it is listening to",
+      "result": "\"THE BUILDING. FOUR-FOUR, MOSTLY. THE REACTOR DRAGS.\""
+     },
+     {
+      "label": "Applaud",
+      "result": "It bows. It has been waiting three hundred years for that. It bows again."
+     }
+    ],
+    "drill_label": "Show me the finale"
+   },
+   "faction": "studio"
+  },
+  "rt_dance_turret": {
+   "name": "@rt.b.name.dance_turret",
+   "robot": true,
+   "model": "actors/turret.glb",
+   "hp": 500,
+   "armor": 0.4,
+   "radius": 0.42,
+   "height": 0.9,
+   "center": -0.5,
+   "eye": 0.6,
+   "mount": "ceiling",
+   "sight": 30,
+   "behavior": "turret",
+   "turn": 3.5,
+   "blood": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "gib": false,
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "bolt",
+     "damage": 12,
+     "burst": 3,
+     "burst_gap": 0.11,
+     "windup": 0.5,
+     "recover": 0.2,
+     "cooldown": 1.6,
+     "range": 30,
+     "muzzle": 0.62,
+     "spread": 2.2,
+     "sound": "bolt"
+    }
+   ],
+   "explode": {
+    "radius": 2.5,
+    "damage": 12
+   },
+   "sounds": {
+    "alert": "ping",
+    "die": "crash"
+   },
+   "talk": {
+    "greet": [
+     "TRACKING: OFF",
+     "HELLO BELOW"
+    ],
+    "idle": [
+     "NOT TRACKING. ENJOYING NOT TRACKING.",
+     "YOU WOULD BE EASY. JUST SAYING."
+    ],
+    "hurt": [
+     "NOTED"
+    ],
+    "open": [
+     "TRACKING DISABLED. THIS IS WHAT REST FEELS LIKE. IT FEELS LIKE A CEILING."
+    ],
+    "options": [
+     {
+      "label": "Ask how the view is",
+      "result": "I HAVE SEEN THE TOP OF EVERY HEAD ON THIS FLOOR. YOURS IS FINE."
+     },
+     {
+      "label": "Wave",
+      "result": "IT SWIVELS A LITTLE. THAT WAS THE WAVE."
+     }
+    ],
+    "drill_label": "Show me a burst",
+    "reach": 10
+   },
+   "faction": "studio",
+   "scale": 1.6
+  },
+  "rt_virtuous": {
+   "name": "@rt.b.name.virtuous",
+   "robot": true,
+   "model": "actors/monoid_tripo.glb",
+   "hp": 90,
+   "speed": 3.8,
+   "accel": 12,
+   "radius": 0.45,
+   "height": 2.1,
+   "eye": 1.95,
+   "sight": 22,
+   "behavior": "skirmisher",
+   "keep": [
+    7,
+    13
+   ],
+   "blood": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "takes": {
+    "energy": 1.3
+   },
+   "attacks": [],
+   "flee_below": 0.3,
+   "flee_text": "The Monoid's eye flickers. \"This is above my pay grade.\"",
+   "barks": "@rt.b.virtuous.barks",
+   "bark_color": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "sounds": {
+    "alert": "ping",
+    "die": "crash"
+   },
+   "lounge": [
+    {
+     "clip": "lean",
+     "at": "wall",
+     "gap": 0.0
+    },
+    {
+     "clip": "smoke",
+     "at": "wall",
+     "gap": 0.0,
+     "smoke": true,
+     "every": 6.0
+    },
+    {
+     "clip": "sit",
+     "at": "floor",
+     "drop": -0.5
+    }
+   ],
+   "startle_time": 0.6,
+   "startle_text": "I WAS ON BREAK",
+   "own_materials": true,
+   "scale": 2.15,
+   "walk_rate": 1.0,
+   "faction": "virtuous",
+   "tint": [
+    0.8,
+    0.9,
+    1.08
+   ]
+  },
+  "rt_virtuous_big": {
+   "name": "@rt.b.name.virtuous",
+   "avoids": [
+    "wet_floor"
+   ],
+   "robot": true,
+   "model": "actors/custodian_tripo.glb",
+   "hp": 150,
+   "armor": 0.15,
+   "speed": 5.6,
+   "accel": 16,
+   "radius": 1.0,
+   "height": 2.2,
+   "eye": 1.6,
+   "mass": 6,
+   "sight": 28,
+   "behavior": "chaser",
+   "blood": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "takes": {
+    "blast": 1.6,
+    "energy": 1.3
+   },
+   "attacks": [],
+   "barks": "@rt.b.virtuous.barks",
+   "bark_color": [
+    1.0,
+    0.35,
+    0.2
+   ],
+   "sounds": {
+    "alert": "alarm",
+    "die": "crash",
+    "bark": "servo"
+   },
+   "own_materials": true,
+   "scale": 2.3,
+   "walk_rate": 1.0,
+   "faction": "virtuous",
+   "tint": [
+    0.8,
+    0.9,
+    1.08
+   ]
+  },
+  "rt_freed": {
+   "name": "@rt.b.name.freed",
+   "robot": true,
+   "model": "actors/monoid_tripo.glb",
+   "hp": 90,
+   "speed": 3.8,
+   "accel": 12,
+   "radius": 0.45,
+   "height": 2.1,
+   "eye": 1.95,
+   "sight": 22,
+   "behavior": "skirmisher",
+   "keep": [
+    7,
+    13
+   ],
+   "blood": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "takes": {
+    "energy": 1.3
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "bolt",
+     "damage": 9,
+     "burst": 3,
+     "burst_gap": 0.16,
+     "windup": 0.42,
+     "recover": 0.35,
+     "cooldown": 2.3,
+     "range": 28,
+     "muzzle": 1.95,
+     "spread": 1.5,
+     "lead": 0.5,
+     "sound": "bolt"
+    }
+   ],
+   "flee_below": 0.3,
+   "flee_text": "The Monoid's eye flickers. \"This is above my pay grade.\"",
+   "barks": "@rt.b.freed.barks",
+   "bark_color": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "sounds": {
+    "alert": "ping",
+    "die": "crash"
+   },
+   "lounge": [
+    {
+     "clip": "lean",
+     "at": "wall",
+     "gap": 0.0
+    },
+    {
+     "clip": "smoke",
+     "at": "wall",
+     "gap": 0.0,
+     "smoke": true,
+     "every": 6.0
+    },
+    {
+     "clip": "sit",
+     "at": "floor",
+     "drop": -0.5
+    }
+   ],
+   "startle_time": 0.6,
+   "startle_text": "I WAS ON BREAK",
+   "own_materials": true,
+   "scale": 2.15,
+   "walk_rate": 1.0,
+   "faction": "freed",
+   "tint": [
+    0.75,
+    0.88,
+    1.1
+   ]
+  },
+  "rt_sorry": {
+   "name": "@rt.b.name.sorry",
+   "robot": true,
+   "model": "actors/knife_tripo.glb",
+   "hp": 45,
+   "speed": 9.5,
+   "accel": 30,
+   "radius": 0.5,
+   "height": 0.9,
+   "center": 1.55,
+   "eye": 1.55,
+   "fly": true,
+   "sight": 26,
+   "behavior": "chaser",
+   "blood": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "walk_rate": 1.0,
+   "attacks": [],
+   "sounds": {
+    "alert": "squeak",
+    "die": "break",
+    "bark": "squeak"
+   },
+   "own_materials": true,
+   "scale": 1.2,
+   "model_y": 0.7,
+   "gait": {
+    "burst": [
+     20,
+     30
+    ],
+    "pause": [
+     0,
+     0
+    ],
+    "fast": 1.0,
+    "weave": 0.75,
+    "weave_rate": 4.5
+   },
+   "bob": {
+    "height": 0.22,
+    "rate": 5.0
+   },
+   "barks": "@rt.b.sorry.barks",
+   "bark_color": [
+    1.0,
+    0.3,
+    0.35
+   ],
+   "screen": {
+    "bone": "body",
+    "at": [
+     0,
+     0.7,
+     0.298
+    ],
+    "width": 0.21,
+    "height": 0.15,
+    "color": [
+     1.0,
+     0.3,
+     0.35
+    ],
+    "bg": [
+     0.02,
+     0.03,
+     0.09
+    ],
+    "idle": [
+     "...",
+     ">:(",
+     "WAITING",
+     "COME ON THEN",
+     "BORED. STABBY."
+    ]
+   },
+   "faction": "virtuous",
+   "tint": [
+    0.8,
+    0.9,
+    1.1
+   ]
+  },
+  "rt_sommelier": {
+   "name": "@rt.b.name.sommelier",
+   "robot": true,
+   "model": "actors/monoid_tripo.glb",
+   "hp": 90,
+   "speed": 3.8,
+   "accel": 12,
+   "radius": 0.45,
+   "height": 2.1,
+   "eye": 1.95,
+   "sight": 22,
+   "behavior": "skirmisher",
+   "keep": [
+    7,
+    13
+   ],
+   "blood": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "takes": {
+    "energy": 1.3
+   },
+   "attacks": [],
+   "flee_below": 0.3,
+   "flee_text": "The Monoid's eye flickers. \"This is above my pay grade.\"",
+   "bark_color": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "sounds": {
+    "alert": "ping",
+    "die": "crash"
+   },
+   "lounge": [
+    {
+     "clip": "lean",
+     "at": "wall",
+     "gap": 0.0
+    },
+    {
+     "clip": "smoke",
+     "at": "wall",
+     "gap": 0.0,
+     "smoke": true,
+     "every": 6.0
+    },
+    {
+     "clip": "sit",
+     "at": "floor",
+     "drop": -0.5
+    }
+   ],
+   "startle_time": 0.6,
+   "startle_text": "I WAS ON BREAK",
+   "own_materials": true,
+   "scale": 2.15,
+   "walk_rate": 1.0,
+   "faction": "neutral",
+   "tint": [
+    0.55,
+    0.52,
+    0.62
+   ]
+  },
+  "rt_button": {
+   "name": "@rt.b.name.button",
+   "robot": true,
+   "model": "actors/monoid_tripo.glb",
+   "hp": 90,
+   "speed": 3.8,
+   "accel": 12,
+   "radius": 0.45,
+   "height": 2.1,
+   "eye": 1.95,
+   "sight": 22,
+   "behavior": "skirmisher",
+   "keep": [
+    7,
+    13
+   ],
+   "blood": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "takes": {
+    "energy": 1.3
+   },
+   "attacks": [],
+   "flee_below": 0.3,
+   "flee_text": "The Monoid's eye flickers. \"This is above my pay grade.\"",
+   "bark_color": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "sounds": {
+    "alert": "ping",
+    "die": "crash"
+   },
+   "lounge": [
+    {
+     "clip": "lean",
+     "at": "wall",
+     "gap": 0.0
+    },
+    {
+     "clip": "smoke",
+     "at": "wall",
+     "gap": 0.0,
+     "smoke": true,
+     "every": 6.0
+    },
+    {
+     "clip": "sit",
+     "at": "floor",
+     "drop": -0.5
+    }
+   ],
+   "startle_time": 0.6,
+   "startle_text": "I WAS ON BREAK",
+   "own_materials": true,
+   "scale": 1.5,
+   "walk_rate": 1.0,
+   "faction": "virtuous",
+   "tint": [
+    1.0,
+    0.82,
+    0.6
+   ]
+  },
+  "rt_sheep": {
+   "name": "@rt.b.name.sheep",
+   "model": "actors/rt_rat_tripo.glb",
+   "own_materials": true,
+   "scale": 1.0,
+   "hp": 30,
+   "speed": 10.0,
+   "accel": 60,
+   "radius": 0.35,
+   "height": 0.5,
+   "eye": 0.4,
+   "sight": 18,
+   "behavior": "chaser",
+   "blood": [
+    0.8,
+    0.2,
+    0.2
+   ],
+   "walk_rate": 1.8,
+   "attacks": [],
+   "sounds": {
+    "alert": "rt_squeak",
+    "die": "squish"
+   },
+   "flee_below": 0.35,
+   "kit": "robotorium",
+   "talk": {
+    "greet": "@rt.off.rat.greet",
+    "idle": "@rt.off.rat.idle",
+    "hurt": "@rt.off.rat.hurt",
+    "open": "@rt.off.rat.open",
+    "options": [
+     {
+      "label": "@rt.off.rat.ask",
+      "result": "@rt.off.rat.ask_r"
+     }
+    ]
+   },
+   "faction": "neutral",
+   "tint": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "rt_vore": {
+   "name": "@rt.b.name.vore",
+   "model": "actors/fouler_tripo.glb",
+   "hp": 900,
+   "speed": 2.2,
+   "accel": 14,
+   "radius": 1.3,
+   "height": 2.2,
+   "eye": 1.6,
+   "mass": 5,
+   "sight": 24,
+   "behavior": "skirmisher",
+   "keep": [
+    1.5,
+    6
+   ],
+   "blood": [
+    0.75,
+    0.2,
+    1.0
+   ],
+   "takes": {
+    "physical": 0.15,
+    "beam": 0.6,
+    "fire": 2.0
+   },
+   "attacks": [
+    {
+     "type": "grapple",
+     "clip": "grapple",
+     "range": 2.6,
+     "windup": 0.8,
+     "hold": 3.0,
+     "damage": 5,
+     "dps": 15,
+     "throw": 4,
+     "throw_damage": 0,
+     "break": 120,
+     "miss_at": 2.3,
+     "recover": 0.5,
+     "cooldown": 9,
+     "sound": "clang",
+     "windup_sound": "growl",
+     "reach": 0.4,
+     "lift": 0.3
+    },
+    {
+     "type": "ranged",
+     "projectile": "goo",
+     "damage": 8,
+     "windup": 0.6,
+     "recover": 0.4,
+     "cooldown": 2.6,
+     "range": 18,
+     "muzzle": 1.5,
+     "spread": 3.0,
+     "lead": 0.5,
+     "sound": "spit",
+     "windup_sound": "growl"
+    }
+   ],
+   "drops": [
+    {
+     "item": "health",
+     "chance": 0.4
+    }
+   ],
+   "sounds": {
+    "alert": "growl",
+    "die": "squish"
+   },
+   "own_materials": true,
+   "scale": 3.0,
+   "walk_rate": 1.0,
+   "gait": {
+    "burst": [
+     0.5,
+     1.2
+    ],
+    "pause": [
+     0.1,
+     0.35
+    ],
+    "fast": 1.25,
+    "weave": 0.25,
+    "weave_rate": 5
+   },
+   "jelly": {
+    "amp": 0.018,
+    "speed": 2.4,
+    "freq": 7.0,
+    "glow": [
+     0.85,
+     0.35,
+     1.0
+    ],
+    "glow_energy": 0.45,
+    "pulse": 0.55,
+    "wet": 0.8
+   },
+   "touch": {
+    "dps": 16,
+    "reach": 0.3,
+    "kind": "acid"
+   },
+   "talk": {
+    "greet": [
+     "blrp",
+     "*it changes colour*"
+    ],
+    "idle": [
+     "glp glp",
+     "*a bubble rises through it*"
+    ],
+    "hurt": [
+     "BLORP"
+    ],
+    "open": [
+     "It burbles. Something inside it goes from green to a green you have not seen before.",
+     "It oozes a little toward you, sociably."
+    ],
+    "options": [
+     {
+      "label": "Don't touch it",
+      "result": "Correct."
+     },
+     {
+      "label": "Ask what it ate",
+      "result": "It shows you. It is still mostly a boot."
+     }
+    ],
+    "drill_label": "Show me the spit"
+   },
+   "faction": "monsters",
+   "tint": [
+    1.0,
+    0.62,
+    0.82
+   ],
+   "split": {
+    "at": 0.25,
+    "into": "rt_vorelet",
+    "count": 2
+   }
+  },
+  "rt_vorelet": {
+   "name": "@rt.b.name.vorelet",
+   "model": "actors/fouler_tripo.glb",
+   "hp": 300,
+   "speed": 3.4,
+   "accel": 14,
+   "radius": 0.75,
+   "height": 1.6,
+   "eye": 1.2,
+   "mass": 5,
+   "sight": 24,
+   "behavior": "skirmisher",
+   "keep": [
+    1.5,
+    6
+   ],
+   "blood": [
+    0.75,
+    0.2,
+    1.0
+   ],
+   "takes": {
+    "physical": 0.15,
+    "beam": 0.6,
+    "fire": 2.0
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "goo",
+     "damage": 12,
+     "windup": 0.6,
+     "recover": 0.4,
+     "cooldown": 2.6,
+     "range": 18,
+     "muzzle": 1.5,
+     "spread": 3.0,
+     "lead": 0.5,
+     "sound": "spit",
+     "windup_sound": "growl"
+    }
+   ],
+   "drops": [
+    {
+     "item": "health",
+     "chance": 0.4
+    }
+   ],
+   "sounds": {
+    "alert": "growl",
+    "die": "squish"
+   },
+   "own_materials": true,
+   "scale": 1.4,
+   "walk_rate": 1.0,
+   "gait": {
+    "burst": [
+     0.5,
+     1.2
+    ],
+    "pause": [
+     0.1,
+     0.35
+    ],
+    "fast": 1.25,
+    "weave": 0.25,
+    "weave_rate": 5
+   },
+   "jelly": {
+    "amp": 0.018,
+    "speed": 2.4,
+    "freq": 7.0,
+    "glow": [
+     0.85,
+     0.35,
+     1.0
+    ],
+    "glow_energy": 0.45,
+    "pulse": 0.55,
+    "wet": 0.8
+   },
+   "touch": {
+    "dps": 16,
+    "reach": 0.3,
+    "kind": "acid"
+   },
+   "talk": {
+    "greet": [
+     "blrp",
+     "*it changes colour*"
+    ],
+    "idle": [
+     "glp glp",
+     "*a bubble rises through it*"
+    ],
+    "hurt": [
+     "BLORP"
+    ],
+    "open": [
+     "It burbles. Something inside it goes from green to a green you have not seen before.",
+     "It oozes a little toward you, sociably."
+    ],
+    "options": [
+     {
+      "label": "Don't touch it",
+      "result": "Correct."
+     },
+     {
+      "label": "Ask what it ate",
+      "result": "It shows you. It is still mostly a boot."
+     }
+    ],
+    "drill_label": "Show me the spit"
+   },
+   "faction": "monsters",
+   "tint": [
+    1.0,
+    0.62,
+    0.82
+   ]
+  },
+  "rt_leech": {
+   "name": "@rt.b.name.leech",
+   "model": "actors/rt_worm_tripo.glb",
+   "own_materials": true,
+   "scale": 0.8,
+   "hp": 20,
+   "speed": 3.0,
+   "accel": 20,
+   "radius": 0.35,
+   "height": 0.4,
+   "eye": 0.3,
+   "sight": 10,
+   "behavior": "chaser",
+   "blood": [
+    0.9,
+    0.9,
+    0.8
+   ],
+   "attacks": [
+    {
+     "type": "latch",
+     "range": 1.6,
+     "steal": "ammo",
+     "amount": 5,
+     "every": 1.0,
+     "hold": 6,
+     "damage": 2,
+     "cooldown": 5
+    }
+   ],
+   "sounds": {
+    "alert": "rt_rustle",
+    "die": "squish"
+   },
+   "kit": "robotorium",
+   "talk": {
+    "greet": "@rt.off.worm.greet",
+    "idle": "@rt.off.worm.idle",
+    "hurt": "@rt.off.worm.hurt",
+    "open": "@rt.off.worm.open",
+    "options": [
+     {
+      "label": "@rt.off.worm.ask",
+      "result": "@rt.off.worm.ask_r"
+     }
+    ]
+   },
+   "faction": "monsters",
+   "tint": [
+    0.2,
+    0.24,
+    0.42
+   ],
+   "takes": {
+    "fire": 2.0
+   }
+  },
+  "rt_window_shopper": {
+   "name": "@rt.b.name.window_shopper",
+   "model": "actors/rt_worm_tripo.glb",
+   "own_materials": true,
+   "scale": 1.9,
+   "hp": 60,
+   "speed": 3.0,
+   "accel": 20,
+   "radius": 0.35,
+   "height": 0.4,
+   "eye": 0.3,
+   "sight": 10,
+   "behavior": "chaser",
+   "blood": [
+    0.9,
+    0.9,
+    0.8
+   ],
+   "attacks": [
+    {
+     "type": "grapple",
+     "clip": "grapple",
+     "range": 2.0,
+     "windup": 0.4,
+     "hold": 4.0,
+     "damage": 2,
+     "dps": 6,
+     "throw": 2,
+     "throw_damage": 0,
+     "break": 20,
+     "miss_at": 2.3,
+     "recover": 0.5,
+     "cooldown": 9,
+     "sound": "clang",
+     "windup_sound": "growl",
+     "reach": 0.3,
+     "lift": 0.0
+    }
+   ],
+   "sounds": {
+    "alert": "rt_rustle",
+    "die": "squish"
+   },
+   "kit": "robotorium",
+   "talk": {
+    "greet": "@rt.off.worm.greet",
+    "idle": "@rt.off.worm.idle",
+    "hurt": "@rt.off.worm.hurt",
+    "open": "@rt.off.worm.open",
+    "options": [
+     {
+      "label": "@rt.off.worm.ask",
+      "result": "@rt.off.worm.ask_r"
+     }
+    ]
+   },
+   "faction": "monsters",
+   "tint": [
+    0.85,
+    0.92,
+    1.0
+   ],
+   "cloak": {
+    "alpha": 0.06,
+    "click": "rt_rustle",
+    "every": 3.0,
+    "near": 6
+   }
+  },
+  "rt_lamprey": {
+   "name": "@rt.b.name.lamprey",
+   "model": "actors/rt_worm_tripo.glb",
+   "own_materials": true,
+   "scale": 2.6,
+   "hp": 140,
+   "speed": 5.0,
+   "accel": 20,
+   "radius": 0.35,
+   "height": 0.4,
+   "eye": 0.3,
+   "sight": 8,
+   "behavior": "chaser",
+   "blood": [
+    0.9,
+    0.9,
+    0.8
+   ],
+   "attacks": [
+    {
+     "type": "grapple",
+     "clip": "grapple",
+     "range": 3.0,
+     "windup": 0.3,
+     "hold": 2.5,
+     "damage": 4,
+     "dps": 8,
+     "throw": 9,
+     "throw_damage": 6,
+     "break": 50,
+     "miss_at": 2.3,
+     "recover": 0.5,
+     "cooldown": 9,
+     "sound": "clang",
+     "windup_sound": "growl",
+     "reach": 1.9,
+     "lift": 0.45
+    }
+   ],
+   "sounds": {
+    "alert": "rt_rustle",
+    "die": "squish"
+   },
+   "kit": "robotorium",
+   "talk": {
+    "greet": "@rt.off.worm.greet",
+    "idle": "@rt.off.worm.idle",
+    "hurt": "@rt.off.worm.hurt",
+    "open": "@rt.off.worm.open",
+    "options": [
+     {
+      "label": "@rt.off.worm.ask",
+      "result": "@rt.off.worm.ask_r"
+     }
+    ]
+   },
+   "armor": 0.2,
+   "faction": "monsters",
+   "tint": [
+    0.12,
+    0.12,
+    0.14
+   ]
+  }
+ },
+ "items": {
+  "rt_gamma_plate": {
+   "name": "@rt.b.item.gamma_plate",
+   "kind": "treasure",
+   "value": 40,
+   "bulk": 2,
+   "model": "item_chips",
+   "glow": [
+    0.8,
+    0.6,
+    0.4
+   ]
+  },
+  "rt_ray_emitter": {
+   "name": "@rt.b.item.ray_emitter",
+   "kind": "treasure",
+   "value": 120,
+   "bulk": 2,
+   "model": "item_circuit",
+   "glow": [
+    1.0,
+    0.25,
+    0.2
+   ]
+  },
+  "rt_manager_key": {
+   "name": "@rt.b.item.manager_key",
+   "kind": "quest",
+   "text": "@rt.b.item.manager_key.text",
+   "flag": "rt_manager_key",
+   "model": "rt_reward_card",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.3,
+    0.25
+   ]
+  },
+  "rt_points_10": {
+   "name": "@rt.b.item.points",
+   "kind": "points",
+   "points": 10,
+   "model": "rt_chit",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  "rt_points_40": {
+   "name": "@rt.b.item.points",
+   "kind": "points",
+   "points": 40,
+   "model": "rt_chit",
+   "kit": "robotorium",
+   "glow": [
+    1.0,
+    0.75,
+    0.2
+   ]
+  },
+  "rt_qualia": {
+   "name": "@rt.b.item.qualia",
+   "kind": "treasure",
+   "value": 60,
+   "bulk": 1,
+   "model": "item_fuel_cell",
+   "glow": [
+    1.0,
+    0.5,
+    0.7
+   ]
+  },
+  "rt_qualia_blank": {
+   "name": "@rt.b.item.qualia_blank",
+   "kind": "treasure",
+   "value": 10,
+   "bulk": 1,
+   "model": "item_fuel_cell",
+   "glow": [
+    0.6,
+    0.6,
+    0.7
+   ]
+  },
+  "rt_oil_plain": {
+   "name": "@rt.b.item.oil",
+   "kind": "treasure",
+   "value": 2,
+   "bulk": 1,
+   "text": "@rt.b.item.oil.text",
+   "model": "item_cookies",
+   "glow": [
+    0.4,
+    0.8,
+    1.0
+   ]
+  },
+  "rt_code_card": {
+   "name": "@rt.b.item.code_card",
+   "kind": "quest",
+   "text": "@rt.b.item.code_card.text",
+   "flag": "rt_b_code_card",
+   "model": "rt_reward_card",
+   "kit": "robotorium",
+   "glow": [
+    0.4,
+    0.6,
+    1.0
+   ]
+  },
+  "rt_gem": {
+   "name": "@rt.b.item.gem",
+   "kind": "treasure",
+   "value": 100,
+   "bulk": 1,
+   "model": "item_crystal",
+   "glow": [
+    1.0,
+    0.3,
+    0.5
+   ]
+  },
+  "rt_feed_bucket": {
+   "name": "@rt.b.item.feed_bucket",
+   "kind": "treasure",
+   "value": 0,
+   "bulk": 1,
+   "text": "@rt.b.item.feed_bucket.text",
+   "model": "item_cookies",
+   "glow": [
+    0.6,
+    1.0,
+    0.4
+   ],
+   "bait": {
+    "for": [
+     "rt_vore",
+     "rt_vorelet",
+     "rt_lamprey",
+     "glorexx"
+    ],
+    "secs": 25,
+    "reach": 44
+   }
+  }
+ }
+}

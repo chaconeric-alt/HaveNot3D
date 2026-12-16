@@ -203,6 +203,8 @@ func pick(n: Node, label: String) -> bool:
 			continue
 		if (o.has("when") and not Game.has_flag(o["when"])) or (o.has("unless") and Game.has_flag(o["unless"])):
 			continue
+		if not Interaction.carried_as_asked(o):          # (a scanner's: offered only with, or without, what is carried)
+			continue
 		o.erase("risk")
 		Game.credits = maxi(Game.credits, int(o.get("cost", 0)))
 		await Game.interaction.choose(i)

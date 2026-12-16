@@ -118,6 +118,23 @@ func has_mark(t: Object, name: String) -> bool:
 
 
 # ------------------------------------------------------------------ what is offered
+## An option's `with` (offered only while carrying one of those items) and `without` (only while carrying none): a
+## scanner that reads what is in the pack (Landing Zone 2's screening), where `carrying` would show a locked option.
+static func carried_as_asked(o: Dictionary) -> bool:
+	if Game.player == null:
+		return not o.has("with")
+	for k in ["with", "without"]:
+		if not o.has(k):
+			continue
+		var any := false
+		for id in (o[k] if o[k] is Array else [o[k]]):
+			any = any or Carrying.carries(Game.player, str(id))
+		if any != (k == "with"):
+			return false
+	return true
+
+
+
 ## The options to show now, in order: [[index into spec.options, label], ...]. `final`: that was an answer, so only what
 ## may follow it ("after": true) is offered.
 func offered(final := false) -> Array:
@@ -132,6 +149,8 @@ func offered(final := false) -> Array:
 		if o.get("once", false) and thing != null and is_used(thing, option_key(i)):
 			continue
 		if o.get("tally") is Dictionary and not Tallies.in_range(o["tally"]):
+			continue
+		if not Interaction.carried_as_asked(o):
 			continue
 		if final and not o.get("after", false):
 			continue

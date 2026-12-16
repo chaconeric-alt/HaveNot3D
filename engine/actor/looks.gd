@@ -13,9 +13,11 @@ extends Node
 ##       bones that hang and swing: they stream out behind as it moves, swing wide as it turns, overshoot and settle
 ##   "footfall": {"at": [0.0, 0.5], "sound": "clang", "db": -6, "pitch": 0.5, "shake": 0.25, "reach": 9}
 ##       heavy feet: a sound and a little dust each time the walk clip passes `at`, and the view shakes if near
+##   "tint": [r, g, b]
+##       its colours multiplied by this (a red Eggbot for an Overseer, a pink one for a Princess): one model, many kinds
 class_name ActorLooks
 
-const KEYS := ["screen", "barks", "jelly", "equalizer", "trail", "footfall"]
+const KEYS := ["screen", "barks", "jelly", "equalizer", "trail", "footfall", "tint"]
 
 var a: Actor
 var d: Dictionary
@@ -47,6 +49,19 @@ func setup(actor: Actor) -> void:
 		_make_eq()
 	if d.has("trail"):
 		_make_trail()
+	if d.has("tint"):
+		_tint(LM.col(d["tint"], Color.WHITE))
+
+
+## Its colours multiplied by `c`: an overlay drawn over every surface, multiplying what is under it.
+func _tint(c: Color) -> void:
+	var over := StandardMaterial3D.new()
+	over.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	over.blend_mode = BaseMaterial3D.BLEND_MODE_MUL
+	over.albedo_color = c
+	for m in a.meshes():
+		if m is MeshInstance3D:
+			(m as MeshInstance3D).material_overlay = over
 
 
 # ------------------------------------------------------------------ a screen for a face

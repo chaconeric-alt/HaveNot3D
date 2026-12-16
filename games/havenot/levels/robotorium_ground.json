@@ -4840,6 +4840,41 @@
     "fuel_cell_big",
     "ch_scrip"
    ]
+  },
+  {
+   "lift": [
+    0
+   ],
+   "at": [
+    37,
+    28
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.35
+   ],
+   "lock": {
+    "flag": [
+     "world:rt_lift2"
+    ],
+    "need": "@rt.ground.lift2.need"
+   },
+   "travel": {
+    "level": "robotorium_lz2",
+    "arrive": "lift",
+    "way": "up",
+    "show": "lift2_ride",
+    "text": "@rt.ground.lift2.text"
+   }
+  },
+  {
+   "start": "lift2",
+   "at": [
+    36,
+    28
+   ],
+   "face": "w"
   }
  ],
  "triggers": [

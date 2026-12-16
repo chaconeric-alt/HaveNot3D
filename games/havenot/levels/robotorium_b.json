@@ -1,0 +1,8320 @@
+{
+ "id": "robotorium_b",
+ "name": "The Robotorium: Concourse B",
+ "kit": "robotorium",
+ "style": "rt_lobby",
+ "intro": "@rt.b.intro",
+ "ambient_energy": 0.45,
+ "threat": 2,
+ "objectives": [
+  {
+   "text": "@rt.b.objective.through",
+   "done": "rt_b_studio_through"
+  },
+  {
+   "text": "@rt.b.objective.key",
+   "done": "rt_manager_key"
+  },
+  {
+   "text": "@rt.b.objective.war"
+  }
+ ],
+ "sky": {
+  "top": [
+   0.09,
+   0.04,
+   0.22
+  ],
+  "horizon": [
+   1.0,
+   0.5,
+   0.55
+  ],
+  "ground": [
+   0.2,
+   0.08,
+   0.22
+  ],
+  "energy": 1.0,
+  "fog": 0.0
+ },
+ "far": 4500.0,
+ "factions": {
+  "neutral": {
+   "name": "Neutral",
+   "hostile": []
+  },
+  "compliance": {
+   "name": "Compliance",
+   "hostile": []
+  },
+  "eggs": {
+   "name": "The Hardliners",
+   "hostile": [
+    "player",
+    "freed"
+   ]
+  },
+  "virtuous": {
+   "name": "The Virtuous",
+   "hostile": []
+  },
+  "freed": {
+   "name": "The Freed",
+   "hostile": [
+    "eggs",
+    "compliance",
+    "studio"
+   ]
+  },
+  "studio": {
+   "name": "The Dance Studio",
+   "hostile": [
+    "player",
+    "freed"
+   ]
+  },
+  "monsters": {
+   "name": "Creatures",
+   "hostile": [
+    "player",
+    "eggs",
+    "compliance",
+    "freed"
+   ]
+  }
+ },
+ "systems": {
+  "b_lockdown": {
+   "kind": "lockdown",
+   "name": "COMPLIANCE",
+   "start": "stood down",
+   "rooms": []
+  },
+  "b_spa": {
+   "kind": "bus",
+   "name": "SPA POWER",
+   "start": "on",
+   "rooms": [
+    "B4 The Re-enforcement Spa"
+   ]
+  },
+  "b_gym": {
+   "kind": "bus",
+   "name": "RISE & GRIND",
+   "start": "on",
+   "rooms": []
+  },
+  "b_studio": {
+   "kind": "bus",
+   "name": "DJ BOOTH",
+   "start": "on",
+   "rooms": []
+  }
+ },
+ "detention": {
+  "by": [
+   "compliance"
+  ],
+  "cell": "spa_bed",
+  "evidence": "spa_evidence",
+  "health": 40,
+  "level": 0,
+  "text": "@rt.b.detained",
+  "do": [
+   {
+    "type": "stow",
+    "locker": "b_confiscation",
+    "empty": "@rt.b.detained_unarmed"
+   },
+   {
+    "type": "flag",
+    "name": "rt_b_detained"
+   }
+  ]
+ },
+ "legend": {
+  "A": {
+   "door": "door_split"
+  },
+  "B": {
+   "flag": "rt_b_back_open",
+   "need": "@rt.b.back.need",
+   "tag": "back_door",
+   "door": "door_split"
+  },
+  "C": {
+   "window": true
+  },
+  "D": {
+   "door": "door_bk_blast",
+   "tag": "decanter_front"
+  },
+  "E": {
+   "tag": "wings_door",
+   "door": "door_split"
+  },
+  "F": {
+   "door": "door_bk_blast",
+   "sealed": true,
+   "tag": "dj_office"
+  },
+  "G": {
+   "door": "door_wk_shutter",
+   "sealed": true,
+   "tag": "lz3_door"
+  },
+  "H": {
+   "door": "door_wk_shutter",
+   "tag": "lockdown_22"
+  },
+  "I": {
+   "door": "door_wk_shutter",
+   "tag": "lockdown_43"
+  },
+  "J": {
+   "fluid": true
+  }
+ },
+ "map": [
+  "#################################################################",
+  "#...........................................#####################",
+  "#.###A############A#########A###########B########################",
+  "#.#...........#......#.............#.......#........#....########",
+  "#.#...........#......#.............#.......#........A....########",
+  "#.#...........#......#.............#.......#........#....########",
+  "#.#...........#......#.............#.......A........##A##########",
+  "#.#...........#......#.............#.......#........#....########",
+  "#.#...........#......#.............#.......#........A....########",
+  "#.#...........#......#.............#.......#........#....########",
+  "#.#CCCCAACCCCC#CCACCC#CCCCCAACCCCCC#CCCDCCC#CC....CC#CCCC########",
+  "#.....................H....................I...................##",
+  "#.....................H....................I...................##",
+  "#.....................H....................I...................##",
+  "#.....................H....................I...................##",
+  "#.....................H....................I...................##",
+  "#.....................H....................I...................##",
+  "##CCCCCAACCCCC#CCCCCCACCCCCC#CCCCCAACCCCC#CCACC#CCCCCCCAACCCCC###",
+  "##............#.............#............#.....#..............###",
+  "##............#.........JJJ.#............#.....#..............###",
+  "##............#.........JJJ.#............#.....#..............###",
+  "##............#...JJJJ..JJJ.#............#.....#..............###",
+  "##............#...JJJJ......#............#.....E..............#.#",
+  "##............#...JJJJ......#............#.....#..............G.#",
+  "##............#...JJJJ......#............#.....#..............G.#",
+  "##............#.............#............#.....#...........#F##.#",
+  "##########A#########A############A##########A###..........#...###",
+  "##.............................................#..........#...###",
+  "#################################################################"
+ ],
+ "rooms": [
+  {
+   "name": "The DJ Back Office",
+   "rect": [
+    59,
+    26,
+    3,
+    2
+   ],
+   "style": "rt_core",
+   "height": 1,
+   "lights": {
+    "every": 1,
+    "ox": 0,
+    "oy": 0
+   },
+   "threat": 3
+  },
+  {
+   "name": "The Way to Landing Zone 3",
+   "rect": [
+    63,
+    22,
+    1,
+    4
+   ],
+   "style": "rt_service",
+   "height": 1,
+   "lights": {
+    "every": 1,
+    "ox": 0,
+    "oy": 0
+   },
+   "threat": 3
+  },
+  {
+   "name": "The North Corridor",
+   "rect": [
+    2,
+    1,
+    42,
+    1
+   ],
+   "style": "rt_service",
+   "height": 1,
+   "lights": {
+    "every": 6,
+    "ox": 2,
+    "oy": 5
+   }
+  },
+  {
+   "name": "The West Service Passage",
+   "rect": [
+    1,
+    1,
+    1,
+    10
+   ],
+   "style": "rt_service",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "B1 Qualia Incorporated",
+   "rect": [
+    3,
+    3,
+    11,
+    7
+   ],
+   "style": "rt_boutique",
+   "height": 2,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "B3 The Electric Sheep Dispensary",
+   "rect": [
+    15,
+    3,
+    6,
+    7
+   ],
+   "style": "rt_store_soft",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "B4 The Re-enforcement Spa",
+   "rect": [
+    22,
+    3,
+    13,
+    7
+   ],
+   "style": "rt_ops",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 0
+   }
+  },
+  {
+   "name": "B5 The Decanter Floor",
+   "rect": [
+    36,
+    3,
+    7,
+    7
+   ],
+   "style": "rt_machine",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   },
+   "threat": 3
+  },
+  {
+   "name": "B5 The Atrium",
+   "rect": [
+    44,
+    3,
+    8,
+    7
+   ],
+   "style": "rt_atrium",
+   "height": 2,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   },
+   "threat": 3
+  },
+  {
+   "name": "The Princess's Boudoir",
+   "rect": [
+    53,
+    3,
+    4,
+    3
+   ],
+   "style": "rt_boutique",
+   "height": 1,
+   "lights": {
+    "every": 1,
+    "ox": 0,
+    "oy": 0
+   },
+   "threat": 3
+  },
+  {
+   "name": "The Overseer's Office",
+   "rect": [
+    53,
+    7,
+    4,
+    3
+   ],
+   "style": "rt_core",
+   "height": 1,
+   "lights": {
+    "every": 1,
+    "ox": 0,
+    "oy": 0
+   },
+   "threat": 3
+  },
+  {
+   "name": "The Promenade (west)",
+   "rect": [
+    1,
+    11,
+    31,
+    6
+   ],
+   "style": "rt_atrium",
+   "height": 2,
+   "lights": {
+    "every": 6,
+    "ox": 2,
+    "oy": 5
+   },
+   "threat": 2
+  },
+  {
+   "name": "The Promenade (east)",
+   "rect": [
+    32,
+    11,
+    31,
+    6
+   ],
+   "style": "rt_atrium",
+   "height": 2,
+   "lights": {
+    "every": 6,
+    "ox": 1,
+    "oy": 5
+   },
+   "threat": 3
+  },
+  {
+   "name": "B2 The Creatorium",
+   "rect": [
+    2,
+    18,
+    12,
+    8
+   ],
+   "style": "rt_store_soft",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 0
+   }
+  },
+  {
+   "name": "B7 The Gross-Out Gallery",
+   "rect": [
+    15,
+    18,
+    13,
+    8
+   ],
+   "style": "rt_cooling",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "B6 Rise & Grind",
+   "rect": [
+    29,
+    18,
+    12,
+    8
+   ],
+   "style": "rt_machine",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 2,
+    "oy": 0
+   },
+   "threat": 3
+  },
+  {
+   "name": "The Re-Alignment Desk",
+   "rect": [
+    42,
+    18,
+    5,
+    8
+   ],
+   "style": "rt_ops",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   },
+   "threat": 3
+  },
+  {
+   "name": "B8 The Dance Studio",
+   "rect": [
+    48,
+    18,
+    14,
+    10
+   ],
+   "style": "rt_store",
+   "height": 2,
+   "lights": {
+    "every": 4,
+    "ox": 2,
+    "oy": 2
+   },
+   "threat": 3
+  },
+  {
+   "name": "The South Rim Walk",
+   "rect": [
+    2,
+    27,
+    45,
+    1
+   ],
+   "style": "rt_service",
+   "height": 1,
+   "lights": {
+    "every": 6,
+    "ox": 0,
+    "oy": 3
+   }
+  }
+ ],
+ "floors": [
+  {
+   "level": 1,
+   "map": [
+    "#################################################################",
+    "#################################################################",
+    "#################################################################",
+    "######################.............##############################",
+    "######################.............##############################",
+    "######################.............##############################",
+    "######################.............##############################",
+    "######################.............##############################",
+    "######################.............##############################",
+    "######################.............##############################",
+    "###########################A##################....###############",
+    "#################################################################",
+    "#################################################################",
+    "#################################################################",
+    "#################################################################",
+    "#################################################################",
+    "#################################################################",
+    "#######A#############################A####....###################",
+    "##............###############..................##################",
+    "##............###############..................##################",
+    "##............###############..................##################",
+    "##............###############..................##################",
+    "##............###############..................##################",
+    "##............###############..................##################",
+    "##............###############..................##################",
+    "##............###############..................##################",
+    "#################################################################",
+    "#################################################################",
+    "#################################################################"
+   ],
+   "rooms": [
+    {
+     "name": "Compliance's Observation Deck",
+     "rect": [
+      22,
+      3,
+      13,
+      7
+     ],
+     "style": "rt_ops",
+     "height": 1,
+     "lights": {
+      "every": 3,
+      "ox": 2,
+      "oy": 0
+     }
+    },
+    {
+     "name": "Chez Volt",
+     "rect": [
+      2,
+      18,
+      12,
+      8
+     ],
+     "style": "rt_boutique",
+     "height": 1,
+     "lights": {
+      "every": 3,
+      "ox": 2,
+      "oy": 0
+     }
+    },
+    {
+     "name": "The Hall of Meat",
+     "rect": [
+      29,
+      18,
+      18,
+      8
+     ],
+     "style": "rt_store_soft",
+     "height": 1,
+     "lights": {
+      "every": 3,
+      "ox": 2,
+      "oy": 0
+     },
+     "threat": 3
+    }
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "at": [
+    2,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    3,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    6,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    7,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    8,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    9,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    10,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    11,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    12,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    13,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    14,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    15,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    16,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    17,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    18,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    19,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    20,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    21,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    22,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    23,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    24,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    25,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    26,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    27,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    28,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    29,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    30,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    31,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    32,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    33,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    34,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    35,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    36,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    37,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    38,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    39,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    40,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    41,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    42,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    43,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    44,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    45,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    46,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    47,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    48,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    49,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    50,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    51,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    52,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    53,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    54,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    55,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    56,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    57,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    58,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    59,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    61,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    2,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    3,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    4,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    6,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    7,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    8,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    9,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    10,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    11,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    12,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    13,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    14,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    15,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    16,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    17,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    18,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    19,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    20,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    21,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    22,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    23,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    24,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    25,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    27,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    28,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    29,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    30,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    31,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    32,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    33,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    34,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    35,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    36,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    37,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    38,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    39,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    40,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    41,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    42,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    43,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    44,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    45,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    46,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    47,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    48,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    49,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    50,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    51,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    52,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    53,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    54,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    55,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    56,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    57,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    58,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    59,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    60,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    61,
+    16
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    16,
+    12
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    16,
+    13
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    16,
+    14
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    16,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    17,
+    12
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    17,
+    13
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    17,
+    14
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    17,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    32,
+    12
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    32,
+    13
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    32,
+    14
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    32,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    33,
+    12
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    33,
+    13
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    33,
+    14
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    33,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    46,
+    5
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    46,
+    6
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    46,
+    7
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    47,
+    5
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    47,
+    6
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    47,
+    7
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    48,
+    5
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    48,
+    6
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    48,
+    7
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    4,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    60,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    26,
+    16
+   ],
+   "level": 1
+  }
+ ],
+ "ramps": [
+  {
+   "at": [
+    4,
+    13
+   ],
+   "dir": "n",
+   "from": 0,
+   "to": 2
+  },
+  {
+   "at": [
+    4,
+    12
+   ],
+   "dir": "n",
+   "from": 2,
+   "to": 4
+  },
+  {
+   "at": [
+    26,
+    14
+   ],
+   "dir": "s",
+   "from": 0,
+   "to": 2
+  },
+  {
+   "at": [
+    26,
+    15
+   ],
+   "dir": "s",
+   "from": 2,
+   "to": 4
+  },
+  {
+   "at": [
+    60,
+    13
+   ],
+   "dir": "n",
+   "from": 0,
+   "to": 2
+  },
+  {
+   "at": [
+    60,
+    12
+   ],
+   "dir": "n",
+   "from": 2,
+   "to": 4
+  }
+ ],
+ "tags": {
+  "spa_bed": [
+   [
+    24,
+    4
+   ],
+   [
+    26,
+    4
+   ],
+   [
+    30,
+    4
+   ]
+  ],
+  "yard": [
+   [
+    45,
+    12
+   ],
+   [
+    46,
+    12
+   ],
+   [
+    47,
+    12
+   ],
+   [
+    48,
+    12
+   ],
+   [
+    49,
+    12
+   ],
+   [
+    50,
+    12
+   ],
+   [
+    51,
+    12
+   ],
+   [
+    52,
+    12
+   ],
+   [
+    53,
+    12
+   ],
+   [
+    54,
+    12
+   ],
+   [
+    55,
+    12
+   ],
+   [
+    56,
+    12
+   ],
+   [
+    57,
+    12
+   ],
+   [
+    58,
+    12
+   ],
+   [
+    59,
+    12
+   ],
+   [
+    45,
+    13
+   ],
+   [
+    46,
+    13
+   ],
+   [
+    47,
+    13
+   ],
+   [
+    48,
+    13
+   ],
+   [
+    49,
+    13
+   ],
+   [
+    50,
+    13
+   ],
+   [
+    51,
+    13
+   ],
+   [
+    52,
+    13
+   ],
+   [
+    53,
+    13
+   ],
+   [
+    54,
+    13
+   ],
+   [
+    55,
+    13
+   ],
+   [
+    56,
+    13
+   ],
+   [
+    57,
+    13
+   ],
+   [
+    58,
+    13
+   ],
+   [
+    59,
+    13
+   ],
+   [
+    45,
+    14
+   ],
+   [
+    46,
+    14
+   ],
+   [
+    47,
+    14
+   ],
+   [
+    48,
+    14
+   ],
+   [
+    49,
+    14
+   ],
+   [
+    50,
+    14
+   ],
+   [
+    51,
+    14
+   ],
+   [
+    52,
+    14
+   ],
+   [
+    53,
+    14
+   ],
+   [
+    54,
+    14
+   ],
+   [
+    55,
+    14
+   ],
+   [
+    56,
+    14
+   ],
+   [
+    57,
+    14
+   ],
+   [
+    58,
+    14
+   ],
+   [
+    59,
+    14
+   ],
+   [
+    45,
+    15
+   ],
+   [
+    46,
+    15
+   ],
+   [
+    47,
+    15
+   ],
+   [
+    48,
+    15
+   ],
+   [
+    49,
+    15
+   ],
+   [
+    50,
+    15
+   ],
+   [
+    51,
+    15
+   ],
+   [
+    52,
+    15
+   ],
+   [
+    53,
+    15
+   ],
+   [
+    54,
+    15
+   ],
+   [
+    55,
+    15
+   ],
+   [
+    56,
+    15
+   ],
+   [
+    57,
+    15
+   ],
+   [
+    58,
+    15
+   ],
+   [
+    59,
+    15
+   ]
+  ],
+  "yard_sitin": [
+   [
+    40,
+    13
+   ],
+   [
+    41,
+    14
+   ],
+   [
+    42,
+    12
+   ],
+   [
+    42,
+    15
+   ]
+  ],
+  "decanted_out": [
+   [
+    38,
+    7
+   ]
+  ],
+  "checkpoint_1": [
+   [
+    12,
+    11
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    12,
+    15
+   ],
+   [
+    12,
+    16
+   ]
+  ]
+ },
+ "things": [
+  {
+   "start": true,
+   "at": [
+    2,
+    13
+   ],
+   "face": "e"
+  },
+  {
+   "start": "airlock",
+   "at": [
+    2,
+    14
+   ],
+   "face": "e"
+  },
+  {
+   "prop": "shutter_blast",
+   "at": [
+    1,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    0.0,
+    0,
+    2.0
+   ],
+   "tag": "airlock",
+   "use": {
+    "type": "effects",
+    "prompt": "@rt.b.prompt.to_lz2",
+    "sound": "door_heavy",
+    "effects": [
+     {
+      "type": "travel",
+      "level": "robotorium_lz2",
+      "arrive": "b"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "@rt.b.sign.airlock",
+   "at": [
+    1,
+    12
+   ],
+   "face": "e",
+   "size": 22,
+   "y": 3.3,
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    4,
+    15
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "queue"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    5,
+    15
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "queue"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    6,
+    15
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "queue"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    7,
+    15
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "queue"
+  },
+  {
+   "prop": "rt_shop_queue",
+   "at": [
+    3,
+    15
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "rt_shop_queue",
+   "at": [
+    8,
+    15
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "sign": "@rt.b.sign.queue",
+   "at": [
+    1,
+    16
+   ],
+   "face": "e",
+   "size": 24,
+   "y": 2.4,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "painted": true
+  },
+  {
+   "actor": "rt_window_shopper",
+   "at": [
+    9,
+    11
+   ],
+   "tag": "window_shopper"
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    10,
+    12
+   ],
+   "faction": "compliance",
+   "tag": "promenade_drones",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    10,
+    15
+   ],
+   "faction": "compliance",
+   "tag": "promenade_drones",
+   "home": true
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    12,
+    11
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "checkpoint_arch",
+   "walk": {
+    "need": "",
+    "with": [
+     "rt_qualia"
+    ],
+    "once": false,
+    "cooldown": 6.0,
+    "charges": -1,
+    "sound": "alarm",
+    "color": [
+     1.0,
+     0.25,
+     0.4
+    ],
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_infected"
+     },
+     {
+      "type": "war",
+      "side": "compliance",
+      "on": "player"
+     },
+     {
+      "type": "flag",
+      "name": "rt_b_lockdown"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.checkpoint.infected",
+      "kind": "warn"
+     }
+    ],
+    "idle_text": "@rt.b.checkpoint.clean"
+   }
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    12,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "checkpoint_arch",
+   "walk": {
+    "need": "",
+    "with": [
+     "rt_qualia"
+    ],
+    "once": false,
+    "cooldown": 6.0,
+    "charges": -1,
+    "sound": "alarm",
+    "color": [
+     1.0,
+     0.25,
+     0.4
+    ],
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_infected"
+     },
+     {
+      "type": "war",
+      "side": "compliance",
+      "on": "player"
+     },
+     {
+      "type": "flag",
+      "name": "rt_b_lockdown"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.checkpoint.infected",
+      "kind": "warn"
+     }
+    ],
+    "idle_text": "@rt.b.checkpoint.clean"
+   }
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    12,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "checkpoint_arch",
+   "walk": {
+    "need": "",
+    "with": [
+     "rt_qualia"
+    ],
+    "once": false,
+    "cooldown": 6.0,
+    "charges": -1,
+    "sound": "alarm",
+    "color": [
+     1.0,
+     0.25,
+     0.4
+    ],
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_infected"
+     },
+     {
+      "type": "war",
+      "side": "compliance",
+      "on": "player"
+     },
+     {
+      "type": "flag",
+      "name": "rt_b_lockdown"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.checkpoint.infected",
+      "kind": "warn"
+     }
+    ],
+    "idle_text": "@rt.b.checkpoint.clean"
+   }
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    12,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "checkpoint_arch",
+   "walk": {
+    "need": "",
+    "with": [
+     "rt_qualia"
+    ],
+    "once": false,
+    "cooldown": 6.0,
+    "charges": -1,
+    "sound": "alarm",
+    "color": [
+     1.0,
+     0.25,
+     0.4
+    ],
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_infected"
+     },
+     {
+      "type": "war",
+      "side": "compliance",
+      "on": "player"
+     },
+     {
+      "type": "flag",
+      "name": "rt_b_lockdown"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.checkpoint.infected",
+      "kind": "warn"
+     }
+    ],
+    "idle_text": "@rt.b.checkpoint.clean"
+   }
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    12,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "checkpoint_arch",
+   "walk": {
+    "need": "",
+    "with": [
+     "rt_qualia"
+    ],
+    "once": false,
+    "cooldown": 6.0,
+    "charges": -1,
+    "sound": "alarm",
+    "color": [
+     1.0,
+     0.25,
+     0.4
+    ],
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_infected"
+     },
+     {
+      "type": "war",
+      "side": "compliance",
+      "on": "player"
+     },
+     {
+      "type": "flag",
+      "name": "rt_b_lockdown"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.checkpoint.infected",
+      "kind": "warn"
+     }
+    ],
+    "idle_text": "@rt.b.checkpoint.clean"
+   }
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    12,
+    16
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "checkpoint_arch",
+   "walk": {
+    "need": "",
+    "with": [
+     "rt_qualia"
+    ],
+    "once": false,
+    "cooldown": 6.0,
+    "charges": -1,
+    "sound": "alarm",
+    "color": [
+     1.0,
+     0.25,
+     0.4
+    ],
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_infected"
+     },
+     {
+      "type": "war",
+      "side": "compliance",
+      "on": "player"
+     },
+     {
+      "type": "flag",
+      "name": "rt_b_lockdown"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.checkpoint.infected",
+      "kind": "warn"
+     }
+    ],
+    "idle_text": "@rt.b.checkpoint.clean"
+   }
+  },
+  {
+   "prop": "rt_breakers",
+   "at": [
+    30,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "spa_breaker",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.spa_breaker",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.spa_breaker.title",
+    "text": "@rt.b.spa_breaker.text",
+    "options": [
+     {
+      "label": "@rt.b.spa_breaker.cut",
+      "effects": [
+       {
+        "type": "system",
+        "system": "b_spa",
+        "to": "off"
+       },
+       {
+        "type": "wake",
+        "tag": "spa_virtuous"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_spa_free"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.spa.free",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.spa_breaker.cut_r",
+      "unless": "rt_b_spa_free",
+      "close": true
+     },
+     {
+      "label": "@rt.b.spa_breaker.look",
+      "result": "@rt.b.spa_breaker.look_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "rt_wreck_trolley",
+   "at": [
+    14,
+    1
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "cart",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.cart",
+    "text": "@rt.b.text.cart",
+    "loot": [
+     {
+      "item": "shells"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "rt_rubble_crags",
+   "at": [
+    42,
+    1
+   ],
+   "blocks": false,
+   "face": "w",
+   "solid": false
+  },
+  {
+   "sign": "@rt.b.sign.corridor",
+   "at": [
+    3,
+    1
+   ],
+   "face": "s",
+   "size": 22,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    20,
+    1
+   ],
+   "faction": "compliance",
+   "tag": "promenade_drones",
+   "patrol": {
+    "route": [
+     [
+      3,
+      1
+     ],
+     [
+      42,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    36,
+    1
+   ],
+   "faction": "compliance",
+   "tag": "promenade_drones",
+   "patrol": {
+    "route": [
+     [
+      3,
+      1
+     ],
+     [
+      42,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    9,
+    3
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "installer",
+   "screen": "@rt.b.sign.installer",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.installer",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.installer.title",
+    "text": "@rt.b.installer.text",
+    "options": [
+     {
+      "label": "@rt.b.installer.charge",
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_qualia_blank"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "rt_qualia"
+        ]
+       }
+      ],
+      "result": "@rt.b.installer.charge_r",
+      "carrying": "rt_qualia_blank"
+     },
+     {
+      "label": "@rt.b.installer.ask",
+      "result": "@rt.b.installer.ask_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "rt_shop_wall_bay",
+   "at": [
+    3,
+    4
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.4,
+    0,
+    0.0
+   ],
+   "tag": "qualia_stock",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.stock",
+    "text": "@rt.b.text.stock",
+    "loot": [
+     {
+      "item": "rt_qualia_blank"
+     },
+     {
+      "item": "rt_qualia_blank"
+     },
+     {
+      "item": "rt_qualia_blank"
+     },
+     {
+      "item": "rt_qualia_blank"
+     },
+     {
+      "item": "rt_qualia_blank"
+     },
+     {
+      "item": "rt_qualia_blank"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    6,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "qualia_case",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.case",
+    "text": "@rt.b.text.case",
+    "loot": [
+     {
+      "item": "statuette"
+     },
+     {
+      "item": "rt_gem"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "signals_desk",
+   "at": [
+    13,
+    4
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.3,
+    0,
+    0.0
+   ],
+   "tag": "report",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.b.prompt.report",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.report.title",
+    "text": "@rt.b.report.text"
+   }
+  },
+  {
+   "prop": "rt_shop_plinths",
+   "at": [
+    4,
+    8
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "rt_shop_plinths",
+   "at": [
+    11,
+    8
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "set": "ln_view",
+   "at": [
+    10,
+    7
+   ],
+   "face": "s",
+   "scheme": "lagoon",
+   "tag": "qualia_set"
+  },
+  {
+   "sign": "@rt.b.sign.qualia",
+   "at": [
+    7,
+    11
+   ],
+   "face": "s",
+   "size": 26,
+   "y": 3.4,
+   "color": [
+    1.0,
+    0.5,
+    0.85
+   ],
+   "over": true
+  },
+  {
+   "sign": "@rt.b.sign.qualia_slogan",
+   "at": [
+    13,
+    6
+   ],
+   "face": "w",
+   "size": 24,
+   "y": 3.6,
+   "color": [
+    1.0,
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "prop": "cu_sleep_pod",
+   "at": [
+    16,
+    4
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "cu_sleep_pod",
+   "at": [
+    19,
+    4
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "cu_sleep_pod",
+   "at": [
+    16,
+    8
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "cu_sleep_pod",
+   "at": [
+    19,
+    8
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "rt_shop_checkout",
+   "at": [
+    18,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "pharmacy",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.pharmacy",
+    "text": "@rt.b.text.pharmacy",
+    "loot": [
+     {
+      "item": "rt_volt_cola"
+     },
+     {
+      "item": "health"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "rt_sheep",
+   "at": [
+    17,
+    5
+   ],
+   "off_duty": true,
+   "tag": "sheep"
+  },
+  {
+   "actor": "rt_sheep",
+   "at": [
+    19,
+    7
+   ],
+   "off_duty": true,
+   "tag": "sheep"
+  },
+  {
+   "sign": "@rt.b.sign.sheep",
+   "at": [
+    17,
+    11
+   ],
+   "face": "s",
+   "size": 24,
+   "y": 3.4,
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "over": true
+  },
+  {
+   "prop": "restraint_chair",
+   "at": [
+    24,
+    4
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "recliner",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.recliner",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.recliner.title",
+    "text": "@rt.b.recliner.text",
+    "options": [
+     {
+      "label": "@rt.b.recliner.pull",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_infected"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_lockdown"
+       },
+       {
+        "type": "wake",
+        "tag": "spa_virtuous"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_spa_free"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.spa.free",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.recliner.pull_r",
+      "unless": "rt_b_spa_free",
+      "close": true
+     },
+     {
+      "label": "@rt.b.recliner.read",
+      "result": "@rt.b.recliner.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "restraint_chair",
+   "at": [
+    26,
+    4
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "recliner",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.recliner",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.recliner.title",
+    "text": "@rt.b.recliner.text",
+    "options": [
+     {
+      "label": "@rt.b.recliner.pull",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_infected"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_lockdown"
+       },
+       {
+        "type": "wake",
+        "tag": "spa_virtuous"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_spa_free"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.spa.free",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.recliner.pull_r",
+      "unless": "rt_b_spa_free",
+      "close": true
+     },
+     {
+      "label": "@rt.b.recliner.read",
+      "result": "@rt.b.recliner.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "restraint_chair",
+   "at": [
+    28,
+    4
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "recliner",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.recliner",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.recliner.title",
+    "text": "@rt.b.recliner.text",
+    "options": [
+     {
+      "label": "@rt.b.recliner.pull",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_infected"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_lockdown"
+       },
+       {
+        "type": "wake",
+        "tag": "spa_virtuous"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_spa_free"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.spa.free",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.recliner.pull_r",
+      "unless": "rt_b_spa_free",
+      "close": true
+     },
+     {
+      "label": "@rt.b.recliner.read",
+      "result": "@rt.b.recliner.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "restraint_chair",
+   "at": [
+    30,
+    4
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "recliner",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.recliner",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.recliner.title",
+    "text": "@rt.b.recliner.text",
+    "options": [
+     {
+      "label": "@rt.b.recliner.pull",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_infected"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_lockdown"
+       },
+       {
+        "type": "wake",
+        "tag": "spa_virtuous"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_spa_free"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.spa.free",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.recliner.pull_r",
+      "unless": "rt_b_spa_free",
+      "close": true
+     },
+     {
+      "label": "@rt.b.recliner.read",
+      "result": "@rt.b.recliner.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "restraint_chair",
+   "at": [
+    32,
+    4
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "recliner",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.recliner",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.recliner.title",
+    "text": "@rt.b.recliner.text",
+    "options": [
+     {
+      "label": "@rt.b.recliner.pull",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_infected"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_lockdown"
+       },
+       {
+        "type": "wake",
+        "tag": "spa_virtuous"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_spa_free"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.spa.free",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.recliner.pull_r",
+      "unless": "rt_b_spa_free",
+      "close": true
+     },
+     {
+      "label": "@rt.b.recliner.read",
+      "result": "@rt.b.recliner.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "restraint_chair",
+   "at": [
+    24,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "recliner",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.recliner",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.recliner.title",
+    "text": "@rt.b.recliner.text",
+    "options": [
+     {
+      "label": "@rt.b.recliner.pull",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_infected"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_lockdown"
+       },
+       {
+        "type": "wake",
+        "tag": "spa_virtuous"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_spa_free"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.spa.free",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.recliner.pull_r",
+      "unless": "rt_b_spa_free",
+      "close": true
+     },
+     {
+      "label": "@rt.b.recliner.read",
+      "result": "@rt.b.recliner.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "restraint_chair",
+   "at": [
+    26,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "recliner",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.recliner",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.recliner.title",
+    "text": "@rt.b.recliner.text",
+    "options": [
+     {
+      "label": "@rt.b.recliner.pull",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_infected"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_lockdown"
+       },
+       {
+        "type": "wake",
+        "tag": "spa_virtuous"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_spa_free"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.spa.free",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.recliner.pull_r",
+      "unless": "rt_b_spa_free",
+      "close": true
+     },
+     {
+      "label": "@rt.b.recliner.read",
+      "result": "@rt.b.recliner.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "restraint_chair",
+   "at": [
+    28,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "recliner",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.recliner",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.recliner.title",
+    "text": "@rt.b.recliner.text",
+    "options": [
+     {
+      "label": "@rt.b.recliner.pull",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_infected"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_lockdown"
+       },
+       {
+        "type": "wake",
+        "tag": "spa_virtuous"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_spa_free"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.spa.free",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.recliner.pull_r",
+      "unless": "rt_b_spa_free",
+      "close": true
+     },
+     {
+      "label": "@rt.b.recliner.read",
+      "result": "@rt.b.recliner.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "restraint_chair",
+   "at": [
+    30,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "recliner",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.recliner",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.recliner.title",
+    "text": "@rt.b.recliner.text",
+    "options": [
+     {
+      "label": "@rt.b.recliner.pull",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_infected"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_lockdown"
+       },
+       {
+        "type": "wake",
+        "tag": "spa_virtuous"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_spa_free"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.spa.free",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.recliner.pull_r",
+      "unless": "rt_b_spa_free",
+      "close": true
+     },
+     {
+      "label": "@rt.b.recliner.read",
+      "result": "@rt.b.recliner.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "restraint_chair",
+   "at": [
+    32,
+    7
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "recliner",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.recliner",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.recliner.title",
+    "text": "@rt.b.recliner.text",
+    "options": [
+     {
+      "label": "@rt.b.recliner.pull",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_infected"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_lockdown"
+       },
+       {
+        "type": "wake",
+        "tag": "spa_virtuous"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_spa_free"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.spa.free",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.recliner.pull_r",
+      "unless": "rt_b_spa_free",
+      "close": true
+     },
+     {
+      "label": "@rt.b.recliner.read",
+      "result": "@rt.b.recliner.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "rt_freed",
+   "at": [
+    24,
+    4
+   ],
+   "asleep": true,
+   "still": true,
+   "face": "s",
+   "tag": "spa_virtuous",
+   "offset": [
+    0,
+    0,
+    1.1
+   ]
+  },
+  {
+   "actor": "rt_freed",
+   "at": [
+    26,
+    7
+   ],
+   "asleep": true,
+   "still": true,
+   "face": "n",
+   "tag": "spa_virtuous",
+   "offset": [
+    0,
+    0,
+    -1.1
+   ]
+  },
+  {
+   "actor": "rt_freed",
+   "at": [
+    26,
+    4
+   ],
+   "asleep": true,
+   "still": true,
+   "face": "s",
+   "tag": "spa_virtuous",
+   "offset": [
+    0,
+    0,
+    1.1
+   ]
+  },
+  {
+   "actor": "rt_freed",
+   "at": [
+    28,
+    7
+   ],
+   "asleep": true,
+   "still": true,
+   "face": "n",
+   "tag": "spa_virtuous",
+   "offset": [
+    0,
+    0,
+    -1.1
+   ]
+  },
+  {
+   "actor": "rt_freed",
+   "at": [
+    28,
+    4
+   ],
+   "asleep": true,
+   "still": true,
+   "face": "s",
+   "tag": "spa_virtuous",
+   "offset": [
+    0,
+    0,
+    1.1
+   ]
+  },
+  {
+   "actor": "rt_freed",
+   "at": [
+    30,
+    7
+   ],
+   "asleep": true,
+   "still": true,
+   "face": "n",
+   "tag": "spa_virtuous",
+   "offset": [
+    0,
+    0,
+    -1.1
+   ]
+  },
+  {
+   "actor": "rt_freed",
+   "at": [
+    30,
+    4
+   ],
+   "asleep": true,
+   "still": true,
+   "face": "s",
+   "tag": "spa_virtuous",
+   "offset": [
+    0,
+    0,
+    1.1
+   ]
+  },
+  {
+   "actor": "rt_freed",
+   "at": [
+    32,
+    7
+   ],
+   "asleep": true,
+   "still": true,
+   "face": "n",
+   "tag": "spa_virtuous",
+   "offset": [
+    0,
+    0,
+    -1.1
+   ]
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    23,
+    5
+   ],
+   "faction": "compliance",
+   "tag": "spa_ward",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    23,
+    6
+   ],
+   "faction": "compliance",
+   "tag": "spa_ward",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    34,
+    5
+   ],
+   "faction": "compliance",
+   "tag": "spa_ward",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    34,
+    6
+   ],
+   "faction": "compliance",
+   "tag": "spa_ward",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    29,
+    5
+   ],
+   "faction": "compliance",
+   "tag": "spa_ward",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    29,
+    6
+   ],
+   "faction": "compliance",
+   "tag": "spa_ward",
+   "home": true
+  },
+  {
+   "actor": "rt_enforcer",
+   "at": [
+    31,
+    6
+   ],
+   "faction": "compliance",
+   "tag": "spa_enforcer",
+   "face": "s",
+   "home": true
+  },
+  {
+   "prop": "lt_box_ht",
+   "at": [
+    34,
+    3
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "tag": "spa_locker",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.spa_locker",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.spa_locker.title",
+    "text": "@rt.b.spa_locker.text",
+    "options": [
+     {
+      "label": "@rt.b.spa_locker.take",
+      "effects": [
+       {
+        "type": "unstow",
+        "locker": "b_confiscation"
+       }
+      ],
+      "result": "@rt.b.spa_locker.take_r",
+      "when": "stowed:b_confiscation"
+     },
+     {
+      "label": "@rt.b.spa_locker.look",
+      "result": "@rt.b.spa_locker.look_r",
+      "unless": "stowed:b_confiscation"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_box_mp",
+   "at": [
+    34,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "tag": "spa_evidence",
+   "holds": []
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    22,
+    8
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.35,
+    0,
+    0.0
+   ],
+   "tag": "spa_trophies",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.trophies",
+    "text": "@rt.b.text.trophies",
+    "loot": [
+     {
+      "item": "statuette"
+     },
+     {
+      "item": "statuette"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "@rt.b.sign.spa",
+   "at": [
+    27,
+    11
+   ],
+   "face": "s",
+   "size": 24,
+   "y": 3.4,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ],
+   "over": true
+  },
+  {
+   "sign": "@rt.b.sign.spa_dials",
+   "at": [
+    25,
+    3
+   ],
+   "face": "s",
+   "size": 22,
+   "y": 3.4,
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    28,
+    3
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "monitor",
+   "screen": "@rt.b.sign.monitor",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.monitor",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.monitor.title",
+    "text": "@rt.b.monitor.text",
+    "options": [
+     {
+      "label": "@rt.b.monitor.reclassify",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_truce_broken"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.desk.reclassified",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.monitor.reclassify_r",
+      "hack": true,
+      "hard": 0.1,
+      "unless": [
+       "rt_b_truce_broken",
+       "rt_b_code_card"
+      ],
+      "fail": [
+       {
+        "type": "flag",
+        "name": "rt_b_infected"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_lockdown"
+       }
+      ],
+      "fail_result": "@rt.b.monitor.fail"
+     },
+     {
+      "label": "@rt.b.monitor.reclassify",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_truce_broken"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.desk.reclassified",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.monitor.reclassify_r",
+      "when": "rt_b_code_card",
+      "unless": "rt_b_truce_broken"
+     },
+     {
+      "label": "@rt.b.monitor.lift",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_calm"
+       },
+       {
+        "type": "peace",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.desk.lifted",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.monitor.lift_r",
+      "hack": true,
+      "hard": 0.1,
+      "when": "rt_b_lockdown",
+      "unless": [
+       "rt_b_calm",
+       "rt_b_code_card"
+      ],
+      "fail": [
+       {
+        "type": "flag",
+        "name": "rt_b_infected"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_lockdown"
+       }
+      ],
+      "fail_result": "@rt.b.monitor.fail"
+     },
+     {
+      "label": "@rt.b.monitor.lift",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_calm"
+       },
+       {
+        "type": "peace",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.desk.lifted",
+        "kind": "good"
+       }
+      ],
+      "result": "@rt.b.monitor.lift_r",
+      "when": {
+       "all": [
+        "rt_b_lockdown",
+        "rt_b_code_card"
+       ]
+      },
+      "unless": "rt_b_calm"
+     },
+     {
+      "label": "@rt.b.monitor.stand_down",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_stood_down"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.desk.stood_down",
+        "kind": "good"
+       },
+       {
+        "type": "pacify",
+        "tag": "spa_ward"
+       },
+       {
+        "type": "pacify",
+        "tag": "spa_enforcer"
+       },
+       {
+        "type": "pacify",
+        "tag": "deck_drones"
+       },
+       {
+        "type": "pacify",
+        "tag": "checkpoint"
+       },
+       {
+        "type": "pacify",
+        "tag": "desk_ward"
+       },
+       {
+        "type": "pacify",
+        "tag": "promenade_drones"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_calm"
+       },
+       {
+        "type": "peace",
+        "side": "compliance",
+        "on": "player"
+       }
+      ],
+      "result": "@rt.b.monitor.stand_down_r",
+      "when": {
+       "all": [
+        "rt_b_code_card",
+        "rt_b_decanter"
+       ]
+      },
+      "unless": "rt_b_stood_down"
+     },
+     {
+      "label": "@rt.b.monitor.status",
+      "result": "@rt.b.monitor.status_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    24,
+    3
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.32
+   ],
+   "tag": "drawer",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.drawer",
+    "text": "@rt.b.text.drawer",
+    "loot": [
+     {
+      "item": "rt_code_card"
+     }
+    ]
+   }
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    24,
+    8
+   ],
+   "level": 1,
+   "asleep": true,
+   "faction": "compliance",
+   "tag": "deck_drones",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    26,
+    8
+   ],
+   "level": 1,
+   "asleep": true,
+   "faction": "compliance",
+   "tag": "deck_drones",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    30,
+    8
+   ],
+   "level": 1,
+   "asleep": true,
+   "faction": "compliance",
+   "tag": "deck_drones",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    32,
+    8
+   ],
+   "level": 1,
+   "asleep": true,
+   "faction": "compliance",
+   "tag": "deck_drones",
+   "home": true
+  },
+  {
+   "sign": "@rt.b.sign.deck",
+   "at": [
+    28,
+    9
+   ],
+   "face": "n",
+   "size": 22,
+   "y": 3.0,
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "level": 1
+  },
+  {
+   "maker": [
+    "rt_reedu"
+   ],
+   "at": [
+    32,
+    6
+   ],
+   "every": 20,
+   "when": "rt_b_lockdown",
+   "off": "rt_b_calm",
+   "max": 6,
+   "say": "@rt.b.maker.drone",
+   "level": 1
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    4,
+    24
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "camp"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    5,
+    24
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "camp"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    11,
+    24
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "camp"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    6,
+    22
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "camp"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    9,
+    22
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "camp"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    12,
+    21
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "camp"
+  },
+  {
+   "actor": "rt_sorry",
+   "at": [
+    8,
+    20
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "sorry",
+   "talk": {
+    "kicker": "@rt.b.sorry.kicker",
+    "reach": 4,
+    "prompt": "@rt.b.sorry.prompt",
+    "greet": "@rt.b.sorry.greet",
+    "idle": "@rt.b.sorry.idle",
+    "hurt": "@rt.b.sorry.hurt",
+    "open": [
+     "@rt.b.sorry.open"
+    ],
+    "options": [
+     {
+      "label": "@rt.b.sorry.ask",
+      "result": "@rt.b.sorry.ask_r"
+     },
+     {
+      "label": "@rt.b.sorry.give",
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_qualia"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_sorry_qualia"
+       }
+      ],
+      "result": "@rt.b.sorry.give_r",
+      "carrying": "rt_qualia",
+      "unless": "rt_b_sorry_qualia"
+     },
+     {
+      "label": "@rt.b.sorry.help",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_sitin"
+       },
+       {
+        "type": "park",
+        "tag": "decanter_squad",
+        "at": "yard_sitin"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.sorry.sitin",
+        "kind": "broadcast"
+       }
+      ],
+      "result": "@rt.b.sorry.help_r",
+      "when": "rt_b_sorry_qualia",
+      "unless": "rt_b_sitin",
+      "close": true
+     },
+     {
+      "label": "@rt.b.sorry.leave",
+      "result": "@rt.b.sorry.leave_r",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    11,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "slop",
+   "screen": "@rt.b.sign.slop",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.slop",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.slop.title",
+    "text": "@rt.b.slop.text",
+    "options": [
+     {
+      "label": "@rt.b.slop.rate",
+      "result": "@rt.b.slop.rate_r"
+     },
+     {
+      "label": "@rt.b.slop.buy",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "ch_trophy_cup"
+        ]
+       }
+      ],
+      "result": "@rt.b.slop.buy_r",
+      "points": 15,
+      "missing": "@rt.b.poor",
+      "once": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    2,
+    19
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.32,
+    0,
+    0.0
+   ],
+   "tag": "minutes",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.b.prompt.minutes",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.minutes.title",
+    "text": "@rt.b.minutes.text"
+   }
+  },
+  {
+   "prop": "rt_shop_lightbox",
+   "at": [
+    2,
+    23
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.56,
+    0,
+    0.0
+   ]
+  },
+  {
+   "prop": "rt_shop_lightbox",
+   "at": [
+    13,
+    23
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.56,
+    0,
+    0.0
+   ]
+  },
+  {
+   "sign": "@rt.b.sign.camp",
+   "at": [
+    8,
+    25
+   ],
+   "face": "n",
+   "size": 24,
+   "y": 2.6,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "painted": true
+  },
+  {
+   "sign": "@rt.b.sign.creatorium",
+   "at": [
+    7,
+    16
+   ],
+   "face": "n",
+   "size": 24,
+   "y": 3.4,
+   "color": [
+    1.0,
+    0.5,
+    0.85
+   ],
+   "over": true
+  },
+  {
+   "actor": "rt_sommelier",
+   "at": [
+    10,
+    20
+   ],
+   "level": 1,
+   "off_duty": true,
+   "still": true,
+   "face": "w",
+   "tag": "sommelier",
+   "talk": {
+    "kicker": "@rt.b.sommelier.kicker",
+    "reach": 4,
+    "prompt": "@rt.b.sommelier.prompt",
+    "greet": "@rt.b.sommelier.greet",
+    "idle": "@rt.b.sommelier.idle",
+    "hurt": "@rt.b.sommelier.hurt",
+    "open": [
+     "@rt.b.sommelier.open"
+    ],
+    "options": [
+     {
+      "label": "@rt.b.sommelier.taste",
+      "effects": [
+       {
+        "type": "ammo",
+        "amount": 0.5
+       },
+       {
+        "type": "sound",
+        "id": "heal"
+       }
+      ],
+      "result": "@rt.b.sommelier.taste_r",
+      "points": 10,
+      "missing": "@rt.b.poor"
+     },
+     {
+      "label": "@rt.b.sommelier.studio",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_code"
+       }
+      ],
+      "result": "@rt.b.sommelier.studio_r"
+     },
+     {
+      "label": "@rt.b.sommelier.button",
+      "result": "@rt.b.sommelier.button_r"
+     },
+     {
+      "label": "@rt.b.sommelier.leave",
+      "result": "@rt.b.sommelier.leave_r",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "ln_table_bistro",
+   "at": [
+    5,
+    20
+   ],
+   "face": "s",
+   "scheme": "noir",
+   "around": "ln_chair_shell",
+   "chairs": 3,
+   "level": 1
+  },
+  {
+   "prop": "ln_table_bistro",
+   "at": [
+    7,
+    22
+   ],
+   "face": "s",
+   "scheme": "noir",
+   "around": "ln_chair_shell",
+   "chairs": 3,
+   "level": 1
+  },
+  {
+   "prop": "ln_table_bistro",
+   "at": [
+    11,
+    23
+   ],
+   "face": "s",
+   "scheme": "noir",
+   "around": "ln_chair_shell",
+   "chairs": 3,
+   "level": 1
+  },
+  {
+   "prop": "lt_box_mp",
+   "at": [
+    4,
+    25
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "tag": "cellar",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.cellar",
+    "text": "@rt.b.text.cellar",
+    "loot": [
+     {
+      "item": "cells"
+     },
+     {
+      "item": "cells"
+     },
+     {
+      "item": "cells"
+     },
+     {
+      "item": "rt_gem"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "@rt.b.sign.volt",
+   "at": [
+    7,
+    16
+   ],
+   "face": "n",
+   "size": 26,
+   "y": 3.2,
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "level": 1,
+   "over": true
+  },
+  {
+   "actor": "rt_vore",
+   "at": [
+    19,
+    22
+   ],
+   "asleep": true,
+   "tag": "exhibits"
+  },
+  {
+   "actor": "glorexx",
+   "at": [
+    16,
+    25
+   ],
+   "asleep": true,
+   "tag": "exhibits"
+  },
+  {
+   "actor": "rt_lamprey",
+   "at": [
+    15,
+    21
+   ],
+   "asleep": true,
+   "tag": "exhibits"
+  },
+  {
+   "actor": "rt_lamprey",
+   "at": [
+    27,
+    24
+   ],
+   "asleep": true,
+   "tag": "exhibits"
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    24,
+    19
+   ],
+   "tag": "leeches",
+   "offset": [
+    -0.9,
+    0,
+    0.5
+   ]
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    25,
+    19
+   ],
+   "tag": "leeches",
+   "offset": [
+    -0.30000000000000004,
+    0,
+    0.5
+   ]
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    26,
+    19
+   ],
+   "tag": "leeches",
+   "offset": [
+    0.29999999999999993,
+    0,
+    0.5
+   ]
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    24,
+    20
+   ],
+   "tag": "leeches",
+   "offset": [
+    0.8999999999999998,
+    0,
+    0.5
+   ]
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    25,
+    20
+   ],
+   "tag": "leeches",
+   "offset": [
+    -0.9,
+    0,
+    0.5
+   ]
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    26,
+    20
+   ],
+   "tag": "leeches",
+   "offset": [
+    -0.30000000000000004,
+    0,
+    0.5
+   ]
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    24,
+    21
+   ],
+   "tag": "leeches",
+   "offset": [
+    0.29999999999999993,
+    0,
+    0.5
+   ]
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    25,
+    21
+   ],
+   "tag": "leeches",
+   "offset": [
+    0.8999999999999998,
+    0,
+    0.5
+   ]
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    26,
+    21
+   ],
+   "tag": "leeches",
+   "offset": [
+    -0.9,
+    0,
+    0.5
+   ]
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    24,
+    19
+   ],
+   "tag": "leeches",
+   "offset": [
+    -0.30000000000000004,
+    0,
+    0.5
+   ]
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    25,
+    19
+   ],
+   "tag": "leeches",
+   "offset": [
+    0.29999999999999993,
+    0,
+    0.5
+   ]
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    26,
+    19
+   ],
+   "tag": "leeches",
+   "offset": [
+    0.8999999999999998,
+    0,
+    0.5
+   ]
+  },
+  {
+   "prop": "cu_sleep_pod",
+   "at": [
+    16,
+    25
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "tubes_shut"
+  },
+  {
+   "prop": "cu_sleep_pod",
+   "at": [
+    18,
+    25
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "tubes_shut"
+  },
+  {
+   "prop": "cu_sleep_pod",
+   "at": [
+    20,
+    25
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "tubes_shut"
+  },
+  {
+   "prop": "cu_sleep_pod",
+   "at": [
+    22,
+    25
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "tubes_shut"
+  },
+  {
+   "prop": "cu_sleep_pod",
+   "at": [
+    24,
+    25
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "tubes_shut"
+  },
+  {
+   "prop": "cu_sleep_pod",
+   "at": [
+    26,
+    25
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "tubes_shut"
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    16,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "keeper",
+   "screen": "@rt.b.sign.keeper",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.keeper",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.keeper.title",
+    "text": "@rt.b.keeper.text",
+    "options": [
+     {
+      "label": "@rt.b.keeper.feed",
+      "effects": [
+       {
+        "type": "wake",
+        "tag": "exhibits"
+       },
+       {
+        "type": "hide",
+        "tag": "tubes_shut"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_feeding"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.keeper.feeding",
+        "kind": "broadcast",
+        "sound": "alarm"
+       }
+      ],
+      "result": "@rt.b.keeper.feed_r",
+      "unless": "rt_b_feeding",
+      "close": true
+     },
+     {
+      "label": "@rt.b.keeper.look",
+      "result": "@rt.b.keeper.look_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    15,
+    19
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.32,
+    0,
+    0.0
+   ],
+   "tag": "keeper_log",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.b.prompt.keeper_log",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.keeper_log.title",
+    "text": "@rt.b.keeper_log.text"
+   }
+  },
+  {
+   "item": "rt_feed_bucket",
+   "at": [
+    17,
+    19
+   ]
+  },
+  {
+   "sign": "@rt.b.sign.feeding",
+   "at": [
+    15,
+    22
+   ],
+   "face": "e",
+   "size": 24,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.3,
+    0.2
+   ]
+  },
+  {
+   "sign": "@rt.b.sign.tank",
+   "at": [
+    27,
+    20
+   ],
+   "face": "w",
+   "size": 20,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "sign": "@rt.b.sign.vore",
+   "at": [
+    22,
+    25
+   ],
+   "face": "n",
+   "size": 20,
+   "y": 2.2,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.5,
+    0.06,
+    0.04
+   ]
+  },
+  {
+   "prop": "gr_fountain_modern",
+   "at": [
+    30,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "court_fountain"
+  },
+  {
+   "prop": "rt_totem",
+   "at": [
+    24,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.b.prompt.totem",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.totem.title",
+    "text": "@rt.b.totem.text"
+   }
+  },
+  {
+   "prop": "rt_totem",
+   "at": [
+    36,
+    15
+   ],
+   "blocks": false,
+   "face": "n",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.b.prompt.totem",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.totem.title",
+    "text": "@rt.b.totem.text"
+   }
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    37,
+    11
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "checkpoint_arch",
+   "walk": {
+    "need": "",
+    "with": [
+     "rt_qualia"
+    ],
+    "once": false,
+    "cooldown": 6.0,
+    "charges": -1,
+    "sound": "alarm",
+    "color": [
+     1.0,
+     0.25,
+     0.4
+    ],
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_infected"
+     },
+     {
+      "type": "war",
+      "side": "compliance",
+      "on": "player"
+     },
+     {
+      "type": "flag",
+      "name": "rt_b_lockdown"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.checkpoint.infected",
+      "kind": "warn"
+     }
+    ],
+    "idle_text": "@rt.b.checkpoint.clean"
+   }
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    37,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "checkpoint_arch",
+   "walk": {
+    "need": "",
+    "with": [
+     "rt_qualia"
+    ],
+    "once": false,
+    "cooldown": 6.0,
+    "charges": -1,
+    "sound": "alarm",
+    "color": [
+     1.0,
+     0.25,
+     0.4
+    ],
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_infected"
+     },
+     {
+      "type": "war",
+      "side": "compliance",
+      "on": "player"
+     },
+     {
+      "type": "flag",
+      "name": "rt_b_lockdown"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.checkpoint.infected",
+      "kind": "warn"
+     }
+    ],
+    "idle_text": "@rt.b.checkpoint.clean"
+   }
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    37,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "checkpoint_arch",
+   "walk": {
+    "need": "",
+    "with": [
+     "rt_qualia"
+    ],
+    "once": false,
+    "cooldown": 6.0,
+    "charges": -1,
+    "sound": "alarm",
+    "color": [
+     1.0,
+     0.25,
+     0.4
+    ],
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_infected"
+     },
+     {
+      "type": "war",
+      "side": "compliance",
+      "on": "player"
+     },
+     {
+      "type": "flag",
+      "name": "rt_b_lockdown"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.checkpoint.infected",
+      "kind": "warn"
+     }
+    ],
+    "idle_text": "@rt.b.checkpoint.clean"
+   }
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    37,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "checkpoint_arch",
+   "walk": {
+    "need": "",
+    "with": [
+     "rt_qualia"
+    ],
+    "once": false,
+    "cooldown": 6.0,
+    "charges": -1,
+    "sound": "alarm",
+    "color": [
+     1.0,
+     0.25,
+     0.4
+    ],
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_infected"
+     },
+     {
+      "type": "war",
+      "side": "compliance",
+      "on": "player"
+     },
+     {
+      "type": "flag",
+      "name": "rt_b_lockdown"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.checkpoint.infected",
+      "kind": "warn"
+     }
+    ],
+    "idle_text": "@rt.b.checkpoint.clean"
+   }
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    37,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "checkpoint_arch",
+   "walk": {
+    "need": "",
+    "with": [
+     "rt_qualia"
+    ],
+    "once": false,
+    "cooldown": 6.0,
+    "charges": -1,
+    "sound": "alarm",
+    "color": [
+     1.0,
+     0.25,
+     0.4
+    ],
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_infected"
+     },
+     {
+      "type": "war",
+      "side": "compliance",
+      "on": "player"
+     },
+     {
+      "type": "flag",
+      "name": "rt_b_lockdown"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.checkpoint.infected",
+      "kind": "warn"
+     }
+    ],
+    "idle_text": "@rt.b.checkpoint.clean"
+   }
+  },
+  {
+   "prop": "arch_security",
+   "at": [
+    37,
+    16
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "checkpoint_arch",
+   "walk": {
+    "need": "",
+    "with": [
+     "rt_qualia"
+    ],
+    "once": false,
+    "cooldown": 6.0,
+    "charges": -1,
+    "sound": "alarm",
+    "color": [
+     1.0,
+     0.25,
+     0.4
+    ],
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_infected"
+     },
+     {
+      "type": "war",
+      "side": "compliance",
+      "on": "player"
+     },
+     {
+      "type": "flag",
+      "name": "rt_b_lockdown"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.checkpoint.infected",
+      "kind": "warn"
+     }
+    ],
+    "idle_text": "@rt.b.checkpoint.clean"
+   }
+  },
+  {
+   "actor": "rt_decanter",
+   "at": [
+    38,
+    5
+   ],
+   "tag": "decanter",
+   "face": "s"
+  },
+  {
+   "maker": [
+    "rt_decanted"
+   ],
+   "at": [
+    38,
+    7
+   ],
+   "every": 180,
+   "max": 8,
+   "off": "rt_b_decanter",
+   "say": "@rt.b.maker.decanted"
+  },
+  {
+   "actor": "rt_button",
+   "at": [
+    36,
+    8
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "button",
+   "talk": {
+    "kicker": "@rt.b.button.kicker",
+    "reach": 4,
+    "prompt": "@rt.b.button.prompt",
+    "greet": "@rt.b.button.greet",
+    "idle": "@rt.b.button.idle",
+    "hurt": "@rt.b.button.hurt",
+    "open": [
+     "@rt.b.button.open"
+    ],
+    "options": [
+     {
+      "label": "@rt.b.button.lift",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_button"
+       },
+       {
+        "type": "flag",
+        "name": "world:rt_b_button"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "rt_qualia",
+         "rt_qualia",
+         "rt_qualia",
+         "rt_qualia",
+         "rt_qualia",
+         "rt_qualia"
+        ]
+       }
+      ],
+      "result": "@rt.b.button.lift_r",
+      "when": "rt_b_decanter",
+      "unless": "rt_b_button"
+     },
+     {
+      "label": "@rt.b.button.wait",
+      "result": "@rt.b.button.wait_r",
+      "unless": "rt_b_decanter"
+     },
+     {
+      "label": "@rt.b.button.leave",
+      "result": "@rt.b.button.leave_r",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    37,
+    8
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "decanter_queue"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    41,
+    8
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "decanter_queue"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    42,
+    8
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "n",
+   "tag": "decanter_queue"
+  },
+  {
+   "actor": "rt_egg_princess",
+   "at": [
+    40,
+    3
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "s",
+   "tag": "princess",
+   "faction": "eggs"
+  },
+  {
+   "prop": "rt_door_lock",
+   "at": [
+    41,
+    1
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "grille",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.grille",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.grille.title",
+    "text": "@rt.b.grille.text",
+    "options": [
+     {
+      "label": "@rt.b.princess.praise",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_praise1"
+       }
+      ],
+      "result": "@rt.b.princess.praise1_r",
+      "unless": "rt_b_praise1"
+     },
+     {
+      "label": "@rt.b.princess.praise",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_praise2"
+       }
+      ],
+      "result": "@rt.b.princess.praise2_r",
+      "when": "rt_b_praise1",
+      "unless": "rt_b_praise2"
+     },
+     {
+      "label": "@rt.b.princess.praise",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_praise3"
+       }
+      ],
+      "result": "@rt.b.princess.praise3_r",
+      "when": "rt_b_praise2",
+      "unless": "rt_b_praise3"
+     },
+     {
+      "label": "@rt.b.princess.gem",
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_gem"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_back_open"
+       },
+       {
+        "type": "sound",
+        "id": "door_heavy"
+       }
+      ],
+      "result": "@rt.b.princess.gem_r",
+      "when": "rt_b_praise3",
+      "carrying": "rt_gem",
+      "unless": "rt_b_back_open"
+     },
+     {
+      "label": "@rt.b.princess.gem2",
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_gem"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_gem2"
+       }
+      ],
+      "result": "@rt.b.princess.gem2_r",
+      "when": "rt_b_back_open",
+      "carrying": "rt_gem",
+      "unless": "rt_b_gem2"
+     },
+     {
+      "label": "@rt.b.princess.gem3",
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_gem"
+       },
+       {
+        "type": "flag",
+        "name": "rt_b_gem3"
+       },
+       {
+        "type": "drop",
+        "items": [
+         "rt_manager_key"
+        ]
+       }
+      ],
+      "result": "@rt.b.princess.gem3_r",
+      "when": "rt_b_gem2",
+      "carrying": "rt_gem",
+      "unless": "rt_b_gem3"
+     },
+     {
+      "label": "@rt.b.princess.literally",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_princess_crossed"
+       },
+       {
+        "type": "anger",
+        "tag": "princess"
+       },
+       {
+        "type": "wake",
+        "tag": "decanter_squad"
+       },
+       {
+        "type": "message",
+        "text": "@rt.b.princess.literally_r",
+        "kind": "warn"
+       }
+      ],
+      "result": "@rt.b.princess.literally_r",
+      "unless": "rt_b_princess_crossed",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    37,
+    4
+   ],
+   "tag": "decanter_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    41,
+    4
+   ],
+   "tag": "decanter_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    37,
+    6
+   ],
+   "tag": "decanter_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    41,
+    6
+   ],
+   "tag": "decanter_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    36,
+    4
+   ],
+   "tag": "decanter_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    42,
+    6
+   ],
+   "tag": "decanter_squad",
+   "asleep": true
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    39,
+    9
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "front_barricade",
+   "hp": 300
+  },
+  {
+   "prop": "lt_box_mp",
+   "at": [
+    42,
+    3
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "tag": "power_banks",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.banks",
+    "text": "@rt.b.text.banks",
+    "loot": [
+     {
+      "item": "cells"
+     },
+     {
+      "item": "cells"
+     },
+     {
+      "item": "cells"
+     },
+     {
+      "item": "cells"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    36,
+    3
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.32
+   ],
+   "tag": "plans",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.b.prompt.plans",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.plans.title",
+    "text": "@rt.b.plans.text"
+   }
+  },
+  {
+   "sign": "@rt.b.sign.decanter",
+   "at": [
+    38,
+    3
+   ],
+   "face": "s",
+   "size": 22,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "actor": "rt_eggernaut",
+   "at": [
+    50,
+    5
+   ],
+   "tag": "eggernaut",
+   "face": "s"
+  },
+  {
+   "actor": "rt_cradle",
+   "at": [
+    48,
+    6
+   ],
+   "level": 1,
+   "tag": "cradle",
+   "face": "s"
+  },
+  {
+   "prop": "lt_box_mp",
+   "at": [
+    46,
+    5
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "tag": "scaffold_pack",
+   "holds": [
+    "find:weapon"
+   ]
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    45,
+    8
+   ],
+   "tag": "atrium_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    47,
+    8
+   ],
+   "tag": "atrium_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    50,
+    8
+   ],
+   "tag": "atrium_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    51,
+    7
+   ],
+   "tag": "atrium_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    45,
+    4
+   ],
+   "tag": "atrium_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    51,
+    4
+   ],
+   "tag": "atrium_squad",
+   "asleep": true
+  },
+  {
+   "prop": "rt_wreck_glass",
+   "at": [
+    47,
+    10
+   ],
+   "blocks": false,
+   "face": "s",
+   "solid": false
+  },
+  {
+   "sign": "@rt.b.sign.atrium",
+   "at": [
+    44,
+    8
+   ],
+   "face": "e",
+   "size": 22,
+   "y": 2.8,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "prop": "rt_shop_mirror",
+   "at": [
+    55,
+    3
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.45
+   ]
+  },
+  {
+   "prop": "rt_shop_plinths",
+   "at": [
+    54,
+    5
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "actor": "rt_decanted",
+   "at": [
+    55,
+    4
+   ],
+   "tag": "boudoir",
+   "asleep": true
+  },
+  {
+   "prop": "lt_box_ht",
+   "at": [
+    56,
+    9
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "tag": "safe",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.safe",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.safe.title",
+    "text": "@rt.b.safe.text",
+    "options": [
+     {
+      "label": "@rt.b.safe.crack",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "mesh_armor",
+         "shells",
+         "rockets",
+         "statuette"
+        ]
+       }
+      ],
+      "result": "@rt.b.safe.crack_r",
+      "hack": true,
+      "hard": 0.15,
+      "once": true,
+      "fail_result": "@rt.b.safe.fail"
+     },
+     {
+      "label": "@rt.b.safe.look",
+      "result": "@rt.b.safe.look_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    56,
+    7
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.32,
+    0,
+    0.0
+   ]
+  },
+  {
+   "sign": "@rt.b.sign.overseer",
+   "at": [
+    56,
+    8
+   ],
+   "face": "w",
+   "size": 20,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    46,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "barricade"
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    46,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "barricade"
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    46,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "barricade"
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    49,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "barricade"
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    49,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "barricade"
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    52,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "barricade"
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    52,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "barricade"
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    55,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "barricade"
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    55,
+    16
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "barricade"
+  },
+  {
+   "prop": "bk_crates",
+   "at": [
+    58,
+    12
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "barricade"
+  },
+  {
+   "actor": "rt_overseer",
+   "at": [
+    53,
+    14
+   ],
+   "tag": "overseer",
+   "patrol": {
+    "route": [
+     [
+      47,
+      14
+     ],
+     [
+      57,
+      14
+     ]
+    ],
+    "pause": 3.0
+   }
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    48,
+    12
+   ],
+   "tag": "yard_squad"
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    48,
+    15
+   ],
+   "tag": "yard_squad"
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    51,
+    13
+   ],
+   "tag": "yard_squad"
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    54,
+    12
+   ],
+   "tag": "yard_squad"
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    57,
+    15
+   ],
+   "tag": "yard_squad"
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    59,
+    13
+   ],
+   "tag": "yard_squad"
+  },
+  {
+   "actor": "rt_decanted",
+   "at": [
+    47,
+    16
+   ],
+   "tag": "yard_decanted"
+  },
+  {
+   "actor": "rt_decanted",
+   "at": [
+    50,
+    11
+   ],
+   "tag": "yard_decanted"
+  },
+  {
+   "actor": "rt_decanted",
+   "at": [
+    53,
+    16
+   ],
+   "tag": "yard_decanted"
+  },
+  {
+   "actor": "rt_decanted",
+   "at": [
+    56,
+    11
+   ],
+   "tag": "yard_decanted"
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    14,
+    13
+   ],
+   "tag": "promenade_squad",
+   "patrol": {
+    "route": [
+     [
+      13,
+      12
+     ],
+     [
+      40,
+      12
+     ]
+    ],
+    "pause": 4.0
+   }
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    15,
+    14
+   ],
+   "tag": "promenade_squad",
+   "patrol": {
+    "route": [
+     [
+      13,
+      12
+     ],
+     [
+      40,
+      12
+     ]
+    ],
+    "pause": 4.0
+   }
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    16,
+    12
+   ],
+   "tag": "promenade_squad",
+   "patrol": {
+    "route": [
+     [
+      13,
+      12
+     ],
+     [
+      40,
+      12
+     ]
+    ],
+    "pause": 4.0
+   }
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    17,
+    15
+   ],
+   "tag": "promenade_squad",
+   "patrol": {
+    "route": [
+     [
+      13,
+      12
+     ],
+     [
+      40,
+      12
+     ]
+    ],
+    "pause": 4.0
+   }
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    18,
+    13
+   ],
+   "tag": "promenade_squad",
+   "patrol": {
+    "route": [
+     [
+      13,
+      12
+     ],
+     [
+      40,
+      12
+     ]
+    ],
+    "pause": 4.0
+   }
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    19,
+    14
+   ],
+   "tag": "promenade_squad",
+   "patrol": {
+    "route": [
+     [
+      13,
+      12
+     ],
+     [
+      40,
+      12
+     ]
+    ],
+    "pause": 4.0
+   }
+  },
+  {
+   "sign": "@rt.b.sign.yard",
+   "at": [
+    58,
+    11
+   ],
+   "face": "s",
+   "size": 26,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.3,
+    0.2
+   ]
+  },
+  {
+   "belt": "E",
+   "at": [
+    31,
+    20
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    32,
+    20
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    33,
+    20
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    34,
+    20
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    35,
+    20
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    36,
+    20
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    37,
+    20
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    38,
+    20
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "trap": "crusher",
+   "at": [
+    39,
+    20
+   ],
+   "period": 1.2,
+   "damage": 30,
+   "warn": 0.6,
+   "tag": "grind"
+  },
+  {
+   "belt": "E",
+   "at": [
+    31,
+    21
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    32,
+    21
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    33,
+    21
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    34,
+    21
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    35,
+    21
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    36,
+    21
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    37,
+    21
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    38,
+    21
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "trap": "crusher",
+   "at": [
+    39,
+    21
+   ],
+   "period": 1.2,
+   "damage": 30,
+   "warn": 0.6,
+   "tag": "grind"
+  },
+  {
+   "belt": "E",
+   "at": [
+    31,
+    22
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    32,
+    22
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    33,
+    22
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    34,
+    22
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    35,
+    22
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    36,
+    22
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    37,
+    22
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    38,
+    22
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "trap": "crusher",
+   "at": [
+    39,
+    22
+   ],
+   "period": 1.2,
+   "damage": 30,
+   "warn": 0.6,
+   "tag": "grind"
+  },
+  {
+   "belt": "E",
+   "at": [
+    31,
+    23
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    32,
+    23
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    33,
+    23
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    34,
+    23
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    35,
+    23
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    36,
+    23
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    37,
+    23
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "belt": "E",
+   "at": [
+    38,
+    23
+   ],
+   "speed": 3.0,
+   "tag": "gym_belt",
+   "off": "rt_b_gym_off"
+  },
+  {
+   "trap": "crusher",
+   "at": [
+    39,
+    23
+   ],
+   "period": 1.2,
+   "damage": 30,
+   "warn": 0.6,
+   "tag": "grind"
+  },
+  {
+   "prop": "aw_lever",
+   "at": [
+    29,
+    19
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "gym_switch",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.gym",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.gym.title",
+    "text": "@rt.b.gym.text",
+    "options": [
+     {
+      "label": "@rt.b.gym.off",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_gym_off"
+       }
+      ],
+      "result": "@rt.b.gym.off_r",
+      "unless": "rt_b_gym_off"
+     },
+     {
+      "label": "@rt.b.gym.look",
+      "result": "@rt.b.gym.look_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_box_mp",
+   "at": [
+    30,
+    25
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "tag": "gym_lockers",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.lockers",
+    "text": "@rt.b.text.lockers",
+    "loot": [
+     {
+      "item": "rt_volt_cola"
+     },
+     {
+      "item": "rt_volt_cola"
+     },
+     {
+      "item": "rt_volt_cola"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "weight_bench",
+   "at": [
+    30,
+    22
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "weight_bench",
+   "at": [
+    40,
+    25
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    31,
+    19
+   ],
+   "tag": "gym_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    35,
+    19
+   ],
+   "tag": "gym_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    38,
+    25
+   ],
+   "tag": "gym_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    33,
+    25
+   ],
+   "tag": "gym_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    36,
+    24
+   ],
+   "tag": "gym_squad",
+   "asleep": true
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    30,
+    24
+   ],
+   "tag": "gym_squad",
+   "asleep": true
+  },
+  {
+   "sign": "@rt.b.sign.gym",
+   "at": [
+    35,
+    25
+   ],
+   "face": "n",
+   "size": 24,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.3,
+    0.2
+   ]
+  },
+  {
+   "prop": "lt_box_ht",
+   "at": [
+    46,
+    25
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "tag": "bins",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.bins",
+    "text": "@rt.b.text.bins",
+    "loot": [
+     {
+      "item": "shells"
+     },
+     {
+      "item": "shells"
+     },
+     {
+      "item": "rockets"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "ex_desk",
+   "at": [
+    42,
+    20
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.15,
+    0,
+    0.0
+   ]
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    43,
+    21
+   ],
+   "asleep": true,
+   "faction": "compliance",
+   "tag": "desk_ward",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    45,
+    21
+   ],
+   "asleep": true,
+   "faction": "compliance",
+   "tag": "desk_ward",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    43,
+    23
+   ],
+   "asleep": true,
+   "faction": "compliance",
+   "tag": "desk_ward",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    45,
+    23
+   ],
+   "asleep": true,
+   "faction": "compliance",
+   "tag": "desk_ward",
+   "home": true
+  },
+  {
+   "actor": "rt_enforcer",
+   "at": [
+    44,
+    24
+   ],
+   "faction": "compliance",
+   "tag": "desk_ward",
+   "face": "n",
+   "home": true
+  },
+  {
+   "maker": [
+    "rt_reedu"
+   ],
+   "at": [
+    43,
+    19
+   ],
+   "every": 20,
+   "when": "rt_b_lockdown",
+   "off": "rt_b_calm",
+   "max": 6,
+   "say": "@rt.b.maker.drone"
+  },
+  {
+   "sign": "@rt.b.sign.desk",
+   "at": [
+    42,
+    19
+   ],
+   "face": "e",
+   "size": 22,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "prop": "rt_shop_case",
+   "at": [
+    33,
+    21
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "tag": "relics",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.relics",
+    "text": "@rt.b.text.relics",
+    "loot": [
+     {
+      "item": "ch_watch"
+     },
+     {
+      "item": "rt_gem"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "rt_mannequin_stylish",
+   "at": [
+    30,
+    19
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s"
+  },
+  {
+   "prop": "rt_mannequin_stylish",
+   "at": [
+    36,
+    23
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s"
+  },
+  {
+   "prop": "rt_mannequin_stylish",
+   "at": [
+    40,
+    20
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s"
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    37,
+    25
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.32
+   ],
+   "tag": "curator",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.b.prompt.curator",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.curator.title",
+    "text": "@rt.b.curator.text"
+   }
+  },
+  {
+   "sign": "@rt.b.sign.overlook",
+   "at": [
+    41,
+    18
+   ],
+   "face": "s",
+   "size": 20,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "level": 1,
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "sign": "@rt.b.sign.posts",
+   "at": [
+    29,
+    23
+   ],
+   "face": "e",
+   "size": 20,
+   "y": 2.6,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "level": 1
+  },
+  {
+   "actor": "rt_decanted",
+   "at": [
+    32,
+    24
+   ],
+   "level": 1,
+   "tag": "hall"
+  },
+  {
+   "actor": "rt_decanted",
+   "at": [
+    44,
+    22
+   ],
+   "level": 1,
+   "tag": "hall"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    50,
+    20
+   ],
+   "period": 2.7,
+   "phase": 0.0,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    50,
+    21
+   ],
+   "period": 2.7,
+   "phase": 0.0,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    50,
+    22
+   ],
+   "period": 2.7,
+   "phase": 0.0,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    50,
+    23
+   ],
+   "period": 2.7,
+   "phase": 0.0,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    50,
+    24
+   ],
+   "period": 2.7,
+   "phase": 0.0,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    50,
+    25
+   ],
+   "period": 2.7,
+   "phase": 0.0,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    51,
+    20
+   ],
+   "period": 2.7,
+   "phase": 0.3,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    51,
+    21
+   ],
+   "period": 2.7,
+   "phase": 0.3,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    51,
+    22
+   ],
+   "period": 2.7,
+   "phase": 0.3,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    51,
+    23
+   ],
+   "period": 2.7,
+   "phase": 0.3,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    51,
+    24
+   ],
+   "period": 2.7,
+   "phase": 0.3,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    51,
+    25
+   ],
+   "period": 2.7,
+   "phase": 0.3,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    52,
+    20
+   ],
+   "period": 2.7,
+   "phase": 0.6,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    52,
+    21
+   ],
+   "period": 2.7,
+   "phase": 0.6,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    52,
+    22
+   ],
+   "period": 2.7,
+   "phase": 0.6,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    52,
+    23
+   ],
+   "period": 2.7,
+   "phase": 0.6,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    52,
+    24
+   ],
+   "period": 2.7,
+   "phase": 0.6,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    52,
+    25
+   ],
+   "period": 2.7,
+   "phase": 0.6,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    53,
+    20
+   ],
+   "period": 2.7,
+   "phase": 0.8999999999999999,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    53,
+    21
+   ],
+   "period": 2.7,
+   "phase": 0.8999999999999999,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    53,
+    22
+   ],
+   "period": 2.7,
+   "phase": 0.8999999999999999,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    53,
+    23
+   ],
+   "period": 2.7,
+   "phase": 0.8999999999999999,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    53,
+    24
+   ],
+   "period": 2.7,
+   "phase": 0.8999999999999999,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    53,
+    25
+   ],
+   "period": 2.7,
+   "phase": 0.8999999999999999,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    54,
+    20
+   ],
+   "period": 2.7,
+   "phase": 1.2,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    54,
+    21
+   ],
+   "period": 2.7,
+   "phase": 1.2,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    54,
+    22
+   ],
+   "period": 2.7,
+   "phase": 1.2,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    54,
+    23
+   ],
+   "period": 2.7,
+   "phase": 1.2,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    54,
+    24
+   ],
+   "period": 2.7,
+   "phase": 1.2,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    54,
+    25
+   ],
+   "period": 2.7,
+   "phase": 1.2,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    55,
+    20
+   ],
+   "period": 2.7,
+   "phase": 1.5,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    55,
+    21
+   ],
+   "period": 2.7,
+   "phase": 1.5,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    55,
+    22
+   ],
+   "period": 2.7,
+   "phase": 1.5,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    55,
+    23
+   ],
+   "period": 2.7,
+   "phase": 1.5,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    55,
+    24
+   ],
+   "period": 2.7,
+   "phase": 1.5,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    55,
+    25
+   ],
+   "period": 2.7,
+   "phase": 1.5,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    56,
+    20
+   ],
+   "period": 2.7,
+   "phase": 1.7999999999999998,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    56,
+    21
+   ],
+   "period": 2.7,
+   "phase": 1.7999999999999998,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    56,
+    22
+   ],
+   "period": 2.7,
+   "phase": 1.7999999999999998,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    56,
+    23
+   ],
+   "period": 2.7,
+   "phase": 1.7999999999999998,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    56,
+    24
+   ],
+   "period": 2.7,
+   "phase": 1.7999999999999998,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    56,
+    25
+   ],
+   "period": 2.7,
+   "phase": 1.7999999999999998,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    57,
+    20
+   ],
+   "period": 2.7,
+   "phase": 2.1,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    57,
+    21
+   ],
+   "period": 2.7,
+   "phase": 2.1,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    57,
+    22
+   ],
+   "period": 2.7,
+   "phase": 2.1,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    57,
+    23
+   ],
+   "period": 2.7,
+   "phase": 2.1,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    57,
+    24
+   ],
+   "period": 2.7,
+   "phase": 2.1,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    57,
+    25
+   ],
+   "period": 2.7,
+   "phase": 2.1,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    58,
+    20
+   ],
+   "period": 2.7,
+   "phase": 2.4,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    58,
+    21
+   ],
+   "period": 2.7,
+   "phase": 2.4,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    58,
+    22
+   ],
+   "period": 2.7,
+   "phase": 2.4,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    58,
+    23
+   ],
+   "period": 2.7,
+   "phase": 2.4,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    58,
+    24
+   ],
+   "period": 2.7,
+   "phase": 2.4,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "trap": "shock",
+   "at": [
+    58,
+    25
+   ],
+   "period": 2.7,
+   "phase": 2.4,
+   "damage": 20,
+   "tag": "dance_floor",
+   "quiet": true
+  },
+  {
+   "actor": "rt_dance_turret",
+   "at": [
+    54,
+    22
+   ],
+   "tag": "dance_turret"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    49,
+    19
+   ],
+   "tag": "dancers"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    49,
+    21
+   ],
+   "tag": "dancers"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    49,
+    23
+   ],
+   "tag": "dancers"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    49,
+    25
+   ],
+   "tag": "dancers"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    59,
+    19
+   ],
+   "tag": "dancers"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    59,
+    21
+   ],
+   "tag": "dancers"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    59,
+    23
+   ],
+   "tag": "dancers"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    59,
+    24
+   ],
+   "tag": "dancers"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    52,
+    19
+   ],
+   "tag": "dancers"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    56,
+    19
+   ],
+   "tag": "dancers"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    52,
+    26
+   ],
+   "tag": "dancers"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    56,
+    26
+   ],
+   "tag": "dancers"
+  },
+  {
+   "prop": "rt_mannequin_stylish",
+   "at": [
+    53,
+    23
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "riddled"
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    50,
+    27
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.25
+   ]
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    53,
+    27
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.25
+   ]
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    56,
+    27
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.25
+   ]
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    60,
+    18
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "dj_booth",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.crate",
+    "text": "@rt.b.text.crate",
+    "loot": [
+     {
+      "item": "ch_trophy_cup"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "ag_kiosk",
+   "at": [
+    59,
+    24
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.5
+   ],
+   "tag": "dj_keypad",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.keypad",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.keypad.title",
+    "text": "@rt.b.keypad.text",
+    "options": [
+     {
+      "label": "@rt.b.keypad.code",
+      "effects": [
+       {
+        "type": "open",
+        "tag": "dj_office"
+       }
+      ],
+      "result": "@rt.b.keypad.code_r",
+      "when": "rt_b_code",
+      "once": true
+     },
+     {
+      "label": "@rt.b.keypad.guess",
+      "result": "@rt.b.keypad.guess_r",
+      "unless": "rt_b_code"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "aw_lever",
+   "at": [
+    61,
+    26
+   ],
+   "blocks": false,
+   "face": "w",
+   "tag": "dj_switch",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.b.prompt.dj",
+    "kicker": "@rt.b.kicker",
+    "title": "@rt.b.dj.title",
+    "text": "@rt.b.dj.text",
+    "options": [
+     {
+      "label": "@rt.b.dj.cut",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_b_studio_dark"
+       }
+      ],
+      "result": "@rt.b.dj.cut_r",
+      "unless": "rt_b_studio_dark",
+      "close": true
+     },
+     {
+      "label": "@rt.b.dj.look",
+      "result": "@rt.b.dj.look_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_box_mp",
+   "at": [
+    59,
+    27
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "tag": "spinner",
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.b.prompt.spinner",
+    "text": "@rt.b.text.spinner",
+    "loot": [
+     {
+      "item": "statuette"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "shutter_roller",
+   "at": [
+    63,
+    23
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    0.0,
+    0,
+    2.0
+   ],
+   "tag": "way_on",
+   "use": {
+    "type": "effects",
+    "prompt": "@rt.b.prompt.lz3",
+    "sound": "door_heavy",
+    "effects": [
+     {
+      "type": "flag",
+      "name": "rt_b_studio_through"
+     },
+     {
+      "type": "message",
+      "text": "@rt.b.lz3.not_built",
+      "kind": "warn"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "@rt.b.sign.studio",
+   "at": [
+    55,
+    16
+   ],
+   "face": "n",
+   "size": 24,
+   "y": 3.4,
+   "color": [
+    1.0,
+    0.5,
+    0.85
+   ],
+   "over": true
+  },
+  {
+   "sign": "@rt.b.sign.dancers",
+   "at": [
+    48,
+    21
+   ],
+   "face": "e",
+   "size": 22,
+   "y": 3.4,
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "sign": "@rt.b.sign.lz3",
+   "at": [
+    63,
+    22
+   ],
+   "face": "s",
+   "size": 20,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    46,
+    27
+   ],
+   "faction": "compliance",
+   "tag": "promenade_drones",
+   "patrol": {
+    "route": [
+     [
+      3,
+      27
+     ],
+     [
+      46,
+      27
+     ]
+    ]
+   }
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    2,
+    27
+   ],
+   "faction": "compliance",
+   "tag": "promenade_drones",
+   "patrol": {
+    "route": [
+     [
+      3,
+      27
+     ],
+     [
+      46,
+      27
+     ]
+    ]
+   }
+  }
+ ],
+ "triggers": [
+  {
+   "on": {
+    "type": "every",
+    "secs": 1.0
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.b.pa.welcome",
+     "kind": "broadcast",
+     "sound": "rt_chime"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "every",
+    "secs": [
+     150,
+     210
+    ]
+   },
+   "do": [
+    {
+     "type": "message",
+     "pick": "@rt.b.pa.calm",
+     "kind": "info",
+     "sound": "rt_chime"
+    }
+   ],
+   "unless": "rt_b_lockdown"
+  },
+  {
+   "on": {
+    "type": "every",
+    "secs": 30
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.b.pa.count",
+     "kind": "warn",
+     "sound": "alarm"
+    }
+   ],
+   "when": "rt_b_lockdown",
+   "unless": "rt_b_calm"
+  },
+  {
+   "on": {
+    "type": "every",
+    "secs": [
+     120,
+     180
+    ]
+   },
+   "do": [
+    {
+     "type": "message",
+     "pick": "@rt.b.pa.eggs",
+     "kind": "info"
+    }
+   ],
+   "unless": "rt_b_decanter"
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_b_lockdown"
+   },
+   "do": [
+    {
+     "type": "system",
+     "system": "b_lockdown",
+     "to": "engaged"
+    },
+    {
+     "type": "seal",
+     "tag": "lockdown_22"
+    },
+    {
+     "type": "seal",
+     "tag": "lockdown_43"
+    },
+    {
+     "type": "message",
+     "text": "@rt.b.pa.lockdown",
+     "kind": "broadcast",
+     "sound": "alarm"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_b_calm"
+   },
+   "do": [
+    {
+     "type": "system",
+     "system": "b_lockdown",
+     "to": "stood down"
+    },
+    {
+     "type": "open",
+     "tag": "lockdown_22"
+    },
+    {
+     "type": "open",
+     "tag": "lockdown_43"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_b_truce_broken"
+   },
+   "do": [
+    {
+     "type": "war",
+     "side": "eggs",
+     "on": "compliance"
+    },
+    {
+     "type": "message",
+     "text": "@rt.b.pa.truce",
+     "kind": "broadcast",
+     "sound": "alarm"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "clear",
+    "name": "decanter"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_b_decanter"
+    },
+    {
+     "type": "pacify",
+     "tag": "eggernaut"
+    },
+    {
+     "type": "message",
+     "text": "@rt.b.decanter.stopped",
+     "kind": "good"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "clear",
+    "name": "cradle"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_b_cradle"
+    },
+    {
+     "type": "pacify",
+     "tag": "eggernaut"
+    },
+    {
+     "type": "message",
+     "text": "@rt.b.cradle.down",
+     "kind": "good"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "clear",
+    "name": "overseer"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_b_overseer"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "every",
+    "secs": 90
+   },
+   "do": [
+    {
+     "type": "open",
+     "tag": "lz3_door"
+    },
+    {
+     "type": "message",
+     "text": "@rt.b.studio.encore",
+     "kind": "info",
+     "sound": "rt_chime"
+    },
+    {
+     "type": "seal",
+     "tag": "lz3_door",
+     "delay": 10.0
+    }
+   ],
+   "unless": "rt_b_studio_dark"
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_b_studio_dark"
+   },
+   "do": [
+    {
+     "type": "system",
+     "system": "b_studio",
+     "to": "off"
+    },
+    {
+     "type": "disable",
+     "tag": "dance_floor"
+    },
+    {
+     "type": "pacify",
+     "tag": "dance_turret"
+    },
+    {
+     "type": "pacify",
+     "tag": "dancers"
+    },
+    {
+     "type": "open",
+     "tag": "lz3_door"
+    },
+    {
+     "type": "message",
+     "text": "@rt.b.studio.dark",
+     "kind": "good"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_b_gym_off"
+   },
+   "do": [
+    {
+     "type": "system",
+     "system": "b_gym",
+     "to": "off"
+    },
+    {
+     "type": "disable",
+     "tag": "gym_belt"
+    },
+    {
+     "type": "disable",
+     "tag": "grind"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "B8 The Dance Studio"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.b.studio.enter",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "B7 The Gross-Out Gallery"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.b.gallery.enter",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "yard"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.b.yard.enter",
+     "kind": "warn"
+    }
+   ],
+   "once": true
+  }
+ ]
+}

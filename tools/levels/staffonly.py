@@ -139,6 +139,7 @@ for k in [k for k in kit_wings if len(kit_furniture(k)) > WING_HOLDS]:
 order = ['SHAPES', 'EXIT'] + kit_wings[:4] + ['BREAK', 'RANGE'] + kit_wings[4:] + ['STORES', 'NEST', 'DEPOT'] + LATER + staffonly_late.first_wings(LATE_KITS)
 order += staffonly_late.more_wings(LATE_KITS)      # a late kit's further wings (the shop fixtures; their wreckage)
 order += ['LOUNGE'] if 'lounge' in KITS else []    # the lounge kit (14 Dec): last of all, so it moved nothing
+order += staffonly_late.last_wings(LATE_KITS)     # then the Robotorium's latest (16 Dec: Landing Zone 2, Concourse B)
 if len(order) % 2:
     order.append('SPARE')
 NB = len(order) // 2
@@ -593,6 +594,7 @@ if 'lounge' in KITS:        # the lounge kit: every piece along the north wall, 
               (3, 28), "LOUNGE\nfurniture laid out together", 10)
     lx, ly = wing_x(later['LOUNGE'][1]), band_y(later['LOUNGE'][0])
     T.append({"set": "ln_conversation", "at": [lx + 15, ly + 3], "face": "s", "scheme": "lagoon", "tag": "lounge_set"})
+staffonly_late.lay_last(types.SimpleNamespace(**globals()))   # Landing Zone 2's and Concourse B's: after the lounge
 
 ONLY = os.environ.get('SO_ACTORS')                  # for looking at part of it: SO_ACTORS=monoid,sphinx keeps just those monsters
 if ONLY is not None:

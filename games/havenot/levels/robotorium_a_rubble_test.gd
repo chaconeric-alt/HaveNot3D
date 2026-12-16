@@ -28,6 +28,7 @@ func run() -> void:
 	await _stirred()
 	await _over()
 	await _trickle()
+	_hole()
 
 
 func _cells() -> void:
@@ -145,3 +146,19 @@ func _kill(list: Array) -> void:
 	for a in list:
 		if a is Actor and is_instance_valid(a) and not (a as Actor).dead:
 			(a as Actor).hurt(1.0e9, {"type": "test"})
+
+
+## The hole the rubble fell through (Eric's playtesters, 16 Dec): the cells over the heap under the sky, the rest of
+## the arcade still roofed, and the fallen catwalk a way from the arcade's floor up to the Eye in the Sky's walk.
+func _hole() -> void:
+	var under := 0
+	for x in range(56, 62):
+		for y in range(14, 18):
+			under += 1 if t.level.cell(x, y, 0).get("sky", false) else 0
+	var roofed: bool = not t.level.cell(53, 15, 0).get("sky", false) and not t.level.cell(63, 15, 0).get("sky", false)
+	var way := t.level.path(t.level.center(Vector2i(52, 15)), t.level.center(Vector2i(60, 12), 4.0))
+	var up: bool = way.size() > 1 and absf(way[way.size() - 1].y - 4.0) < 1.0
+	t.say(under == 24 and roofed and up,
+		"the hole over the rubble: %d of its 24 cells under the sky, the arcade either side roofed (%s), the walk reached up the fallen catwalk (%s, %d steps)" % [
+			under, roofed, up, way.size()])
+

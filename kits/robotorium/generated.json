@@ -123,6 +123,16 @@
    ],
    "type": "prop"
   },
+  "rt_catwalk_fallen": {
+   "blocks": false,
+   "cells": [
+    2,
+    1
+   ],
+   "model": "models/rt_catwalk_fallen.glb",
+   "name": "The Fallen Catwalk",
+   "type": "prop"
+  },
   "rt_cctv_bank": {
    "light": {
     "at": [
@@ -205,6 +215,22 @@
   "rt_chit": {
    "model": "models/rt_chit.glb",
    "type": "item"
+  },
+  "rt_cocoon": {
+   "blocks": false,
+   "model": "models/rt_cocoon.glb",
+   "name": "The Cocoon",
+   "solids": [
+    [
+     0,
+     5.95,
+     0,
+     1.8,
+     3.0,
+     1.8
+    ]
+   ],
+   "type": "prop"
   },
   "rt_coins": {
    "model": "models/rt_coins.glb",
@@ -571,6 +597,17 @@
    ],
    "type": "prop"
   },
+  "rt_key_switch": {
+   "blocks": false,
+   "model": "models/rt_key_switch.glb",
+   "name": "Key Switch",
+   "solid": [
+    0.5,
+    1.2,
+    0.4
+   ],
+   "type": "prop"
+  },
   "rt_lift_car": {
    "light": {
     "at": [
@@ -922,6 +959,16 @@
   "rt_reward_card": {
    "model": "models/rt_reward_card.glb",
    "type": "item"
+  },
+  "rt_roof_hole": {
+   "blocks": false,
+   "cells": [
+    6,
+    4
+   ],
+   "model": "models/rt_roof_hole.glb",
+   "name": "The Hole in the Roof",
+   "type": "prop"
   },
   "rt_rubble_crags": {
    "cells": [
@@ -3415,6 +3462,12 @@
   "rt_volt_cola": {
    "model": "models/rt_volt_cola.glb",
    "type": "item"
+  },
+  "rt_walk_broken": {
+   "blocks": false,
+   "model": "models/rt_walk_broken.glb",
+   "name": "The Walk's Broken End",
+   "type": "prop"
   },
   "rt_wall_hatch": {
    "blocks": false,

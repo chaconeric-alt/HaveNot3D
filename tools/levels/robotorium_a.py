@@ -42,6 +42,7 @@ import robotorium_a_ambush as ambush
 import robotorium_a_quiet as quiet
 import robotorium_a_refuge as refuge
 import robotorium_a_rubble as rubble
+import robotorium_a_caveout as caveout
 import robotorium_a_backtrack as backtrack
 
 A = 'a'
@@ -120,6 +121,10 @@ def build():
     quiet.place(F)                                    # and the first leg deep asleep until a shot (Eric, 15 Dec)
     refuge.place(F)                                   # the back rooms' locks, and fighters that go home (15 Dec)
     zones = rubble.place(F)                           # the mountain of rubble across the East Arcade (15 Dec)
+    caveout.sky(F)                                    # the hole it fell through, open to the dusk (16 Dec)
+    caveout.upstairs(up, decks)
+    caveout.place(F)
+    F.T.add({"start": "lz2_staff", "at": [68, 12], "face": "w"}, floor=1)    # back from Landing Zone 2's staff door
     L = {"id": "robotorium_a", "name": "The Robotorium: Concourse A", "kit": "robotorium", "style": "rt_lobby",
          "intro": w('intro'), "ambient_energy": 0.42, "threat": 1,
          "objectives": [{"text": w('objective.badge'), "done": "rt_staff_badge"},
@@ -132,7 +137,7 @@ def build():
                       "cleaners": {"name": "Cleaners", "hostile": []},
                       "feed": {"name": "The Feed", "hostile": []},
                       "neutral": {"name": "Neutral", "hostile": []}},
-         "systems": systems(), "floors": [up, down, deep], "decks": decks, "ramps": P.RAMPS,
+         "systems": systems(), "floors": [up, down, deep], "decks": decks, "ramps": P.RAMPS + caveout.RAMPS,
          "sky": outside.SKY, "fall_text": w('fall'), "far": outside.FAR, "zones": zones}
     return F, L, wear
 

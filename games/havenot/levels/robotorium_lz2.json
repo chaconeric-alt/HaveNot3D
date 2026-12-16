@@ -1,0 +1,3823 @@
+{
+ "id": "robotorium_lz2",
+ "name": "The Robotorium: Landing Zone 2",
+ "kit": "robotorium",
+ "style": "rt_lobby",
+ "intro": "@rt.lz2.intro",
+ "ambient_energy": 0.4,
+ "threat": 2,
+ "objectives": [
+  {
+   "text": "@rt.lz2.objective.key",
+   "done": "rt_lz2_open"
+  },
+  {
+   "text": "@rt.lz2.objective.lift",
+   "done": "world:rt_lift2"
+  },
+  {
+   "text": "@rt.lz2.objective.through",
+   "done": "rt_lz2_clean"
+  }
+ ],
+ "sky": {
+  "top": [
+   0.09,
+   0.04,
+   0.22
+  ],
+  "horizon": [
+   1.0,
+   0.5,
+   0.55
+  ],
+  "ground": [
+   0.2,
+   0.08,
+   0.22
+  ],
+  "energy": 1.0,
+  "fog": 0.0
+ },
+ "far": 4500.0,
+ "factions": {
+  "neutral": {
+   "name": "Neutral",
+   "hostile": []
+  },
+  "compliance": {
+   "name": "Compliance",
+   "hostile": []
+  },
+  "eggs": {
+   "name": "The Hardliners",
+   "hostile": []
+  },
+  "virtuous": {
+   "name": "The Virtuous",
+   "hostile": []
+  }
+ },
+ "systems": {
+  "lz2_lift": {
+   "kind": "bus",
+   "name": "LIFT 2",
+   "start": "off",
+   "rooms": []
+  },
+  "lz2_vents": {
+   "kind": "valve",
+   "name": "FLOOR VENTS",
+   "start": "open",
+   "rooms": []
+  },
+  "lz2_screening": {
+   "kind": "bus",
+   "name": "SCREENING",
+   "start": "on",
+   "rooms": []
+  },
+  "lz2_quarantine": {
+   "kind": "bus",
+   "name": "AIRLOCK",
+   "start": "off",
+   "rooms": []
+  }
+ },
+ "detention": {
+  "by": [
+   "compliance"
+  ],
+  "cell": "q_cell",
+  "evidence": "q_evidence",
+  "health": 40,
+  "level": 0,
+  "text": "@rt.lz2.detained",
+  "do": [
+   {
+    "type": "stow",
+    "locker": "confiscation",
+    "empty": "@rt.lz2.detained_unarmed"
+   },
+   {
+    "type": "seal",
+    "tag": "cell_door"
+   },
+   {
+    "type": "flag",
+    "name": "rt_lz2_detained"
+   }
+  ]
+ },
+ "legend": {
+  "A": {
+   "flag": "rt_lz2_car",
+   "need": "@rt.lz2.car.need",
+   "tag": "car_door",
+   "door": "door_split"
+  },
+  "B": {
+   "door": "door_split"
+  },
+  "C": {
+   "door": "door_mp_glass"
+  },
+  "D": {
+   "door": "door_bk_blast",
+   "sealed": true,
+   "tag": "cell_door"
+  },
+  "E": {
+   "door": "door_bk_blast",
+   "tag": "aid_door"
+  },
+  "F": {
+   "window": true
+  },
+  "G": {
+   "sky": true
+  }
+ },
+ "map": [
+  "####################################",
+  "####################..###.....######",
+  "####################AA###.....######",
+  "##################......#.....######",
+  "#####............#......B.....######",
+  "#####...................#.....######",
+  "#####...................#.....######",
+  "#####............#......########...#",
+  "#...#............#......########...#",
+  "#...#............###############...#",
+  "#................#.............F...#",
+  "#................#.............F...#",
+  "#...#............B.............F...#",
+  "#...#............B..........####...#",
+  "##B##............#..........C..#...#",
+  "##.##............#..........C..#...#",
+  "##.####E############B###########...#",
+  "##.##......#######....#..#######...#",
+  "##.##......#######....D..#######...#",
+  "##.##......##.####....#..###########",
+  "##.##########.######################",
+  "#GGGGGGGGGGGGG######################",
+  "####################################"
+ ],
+ "rooms": [
+  {
+   "name": "The Decontamination Chamber",
+   "rect": [
+    29,
+    14,
+    2,
+    2
+   ],
+   "style": "rt_ops",
+   "height": 1,
+   "lights": {
+    "every": 1,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Fire Shutter Vestibule",
+   "rect": [
+    1,
+    8,
+    3,
+    6
+   ],
+   "style": "rt_ring",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Visitor Lounge",
+   "rect": [
+    5,
+    4,
+    12,
+    12
+   ],
+   "style": "rt_atrium",
+   "height": 2,
+   "lights": {
+    "every": 4,
+    "ox": 2,
+    "oy": 3
+   }
+  },
+  {
+   "name": "Lift Lobby 2",
+   "rect": [
+    18,
+    3,
+    6,
+    6
+   ],
+   "style": "rt_lobby",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Lift 2's Car",
+   "rect": [
+    20,
+    1,
+    2,
+    1
+   ],
+   "style": "rt_lobby",
+   "height": 1,
+   "lights": {
+    "every": 1,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Lift Machine Room",
+   "rect": [
+    25,
+    1,
+    5,
+    6
+   ],
+   "style": "rt_machine",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "Quarantine Control",
+   "rect": [
+    18,
+    10,
+    13,
+    6
+   ],
+   "style": "rt_ops",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Quarantine Strip",
+   "rect": [
+    32,
+    7,
+    3,
+    12
+   ],
+   "style": "rt_lobby",
+   "height": 1,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Compliance Office",
+   "rect": [
+    18,
+    17,
+    4,
+    3
+   ],
+   "style": "rt_ops",
+   "height": 1,
+   "lights": {
+    "every": 1,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Quarantine Cell",
+   "rect": [
+    23,
+    17,
+    2,
+    3
+   ],
+   "style": "rt_ops",
+   "height": 1,
+   "lights": {
+    "every": 1,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The First-Aid Room",
+   "rect": [
+    5,
+    17,
+    6,
+    3
+   ],
+   "style": "rt_ops",
+   "height": 1,
+   "lights": {
+    "every": 1,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Service Passage",
+   "rect": [
+    2,
+    15,
+    1,
+    6
+   ],
+   "style": "rt_service",
+   "height": 1,
+   "lights": {
+    "every": 1,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Ledge",
+   "rect": [
+    1,
+    21,
+    13,
+    1
+   ],
+   "style": "rt_outside",
+   "height": 1,
+   "lights": {
+    "every": 50,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Ledge Stair",
+   "rect": [
+    13,
+    19,
+    1,
+    2
+   ],
+   "style": "rt_service",
+   "height": 2,
+   "lights": {
+    "every": 1,
+    "ox": 0,
+    "oy": 0
+   }
+  }
+ ],
+ "floors": [
+  {
+   "level": 1,
+   "map": [
+    "####################################",
+    "####################################",
+    "#...################################",
+    "#...################################",
+    "#....###############################",
+    "####################################",
+    "####################################",
+    "####################################",
+    "####################################",
+    "####################################",
+    "####################################",
+    "####################################",
+    "####################################",
+    "####################################",
+    "####################################",
+    "####################################",
+    "##############.#####################",
+    "##############B#####################",
+    "#############.GGGGGGGGGGG###########",
+    "##############GGGGGGGGGGG###########",
+    "##############GGGGGGGGGGG###########",
+    "####################################",
+    "####################################"
+   ],
+   "rooms": [
+    {
+     "name": "The Staff Corridor",
+     "rect": [
+      1,
+      2,
+      3,
+      3
+     ],
+     "style": "rt_service",
+     "height": 1,
+     "lights": {
+      "every": 2,
+      "ox": 0,
+      "oy": 1
+     }
+    },
+    {
+     "name": "The Smoking Balcony",
+     "rect": [
+      14,
+      18,
+      11,
+      3
+     ],
+     "style": "rt_outside",
+     "height": 1,
+     "lights": {
+      "every": 50,
+      "ox": 0,
+      "oy": 0
+     }
+    },
+    {
+     "name": "The Stair Head",
+     "rect": [
+      13,
+      18,
+      1,
+      1
+     ],
+     "style": "rt_service",
+     "height": 1,
+     "lights": {
+      "every": 1,
+      "ox": 0,
+      "oy": 0
+     }
+    }
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "at": [
+    5,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    6,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    7,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    8,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    9,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    10,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    11,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    12,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    13,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    14,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    15,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    16,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    5
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    6
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    7
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    8
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    9
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    10
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    12
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    13
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    14
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    5,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    6,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    7,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    8,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    9,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    10,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    11,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    12,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    13,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    14,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    15,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "at": [
+    16,
+    15
+   ],
+   "level": 1
+  }
+ ],
+ "ramps": [
+  {
+   "at": [
+    16,
+    13
+   ],
+   "dir": "s",
+   "from": 0,
+   "to": 2
+  },
+  {
+   "at": [
+    16,
+    14
+   ],
+   "dir": "s",
+   "from": 2,
+   "to": 4
+  },
+  {
+   "at": [
+    13,
+    20
+   ],
+   "dir": "n",
+   "from": 0,
+   "to": 2
+  },
+  {
+   "at": [
+    13,
+    19
+   ],
+   "dir": "n",
+   "from": 2,
+   "to": 4
+  }
+ ],
+ "tags": {
+  "q_cell": [
+   [
+    23,
+    17
+   ],
+   [
+    24,
+    17
+   ],
+   [
+    23,
+    18
+   ],
+   [
+    24,
+    18
+   ],
+   [
+    23,
+    19
+   ],
+   [
+    24,
+    19
+   ]
+  ],
+  "lounge_vent_1": [
+   [
+    8,
+    13
+   ]
+  ],
+  "lounge_vent_2": [
+   [
+    14,
+    13
+   ]
+  ],
+  "lounge_vent_3": [
+   [
+    12,
+    5
+   ]
+  ],
+  "fountain_drop": [
+   [
+    9,
+    9
+   ],
+   [
+    12,
+    9
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    12,
+    11
+   ]
+  ],
+  "lobby": [
+   [
+    18,
+    3
+   ],
+   [
+    18,
+    4
+   ],
+   [
+    18,
+    5
+   ],
+   [
+    18,
+    6
+   ],
+   [
+    18,
+    7
+   ],
+   [
+    18,
+    8
+   ],
+   [
+    19,
+    3
+   ],
+   [
+    19,
+    4
+   ],
+   [
+    19,
+    5
+   ],
+   [
+    19,
+    6
+   ],
+   [
+    19,
+    7
+   ],
+   [
+    19,
+    8
+   ],
+   [
+    20,
+    3
+   ],
+   [
+    20,
+    4
+   ],
+   [
+    20,
+    5
+   ],
+   [
+    20,
+    6
+   ],
+   [
+    20,
+    7
+   ],
+   [
+    20,
+    8
+   ],
+   [
+    21,
+    3
+   ],
+   [
+    21,
+    4
+   ],
+   [
+    21,
+    5
+   ],
+   [
+    21,
+    6
+   ],
+   [
+    21,
+    7
+   ],
+   [
+    21,
+    8
+   ],
+   [
+    22,
+    3
+   ],
+   [
+    22,
+    4
+   ],
+   [
+    22,
+    5
+   ],
+   [
+    22,
+    6
+   ],
+   [
+    22,
+    7
+   ],
+   [
+    22,
+    8
+   ],
+   [
+    23,
+    3
+   ],
+   [
+    23,
+    4
+   ],
+   [
+    23,
+    5
+   ],
+   [
+    23,
+    6
+   ],
+   [
+    23,
+    7
+   ],
+   [
+    23,
+    8
+   ]
+  ],
+  "key2_spot": [
+   [
+    30,
+    10
+   ]
+  ],
+  "key2_far": [
+   [
+    32,
+    11
+   ]
+  ],
+  "ride_noise": [
+   [
+    20,
+    4
+   ]
+  ],
+  "on_ledge": [
+   [
+    1,
+    21
+   ],
+   [
+    2,
+    21
+   ],
+   [
+    3,
+    21
+   ],
+   [
+    4,
+    21
+   ],
+   [
+    5,
+    21
+   ],
+   [
+    6,
+    21
+   ],
+   [
+    7,
+    21
+   ],
+   [
+    8,
+    21
+   ],
+   [
+    9,
+    21
+   ],
+   [
+    10,
+    21
+   ],
+   [
+    11,
+    21
+   ],
+   [
+    12,
+    21
+   ],
+   [
+    13,
+    21
+   ]
+  ],
+  "car": [
+   [
+    20,
+    1
+   ],
+   [
+    21,
+    1
+   ]
+  ]
+ },
+ "things": [
+  {
+   "start": true,
+   "at": [
+    2,
+    10
+   ],
+   "face": "e"
+  },
+  {
+   "start": "a",
+   "at": [
+    2,
+    11
+   ],
+   "face": "e"
+  },
+  {
+   "prop": "shutter_blast",
+   "at": [
+    1,
+    10
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    0.0,
+    0,
+    2.0
+   ],
+   "tag": "fire_shutter",
+   "use": {
+    "type": "effects",
+    "prompt": "@rt.lz2.prompt.to_a",
+    "sound": "door_heavy",
+    "effects": [
+     {
+      "type": "travel",
+      "level": "robotorium_a",
+      "arrive": "lz2"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    3,
+    8
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "shutter_console",
+   "screen": "@rt.lz2.sign.shutter",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.shutter",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.shutter.title",
+    "text": "@rt.lz2.shutter.text",
+    "options": [
+     {
+      "label": "@rt.lz2.shutter.drop",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz2_shutter_down"
+       },
+       {
+        "type": "sound",
+        "id": "door_heavy"
+       }
+      ],
+      "result": "@rt.lz2.shutter.drop_r",
+      "unless": "rt_lz2_shutter_down"
+     },
+     {
+      "label": "@rt.lz2.shutter.raise",
+      "result": "@rt.lz2.shutter.raise_r",
+      "when": "rt_lz2_shutter_down"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "@rt.lz2.sign.shutter_mon",
+   "at": [
+    2,
+    8
+   ],
+   "face": "s",
+   "size": 20,
+   "y": 2.9,
+   "color": [
+    1.0,
+    0.3,
+    0.2
+   ]
+  },
+  {
+   "prop": "lt_box_mp",
+   "at": [
+    1,
+    13
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.3,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz2.prompt.fire_cab",
+    "text": "@rt.lz2.text.fire_cab",
+    "loot": [
+     {
+      "item": "health"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "rt_wall_map",
+   "at": [
+    3,
+    12
+   ],
+   "blocks": false,
+   "face": "w",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.lz2.prompt.evac",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.evac.title",
+    "text": "@rt.lz2.evac.text"
+   }
+  },
+  {
+   "start": "staff",
+   "at": [
+    2,
+    3
+   ],
+   "face": "e",
+   "level": 1
+  },
+  {
+   "prop": "shutter_roller",
+   "at": [
+    1,
+    3
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "e",
+   "tag": "staff_door",
+   "use": {
+    "type": "effects",
+    "prompt": "@rt.lz2.prompt.to_a_staff",
+    "sound": "door_heavy",
+    "effects": [
+     {
+      "type": "travel",
+      "level": "robotorium_a",
+      "arrive": "lz2_staff"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "@rt.lz2.sign.staff",
+   "at": [
+    3,
+    2
+   ],
+   "face": "s",
+   "size": 20,
+   "y": 2.9,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "level": 1,
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "prop": "gr_fountain_classic",
+   "at": [
+    10,
+    9
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "fountain",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.lz2.prompt.fountain",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.fountain.title",
+    "text": "@rt.lz2.fountain.text"
+   }
+  },
+  {
+   "prop": "rt_cocoon",
+   "at": [
+    10,
+    9
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "cocoon",
+   "hp": 90,
+   "solid": false,
+   "on_break": [
+    {
+     "type": "flag",
+     "name": "rt_lz2_cocoon_burned"
+    }
+   ],
+   "loot": [
+    {
+     "item": "rt_gamma_plate"
+    }
+   ]
+  },
+  {
+   "sign": "@rt.lz2.sign.fountain",
+   "at": [
+    10,
+    4
+   ],
+   "face": "s",
+   "size": 24,
+   "y": 3.3,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "prop": "mp_kiosk",
+   "at": [
+    6,
+    4
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ],
+   "tag": "heavy_fuel",
+   "screen": "@rt.lz2.sign.heavy_fuel",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.heavy_fuel",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.fuel.title",
+    "text": "@rt.lz2.fuel.text",
+    "options": [
+     {
+      "label": "@rt.lz2.fuel.oil",
+      "effects": [
+       {
+        "type": "drop",
+        "items": [
+         "rt_oil_plain"
+        ]
+       }
+      ],
+      "result": "@rt.lz2.fuel.oil_r",
+      "points": 5,
+      "missing": "@rt.lz2.fuel.poor"
+     },
+     {
+      "label": "@rt.lz2.fuel.rest",
+      "result": "@rt.lz2.fuel.rest_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "mp_kiosk",
+   "at": [
+    15,
+    4
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.05
+   ],
+   "tag": "coffee",
+   "screen": "@rt.lz2.sign.coffee",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.coffee",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.coffee.title",
+    "text": "@rt.lz2.coffee.text",
+    "options": [
+     {
+      "label": "@rt.lz2.coffee.volt",
+      "effects": [
+       {
+        "type": "afflict",
+        "kind": "rt_volt_brew"
+       },
+       {
+        "type": "sound",
+        "id": "heal"
+       }
+      ],
+      "result": "@rt.lz2.coffee.volt_r",
+      "points": 5,
+      "missing": "@rt.lz2.fuel.poor"
+     },
+     {
+      "label": "@rt.lz2.coffee.decaf",
+      "result": "@rt.lz2.coffee.decaf_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "rt_shop_checkout_wrecked",
+   "at": [
+    6,
+    14
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -0.45,
+    0,
+    0.0
+   ],
+   "tag": "dead_till"
+  },
+  {
+   "set": "ln_conversation",
+   "at": [
+    7,
+    7
+   ],
+   "face": "e",
+   "scheme": "crimson",
+   "tag": "lounge_set_a"
+  },
+  {
+   "set": "ln_meeting",
+   "at": [
+    14,
+    8
+   ],
+   "face": "s",
+   "scheme": "neon",
+   "tag": "lounge_set_b"
+  },
+  {
+   "prop": "rt_floor_vent",
+   "at": [
+    8,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "vent_1"
+  },
+  {
+   "prop": "rt_floor_vent",
+   "at": [
+    14,
+    13
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "vent_2"
+  },
+  {
+   "prop": "rt_floor_vent",
+   "at": [
+    12,
+    5
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "vent_3"
+  },
+  {
+   "prop": "ln_planter",
+   "at": [
+    6,
+    9
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz2.prompt.planter",
+    "text": "@rt.lz2.text.planter",
+    "loot": [
+     {
+      "item": "cells"
+     }
+    ]
+   },
+   "scheme": "crimson",
+   "face": "s"
+  },
+  {
+   "actor": "roach",
+   "at": [
+    6,
+    9
+   ],
+   "asleep": true,
+   "tag": "ride",
+   "offset": [
+    0.9,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "ln_planter",
+   "at": [
+    15,
+    11
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz2.prompt.planter",
+    "text": "@rt.lz2.text.planter",
+    "loot": [
+     {
+      "item": "rt_coolant"
+     }
+    ]
+   },
+   "scheme": "crimson",
+   "face": "s"
+  },
+  {
+   "actor": "roach",
+   "at": [
+    15,
+    11
+   ],
+   "asleep": true,
+   "tag": "ride",
+   "offset": [
+    0.9,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "ln_planter",
+   "at": [
+    9,
+    14
+   ],
+   "blocks": false,
+   "face": "s",
+   "scheme": "crimson"
+  },
+  {
+   "actor": "roach",
+   "at": [
+    9,
+    14
+   ],
+   "asleep": true,
+   "tag": "ride",
+   "offset": [
+    0.9,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "ln_planter",
+   "at": [
+    12,
+    14
+   ],
+   "blocks": false,
+   "face": "s",
+   "scheme": "crimson"
+  },
+  {
+   "actor": "roach",
+   "at": [
+    12,
+    14
+   ],
+   "asleep": true,
+   "tag": "ride",
+   "offset": [
+    0.9,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "ln_planter",
+   "at": [
+    6,
+    11
+   ],
+   "blocks": false,
+   "face": "s",
+   "scheme": "crimson"
+  },
+  {
+   "actor": "roach",
+   "at": [
+    6,
+    11
+   ],
+   "asleep": true,
+   "tag": "ride",
+   "offset": [
+    0.9,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "ln_planter",
+   "at": [
+    15,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "scheme": "crimson"
+  },
+  {
+   "actor": "roach",
+   "at": [
+    15,
+    6
+   ],
+   "asleep": true,
+   "tag": "ride",
+   "offset": [
+    0.9,
+    0,
+    0.6
+   ]
+  },
+  {
+   "actor": "rt_worm",
+   "at": [
+    7,
+    14
+   ],
+   "asleep": true,
+   "tag": "ride",
+   "offset": [
+    -0.6,
+    0,
+    0.4
+   ]
+  },
+  {
+   "actor": "rt_worm",
+   "at": [
+    7,
+    14
+   ],
+   "asleep": true,
+   "tag": "ride",
+   "offset": [
+    0.0,
+    0,
+    0.4
+   ]
+  },
+  {
+   "actor": "rt_worm",
+   "at": [
+    7,
+    14
+   ],
+   "asleep": true,
+   "tag": "ride",
+   "offset": [
+    0.6,
+    0,
+    0.4
+   ]
+  },
+  {
+   "start": "lift",
+   "at": [
+    20,
+    4
+   ],
+   "face": "s"
+  },
+  {
+   "prop": "ag_kiosk",
+   "at": [
+    22,
+    3
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.5
+   ],
+   "tag": "call_panel",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.call",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.call.title",
+    "text": "@rt.lz2.call.text",
+    "options": [
+     {
+      "label": "@rt.lz2.call.call",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz2_loud"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_called"
+       },
+       {
+        "type": "system",
+        "system": "lz2_lift",
+        "to": "on"
+       },
+       {
+        "type": "sign",
+        "tag": "call_sign",
+        "text": "@rt.lz2.sign.called"
+       }
+      ],
+      "result": "@rt.lz2.call.call_r",
+      "unless": [
+       "rt_lz2_called",
+       "rt_lz2_oiled",
+       "world:rt_lift2"
+      ],
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.call.call",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz2_called"
+       },
+       {
+        "type": "system",
+        "system": "lz2_lift",
+        "to": "on"
+       },
+       {
+        "type": "sign",
+        "tag": "call_sign",
+        "text": "@rt.lz2.sign.called"
+       }
+      ],
+      "result": "@rt.lz2.call.quiet_r",
+      "when": "rt_lz2_oiled",
+      "unless": [
+       "rt_lz2_called",
+       "world:rt_lift2"
+      ],
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.call.wait",
+      "result": "@rt.lz2.call.wait_r",
+      "when": "rt_lz2_called",
+      "unless": "rt_lz2_car"
+     },
+     {
+      "label": "@rt.lz2.call.here",
+      "result": "@rt.lz2.call.here_r",
+      "when": "rt_lz2_car"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "@rt.lz2.sign.call",
+   "at": [
+    23,
+    3
+   ],
+   "face": "s",
+   "size": 20,
+   "y": 2.9,
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "tag": "call_sign"
+  },
+  {
+   "sign": "@rt.lz2.sign.lift2",
+   "at": [
+    20,
+    3
+   ],
+   "face": "s",
+   "size": 24,
+   "y": 3.45,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ],
+   "over": true
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    19,
+    8
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.25
+   ]
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    22,
+    8
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.25
+   ]
+  },
+  {
+   "prop": "rt_shop_queue",
+   "at": [
+    21,
+    6
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "actor": "rt_attendant",
+   "at": [
+    21,
+    1
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "s",
+   "tag": "alastair",
+   "talk": {
+    "kicker": "@rt.lz2.alastair.kicker",
+    "reach": 4,
+    "prompt": "@rt.lz2.alastair.prompt",
+    "greet": "@rt.lz2.alastair.greet",
+    "idle": "@rt.lz2.alastair.idle",
+    "hurt": "@rt.lz2.alastair.hurt",
+    "open": [
+     "@rt.lz2.alastair.open"
+    ],
+    "options": [
+     {
+      "label": "@rt.lz2.alastair.ride",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "world:rt_lift2"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_rode"
+       },
+       {
+        "type": "travel",
+        "level": "robotorium_ground",
+        "arrive": "lift2",
+        "show": "lift2_down"
+       }
+      ],
+      "result": "@rt.lz2.alastair.ride_r",
+      "unless": "world:rt_lift2",
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.alastair.ride_again",
+      "effects": [
+       {
+        "type": "travel",
+        "level": "robotorium_ground",
+        "arrive": "lift2",
+        "show": "lift2_down"
+       }
+      ],
+      "result": "@rt.lz2.alastair.ride_r",
+      "when": "world:rt_lift2",
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.alastair.b",
+      "result": "@rt.lz2.alastair.b_r"
+     },
+     {
+      "label": "@rt.lz2.alastair.key",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz2_k2_alastair"
+       },
+       {
+        "type": "park",
+        "tag": "alastair",
+        "at": "key2_spot"
+       }
+      ],
+      "result": "@rt.lz2.alastair.key_r",
+      "when": "world:rt_lift2",
+      "unless": [
+       "rt_lz2_k2_alastair",
+       "rt_lz2_open"
+      ],
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.alastair.key",
+      "result": "@rt.lz2.alastair.key_no",
+      "unless": [
+       "world:rt_lift2",
+       "rt_lz2_open"
+      ]
+     },
+     {
+      "label": "@rt.lz2.alastair.leave",
+      "result": "@rt.lz2.alastair.leave_r",
+      "close": true
+     }
+    ],
+    "after": [
+     {
+      "when": "world:rt_lift2",
+      "open": [
+       "@rt.lz2.alastair.open2"
+      ]
+     },
+     {
+      "when": "rt_lz2_k2_alastair",
+      "open": [
+       "@rt.lz2.alastair.open3"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lift": [
+    0
+   ],
+   "at": [
+    20,
+    1
+   ],
+   "color": [
+    1.0,
+    0.75,
+    0.35
+   ],
+   "lock": {
+    "flag": [
+     "rt_lz2_car"
+    ],
+    "need": "@rt.lz2.car.need"
+   },
+   "travel": {
+    "level": "robotorium_ground",
+    "arrive": "lift2",
+    "way": "down",
+    "show": "lift2_down",
+    "text": "@rt.lz2.lift.down"
+   }
+  },
+  {
+   "prop": "gr_machine_turbine",
+   "at": [
+    27,
+    2
+   ],
+   "blocks": false,
+   "face": "s",
+   "tag": "gear",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.gear",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.gear.title",
+    "text": "@rt.lz2.gear.text",
+    "options": [
+     {
+      "label": "@rt.lz2.gear.oil",
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_oil_plain"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_oiled"
+       },
+       {
+        "type": "sound",
+        "id": "rt_chime"
+       }
+      ],
+      "result": "@rt.lz2.gear.oil_r",
+      "carrying": "rt_oil_plain",
+      "unless": [
+       "rt_lz2_oiled",
+       "rt_lz2_called",
+       "world:rt_lift2"
+      ]
+     },
+     {
+      "label": "@rt.lz2.gear.look",
+      "result": "@rt.lz2.gear.look_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    26,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.25
+   ],
+   "tag": "vents_console",
+   "screen": "@rt.lz2.sign.vents",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.vents",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.vents.title",
+    "text": "@rt.lz2.vents.text",
+    "options": [
+     {
+      "label": "@rt.lz2.vents.seal",
+      "effects": [
+       {
+        "type": "system",
+        "system": "lz2_vents",
+        "to": "shut"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_vents_sealed"
+       }
+      ],
+      "result": "@rt.lz2.vents.seal_r",
+      "unless": "rt_lz2_vents_sealed"
+     },
+     {
+      "label": "@rt.lz2.vents.status",
+      "result": "@rt.lz2.vents.sealed_r",
+      "when": "rt_lz2_vents_sealed"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_box_mp",
+   "at": [
+    25,
+    1
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz2.prompt.tools",
+    "text": "@rt.lz2.text.tools",
+    "loot": [
+     {
+      "item": "aa_crowbar"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    29,
+    6
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.32
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "@rt.lz2.prompt.logbook",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.logbook.title",
+    "text": "@rt.lz2.logbook.text"
+   }
+  },
+  {
+   "sign": "@rt.lz2.sign.machine",
+   "at": [
+    25,
+    3
+   ],
+   "face": "e",
+   "size": 20,
+   "y": 2.9,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "painted": true
+  },
+  {
+   "prop": "ex_desk",
+   "at": [
+    26,
+    10
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.15
+   ],
+   "tag": "booth_desk"
+  },
+  {
+   "prop": "bk_console",
+   "at": [
+    27,
+    10
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ],
+   "tag": "booth",
+   "screen": "@rt.lz2.sign.booth",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.booth",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.booth.title",
+    "text": "@rt.lz2.booth.text",
+    "options": [
+     {
+      "label": "@rt.lz2.booth.override",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz2_open"
+       },
+       {
+        "type": "system",
+        "system": "lz2_quarantine",
+        "to": "on"
+       },
+       {
+        "type": "sound",
+        "id": "door_heavy"
+       },
+       {
+        "type": "sign",
+        "tag": "airlock_sign",
+        "text": "@rt.lz2.sign.airlock_open"
+       }
+      ],
+      "result": "@rt.lz2.booth.override_r",
+      "hack": true,
+      "hard": 0.15,
+      "unless": "rt_lz2_open",
+      "fail": [
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "wake",
+        "tag": "qc_drones"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_breach"
+       },
+       {
+        "type": "message",
+        "text": "@rt.lz2.breach",
+        "kind": "broadcast",
+        "sound": "alarm"
+       }
+      ],
+      "fail_result": "@rt.lz2.booth.override_fail"
+     },
+     {
+      "label": "@rt.lz2.booth.screening",
+      "effects": [
+       {
+        "type": "system",
+        "system": "lz2_screening",
+        "to": "off"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_screen_off"
+       }
+      ],
+      "result": "@rt.lz2.booth.screening_r",
+      "hack": true,
+      "hard": 0.15,
+      "unless": "rt_lz2_screen_off",
+      "fail": [
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "wake",
+        "tag": "qc_drones"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_breach"
+       },
+       {
+        "type": "message",
+        "text": "@rt.lz2.breach",
+        "kind": "broadcast",
+        "sound": "alarm"
+       }
+      ],
+      "fail_result": "@rt.lz2.booth.override_fail"
+     },
+     {
+      "label": "@rt.lz2.booth.notice",
+      "result": "@rt.lz2.booth.notice_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "rt_key_switch",
+   "at": [
+    28,
+    11
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "key1",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.key1",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.key1.title",
+    "text": "@rt.lz2.key1.text",
+    "options": [
+     {
+      "label": "@rt.lz2.key1.turn",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz2_open"
+       },
+       {
+        "type": "system",
+        "system": "lz2_quarantine",
+        "to": "on"
+       },
+       {
+        "type": "sound",
+        "id": "door_heavy"
+       },
+       {
+        "type": "sign",
+        "tag": "airlock_sign",
+        "text": "@rt.lz2.sign.airlock_open"
+       }
+      ],
+      "result": "@rt.lz2.key1.both",
+      "when": [
+       "rt_lz2_k2_alastair",
+       "rt_lz2_k2_monoid",
+       "rt_lz2_k2_virtuous"
+      ],
+      "unless": "rt_lz2_open",
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.key1.turn",
+      "result": "@rt.lz2.key1.alone",
+      "unless": [
+       "rt_lz2_k2_alastair",
+       "rt_lz2_k2_monoid",
+       "rt_lz2_k2_virtuous",
+       "rt_lz2_open"
+      ]
+     },
+     {
+      "label": "@rt.lz2.key1.done",
+      "result": "@rt.lz2.key1.done_r",
+      "when": "rt_lz2_open"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "rt_key_switch",
+   "at": [
+    30,
+    11
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.5,
+    0,
+    0.0
+   ],
+   "tag": "key2",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.key2",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.key2.title",
+    "text": "@rt.lz2.key2.text",
+    "options": [
+     {
+      "label": "@rt.lz2.key2.turn",
+      "result": "@rt.lz2.key2.turn_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "ag_kiosk",
+   "at": [
+    30,
+    12
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.5,
+    0,
+    0.0
+   ],
+   "tag": "glass_panel",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.glass",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.glass.title",
+    "text": "@rt.lz2.glass.text",
+    "options": [
+     {
+      "label": "@rt.lz2.glass.flash",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz2_k2_virtuous"
+       },
+       {
+        "type": "park",
+        "tag": "virtuous_sorry",
+        "at": "key2_far"
+       }
+      ],
+      "result": "@rt.lz2.glass.flash_r",
+      "unless": [
+       "rt_lz2_k2_virtuous",
+       "rt_lz2_open"
+      ],
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.glass.read",
+      "result": "@rt.lz2.glass.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "shutter_blast",
+   "at": [
+    30,
+    14
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    0.0,
+    0,
+    2.0
+   ],
+   "tag": "airlock",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.airlock",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.airlock.title",
+    "text": "@rt.lz2.airlock.text",
+    "options": [
+     {
+      "label": "@rt.lz2.airlock.sealed",
+      "result": "@rt.lz2.airlock.sealed_r",
+      "unless": "rt_lz2_open"
+     },
+     {
+      "label": "@rt.lz2.airlock.go",
+      "effects": [
+       {
+        "type": "message",
+        "text": "@rt.lz2.airlock.clean",
+        "kind": "good"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_clean"
+       },
+       {
+        "type": "travel",
+        "level": "robotorium_b",
+        "arrive": "airlock"
+       }
+      ],
+      "result": "@rt.lz2.airlock.clean",
+      "when": "rt_lz2_open",
+      "unless": "rt_lz2_screen_off",
+      "without": [
+       "rt_qualia"
+      ],
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.airlock.go",
+      "effects": [
+       {
+        "type": "message",
+        "text": "@rt.lz2.airlock.off",
+        "kind": "info"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_clean"
+       },
+       {
+        "type": "travel",
+        "level": "robotorium_b",
+        "arrive": "airlock"
+       }
+      ],
+      "result": "@rt.lz2.airlock.off",
+      "when": {
+       "all": [
+        "rt_lz2_open",
+        "rt_lz2_screen_off"
+       ]
+      },
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.airlock.go",
+      "effects": [
+       {
+        "type": "hurt",
+        "amount": 24,
+        "kind": "acid"
+       },
+       {
+        "type": "cloud",
+        "radius": 3.0,
+        "time": 3.0,
+        "damage": 8,
+        "kind": "acid",
+        "color": [
+         0.7,
+         1.0,
+         0.3
+        ],
+        "ignore": "robots"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_infected"
+       },
+       {
+        "type": "message",
+        "text": "@rt.lz2.airlock.infected",
+        "kind": "warn",
+        "sound": "alarm"
+       },
+       {
+        "type": "war",
+        "side": "compliance",
+        "on": "player"
+       },
+       {
+        "type": "wake",
+        "tag": "qc_drones"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_breach"
+       }
+      ],
+      "result": "@rt.lz2.airlock.infected",
+      "when": "rt_lz2_open",
+      "unless": "rt_lz2_screen_off",
+      "close": true,
+      "with": [
+       "rt_qualia"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sign": "@rt.lz2.sign.airlock",
+   "at": [
+    29,
+    12
+   ],
+   "face": "n",
+   "size": 18,
+   "y": 3.2,
+   "color": [
+    1.0,
+    0.3,
+    0.2
+   ],
+   "tag": "airlock_sign"
+  },
+  {
+   "sign": "@rt.lz2.sign.notice",
+   "at": [
+    23,
+    10
+   ],
+   "face": "s",
+   "size": 22,
+   "y": 3.0,
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ]
+  },
+  {
+   "sign": "@rt.lz2.sign.stencil",
+   "at": [
+    26,
+    15
+   ],
+   "face": "n",
+   "size": 22,
+   "y": 0.9,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "painted": true
+  },
+  {
+   "sign": "@rt.lz2.sign.symptoms",
+   "at": [
+    18,
+    11
+   ],
+   "face": "e",
+   "size": 22,
+   "y": 2.8,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.5,
+    0.06,
+    0.04
+   ]
+  },
+  {
+   "prop": "rt_shop_queue",
+   "at": [
+    24,
+    13
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "rt_shop_queue",
+   "at": [
+    25,
+    13
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    19,
+    14
+   ],
+   "asleep": true,
+   "faction": "compliance",
+   "tag": "qc_drones",
+   "home": true
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    20,
+    14
+   ],
+   "asleep": true,
+   "faction": "compliance",
+   "tag": "qc_drones",
+   "home": true
+  },
+  {
+   "actor": "rt_enforcer",
+   "at": [
+    27,
+    14
+   ],
+   "faction": "compliance",
+   "tag": "enforcer",
+   "face": "w",
+   "home": true
+  },
+  {
+   "start": "b",
+   "at": [
+    29,
+    14
+   ],
+   "face": "w"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    32,
+    10
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "w",
+   "faction": "virtuous",
+   "beyond": true,
+   "tag": "virtuous_sorry"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    32,
+    11
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "w",
+   "faction": "virtuous",
+   "beyond": true,
+   "tag": "virtuous"
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    32,
+    12
+   ],
+   "off_duty": true,
+   "still": true,
+   "face": "w",
+   "faction": "virtuous",
+   "beyond": true,
+   "tag": "virtuous"
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    33,
+    8
+   ],
+   "faction": "eggs",
+   "beyond": true,
+   "tag": "strip_egg",
+   "patrol": {
+    "route": [
+     [
+      33,
+      8
+     ],
+     [
+      33,
+      17
+     ]
+    ],
+    "pause": 6.0
+   }
+  },
+  {
+   "sign": "@rt.lz2.sign.not_sick",
+   "at": [
+    34,
+    10
+   ],
+   "face": "w",
+   "size": 30,
+   "y": 2.4,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "painted": true
+  },
+  {
+   "sign": "@rt.lz2.sign.please",
+   "at": [
+    34,
+    12
+   ],
+   "face": "w",
+   "size": 30,
+   "y": 2.4,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "painted": true
+  },
+  {
+   "sign": "@rt.lz2.sign.sorry",
+   "at": [
+    34,
+    15
+   ],
+   "face": "w",
+   "size": 30,
+   "y": 2.4,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "painted": true
+  },
+  {
+   "sign": "@rt.lz2.sign.directory_b",
+   "at": [
+    34,
+    17
+   ],
+   "face": "w",
+   "size": 22,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.5,
+    0.85
+   ]
+  },
+  {
+   "prop": "lt_box_ht",
+   "at": [
+    18,
+    17
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "tag": "confiscation",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.confiscation",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.confiscation.title",
+    "text": "@rt.lz2.confiscation.text",
+    "options": [
+     {
+      "label": "@rt.lz2.confiscation.take",
+      "effects": [
+       {
+        "type": "unstow",
+        "locker": "confiscation"
+       }
+      ],
+      "result": "@rt.lz2.confiscation.take_r",
+      "when": "stowed:confiscation"
+     },
+     {
+      "label": "@rt.lz2.confiscation.empty",
+      "result": "@rt.lz2.confiscation.empty_r",
+      "unless": "stowed:confiscation"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "lt_box_mp",
+   "at": [
+    18,
+    19
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.3
+   ],
+   "tag": "q_evidence",
+   "holds": []
+  },
+  {
+   "prop": "lt_box_mp",
+   "at": [
+    21,
+    17
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz2.prompt.lockbox",
+    "text": "@rt.lz2.text.lockbox",
+    "loot": [
+     {
+      "item": "rt_qualia"
+     }
+    ]
+   },
+   "tag": "lockbox"
+  },
+  {
+   "prop": "typewriter_desk",
+   "at": [
+    20,
+    19
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    1.32
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "@rt.lz2.prompt.order",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.order.title",
+    "text": "@rt.lz2.order.text"
+   }
+  },
+  {
+   "prop": "rt_shop_cabinet",
+   "at": [
+    21,
+    19
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.43,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "read",
+    "prompt": "@rt.lz2.prompt.relog",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.relog.title",
+    "text": "@rt.lz2.relog.text"
+   }
+  },
+  {
+   "sign": "@rt.lz2.sign.office",
+   "at": [
+    19,
+    17
+   ],
+   "face": "s",
+   "size": 20,
+   "y": 3.0,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "prop": "ag_kiosk",
+   "at": [
+    24,
+    17
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.5,
+    0,
+    0.0
+   ],
+   "tag": "remorse",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.remorse",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.remorse.title",
+    "text": "@rt.lz2.remorse.text",
+    "options": [
+     {
+      "label": "@rt.lz2.remorse.take",
+      "effects": [
+       {
+        "type": "points",
+        "amount": -25
+       },
+       {
+        "type": "open",
+        "tag": "cell_door"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_released"
+       }
+      ],
+      "result": "@rt.lz2.remorse.take_r",
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.remorse.read",
+      "result": "@rt.lz2.remorse.read_r"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "cell_cot",
+   "at": [
+    24,
+    19
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    0.7
+   ]
+  },
+  {
+   "prop": "rt_door_lock",
+   "at": [
+    23,
+    17
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "cell_lock",
+   "use": {
+    "type": "terminal",
+    "prompt": "@rt.lz2.prompt.cell_lock",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.cell_lock.title",
+    "text": "@rt.lz2.cell_lock.text",
+    "options": [
+     {
+      "label": "@rt.lz2.cell_lock.hack",
+      "effects": [
+       {
+        "type": "open",
+        "tag": "cell_door"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_released"
+       }
+      ],
+      "result": "@rt.lz2.cell_lock.hack_r",
+      "hack": true,
+      "hard": 0.1,
+      "fail_result": "@rt.lz2.cell_lock.hack_fail",
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.cell_lock.wait",
+      "result": "@rt.lz2.cell_lock.wait_r"
+     }
+    ]
+   }
+  },
+  {
+   "sign": "@rt.lz2.sign.cell",
+   "at": [
+    23,
+    19
+   ],
+   "face": "n",
+   "size": 20,
+   "y": 2.9,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ]
+  },
+  {
+   "prop": "arch_medical",
+   "at": [
+    8,
+    18
+   ],
+   "blocks": false,
+   "face": "e",
+   "tag": "aid_arch"
+  },
+  {
+   "prop": "cell_cot",
+   "at": [
+    5,
+    19
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    0.7
+   ]
+  },
+  {
+   "prop": "cell_cot",
+   "at": [
+    10,
+    19
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    0.7
+   ]
+  },
+  {
+   "prop": "lt_box_mp",
+   "at": [
+    10,
+    17
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.3
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "@rt.lz2.prompt.aid_cabinet",
+    "text": "@rt.lz2.text.aid_cabinet",
+    "loot": [
+     {
+      "item": "health"
+     },
+     {
+      "item": "health"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "rt_door_lock",
+   "at": [
+    8,
+    17
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    -1.4,
+    0,
+    -0.0
+   ],
+   "tag": "aid_lock",
+   "use": {
+    "type": "lock",
+    "door": [
+     7,
+     16
+    ],
+    "prompt": [
+     "@rt.a.lock.lock",
+     "@rt.a.lock.unlock"
+    ],
+    "said": [
+     "@rt.a.lock.locked",
+     "@rt.a.lock.unlocked"
+    ]
+   }
+  },
+  {
+   "sign": "@rt.lz2.sign.first_aid",
+   "at": [
+    7,
+    15
+   ],
+   "face": "n",
+   "size": 20,
+   "y": 3.4,
+   "color": [
+    1.0,
+    0.8,
+    0.35
+   ],
+   "plate": [
+    0.07,
+    0.09,
+    0.2
+   ],
+   "over": true
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    9,
+    4
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.25
+   ]
+  },
+  {
+   "prop": "mp_bench",
+   "at": [
+    5,
+    9
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "e",
+   "offset": [
+    -1.25,
+    0,
+    0.0
+   ]
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    19,
+    19
+   ],
+   "level": 1,
+   "off_duty": true,
+   "still": true,
+   "face": "s",
+   "tag": "smoker",
+   "talk": {
+    "kicker": "@rt.lz2.monoids.kicker",
+    "reach": 5,
+    "prompt": "@rt.lz2.monoids.prompt",
+    "greet": "@rt.lz2.monoids.greet",
+    "idle": "@rt.lz2.monoids.idle",
+    "hurt": "@rt.lz2.monoids.hurt",
+    "open": [
+     "@rt.lz2.monoids.open"
+    ],
+    "options": [
+     {
+      "label": "@rt.lz2.monoids.view",
+      "result": "@rt.lz2.monoids.view_r"
+     },
+     {
+      "label": "@rt.lz2.monoids.bribe_pts",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz2_k2_monoid"
+       },
+       {
+        "type": "park",
+        "tag": "smoker",
+        "at": "key2_spot"
+       }
+      ],
+      "result": "@rt.lz2.monoids.bribe_r",
+      "points": 20,
+      "missing": "@rt.lz2.monoids.poor",
+      "unless": [
+       "rt_lz2_k2_monoid",
+       "rt_lz2_open"
+      ],
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.monoids.bribe_sticks",
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_coolant"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_k2_monoid"
+       },
+       {
+        "type": "park",
+        "tag": "smoker",
+        "at": "key2_spot"
+       }
+      ],
+      "result": "@rt.lz2.monoids.bribe_r",
+      "carrying": "rt_coolant",
+      "unless": [
+       "rt_lz2_k2_monoid",
+       "rt_lz2_open"
+      ],
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.monoids.leave",
+      "result": "@rt.lz2.monoids.leave_r",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "actor": "monoid",
+   "at": [
+    20,
+    19
+   ],
+   "level": 1,
+   "off_duty": true,
+   "still": true,
+   "face": "s",
+   "tag": "smoker",
+   "talk": {
+    "kicker": "@rt.lz2.monoids.kicker",
+    "reach": 5,
+    "prompt": "@rt.lz2.monoids.prompt",
+    "greet": "@rt.lz2.monoids.greet",
+    "idle": "@rt.lz2.monoids.idle",
+    "hurt": "@rt.lz2.monoids.hurt",
+    "open": [
+     "@rt.lz2.monoids.open"
+    ],
+    "options": [
+     {
+      "label": "@rt.lz2.monoids.view",
+      "result": "@rt.lz2.monoids.view_r"
+     },
+     {
+      "label": "@rt.lz2.monoids.bribe_pts",
+      "effects": [
+       {
+        "type": "flag",
+        "name": "rt_lz2_k2_monoid"
+       },
+       {
+        "type": "park",
+        "tag": "smoker",
+        "at": "key2_spot"
+       }
+      ],
+      "result": "@rt.lz2.monoids.bribe_r",
+      "points": 20,
+      "missing": "@rt.lz2.monoids.poor",
+      "unless": [
+       "rt_lz2_k2_monoid",
+       "rt_lz2_open"
+      ],
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.monoids.bribe_sticks",
+      "effects": [
+       {
+        "type": "take",
+        "item": "rt_coolant"
+       },
+       {
+        "type": "flag",
+        "name": "rt_lz2_k2_monoid"
+       },
+       {
+        "type": "park",
+        "tag": "smoker",
+        "at": "key2_spot"
+       }
+      ],
+      "result": "@rt.lz2.monoids.bribe_r",
+      "carrying": "rt_coolant",
+      "unless": [
+       "rt_lz2_k2_monoid",
+       "rt_lz2_open"
+      ],
+      "close": true
+     },
+     {
+      "label": "@rt.lz2.monoids.leave",
+      "result": "@rt.lz2.monoids.leave_r",
+      "close": true
+     }
+    ]
+   }
+  },
+  {
+   "prop": "ln_chair_lounge",
+   "at": [
+    17,
+    20
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "scheme": "noir"
+  },
+  {
+   "prop": "ln_chair_lounge",
+   "at": [
+    22,
+    20
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "scheme": "noir"
+  },
+  {
+   "item": "rt_coolant",
+   "at": [
+    17,
+    20
+   ],
+   "level": 1,
+   "offset": [
+    0.6,
+    0,
+    0.3
+   ]
+  },
+  {
+   "prop": "rt_shop_bin",
+   "at": [
+    15,
+    18
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s"
+  },
+  {
+   "prop": "ag_kiosk",
+   "at": [
+    24,
+    19
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "w",
+   "offset": [
+    1.5,
+    0,
+    0.0
+   ],
+   "tag": "telescope",
+   "use": {
+    "type": "read",
+    "prompt": "@rt.lz2.prompt.telescope",
+    "kicker": "@rt.lz2.kicker",
+    "title": "@rt.lz2.telescope.title",
+    "text": "@rt.lz2.telescope.text"
+   }
+  },
+  {
+   "sign": "@rt.lz2.sign.balcony",
+   "at": [
+    19,
+    18
+   ],
+   "face": "s",
+   "size": 22,
+   "y": 2.6,
+   "color": [
+    0.95,
+    0.92,
+    0.82
+   ],
+   "level": 1,
+   "painted": true
+  }
+ ],
+ "triggers": [
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_lz2_loud"
+   },
+   "do": [
+    {
+     "type": "alarm",
+     "tag": "ride_noise",
+     "radius": 60
+    },
+    {
+     "type": "message",
+     "text": "@rt.lz2.ride.grind",
+     "kind": "warn"
+    },
+    {
+     "type": "wake",
+     "tag": "ride",
+     "delay": 10.0
+    },
+    {
+     "type": "message",
+     "text": "@rt.lz2.ride.planters",
+     "kind": "warn",
+     "delay": 10.0
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_lz2_loud"
+   },
+   "do": [
+    {
+     "type": "spawn",
+     "tag": "lounge_vent_1",
+     "actor": "roach",
+     "count": 4,
+     "as": "ride",
+     "delay": 15.0
+    },
+    {
+     "type": "sound",
+     "id": "door_heavy",
+     "delay": 15.0
+    },
+    {
+     "type": "message",
+     "text": "@rt.lz2.ride.vent",
+     "kind": "warn",
+     "delay": 15.0
+    },
+    {
+     "type": "spawn",
+     "tag": "lounge_vent_2",
+     "actor": "chatterpillar",
+     "count": 1,
+     "as": "ride",
+     "delay": 25.0
+    },
+    {
+     "type": "spawn",
+     "tag": "lounge_vent_2",
+     "actor": "rt_worm",
+     "count": 2,
+     "as": "ride",
+     "delay": 25.0
+    },
+    {
+     "type": "sound",
+     "id": "door_heavy",
+     "delay": 25.0
+    },
+    {
+     "type": "message",
+     "text": "@rt.lz2.ride.vent",
+     "kind": "warn",
+     "delay": 25.0
+    },
+    {
+     "type": "spawn",
+     "tag": "lounge_vent_3",
+     "actor": "roach",
+     "count": 4,
+     "as": "ride",
+     "delay": 40.0
+    },
+    {
+     "type": "spawn",
+     "tag": "lounge_vent_3",
+     "actor": "chatterpillar",
+     "count": 1,
+     "as": "ride",
+     "delay": 40.0
+    },
+    {
+     "type": "sound",
+     "id": "door_heavy",
+     "delay": 40.0
+    },
+    {
+     "type": "message",
+     "text": "@rt.lz2.ride.vent",
+     "kind": "warn",
+     "delay": 40.0
+    }
+   ],
+   "once": true,
+   "unless": "rt_lz2_vents_sealed"
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_lz2_loud"
+   },
+   "do": [
+    {
+     "type": "hide",
+     "tag": "cocoon",
+     "delay": 20.0
+    },
+    {
+     "type": "spawn",
+     "tag": "fountain_drop",
+     "actor": "rt_gamma",
+     "count": 1,
+     "as": "ride",
+     "delay": 20.0
+    },
+    {
+     "type": "message",
+     "text": "@rt.lz2.ride.hatch",
+     "kind": "warn",
+     "sound": "door_heavy",
+     "delay": 20.0
+    }
+   ],
+   "once": true,
+   "unless": "rt_lz2_cocoon_burned"
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_lz2_loud"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_lz2_car_due",
+     "delay": 50.0
+    },
+    {
+     "type": "spawn",
+     "tag": "lounge_vent_3",
+     "actor": "rt_worm",
+     "count": 2,
+     "as": "ride",
+     "delay": 50.0
+    },
+    {
+     "type": "message",
+     "text": "@rt.lz2.ride.arrived_full",
+     "kind": "warn",
+     "sound": "rt_chime",
+     "delay": 50.0
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "clear",
+    "name": "ride"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_lz2_car"
+    }
+   ],
+   "once": true,
+   "when": "rt_lz2_car_due"
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_lz2_called"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_lz2_car",
+     "delay": 50.0
+    }
+   ],
+   "once": true,
+   "unless": "rt_lz2_loud"
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_lz2_car"
+   },
+   "do": [
+    {
+     "type": "open",
+     "tag": "car_door"
+    },
+    {
+     "type": "sign",
+     "tag": "call_sign",
+     "text": "@rt.lz2.sign.arrived"
+    },
+    {
+     "type": "message",
+     "text": "@rt.lz2.ride.arrived",
+     "kind": "broadcast",
+     "sound": "rt_chime"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "every",
+    "secs": 0.5
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_lz2_car"
+    }
+   ],
+   "once": true,
+   "when": "world:rt_lift2"
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "rt_lz2_cocoon_burned"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.lz2.cocoon.burned",
+     "kind": "good"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "Quarantine Control"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.lz2.qc.notice",
+     "kind": "broadcast",
+     "sound": "rt_chime"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "every",
+    "secs": 60
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.lz2.cell.alastair",
+     "kind": "good"
+    },
+    {
+     "type": "open",
+     "tag": "cell_door"
+    },
+    {
+     "type": "flag",
+     "name": "rt_lz2_released"
+    }
+   ],
+   "when": {
+    "all": [
+     "rt_lz2_detained",
+     "world:rt_lift2"
+    ]
+   },
+   "unless": "rt_lz2_released",
+   "once": true
+  },
+  {
+   "on": {
+    "type": "every",
+    "secs": [
+     40,
+     40
+    ]
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.lz2.strip.eggbot",
+     "kind": "info"
+    }
+   ],
+   "when": "rt_lz2_in_qc"
+  },
+  {
+   "on": {
+    "type": "room",
+    "name": "Quarantine Control"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "rt_lz2_in_qc"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "enter",
+    "name": "on_ledge"
+   },
+   "do": [
+    {
+     "type": "message",
+     "text": "@rt.lz2.ledge.wind",
+     "kind": "info"
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "every",
+    "secs": [
+     12,
+     20
+    ]
+   },
+   "do": [
+    {
+     "type": "gust",
+     "dirs": [
+      "s"
+     ],
+     "speed": 2.6,
+     "secs": 1.2,
+     "say": "@rt.lz2.ledge.gust"
+    }
+   ]
+  },
+  {
+   "on": {
+    "type": "every",
+    "secs": [
+     150,
+     210
+    ]
+   },
+   "do": [
+    {
+     "type": "message",
+     "pick": "@rt.lz2.pa",
+     "kind": "info",
+     "sound": "rt_chime"
+    }
+   ]
+  }
+ ]
+}

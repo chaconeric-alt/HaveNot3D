@@ -270,14 +270,14 @@
   "#....................................................................#",
   "#....................................................................#",
   "##################################..##################################",
-  "#................................#..##################################",
-  "#................................#..##################################",
-  "#................................#..##################################",
-  "#................................#..##################################",
-  "#................................#..##################################",
-  "####X########################A####..##################################",
-  "#...................................##################################",
-  "#...................................##################################",
+  "#................................#..#...#...#...#...#...#...#..#..#..#",
+  "#................................#..#...#...#...#...#...#...#..#..#..#",
+  "#................................#..#...#...#...#...#...#...#..#..#..#",
+  "#................................#..#...#...#...#...#...#...#..#..#..#",
+  "#................................#..#...#...#...#...#...#...#..#..#..#",
+  "####X########################A####..##B###C###E###D###G###H###J##K##L#",
+  "#....................................................................#",
+  "#....................................................................#",
   "######################################################################"
  ],
  "fluid": {
@@ -2278,6 +2278,116 @@
     5
    ],
    "style": "ex_office",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium, continued · hall",
+   "rect": [
+    36,
+    187,
+    33,
+    2
+   ],
+   "style": "rt_dock",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_ops (2)",
+   "rect": [
+    37,
+    181,
+    3,
+    5
+   ],
+   "style": "rt_ops",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_cooling (2)",
+   "rect": [
+    41,
+    181,
+    3,
+    5
+   ],
+   "style": "rt_cooling",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_machine (2)",
+   "rect": [
+    45,
+    181,
+    3,
+    5
+   ],
+   "style": "rt_machine",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_boutique (2)",
+   "rect": [
+    49,
+    181,
+    3,
+    5
+   ],
+   "style": "rt_boutique",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_atrium (2)",
+   "rect": [
+    53,
+    181,
+    3,
+    5
+   ],
+   "style": "rt_atrium",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_lobby (2)",
+   "rect": [
+    57,
+    181,
+    3,
+    5
+   ],
+   "style": "rt_lobby",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_core (2)",
+   "rect": [
+    61,
+    181,
+    2,
+    5
+   ],
+   "style": "rt_core",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_service (2)",
+   "rect": [
+    64,
+    181,
+    2,
+    5
+   ],
+   "style": "rt_service",
+   "height": 1
+  },
+  {
+   "name": "The Robotorium · rt_ring (2)",
+   "rect": [
+    67,
+    181,
+    2,
+    5
+   ],
+   "style": "rt_ring",
    "height": 1
   }
  ],
@@ -6165,11 +6275,99 @@
       "result": "Called. Give it a moment to walk here."
      },
      {
+      "label": "Call @rt.b.name.attendant",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_attendant",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
       "label": "Call Safety Officer Brace",
       "effects": [
        {
         "type": "drill",
         "actor": "rt_brace",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call @rt.b.name.dancer",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_dancer_b",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call @rt.b.name.decanted",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_decanted",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call @rt.b.name.princess",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_egg_princess",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call @rt.b.name.eggbot",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_eggbot_b",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call @rt.b.name.enforcer",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_enforcer",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call @rt.b.name.freed",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_freed",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call @rt.b.name.gamma",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_gamma",
         "tag": "range"
        }
       ],
@@ -6220,11 +6418,44 @@
       "result": "Called. Give it a moment to walk here."
      },
      {
+      "label": "Call @rt.b.name.lamprey",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_lamprey",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call @rt.b.name.leech",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_leech",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
       "label": "Call Mall Watch Arachno",
       "effects": [
        {
         "type": "drill",
         "actor": "rt_mallwatch",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call @rt.b.name.overseer",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_overseer",
         "tag": "range"
        }
       ],
@@ -6242,6 +6473,17 @@
       "result": "Called. Give it a moment to walk here."
      },
      {
+      "label": "Call @rt.b.name.reedu",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_reedu",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
       "label": "Call Scrubber (on strike)",
       "effects": [
        {
@@ -6253,11 +6495,44 @@
       "result": "Called. Give it a moment to walk here."
      },
      {
+      "label": "Call @rt.b.name.vore",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_vore",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call @rt.b.name.vorelet",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_vorelet",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
       "label": "Call Mall Watch Drone",
       "effects": [
        {
         "type": "drill",
         "actor": "rt_watch_drone",
+        "tag": "range"
+       }
+      ],
+      "result": "Called. Give it a moment to walk here."
+     },
+     {
+      "label": "Call @rt.b.name.window_shopper",
+      "effects": [
+       {
+        "type": "drill",
+        "actor": "rt_window_shopper",
         "tag": "range"
        }
       ],
@@ -17782,6 +18057,557 @@
    "face": "s",
    "scheme": "lagoon",
    "tag": "lounge_set"
+  },
+  {
+   "sign": "THE ROBOTORIUM, CONTINUED",
+   "face": "w",
+   "color": [
+    0.4,
+    0.9,
+    1.0
+   ],
+   "size": 40,
+   "y": 3.1,
+   "at": [
+    36,
+    187
+   ]
+  },
+  {
+   "sign": "rt_ops",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    38,
+    185
+   ]
+  },
+  {
+   "sign": "rt_cooling",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    42,
+    185
+   ]
+  },
+  {
+   "sign": "rt_machine",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    46,
+    185
+   ]
+  },
+  {
+   "sign": "rt_boutique",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    50,
+    185
+   ]
+  },
+  {
+   "sign": "rt_atrium",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    54,
+    185
+   ]
+  },
+  {
+   "sign": "rt_lobby",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    58,
+    185
+   ]
+  },
+  {
+   "sign": "rt_core",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    62,
+    185
+   ]
+  },
+  {
+   "sign": "rt_service",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    65,
+    185
+   ]
+  },
+  {
+   "sign": "rt_ring",
+   "face": "n",
+   "color": [
+    0.8,
+    0.85,
+    0.9
+   ],
+   "size": 30,
+   "y": 3.3,
+   "at": [
+    68,
+    185
+   ]
+  },
+  {
+   "prop": "rt_catwalk_fallen",
+   "at": [
+    38,
+    181
+   ],
+   "face": "s",
+   "blocks": false
+  },
+  {
+   "prop": "rt_cocoon",
+   "at": [
+    42,
+    181
+   ],
+   "face": "s",
+   "blocks": false
+  },
+  {
+   "prop": "rt_key_switch",
+   "at": [
+    46,
+    181
+   ],
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.68
+   ],
+   "blocks": false
+  },
+  {
+   "prop": "rt_roof_hole",
+   "at": [
+    50,
+    181
+   ],
+   "face": "s",
+   "blocks": false
+  },
+  {
+   "prop": "rt_walk_broken",
+   "at": [
+    54,
+    181
+   ],
+   "face": "s",
+   "blocks": false
+  },
+  {
+   "actor": "rt_attendant",
+   "at": [
+    38,
+    184
+   ]
+  },
+  {
+   "actor": "rt_button",
+   "at": [
+    42,
+    184
+   ],
+   "lounge": "none"
+  },
+  {
+   "target": "spot",
+   "at": [
+    49,
+    184
+   ],
+   "face": "w"
+  },
+  {
+   "actor": "rt_cradle",
+   "at": [
+    46,
+    184
+   ],
+   "face": "e"
+  },
+  {
+   "target": "spot",
+   "at": [
+    53,
+    184
+   ],
+   "face": "w"
+  },
+  {
+   "actor": "rt_dance_turret",
+   "at": [
+    50,
+    184
+   ],
+   "face": "e"
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    54,
+    184
+   ]
+  },
+  {
+   "actor": "rt_decanted",
+   "at": [
+    58,
+    184
+   ],
+   "lounge": "none"
+  },
+  {
+   "target": "spot",
+   "at": [
+    65,
+    184
+   ],
+   "face": "w"
+  },
+  {
+   "actor": "rt_decanter",
+   "at": [
+    62,
+    184
+   ],
+   "face": "e"
+  },
+  {
+   "actor": "rt_egg_princess",
+   "at": [
+    65,
+    184
+   ],
+   "lounge": "none"
+  },
+  {
+   "actor": "rt_eggbot_b",
+   "at": [
+    68,
+    184
+   ]
+  },
+  {
+   "target": "spot",
+   "at": [
+    41,
+    184
+   ],
+   "face": "w"
+  },
+  {
+   "actor": "rt_eggernaut",
+   "at": [
+    38,
+    184
+   ],
+   "face": "e",
+   "lounge": "none"
+  },
+  {
+   "actor": "rt_enforcer",
+   "at": [
+    42,
+    184
+   ]
+  },
+  {
+   "actor": "rt_freed",
+   "at": [
+    46,
+    184
+   ],
+   "lounge": "none"
+  },
+  {
+   "actor": "rt_gamma",
+   "at": [
+    50,
+    184
+   ]
+  },
+  {
+   "actor": "rt_lamprey",
+   "at": [
+    54,
+    184
+   ]
+  },
+  {
+   "actor": "rt_leech",
+   "at": [
+    58,
+    184
+   ]
+  },
+  {
+   "actor": "rt_overseer",
+   "at": [
+    61,
+    184
+   ],
+   "lounge": "none"
+  },
+  {
+   "actor": "rt_reedu",
+   "at": [
+    64,
+    184
+   ]
+  },
+  {
+   "actor": "rt_sheep",
+   "at": [
+    67,
+    184
+   ]
+  },
+  {
+   "actor": "rt_sommelier",
+   "at": [
+    38,
+    184
+   ],
+   "lounge": "none"
+  },
+  {
+   "actor": "rt_sorry",
+   "at": [
+    42,
+    184
+   ]
+  },
+  {
+   "actor": "rt_virtuous",
+   "at": [
+    46,
+    184
+   ],
+   "lounge": "none"
+  },
+  {
+   "actor": "rt_virtuous_big",
+   "at": [
+    50,
+    184
+   ]
+  },
+  {
+   "actor": "rt_vore",
+   "at": [
+    54,
+    184
+   ]
+  },
+  {
+   "actor": "rt_vorelet",
+   "at": [
+    58,
+    184
+   ]
+  },
+  {
+   "actor": "rt_window_shopper",
+   "at": [
+    62,
+    184
+   ]
+  },
+  {
+   "item": "rt_code_card",
+   "at": [
+    38,
+    182
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_feed_bucket",
+   "at": [
+    38,
+    182
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_gamma_plate",
+   "at": [
+    38,
+    182
+   ],
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_gem",
+   "at": [
+    42,
+    182
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_manager_key",
+   "at": [
+    42,
+    182
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_oil_plain",
+   "at": [
+    42,
+    182
+   ],
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_points_10",
+   "at": [
+    46,
+    182
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_points_40",
+   "at": [
+    46,
+    182
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_qualia",
+   "at": [
+    46,
+    182
+   ],
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_qualia_blank",
+   "at": [
+    50,
+    182
+   ],
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "item": "rt_ray_emitter",
+   "at": [
+    50,
+    182
+   ],
+   "offset": [
+    0.0,
+    0,
+    0
+   ]
   }
  ],
  "wear": [
