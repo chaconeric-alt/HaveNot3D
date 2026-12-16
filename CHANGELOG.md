@@ -4,6 +4,8 @@ What changed and when, newest first. The reference for how things are now is `SP
 
 ## 2026-12-15
 
+- **GitHub's self-test runs only on main** (Eric, 15 Dec: "change so the GitHub tests only run on push to main"). The repository is going private, where Actions runs come out of the account's 2,000 free minutes a month, and the baseline takes about 26 of them a run. `.github/workflows/selftest.yml` now runs on pushes to main only, not on other branches or pull requests, and can still be run by hand from the Actions tab. Branches are run in full here before they are merged. CLAUDE.md and SPEC 9 say so (SPEC also had the workflow's old name).
+
 - **Concourse A's rubble mountain, and climbing** (Eric's playtesters, 15 Dec: a mountain of rubble in Concourse A's second area that monsters slither out of and that "could be climbed over (a new game mechanic?)"; branch `climb`).
   - *Climbing* (engine, `PlayerClimb`, `engine/player/climb.gd`): jump at a ledge from about knee to chest height (0.55 to 1.7 m over the feet; up to 1.2 m from the air, jump held) and the player pulls up onto it in 0.45 s, the camera jolting; a `climb` sound. Higher, or with nowhere to stand, a jump is a jump. SPEC 5.6.
   - *Meshes that collide* (engine): a model's `collide` names objects in it that collide as their own trimesh (SPEC 2.3), for a heap a box will not fit.

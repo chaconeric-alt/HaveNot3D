@@ -1,11 +1,12 @@
-# HaveNot3D: the self-test baseline on every push and pull request.
-# It runs tests/run_baseline.py (every run in tests/baseline.txt, repeatable, with --fixed-fps 60) on
+# HaveNot3D: the self-test baseline on every push to main, and by hand from the Actions tab (Run workflow).
+# Only main: the repository is private, so its runs come out of the account's monthly Actions minutes, and each run
+# is about 26 (Eric, 15 Dec); branches are run in full before they are merged. It runs tests/run_baseline.py (every run in tests/baseline.txt, repeatable, with --fixed-fps 60) on
 # headless Godot, fails if any run fails a check, hits a script error or prints no result, and keeps the logs.
 name: self-test
 
 on:
   push:
-  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:                       # a newer push to the same branch replaces a run still going
