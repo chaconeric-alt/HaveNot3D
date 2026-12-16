@@ -1,6 +1,7 @@
 shader_type spatial;
 // Soft, wet and lit from inside: for creatures that should look like they would not hold their shape if poked.
-// Keeps the model's own textures; adds a slow wobble of the surface and a glow that breathes.
+// Keeps the model's own textures (or, on a part with none, its own colour: albedo_col); adds a slow wobble of the
+// surface and a glow that breathes.
 // With bubbles (cells to a model unit; 0, none), bubbles swell on the skin and pop, over and over (the Velvet Creeper's
 // goo, and the puddle it leaves): each cell of space holds one, at a place and a time of its own, bubble_size of the
 // cell across at its biggest, every 1 / bubble_rate seconds; where one is, the skin bulges (its light turns as on a
@@ -10,6 +11,8 @@ uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic;
 uniform sampler2D normal_tex : hint_normal, filter_linear_mipmap;
 uniform sampler2D orm_tex : filter_linear_mipmap;
 uniform bool has_normal = false;
+uniform bool has_albedo = true;
+uniform vec4 albedo_col : source_color = vec4(1.0);
 uniform bool has_orm = false;
 uniform float amp = 0.02;
 uniform float speed = 2.4;
@@ -55,7 +58,7 @@ vec4 bubble(vec3 p) {
 }
 
 void fragment() {
-	vec4 a = texture(albedo_tex, UV);
+	vec4 a = (has_albedo ? texture(albedo_tex, UV) : vec4(1.0)) * albedo_col;
 	ALBEDO = a.rgb;
 	if (has_normal) {
 		NORMAL_MAP = texture(normal_tex, UV).rgb;

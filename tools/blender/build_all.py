@@ -114,6 +114,7 @@ def main():
     import kits_asylum2, actors_asylum, kits_cafe, kits_clinic, actors_clinic, kits_warbunker, actors_warbunker, actors_port_liberty
     import actors_carbon, actors_carbon2
     import kits_robotorium, actors_robotorium, kits_lounge_sets
+    import actors_robotorium_b, actors_robotorium_folk, actors_robotorium_eggs, actors_robotorium_gallery
     import kits_port_liberty
     later = dict(kits_works_bunker_crypt.KITS)
     later.update(kits_executive_megaplex_hospital_basilica.KITS)
@@ -162,6 +163,10 @@ def main():
     actors.ACTORS.update(actors_carbon.ACTORS_CARBON)
     actors.ACTORS.update(actors_carbon2.ACTORS_CARBON2)
     actors.ACTORS.update(actors_robotorium.ACTORS_ROBOTORIUM)
+    actors.ACTORS.update(actors_robotorium_b.ACTORS_ROBOTORIUM_B)           # Landing Zone 2 and Concourse B: Compliance, the turret
+    actors.ACTORS.update(actors_robotorium_folk.ACTORS_ROBOTORIUM_FOLK)     # its people
+    actors.ACTORS.update(actors_robotorium_eggs.ACTORS_ROBOTORIUM_EGGS)     # the Eggernaut and its Brain Cradle
+    actors.ACTORS.update(actors_robotorium_gallery.ACTORS_ROBOTORIUM_GALLERY)   # the Gallery's exhibits and the glass's
     os.makedirs(os.path.join(ROOT, 'actors'), exist_ok=True)
     for name, fn in actors.ACTORS.items():
         if only and name not in only:

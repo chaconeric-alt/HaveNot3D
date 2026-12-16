@@ -366,7 +366,9 @@ def join(a):
             a.meshes[0].vertex_groups.remove(g)
 
 
-def build(args):
+def build(args, out=OUT, more=None, change=None):
+    """out: the .glb to write; more(a): clips of its own for a kind made from it; change: its map recoloured on the way
+    out (adopt.plain_jpegs). The Gamma Chatterpillar is made so (adopt_gamma.py)."""
     a = adopt.Adopted(SRC)
     for o in list(bpy.data.objects):
         if o.type == 'EMPTY':
@@ -392,6 +394,8 @@ def build(args):
         adopt.paint(a, '/tmp/chp/paint.png', views=((1.6, -1.2, 0.8), (2.0, 0, 0.4), (0, 0, 2.2), (-1.2, 1.4, 0.8)),
                     look_at=(0, 0.25, 0.2), res=(440, 380))
     chatterpillar_clips.write(a, legs)
+    if more:
+        more(a)
     if 'preview' in args:
         for nm, t, frm, at in chatterpillar_clips.SHOTS:
             a.preview('/tmp/chp/p_%s_%03d.png' % (nm.replace('-loop', ''), int(round(t * 100))), nm, t,
@@ -403,8 +407,8 @@ def build(args):
             for i in range(n):
                 a.preview('/tmp/chp/film_%s_%02d.png' % (nm.replace('-loop', ''), i), nm, L * i / n, look_from=frm, look_at=at,
                           res=(480, 360))
-    a.export(OUT)
-    adopt.plain_jpegs(OUT)                                # Godot will not read the maps as Blender writes them
+    a.export(out)
+    adopt.plain_jpegs(out, change=change)                 # Godot will not read the maps as Blender writes them
 
 
 if __name__ == '__main__':

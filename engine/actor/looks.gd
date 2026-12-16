@@ -6,7 +6,8 @@ extends Node
 ##   "barks": ["..."], "bark_color": [r, g, b]   what it shouts while it can see its target
 ##   "jelly": {"amp": 0.02, "speed": 2.4, "freq": 7, "glow": [0.8, 0.3, 1.0], "glow_energy": 0.6, "pulse": 0.5, "wet": 0.75, "bubbles": 0,
 ##            "bubble_size": 0.28, "bubble_rate": 0.5, "bubble_light": 0}
-##       a textured model (own_materials) wobbles, looks wet, and glows from inside with a light that breathes
+##       a model with its own materials (own_materials) wobbles, looks wet, and glows from inside with a light that
+##       breathes: its maps, or on a part with none its colour
 ##   "equalizer": {"glow": [1, 0.12, 0.08], "energy": 5, "idle": 0.35, "rate": 7, "bars": 8, "lo": 0.05, "hi": 0.8}
 ##       whatever is red on a textured model lights up in columns that rise and fall: low and slow at rest, full in a fight
 ##   "trail": {"prefix": "tat_", "lean": 9, "max": 58, "stiff": 30, "damp": 5, "turn": 16, "flutter": 4, "second": 1.5}
@@ -154,6 +155,8 @@ func _textured(sh: Shader, each: Callable) -> void:
 			sm.shader = sh
 			if src:
 				sm.set_shader_parameter("albedo_tex", src.albedo_texture)
+				sm.set_shader_parameter("has_albedo", src.albedo_texture != null)
+				sm.set_shader_parameter("albedo_col", src.albedo_color)      # a part with no map keeps its colour (a code-built model)
 				if src.normal_enabled and src.normal_texture:
 					sm.set_shader_parameter("normal_tex", src.normal_texture)
 					sm.set_shader_parameter("has_normal", true)

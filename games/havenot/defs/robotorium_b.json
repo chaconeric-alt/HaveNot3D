@@ -2,7 +2,7 @@
  "actors": {
   "rt_gamma": {
    "name": "@rt.b.name.gamma",
-   "model": "actors/chatterpillar_tripo.glb",
+   "model": "actors/rt_gamma.glb",
    "own_materials": true,
    "scale": 4.8,
    "hp": 450,
@@ -63,7 +63,8 @@
      "spread": 3.0,
      "lead": 0.5,
      "sound": "spit",
-     "windup_sound": "growl"
+     "windup_sound": "growl",
+     "clip": "rear"
     }
    ],
    "climb": {
@@ -143,11 +144,6 @@
    "takes": {
     "fire": 1.6
    },
-   "tint": [
-    0.78,
-    0.72,
-    0.66
-   ],
    "drops": [
     {
      "item": "rt_gamma_plate",
@@ -158,7 +154,7 @@
   "rt_reedu": {
    "name": "@rt.b.name.reedu",
    "robot": true,
-   "model": "actors/rt_watch_drone.glb",
+   "model": "actors/rt_reedu.glb",
    "kit": "robotorium",
    "hp": 70,
    "armor": 0.2,
@@ -214,7 +210,8 @@
      "sound": "swing",
      "afflict": {
       "stun": 0.6
-     }
+     },
+     "clip": "hammer"
     }
    ],
    "dormant_clip": "dormant",
@@ -277,24 +274,18 @@
      0.7,
      0.85
     ]
-   },
-   "tint": [
-    1.0,
-    0.86,
-    0.9
-   ]
+   }
   },
   "rt_enforcer": {
    "name": "@rt.b.name.enforcer",
    "robot": true,
-   "model": "actors/security_bot_tripo.glb",
-   "own_materials": true,
+   "model": "actors/rt_enforcer.glb",
    "hp": 300,
    "speed": 4.2,
    "accel": 8,
    "radius": 0.6,
-   "height": 1.6,
-   "eye": 1.3,
+   "height": 2.3,
+   "eye": 2.15,
    "mass": 12,
    "sight": 22,
    "behavior": "chaser",
@@ -353,7 +344,8 @@
      "recover": 0.4,
      "cooldown": 1.2,
      "knock": 4.0,
-     "sound": "swing"
+     "sound": "swing",
+     "clip": "baton"
     }
    ],
    "drops": [
@@ -366,7 +358,7 @@
     "alert": "servo",
     "die": "crash"
    },
-   "scale": 1.5,
+   "scale": 1.0,
    "walk_rate": 1.0,
    "dormant_clip": "dormant",
    "startle_time": 1.2,
@@ -391,16 +383,12 @@
      }
     ]
    },
+   "kit": "robotorium",
    "sides": {
     "front": 0.9,
     "side": 0.4,
     "back": -0.5
-   },
-   "tint": [
-    1.0,
-    0.9,
-    0.94
-   ]
+   }
   },
   "rt_attendant": {
    "name": "@rt.b.name.attendant",
@@ -408,14 +396,14 @@
     "wet_floor"
    ],
    "robot": true,
-   "model": "actors/custodian_tripo.glb",
+   "model": "actors/rt_alastair.glb",
    "hp": 200,
    "armor": 0.15,
    "speed": 5.6,
    "accel": 16,
    "radius": 1.0,
    "height": 2.2,
-   "eye": 1.6,
+   "eye": 1.75,
    "mass": 6,
    "sight": 28,
    "behavior": "chaser",
@@ -458,8 +446,7 @@
     "die": "crash",
     "bark": "servo"
    },
-   "own_materials": true,
-   "scale": 1.7,
+   "scale": 1.0,
    "walk_rate": 1.0,
    "talk": {
     "greet": "@rt.b.off.attendant.greet",
@@ -474,11 +461,7 @@
     ]
    },
    "faction": "neutral",
-   "tint": [
-    1.0,
-    0.78,
-    0.42
-   ]
+   "kit": "robotorium"
   },
   "rt_eggbot_b": {
    "name": "@rt.b.name.eggbot",
@@ -621,7 +604,7 @@
   "rt_decanted": {
    "name": "@rt.b.name.decanted",
    "robot": true,
-   "model": "actors/eggbot_tripo.glb",
+   "model": "actors/rt_decanted.glb",
    "hp": 100,
    "armor": 0.2,
    "speed": 4.6,
@@ -686,7 +669,6 @@
     "die": "crash",
     "bark": "squeak"
    },
-   "own_materials": true,
    "scale": 1.9,
    "turn": 4.0,
    "walk_rate": 1.0,
@@ -727,16 +709,12 @@
     ]
    },
    "faction": "eggs",
-   "tint": [
-    0.72,
-    0.84,
-    1.0
-   ]
+   "kit": "robotorium"
   },
   "rt_overseer": {
    "name": "@rt.b.name.overseer",
    "robot": true,
-   "model": "actors/eggbot_tripo.glb",
+   "model": "actors/rt_overseer.glb",
    "hp": 700,
    "speed": 3.6,
    "accel": 9,
@@ -771,7 +749,8 @@
       0.05
      ],
      "windup_sound": "charge",
-     "sound": "zap"
+     "sound": "zap",
+     "clip": "ray"
     },
     {
      "type": "melee",
@@ -781,7 +760,8 @@
      "recover": 0.4,
      "cooldown": 1.6,
      "knock": 8.0,
-     "sound": "swing"
+     "sound": "swing",
+     "clip": "slam"
     },
     {
      "type": "ranged",
@@ -844,7 +824,6 @@
     "die": "crash",
     "bark": "squeak"
    },
-   "own_materials": true,
    "scale": 3.0,
    "turn": 4.0,
    "walk_rate": 1.0,
@@ -908,6 +887,7 @@
     "drill_label": "Show me the perfect form, armed"
    },
    "faction": "eggs",
+   "kit": "robotorium",
    "field": {
     "points": 250,
     "back": 6.0,
@@ -938,17 +918,12 @@
     "front": 0.35,
     "side": 0.35,
     "back": -0.5
-   },
-   "tint": [
-    1.0,
-    0.32,
-    0.28
-   ]
+   }
   },
   "rt_egg_princess": {
    "name": "@rt.b.name.princess",
    "robot": true,
-   "model": "actors/eggbot_tripo.glb",
+   "model": "actors/rt_egg_princess.glb",
    "hp": 400,
    "armor": 0.2,
    "speed": 4.6,
@@ -1016,7 +991,6 @@
     "die": "crash",
     "bark": "squeak"
    },
-   "own_materials": true,
    "scale": 2.4,
    "turn": 4.0,
    "walk_rate": 1.0,
@@ -1080,16 +1054,12 @@
     "drill_label": "Show me the perfect form, armed"
    },
    "faction": "eggs",
-   "tint": [
-    1.0,
-    0.58,
-    0.84
-   ]
+   "kit": "robotorium"
   },
   "rt_eggernaut": {
    "name": "@rt.b.name.eggernaut",
    "robot": true,
-   "model": "actors/eggbot_tripo.glb",
+   "model": "actors/rt_eggernaut.glb",
    "hp": 3000,
    "armor": 0.5,
    "speed": 0,
@@ -1150,8 +1120,7 @@
     "die": "crash",
     "bark": "squeak"
    },
-   "own_materials": true,
-   "scale": 5.5,
+   "scale": 1.0,
    "turn": 0.8,
    "walk_rate": 1.0,
    "lounge": [
@@ -1214,14 +1183,10 @@
     "drill_label": "Show me the perfect form, armed"
    },
    "faction": "eggs",
+   "kit": "robotorium",
    "center": 1.9,
    "mass": 200,
    "wake_sight": 60,
-   "tint": [
-    1.0,
-    0.9,
-    0.88
-   ],
    "call": 80,
    "spots": {
     "cone": 12,
@@ -1248,15 +1213,15 @@
   "rt_cradle": {
    "name": "@rt.b.name.cradle",
    "robot": true,
-   "model": "actors/rt_watch_drone.glb",
+   "model": "actors/rt_cradle.glb",
    "kit": "robotorium",
    "hp": 600,
    "speed": 0,
    "accel": 8,
    "radius": 0.6,
    "height": 0.8,
-   "center": 2.9,
-   "eye": 3.0,
+   "center": 0.8,
+   "eye": 0.9,
    "fly": true,
    "mass": 4,
    "sight": 24,
@@ -1303,7 +1268,7 @@
     "damage": 10
    },
    "faction": "eggs",
-   "scale": 1.8,
+   "scale": 1.0,
    "talk": {
     "greet": "@rt.off.drone.greet",
     "idle": "@rt.off.drone.idle",
@@ -1315,12 +1280,7 @@
       "result": "@rt.off.drone.ask_r"
      }
     ]
-   },
-   "tint": [
-    1.0,
-    0.55,
-    0.85
-   ]
+   }
   },
   "rt_decanter": {
    "name": "@rt.b.name.decanter",
@@ -1500,7 +1460,7 @@
   "rt_dance_turret": {
    "name": "@rt.b.name.dance_turret",
    "robot": true,
-   "model": "actors/turret.glb",
+   "model": "actors/rt_mirror_turret.glb",
    "hp": 900,
    "armor": 0.4,
    "radius": 0.42,
@@ -1570,7 +1530,8 @@
     "reach": 10
    },
    "faction": "studio",
-   "scale": 1.6,
+   "kit": "robotorium",
+   "scale": 1.0,
    "watches": {
     "floor": "studio",
     "damage": 35,
@@ -1920,13 +1881,13 @@
   "rt_sommelier": {
    "name": "@rt.b.name.sommelier",
    "robot": true,
-   "model": "actors/monoid_tripo.glb",
+   "model": "actors/rt_sommelier.glb",
    "hp": 90,
    "speed": 3.8,
    "accel": 12,
    "radius": 0.45,
    "height": 2.1,
-   "eye": 1.95,
+   "eye": 1.85,
    "sight": 22,
    "behavior": "skirmisher",
    "keep": [
@@ -1974,8 +1935,7 @@
    ],
    "startle_time": 0.6,
    "startle_text": "I WAS ON BREAK",
-   "own_materials": true,
-   "scale": 2.15,
+   "scale": 1.0,
    "walk_rate": 1.0,
    "talk": {
     "greet": "@rt.b.off.sommelier.greet",
@@ -1990,22 +1950,18 @@
     ]
    },
    "faction": "neutral",
-   "tint": [
-    0.55,
-    0.52,
-    0.62
-   ]
+   "kit": "robotorium"
   },
   "rt_button": {
    "name": "@rt.b.name.button",
    "robot": true,
-   "model": "actors/monoid_tripo.glb",
+   "model": "actors/rt_button.glb",
    "hp": 90,
    "speed": 3.8,
    "accel": 12,
    "radius": 0.45,
-   "height": 2.1,
-   "eye": 1.95,
+   "height": 1.2,
+   "eye": 1.0,
    "sight": 22,
    "behavior": "skirmisher",
    "keep": [
@@ -2053,8 +2009,7 @@
    ],
    "startle_time": 0.6,
    "startle_text": "I WAS ON BREAK",
-   "own_materials": true,
-   "scale": 1.5,
+   "scale": 1.0,
    "walk_rate": 1.0,
    "talk": {
     "greet": "@rt.b.off.button.greet",
@@ -2069,16 +2024,11 @@
     ]
    },
    "faction": "virtuous",
-   "tint": [
-    1.0,
-    0.82,
-    0.6
-   ]
+   "kit": "robotorium"
   },
   "rt_sheep": {
    "name": "@rt.b.name.sheep",
-   "model": "actors/rt_rat_tripo.glb",
-   "own_materials": true,
+   "model": "actors/rt_sheep.glb",
    "scale": 1.0,
    "hp": 30,
    "speed": 10.0,
@@ -2113,16 +2063,11 @@
      }
     ]
    },
-   "faction": "neutral",
-   "tint": [
-    1.0,
-    1.0,
-    1.0
-   ]
+   "faction": "neutral"
   },
   "rt_vore": {
    "name": "@rt.b.name.vore",
-   "model": "actors/fouler_tripo.glb",
+   "model": "actors/rt_vore.glb",
    "hp": 900,
    "speed": 2.2,
    "accel": 14,
@@ -2192,7 +2137,7 @@
     "die": "squish"
    },
    "own_materials": true,
-   "scale": 3.0,
+   "scale": 1.0,
    "walk_rate": 1.0,
    "gait": {
     "burst": [
@@ -2254,11 +2199,6 @@
     "drill_label": "Show me the spit"
    },
    "faction": "monsters",
-   "tint": [
-    1.0,
-    0.62,
-    0.82
-   ],
    "split": {
     "at": 0.25,
     "into": "rt_vorelet",
@@ -2267,7 +2207,7 @@
   },
   "rt_vorelet": {
    "name": "@rt.b.name.vorelet",
-   "model": "actors/fouler_tripo.glb",
+   "model": "actors/rt_vore.glb",
    "hp": 300,
    "speed": 3.4,
    "accel": 14,
@@ -2318,7 +2258,7 @@
     "die": "squish"
    },
    "own_materials": true,
-   "scale": 1.4,
+   "scale": 0.55,
    "walk_rate": 1.0,
    "gait": {
     "burst": [
@@ -2379,18 +2319,12 @@
     ],
     "drill_label": "Show me the spit"
    },
-   "faction": "monsters",
-   "tint": [
-    1.0,
-    0.62,
-    0.82
-   ]
+   "faction": "monsters"
   },
   "rt_leech": {
    "name": "@rt.b.name.leech",
-   "model": "actors/rt_worm_tripo.glb",
-   "own_materials": true,
-   "scale": 0.8,
+   "model": "actors/rt_leech.glb",
+   "scale": 1.0,
    "hp": 20,
    "speed": 3.0,
    "accel": 20,
@@ -2435,20 +2369,14 @@
     ]
    },
    "faction": "monsters",
-   "tint": [
-    0.2,
-    0.24,
-    0.42
-   ],
    "takes": {
     "fire": 2.0
    }
   },
   "rt_window_shopper": {
    "name": "@rt.b.name.window_shopper",
-   "model": "actors/rt_worm_tripo.glb",
-   "own_materials": true,
-   "scale": 1.9,
+   "model": "actors/rt_window_shopper.glb",
+   "scale": 1.0,
    "hp": 60,
    "speed": 3.0,
    "accel": 20,
@@ -2501,11 +2429,6 @@
     ]
    },
    "faction": "monsters",
-   "tint": [
-    0.85,
-    0.92,
-    1.0
-   ],
    "cloak": {
     "alpha": 0.06,
     "click": "rt_rustle",
@@ -2515,9 +2438,8 @@
   },
   "rt_lamprey": {
    "name": "@rt.b.name.lamprey",
-   "model": "actors/rt_worm_tripo.glb",
-   "own_materials": true,
-   "scale": 2.6,
+   "model": "actors/rt_lamprey.glb",
+   "scale": 1.0,
    "hp": 140,
    "speed": 5.0,
    "accel": 20,
@@ -2570,12 +2492,7 @@
     ]
    },
    "armor": 0.2,
-   "faction": "monsters",
-   "tint": [
-    0.12,
-    0.12,
-    0.14
-   ]
+   "faction": "monsters"
   }
  },
  "items": {
