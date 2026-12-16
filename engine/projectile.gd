@@ -78,6 +78,11 @@ func _physics_process(dt: float) -> void:
 		Fx.flash(level, pos, c, 3.0, 4.0)
 		LM.sound("hit", pos, -6.0)
 	var col: Object = hit["collider"]
+	if d.get("paint") is Dictionary:                 # a tagger's shot: a splat, and an eye painted over (Paint)
+		Paint.hit(level, col, pos, hit.get("normal", Vector3.UP), d["paint"])
+		if damage <= 0.0:
+			queue_free()
+			return
 	if col and col.has_method("hurt") and not (spares_player and col == Game.player):
 		var info := {"type": d.get("kind", "energy"), "from": global_position, "by": by, "point": pos}
 		if d.has("afflict"):                          # (a flame, a spit of acid: what it leaves behind)

@@ -211,6 +211,22 @@
     "keep": 3.0,
     "leash": 14
    }
+  },
+  {
+   "prop": "pl_camera_cluster",
+   "at": [
+    13,
+    1
+   ],
+   "face": "s",
+   "blocks": false,
+   "tag": "camera",
+   "watch": {
+    "range": 16,
+    "cone": 110,
+    "eye": 3.0,
+    "again": 5
+   }
   }
  ],
  "objectives": [

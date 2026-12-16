@@ -53,6 +53,14 @@ def place(F, bays):
     east(F, bays)
 
 
+def tagger(F, bays):
+    """A5's wall of tagger guns kept one that still works, and a box of its cartridges (16 Dec: the Tagger Gun, which
+    paints over a camera's or a turret's eye). Laid last, so nothing placed before it moves."""
+    B = bays['a5']
+    F.item('tagger', free(B, 3, 4))
+    F.item('paint', free(B, 2, 3))
+
+
 def west(F, b):
     # A1 Custodial Supply: Resin-Off in the cage office, sanitizer, a stack of WET FLOOR signs by the door
     B = b['a1']

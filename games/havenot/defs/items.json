@@ -21,6 +21,8 @@
   "ad_core": {"bulk": 4, "trophy": true, "name": "The agency's inner core", "kind": "treasure", "model": "item_core", "kit": "anomalous", "value": 2500, "glow": [1.0, 0.3, 0.85], "scale": 2.4},
   "arc": {"bulk": 4, "name": "Arc Carbine", "kind": "weapon", "weapon": "arc", "tier": 2, "model": "weapon_arc", "kit": "anomalous", "glow": [0.4, 0.92, 1.0], "scale": 1.3},
   "plasma": {"bulk": 5, "name": "Plasma Musket", "kind": "weapon", "weapon": "plasma", "tier": 2, "model": "weapon_plasma", "glow": [0.3, 0.9, 1.0], "scale": 1.3},
+  "tagger": {"bulk": 2, "name": "Tagger Gun", "kind": "weapon", "weapon": "tagger", "model": "weapon_tagger", "kit": "arms", "glow": [1.0, 0.25, 0.85], "scale": 1.4, "text": "A spray pistol from Coolant Sticks & Tagger Guns. It does no harm: it paints over a robot's eye, a turret's or a camera's, and a turret stays blind for good."},
+  "paint": {"name": "Paint cartridges", "kind": "ammo", "ammo": "paint", "amount": 6, "model": "item_paint_cartridges", "kit": "arms", "glow": [1.0, 0.25, 0.85]},
   "launcher": {"bulk": 6, "name": "Rocket Launcher", "kind": "weapon", "weapon": "launcher", "tier": 3, "model": "weapon_launcher", "glow": [1.0, 0.55, 0.2], "scale": 1.2},
   "handgun": {"bulk": 2, "name": "Frontier Handgun", "kind": "weapon", "weapon": "handgun", "model": "weapon_handgun", "glow": [1.0, 0.8, 0.4], "scale": 1.3},
   "backpack": {"name": "Scavenger's backpack", "kind": "gear", "wear": "back", "capacity": 6, "bulk": 2, "model": "item_backpack", "glow": [0.9, 0.75, 0.35]},

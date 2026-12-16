@@ -63,6 +63,19 @@ func state_name() -> String:
 	return STATE_NAMES[state]
 
 
+## Painted over by a tagger's shot (Paint): a robot's eye goes blind for a while, a fixed one's for good (ActorBlind).
+## A living thing wipes its eyes.
+func paint(spec: Dictionary) -> void:
+	if not dead and is_robot():
+		ActorBlind.blind(self, spec)
+
+
+## Is its eye painted over now (ActorBlind)?
+func is_blind() -> bool:
+	var b := get_node_or_null("Blind") as ActorBlind
+	return b != null and b.left > 0.0
+
+
 ## A machine, not a living thing ("robot": true in its def): traps can be told to spare one or the other.
 func is_robot() -> bool:
 	return d.get("robot", false)
@@ -101,6 +114,9 @@ func remember() -> Dictionary:
 	var turned := get_node_or_null("Turned") as ActorTurned
 	if turned != null and turned.forever:
 		r["side"] = side_now                         # turned for good: of that side on the next visit too
+	var blind := get_node_or_null("Blind") as ActorBlind
+	if blind != null and blind.forever():
+		r["blind"] = true                            # painted over for good (a turret): still on the next visit
 	return r
 
 
@@ -126,6 +142,8 @@ func recall(r: Dictionary) -> void:
 		steal.recall(r)
 	if r.has("side"):
 		ActorTurned.turn(self, str(r["side"]), 0.0, true, true)
+	if r.get("blind", false):
+		ActorBlind.blind(self, {"secs": 0.0, "fixed": 0.0}, true)
 	if r.has("follow"):
 		ActorFollow.recall(self, r["follow"])
 	if r.has("parked"):                              # it was sent away, and got there while the player was gone

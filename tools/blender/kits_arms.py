@@ -7,6 +7,8 @@ Weapons are held: the barrel points at -Y, the origin is at the grip, and "muzzl
   - L3: the BlackCat Gauss rifle (a drum cell, a rail with running lights); the .41 Desert Raptor (a chrome hand cannon).
   - L4: the Aftermath rail pistol (twin rails, coils); the Polonium laser carbine (a green-glowing cell).
   - L5: the pulse cannon (a violet coil barrel); the Wasteland hand-cannon (one shot, loaded down the muzzle).
+  - The Tagger Gun (the Robotorium's Concourse A): no harm, it paints over a camera's or turret's eye; and its
+    paint cartridges (an item).
 Armour is an item, a torso on its own middle, a little under the size it is worn:
   - L1 mesh armour; L2 the hard jacket; L3 smart mesh; L4 Lambda Confederacy battle dress; L5 the assault shell.
 Their shapes come from fixed numbers, so a rebuild makes the same model."""
@@ -25,6 +27,9 @@ MATS.update({
     'ar_leather': dict(color=(0.24, 0.13, 0.07), metal=0.0, rough=0.7, shader='worn', grime=0.45),
     'ar_carbon':  dict(color=(0.05, 0.05, 0.055), metal=0.4, rough=0.35),
     'ar_olive':   dict(color=(0.22, 0.25, 0.14), metal=0.1, rough=0.7, shader='worn', grime=0.5),
+    'ar_tag_body': dict(color=(0.08, 0.62, 0.58), metal=0.1, rough=0.35),                 # the Tagger Gun's teal plastic
+    'ar_tag_paint': dict(color=(1.0, 0.25, 0.85), emit=(1.0, 0.28, 0.85), energy=2.5, shader='glow'),   # its paint
+    'ar_tag_drip': dict(color=(1.0, 0.22, 0.8), metal=0.0, rough=0.3),                    # paint dried on it
 })
 
 
@@ -157,6 +162,38 @@ def w_handcannon():
     return _weapon(m, (0, -0.56, 0.06))
 
 
+def w_tagger():
+    """The Tagger Gun (Concourse A's Coolant Sticks & Tagger Guns: "a tool that paints over a camera's or turret's eye"):
+    a stubby teal spray pistol, a clear paint cartridge glowing pink on its back, a flared nozzle with the stencil every
+    tagger in the mall shares, a flat circle, and old paint dried down its front."""
+    m = Mesh('tagger')
+    _grip(m, 0.03, -16, 'ar_tag_body')
+    m.box((0.06, 0.05, 0.03), at=(0, -0.02, -0.03), mat='trim', bevel=0.008)              # the trigger guard
+    m.box((0.072, 0.26, 0.085), at=(0, -0.08, 0.03), mat='ar_tag_body', bevel=0.022)      # the body
+    m.cyl(0.032, 0.17, at=(0, -0.05, 0.11), rot=(90, 0, 0), mat='glass', seg=12)          # the cartridge, clear ...
+    m.cyl(0.025, 0.15, at=(0, -0.05, 0.11), rot=(90, 0, 0), mat='ar_tag_paint', seg=12)   # ... full of paint
+    for y in (0.035, -0.135):
+        m.cyl(0.036, 0.015, at=(0, y, 0.11), rot=(90, 0, 0), mat='chrome', seg=12)       # its end caps
+    m.cyl(0.018, 0.12, at=(0, -0.27, 0.035), rot=(90, 0, 0), mat='chrome', seg=10)        # the nozzle ...
+    m.cyl(0.045, 0.05, at=(0, -0.35, 0.035), rot=(90, 0, 0), mat='trim', seg=14, r2=0.02)  # ... flared ...
+    m.ring(0.05, 0.007, at=(0, -0.38, 0.035), rot=(90, 0, 0), mat='ar_tag_drip', seg=16, tseg=4)   # ... the stencil
+    m.cyl(0.03, 0.004, at=(0, -0.382, 0.035), rot=(90, 0, 0), mat='ar_tag_paint', seg=14)  # a flat circle
+    for x, z, h in ((-0.02, 0.0, 0.05), (0.015, -0.01, 0.08), (0.03, 0.02, 0.035)):      # paint dried down its front
+        m.box((0.012, 0.006, h), at=(x, -0.212, z), mat='ar_tag_drip')
+    return _weapon(m, (0, -0.39, 0.035))
+
+
+def i_paint():
+    """A box of the Tagger Gun's paint cartridges: clear tubes of pink in a teal tray."""
+    m = Mesh('paint_cartridges')
+    m.box((0.22, 0.14, 0.04), at=(0, 0, 0.02), mat='ar_tag_body', bevel=0.01)
+    for i in range(4):
+        x = -0.075 + i * 0.05
+        m.cyl(0.02, 0.12, at=(x, 0, 0.06), rot=(90, 0, 0), mat='glass', seg=10)
+        m.cyl(0.015, 0.11, at=(x, 0, 0.06), rot=(90, 0, 0), mat='ar_tag_paint', seg=10)
+    return _item(m)
+
+
 # ---------------------------------------------------------------- armour (items)
 def _torso(m, body, plate=None, glow=None, w=0.4, h=0.48, d=0.2):
     """A torso of armour standing on its own middle: the body, shoulder pieces, and plates over the chest."""
@@ -226,6 +263,7 @@ def a_assault():
 PROPS = {'weapon_sharkha': w_sharkha, 'weapon_varja': w_varja, 'weapon_gauss': w_gauss, 'weapon_raptor': w_raptor,
          'weapon_rail': w_rail, 'weapon_polonium': w_polonium, 'weapon_pulse': w_pulse, 'weapon_handcannon': w_handcannon,
          'item_armor_mesh': a_mesh, 'item_armor_jacket': a_jacket, 'item_armor_smartmesh': a_smartmesh,
-         'item_armor_battledress': a_battledress, 'item_armor_assault': a_assault}
+         'item_armor_battledress': a_battledress, 'item_armor_assault': a_assault,
+         'weapon_tagger': w_tagger, 'item_paint_cartridges': i_paint}
 
 KITS = {'arms': dict(mats=MATS, tiles={}, meta={}, props=PROPS)}

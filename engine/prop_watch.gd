@@ -7,7 +7,8 @@ extends Node
 ## It looks only while it works: the systems its placement "needs" are right and it is not "broken"; its "do" runs only
 ## while its "when" flag is set and "unless" not (a camera that sees everyone but minds only the unregistered). A camera
 ## with no "watch" is scenery and costs nothing. Its model's "status" material shows which it is: dark (not working),
-## green (watching), red (it sees you). `sightings` counts them (the self-test).
+## green (watching), red (it sees you). `sightings` counts them (the self-test). A Tagger Gun's paint landing near its
+## eye (Paint) blinds it for good: it looks no more, its lamp dark; the level's memory keeps it painted.
 ## SPEC.md 4.5.
 class_name PropWatch
 
@@ -22,6 +23,7 @@ var seeing := false
 var _wait := 0.0
 var _quiet := 0.0
 var _lamp: StandardMaterial3D
+var painted := false              # its eye painted over (Paint): blind for good
 
 
 ## Give a prop placed with "watch" its watching; nothing for any other.
@@ -33,6 +35,7 @@ static func attach(p: Prop) -> void:
 	w.prop = p
 	w.spec = p.e["watch"]
 	p.add_child(w)
+	w.add_to_group("cameras")
 	w._dress()
 
 
@@ -58,7 +61,31 @@ func _dress_node(n: Node) -> void:
 ## Does it work now: the systems it needs?
 func working() -> bool:
 	var needs: Variant = prop.e.get("needs")
-	return not (needs is Dictionary and not prop.level.systems.ok(needs))
+	return not painted and not (needs is Dictionary and not prop.level.systems.ok(needs))
+
+
+## Painted over (Paint): blind for good.
+func paint() -> void:
+	if painted:
+		return
+	painted = true
+	seeing = false
+	_lamp.albedo_color = OFF
+	Events.emit("camera.blinded", {"key": str(prop.get_meta("key", "")), "tag": prop.tag})
+
+
+## Where it looks from: its eye, out from the wall it hangs on.
+func eye_at() -> Vector3:
+	return prop.global_position + Vector3(0, float(spec.get("eye", 2.4)), 0) + prop.global_transform.basis.z * 0.5
+
+
+func remember() -> Dictionary:
+	return {"painted": true} if painted else {}
+
+
+func recall(r: Dictionary) -> void:
+	if r.get("painted", false):
+		painted = true
 
 
 ## Does a sighting count now: its "when" flag set, its "unless" not?
@@ -91,7 +118,7 @@ func looks() -> bool:
 	if pl == null or not is_instance_valid(pl) or pl.get("dead"):
 		return false
 	var ahead := prop.global_transform.basis.z
-	var eye := prop.global_position + Vector3(0, float(spec.get("eye", 2.4)), 0) + ahead * 0.5      # (out from the wall it hangs on)
+	var eye := eye_at()
 	var to := pl.global_position + Vector3(0, 1.0, 0) - eye
 	if to.length() > float(spec.get("range", 14.0)):
 		return false

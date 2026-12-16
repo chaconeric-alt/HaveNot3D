@@ -9,6 +9,9 @@ extends SelfTestPart
 ##     are, and the Dancers who keep step go for them, and let them be again once back in step.
 ##   Others: a follower left standing on a floor is shot; a Dancer dazed by a burst, standing still on the floor, is
 ##     shot too, by its own turret.
+##   The Tagger Gun (Paint): its shots leave splats; the Wave floor's turret painted over is blind for good, and the
+##     player caught off the band is not shot; a Dancer painted sees again after its seconds; a roach wipes its eyes;
+##     the camera painted near its eye looks no more; the level remembers the turret blind.
 ##   Stopped: the floor disabled (the DJ's power cut), nobody is judged.
 
 var steady: RhythmFloor
@@ -31,6 +34,7 @@ func run() -> void:
 	await _standing_still()
 	await _the_wave()
 	await _others()
+	await _tagger()
 	await _stopped()
 
 
@@ -151,6 +155,54 @@ func _others() -> void:
 	Burst.go(level, d.global_position, "rt_qualia", {"radius": 2.0, "robots": true, "sleep": 3.0})
 	var hit := await _until(func() -> bool: return d.dead or d.hp < dhp, 180)
 	say(hit >= 0, "  a Dancer dazed by a burst, standing still on the floor, is shot by the turret (%.1f s)" % (hit / 60.0))
+
+
+# ---------------------------------------------------------------- the Tagger Gun
+func _shoot_paint(at: Vector3) -> void:
+	var from := pl.global_position + Vector3(0, 1.4, 0)
+	var dir := (at - from).normalized()
+	Projectile.launch(level, "paint", from + dir * 0.5, dir, 0.0, pl, true)
+	await frames(45)
+
+
+func _tagger() -> void:
+	var gun: Dictionary = LM.get_def("weapons", "tagger")
+	say(gun.get("ammo", "") == "paint" and float(gun.get("damage", 1)) == 0.0 and LM.get_def("items", "tagger").get("weapon", "") == "tagger",
+		"the Tagger Gun: no harm, paint for ammunition, and a pickup")
+	go(Vector2i(9, 7))
+	var turret: Actor = thing("wave_turret")
+	var hp0 := turret.hp
+	await _shoot_paint(turret.eye())
+	var splats := get_tree().get_nodes_in_group("paint_splats").size()
+	say(turret.is_blind() and not turret.watcher.watching() and turret.hp == hp0 and splats >= 1
+		and turret.remember().get("blind", false), "painted over, the Wave floor's turret is blind for good (no harm done, a splat, remembered)")
+	var hp1 := pl.hp
+	for i in 3:                                      # caught off the band, beat after beat
+		await _next_beat(wave)
+		go(_lit_cell(wave, false))
+	await _next_beat(wave)
+	await frames(20)
+	say(wave.judged(pl, 2.0) and pl.hp == hp1, "  out of step on its floor, the player is not shot")
+	go(Vector2i(7, 9))
+	var d: Actor = _dancers()[0]
+	d.global_position = level.center(Vector2i(10, 9))
+	await frames(5)
+	await _shoot_paint(d.eye())
+	var blind := d.is_blind()
+	await frames(780)                                # its 12 s, and a little
+	say(blind and not d.is_blind(), "  a Dancer painted is blind, and wipes it off after its seconds")
+	var roach := level.spawn_thing({"actor": "roach", "alert": false}, Vector2i(5, 8)) as Actor
+	await frames(5)
+	await _shoot_paint(roach.global_position + Vector3(0, 0.3, 0))
+	say(not roach.is_blind(), "  a roach wipes its eyes")
+	var cam: PropWatch = thing("camera").get_node("Watch") as PropWatch
+	go(Vector2i(12, 3))
+	await frames(30)
+	var saw := cam.seeing
+	await _shoot_paint(cam.eye_at())
+	await frames(30)
+	say(saw and cam.painted and not cam.working() and not cam.seeing and thing("camera").remember().get("painted", false),
+		"  the camera painted near its eye looks no more (remembered)")
 
 
 # ---------------------------------------------------------------- stopped

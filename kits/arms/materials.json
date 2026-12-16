@@ -94,6 +94,38 @@
   "rough": 0.7,
   "shader": "worn"
  },
+ "ar_tag_body": {
+  "color": [
+   0.08,
+   0.62,
+   0.58
+  ],
+  "metal": 0.1,
+  "rough": 0.35
+ },
+ "ar_tag_drip": {
+  "color": [
+   1.0,
+   0.22,
+   0.8
+  ],
+  "metal": 0.0,
+  "rough": 0.3
+ },
+ "ar_tag_paint": {
+  "color": [
+   1.0,
+   0.25,
+   0.85
+  ],
+  "emit": [
+   1.0,
+   0.28,
+   0.85
+  ],
+  "energy": 2.5,
+  "shader": "glow"
+ },
  "brass": {
   "color": [
    0.72,

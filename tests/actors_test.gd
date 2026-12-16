@@ -9,7 +9,8 @@ extends SelfTestPart
 ## A weapon whose blast hurts the one who fires it (the rocket launcher: "self" in its projectile's "blast") is left
 ## out: these fights are fought up close, and it has its own test on the Proving Range (range_test.gd). So is a weapon
 ## that is swung (`melee`, the Loss Prevention Baton): these fights are fought from 3 to 5 m, out of its reach, and it
-## has its own test there too (range_melee.gd).
+## has its own test there too (range_melee.gd). So is a tool that does no harm at all (the Tagger Gun: no damage, its
+## paint blinds a robot): it kills nothing by design, and its own test is in the Rhythm Room's (rhythm_test.gd).
 
 const STALL := 120          # frames with no damage landing before the player looks for another spot
 
@@ -17,7 +18,7 @@ const STALL := 120          # frames with no damage landing before the player lo
 func run() -> void:
 	for wid in LM.defs.get("weapons", {}):
 		var w: Dictionary = LM.get_def("weapons", wid)
-		if not _hurts_user(wid) and not w.get("mounted", false) and not w.has("melee"):      # a mount is fired from its gun
+		if not _hurts_user(wid) and not w.get("mounted", false) and not w.has("melee") and not _harmless(w):      # a mount is fired from its gun
 			pl.give_weapon(wid)
 	for k in pl.ammo:
 		pl.ammo[k] = 9999
@@ -129,6 +130,13 @@ func _hurts_user(wid: String) -> bool:
 	if not w.has("projectile"):
 		return false
 	return bool(LM.get_def("projectiles", str(w["projectile"])).get("blast", {}).get("self", false))
+
+
+## True for a weapon that hurts nothing: no damage of its own and no blast (the Tagger Gun's paint).
+func _harmless(w: Dictionary) -> bool:
+	if float(w.get("damage", 1.0)) > 0.0:
+		return false
+	return not w.has("projectile") or not LM.get_def("projectiles", str(w["projectile"])).has("blast")
 
 
 ## Where the fight aims, and so what a spot to fight from must see: the middle of its body. (Seeing its eye is not

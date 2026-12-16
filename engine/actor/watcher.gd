@@ -6,7 +6,7 @@ extends Node
 ## Each time its floor (RhythmFloor, by name) finds someone out of step, it turns to them and, if it can see them (the
 ## bleachers are cover), hits them at once for `damage`: the player, a follower standing still on the floor, a Dancer
 ## stopped to look at its hands. While its floor is playing it fights nothing else (Actor.target is nothing); stopped
-## or gone, it is whatever its side makes it.
+## or gone, it is whatever its side makes it. Its eye painted over (a Tagger Gun: ActorBlind), it watches nothing.
 class_name ActorWatcher
 
 var a: Actor
@@ -30,7 +30,7 @@ func _find() -> void:
 ## Watching now: its floor playing, and it able to.
 func watching() -> bool:
 	return _floor != null and is_instance_valid(_floor) and _floor.playing and not a.dead and not a.off_duty \
-		and not a.powered_down
+		and not a.powered_down and not a.is_blind()      # (painted over by a Tagger Gun, it watches nothing)
 
 
 func _on_missed(body: Node3D, _why: String) -> void:

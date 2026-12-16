@@ -23785,6 +23785,20 @@
    ],
    "face": "w",
    "level": 1
+  },
+  {
+   "item": "tagger",
+   "at": [
+    3,
+    23
+   ]
+  },
+  {
+   "item": "paint",
+   "at": [
+    4,
+    22
+   ]
   }
  ],
  "triggers": [

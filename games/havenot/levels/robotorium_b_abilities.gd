@@ -9,7 +9,7 @@ extends RefCounted
 ##   - the shopfronts' glass: shot, a pane breaks, its cell open to walk and shoot through; a rocket's blast beside
 ##     another shatters it (glass takes three times from a blast) (Pane);
 ##   - the Safety Dance's rhythm floor (RhythmFloor): its turret watches, the Dancers keep step; standing still on it the
-##     player is shot and the Dancers come for them;
+##     player is shot and the Dancers come for them; a Tagger Gun's paint over the turret's eye blinds it (Paint);
 ##   - the Electric Sheep Dispensary's counter has four sleep cartridges (Burst, thrown with G); fed one, an electric
 ##     sheep follows the player (ActorFollow).
 class_name RobotoriumBAbilities
@@ -191,3 +191,8 @@ func dance() -> void:
 	t.say(shot >= 0 and fl.judged(pl, 3.0) and went >= 1,
 		"  standing still on it, the turret shoots the player (%.1f s), and the Dancers go for them (%d)" % [shot / 60.0, went])
 	t.go(Vector2i(55, 18))                            # off the floor
+	var from := pl.global_position + Vector3(0, 1.4, 0)   # and the turret painted over with a Tagger Gun's shot
+	var dir := (turret.eye() - from).normalized()
+	Projectile.launch(t.level, "paint", from + dir * 0.5, dir, 0.0, pl, true)
+	await t.frames(60)
+	t.say(turret.is_blind() and not turret.watcher.watching(), "  a Tagger Gun's paint over the turret's eye: it watches no more")

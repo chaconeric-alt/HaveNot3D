@@ -36,7 +36,7 @@ func look(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 			a.seen = true
 	aim_y = a.level.perception.shot_height(a.eye(), pl) if clear else -1.0
 	shot = aim_y >= 0.0
-	see = not Game.calm and dist < sight() and clear
+	see = not Game.calm and dist < sight() and clear and not a.is_blind()
 	if see and a.e.has("keep_to") and a.move != null and a.move.way.off_lanes(pl):
 		see = false                                  # it watches its lanes only: in a refuge off them, they are not seen
 	if see and not a.awake:
@@ -55,7 +55,7 @@ func sight() -> float:
 ## Could it see `n` from its eyes, as the level is drawn (LevelPerception)? The one place it asks, for its target and
 ## for the foes ActorFoes chooses among.
 func sees(n: Node3D) -> bool:
-	return a.level.perception.sees(a.eye(), n)
+	return not a.is_blind() and a.level.perception.sees(a.eye(), n)      # (its eye painted over: nothing: ActorBlind)
 
 
 ## Off duty: is somebody here to talk to? (within reach, on about the same level, out of its station, in sight)

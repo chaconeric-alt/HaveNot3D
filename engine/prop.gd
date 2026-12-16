@@ -272,7 +272,7 @@ func remember() -> Dictionary:
 		r["hp"] = hp
 	if arch != null and arch.left != arch.charges0:
 		r["charges"] = arch.left
-	for c in ["Glide", "Remake"]:
+	for c in ["Glide", "Remake", "Watch"]:
 		if has_node(c):
 			r.merge(get_node(c).remember())
 	return r
@@ -280,7 +280,7 @@ func remember() -> Dictionary:
 
 func recall(r: Dictionary) -> void:
 	used = int(r.get("used", used))
-	for c in ["Glide", "Remake"]:
+	for c in ["Glide", "Remake", "Watch"]:
 		if has_node(c):
 			get_node(c).recall(r)
 	if r.get("open", false):

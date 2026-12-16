@@ -12,7 +12,7 @@ extends Node
 ##   at     where the lamp is on it ([x, y, z] in its own frame, its front +z, as every actor faces); color, energy: its light
 ##   lamp   the lamp's own health: shot out (its own small target, in front of the actor), the beam is gone for good
 ## Out of the beam the player is not seen by it at all; under a deck or behind a pillar the beam cannot find them. The
-## "blind" effect puts the lamp out, as shooting it does. "actor.spotted" goes on the bus each time it starts holding the
+## "blind" effect puts the lamp out, as shooting it does, and so does painting it over (a Tagger Gun: Paint). "actor.spotted" goes on the bus each time it starts holding the
 ## player. Off duty, stood down or dead, its lamp is dark.
 class_name ActorSpotter
 
@@ -36,6 +36,9 @@ class Lamp extends StaticBody3D:
 
 	func hurt(amount: float, _info: Dictionary = {}) -> void:
 		spotter.lamp_hit(amount)
+
+	func paint(_spec: Dictionary) -> void:          # (a Tagger Gun's shot: Paint)
+		spotter.go_blind()
 
 
 func setup(actor: Actor) -> void:

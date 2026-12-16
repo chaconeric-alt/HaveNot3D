@@ -6,7 +6,8 @@ One studio, two floors, each with a turret over it that fires only at whoever is
   - the Steady floor (3 x 3): every plate lit, always; only standing still is out of step.
   - the Wave floor (6 x 4): a band two plates wide moving one plate east a beat; its song is twelve seconds long, and on
     its last beat the way out (sealed) opens for three seconds. Two Dancers who keep step on it wait off the floor.
-A robot of the escort's side follows the player, to be left standing on a floor. Its own test plays them.
+A robot of the escort's side follows the player, to be left standing on a floor; a camera watches from the north wall.
+Its own test plays them, and paints over eyes with a Tagger Gun's shots.
 
     python3 tools/levels/rhythm.py
 """
@@ -33,7 +34,9 @@ T = [{"start": True, "face": "n", "at": [7, 8]},
       "keeps_step": {"floor": "wave", "grudge": 6}},
      {"actor": "rt_dancer_b", "at": [11, 8], "tag": "dancers", "faction": "studio",
       "keeps_step": {"floor": "wave", "grudge": 6}},
-     {"actor": "eggbot", "at": [2, 8], "faction": "escort", "tag": "escort", "follow": {"keep": 3.0, "leash": 14}}]
+     {"actor": "eggbot", "at": [2, 8], "faction": "escort", "tag": "escort", "follow": {"keep": 3.0, "leash": 14}},
+     {"prop": "pl_camera_cluster", "at": [13, 1], "face": "s", "blocks": False, "tag": "camera",   # (for the Tagger Gun)
+      "watch": {"range": 16, "cone": 110, "eye": 3.0, "again": 5}}]
 L = {"id": "rhythm", "name": "The Rhythm Room (rhythm floors)", "kit": "omni", "style": "corridor",
      "intro": "Keep moving. Keep lit.", "ambient_energy": 0.6,
      "legend": {"X": {"door": "door_split", "sealed": True, "tag": "way_out"}}, "map": lk.rows(g),

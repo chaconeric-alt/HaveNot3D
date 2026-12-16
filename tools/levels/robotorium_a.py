@@ -125,6 +125,7 @@ def build():
     caveout.upstairs(up, decks)
     caveout.place(F)
     F.T.add({"start": "lz2_staff", "at": [68, 12], "face": "w"}, floor=1)    # back from Landing Zone 2's staff door
+    stock.tagger(F, bays)                             # A5's Tagger Gun and its cartridges (16 Dec)
     L = {"id": "robotorium_a", "name": "The Robotorium: Concourse A", "kit": "robotorium", "style": "rt_lobby",
          "intro": w('intro'), "ambient_energy": 0.42, "threat": 1,
          "objectives": [{"text": w('objective.badge'), "done": "rt_staff_badge"},

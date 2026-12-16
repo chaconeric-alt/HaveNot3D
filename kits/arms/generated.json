@@ -20,6 +20,10 @@
    "model": "models/item_armor_smartmesh.glb",
    "type": "item"
   },
+  "item_paint_cartridges": {
+   "model": "models/item_paint_cartridges.glb",
+   "type": "item"
+  },
   "weapon_gauss": {
    "model": "models/weapon_gauss.glb",
    "muzzle": [
@@ -80,6 +84,15 @@
     0,
     0.055,
     0.82
+   ],
+   "type": "weapon"
+  },
+  "weapon_tagger": {
+   "model": "models/weapon_tagger.glb",
+   "muzzle": [
+    0,
+    0.035,
+    0.39
    ],
    "type": "weapon"
   },
