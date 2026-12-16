@@ -72,6 +72,7 @@ var field: ActorField             # a power field that takes hits first ("field"
 var side_now := ""                # a side it has been turned to for a while (ActorTurned), else ""
 var spotter: ActorSpotter         # a searchlight whose sight is its side's ("spots")
 var follower: ActorFollow         # it follows the player (its entry's "follow", or the "follow" effect)
+var watcher: ActorWatcher         # it fires only at whoever is out of step on its rhythm floor ("watches")
 var mending: ActorMending         # it mends, or gets up again ("regen", "rises")
 var steal: ActorSteal             # a thief ("steals"): it takes things lying about home to its nest
 var lured: ActorLure              # drawn to a bait (Bait): added the first time one lures it
@@ -204,6 +205,8 @@ func play(clip: String, speed := 1.0, loop := false) -> bool:
 ## What it hunts: the player; or, when its faction is at war with others in the level or not with the player, what
 ## ActorFoes has picked. Off duty and showing its attacks, it fights its Target instead (ActorOffDuty).
 func target() -> Node3D:
+	if watcher and watcher.watching():
+		return null                                  # a watcher over a playing floor fights nothing (ActorWatcher)
 	return foes.target() if foes else Game.player
 
 

@@ -51,6 +51,8 @@ static func add_all(a: ActorCore) -> void:
 		a.add_part(ActorCatcher.new())
 	if a.e.get("rides") is Dictionary:              # a part of something bigger that it rides on (16 Dec)
 		a.add_part(ActorRider.new())
+	if a.e.get("watches", a.d.get("watches")) is Dictionary:      # it fires only at the out of step on its floor (16 Dec)
+		a.watcher = a.add_part(ActorWatcher.new())
 	var fv: Variant = a.e.get("follow")
 	if fv is Dictionary or fv is bool and fv:        # an ally that follows the player (16 Dec)
 		ActorFollow.make(a, fv, true)

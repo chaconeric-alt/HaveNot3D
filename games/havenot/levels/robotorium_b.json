@@ -7777,652 +7777,60 @@
    "tag": "hall"
   },
   {
-   "trap": "shock",
+   "rhythm_floor": "studio",
    "at": [
     50,
     20
    ],
-   "period": 2.7,
-   "phase": 0.0,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    50,
-    21
+   "size": [
+    9,
+    6
    ],
-   "period": 2.7,
-   "phase": 0.0,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    50,
-    22
+   "beat": 0.6,
+   "song": 90,
+   "still": 1.0,
+   "routine": [
+    {
+     "kind": "wave",
+     "width": 4,
+     "advance": 0.5,
+     "beats": 36
+    },
+    {
+     "kind": "wave",
+     "width": 3,
+     "advance": 0.5,
+     "along": "y",
+     "beats": 24
+    },
+    {
+     "kind": "checker",
+     "every": 2,
+     "beats": 16
+    },
+    {
+     "kind": "wave",
+     "width": 4,
+     "advance": -0.5,
+     "beats": 36
+    }
    ],
-   "period": 2.7,
-   "phase": 0.0,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    50,
-    23
+   "lit": [
+    1.0,
+    0.28,
+    0.78
    ],
-   "period": 2.7,
-   "phase": 0.0,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    50,
-    24
+   "dark": [
+    0.06,
+    0.04,
+    0.09
    ],
-   "period": 2.7,
-   "phase": 0.0,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    50,
-    25
-   ],
-   "period": 2.7,
-   "phase": 0.0,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    51,
-    20
-   ],
-   "period": 2.7,
-   "phase": 0.3,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    51,
-    21
-   ],
-   "period": 2.7,
-   "phase": 0.3,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    51,
-    22
-   ],
-   "period": 2.7,
-   "phase": 0.3,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    51,
-    23
-   ],
-   "period": 2.7,
-   "phase": 0.3,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    51,
-    24
-   ],
-   "period": 2.7,
-   "phase": 0.3,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    51,
-    25
-   ],
-   "period": 2.7,
-   "phase": 0.3,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    52,
-    20
-   ],
-   "period": 2.7,
-   "phase": 0.6,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    52,
-    21
-   ],
-   "period": 2.7,
-   "phase": 0.6,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    52,
-    22
-   ],
-   "period": 2.7,
-   "phase": 0.6,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    52,
-    23
-   ],
-   "period": 2.7,
-   "phase": 0.6,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    52,
-    24
-   ],
-   "period": 2.7,
-   "phase": 0.6,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    52,
-    25
-   ],
-   "period": 2.7,
-   "phase": 0.6,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    53,
-    20
-   ],
-   "period": 2.7,
-   "phase": 0.8999999999999999,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    53,
-    21
-   ],
-   "period": 2.7,
-   "phase": 0.8999999999999999,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    53,
-    22
-   ],
-   "period": 2.7,
-   "phase": 0.8999999999999999,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    53,
-    23
-   ],
-   "period": 2.7,
-   "phase": 0.8999999999999999,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    53,
-    24
-   ],
-   "period": 2.7,
-   "phase": 0.8999999999999999,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    53,
-    25
-   ],
-   "period": 2.7,
-   "phase": 0.8999999999999999,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    54,
-    20
-   ],
-   "period": 2.7,
-   "phase": 1.2,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    54,
-    21
-   ],
-   "period": 2.7,
-   "phase": 1.2,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    54,
-    22
-   ],
-   "period": 2.7,
-   "phase": 1.2,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    54,
-    23
-   ],
-   "period": 2.7,
-   "phase": 1.2,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    54,
-    24
-   ],
-   "period": 2.7,
-   "phase": 1.2,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    54,
-    25
-   ],
-   "period": 2.7,
-   "phase": 1.2,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    55,
-    20
-   ],
-   "period": 2.7,
-   "phase": 1.5,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    55,
-    21
-   ],
-   "period": 2.7,
-   "phase": 1.5,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    55,
-    22
-   ],
-   "period": 2.7,
-   "phase": 1.5,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    55,
-    23
-   ],
-   "period": 2.7,
-   "phase": 1.5,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    55,
-    24
-   ],
-   "period": 2.7,
-   "phase": 1.5,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    55,
-    25
-   ],
-   "period": 2.7,
-   "phase": 1.5,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    56,
-    20
-   ],
-   "period": 2.7,
-   "phase": 1.7999999999999998,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    56,
-    21
-   ],
-   "period": 2.7,
-   "phase": 1.7999999999999998,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    56,
-    22
-   ],
-   "period": 2.7,
-   "phase": 1.7999999999999998,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    56,
-    23
-   ],
-   "period": 2.7,
-   "phase": 1.7999999999999998,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    56,
-    24
-   ],
-   "period": 2.7,
-   "phase": 1.7999999999999998,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    56,
-    25
-   ],
-   "period": 2.7,
-   "phase": 1.7999999999999998,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    57,
-    20
-   ],
-   "period": 2.7,
-   "phase": 2.1,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    57,
-    21
-   ],
-   "period": 2.7,
-   "phase": 2.1,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    57,
-    22
-   ],
-   "period": 2.7,
-   "phase": 2.1,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    57,
-    23
-   ],
-   "period": 2.7,
-   "phase": 2.1,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    57,
-    24
-   ],
-   "period": 2.7,
-   "phase": 2.1,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    57,
-    25
-   ],
-   "period": 2.7,
-   "phase": 2.1,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    58,
-    20
-   ],
-   "period": 2.7,
-   "phase": 2.4,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    58,
-    21
-   ],
-   "period": 2.7,
-   "phase": 2.4,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    58,
-    22
-   ],
-   "period": 2.7,
-   "phase": 2.4,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    58,
-    23
-   ],
-   "period": 2.7,
-   "phase": 2.4,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    58,
-    24
-   ],
-   "period": 2.7,
-   "phase": 2.4,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
-  },
-  {
-   "trap": "shock",
-   "at": [
-    58,
-    25
-   ],
-   "period": 2.7,
-   "phase": 2.4,
-   "damage": 20,
-   "tag": "dance_floor",
-   "quiet": true
+   "sounds": {
+    "beat": "rt_kick",
+    "bar": "rt_clap"
+   },
+   "bar": 4,
+   "tag": "dance_floor"
   },
   {
    "actor": "rt_dance_turret",
@@ -8438,7 +7846,11 @@
     49,
     19
    ],
-   "tag": "dancers"
+   "tag": "dancers",
+   "keeps_step": {
+    "floor": "studio",
+    "grudge": 6
+   }
   },
   {
    "actor": "rt_dancer_b",
@@ -8446,7 +7858,11 @@
     49,
     21
    ],
-   "tag": "dancers"
+   "tag": "dancers",
+   "keeps_step": {
+    "floor": "studio",
+    "grudge": 6
+   }
   },
   {
    "actor": "rt_dancer_b",
@@ -8454,7 +7870,11 @@
     49,
     23
    ],
-   "tag": "dancers"
+   "tag": "dancers",
+   "keeps_step": {
+    "floor": "studio",
+    "grudge": 6
+   }
   },
   {
    "actor": "rt_dancer_b",
@@ -8462,7 +7882,11 @@
     49,
     25
    ],
-   "tag": "dancers"
+   "tag": "dancers",
+   "keeps_step": {
+    "floor": "studio",
+    "grudge": 6
+   }
   },
   {
    "actor": "rt_dancer_b",
@@ -8470,7 +7894,11 @@
     59,
     19
    ],
-   "tag": "dancers"
+   "tag": "dancers",
+   "keeps_step": {
+    "floor": "studio",
+    "grudge": 6
+   }
   },
   {
    "actor": "rt_dancer_b",
@@ -8478,7 +7906,11 @@
     59,
     21
    ],
-   "tag": "dancers"
+   "tag": "dancers",
+   "keeps_step": {
+    "floor": "studio",
+    "grudge": 6
+   }
   },
   {
    "actor": "rt_dancer_b",
@@ -8486,7 +7918,11 @@
     59,
     23
    ],
-   "tag": "dancers"
+   "tag": "dancers",
+   "keeps_step": {
+    "floor": "studio",
+    "grudge": 6
+   }
   },
   {
    "actor": "rt_dancer_b",
@@ -8494,7 +7930,11 @@
     59,
     24
    ],
-   "tag": "dancers"
+   "tag": "dancers",
+   "keeps_step": {
+    "floor": "studio",
+    "grudge": 6
+   }
   },
   {
    "actor": "rt_dancer_b",
@@ -8502,7 +7942,11 @@
     52,
     19
    ],
-   "tag": "dancers"
+   "tag": "dancers",
+   "keeps_step": {
+    "floor": "studio",
+    "grudge": 6
+   }
   },
   {
    "actor": "rt_dancer_b",
@@ -8510,7 +7954,11 @@
     56,
     19
    ],
-   "tag": "dancers"
+   "tag": "dancers",
+   "keeps_step": {
+    "floor": "studio",
+    "grudge": 6
+   }
   },
   {
    "actor": "rt_dancer_b",
@@ -8518,7 +7966,11 @@
     52,
     26
    ],
-   "tag": "dancers"
+   "tag": "dancers",
+   "keeps_step": {
+    "floor": "studio",
+    "grudge": 6
+   }
   },
   {
    "actor": "rt_dancer_b",
@@ -8526,7 +7978,11 @@
     56,
     26
    ],
-   "tag": "dancers"
+   "tag": "dancers",
+   "keeps_step": {
+    "floor": "studio",
+    "grudge": 6
+   }
   },
   {
    "prop": "rt_mannequin_stylish",
@@ -9027,8 +8483,8 @@
   },
   {
    "on": {
-    "type": "every",
-    "secs": 90
+    "type": "song",
+    "name": "studio"
    },
    "do": [
     {
@@ -9047,7 +8503,8 @@
      "delay": 10.0
     }
    ],
-   "unless": "rt_b_studio_dark"
+   "unless": "rt_b_studio_dark",
+   "once": false
   },
   {
    "on": {

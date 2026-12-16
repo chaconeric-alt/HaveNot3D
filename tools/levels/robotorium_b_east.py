@@ -137,14 +137,20 @@ def hall(F):
 
 
 # ---------------------------------------------------------------- B8 the Dance Studio: the Safety Dance
+ROUTINE = [{"kind": "wave", "width": 4, "advance": 0.5, "beats": 36},           # east, a plate every two beats
+           {"kind": "wave", "width": 3, "advance": 0.5, "along": "y", "beats": 24},  # down the floor
+           {"kind": "checker", "every": 2, "beats": 16},                          # every other plate, swapping
+           {"kind": "wave", "width": 4, "advance": -0.5, "beats": 36}]           # and back west
+
+
 def studio(F):
-    for x in range(50, 59):                              # the floor's tiles, lit in a wave across it on every beat
-        for y in range(20, 26):
-            F.trap('shock', (x, y), period=2.7, phase=(x - 50) * 0.3, damage=20, tag='dance_floor', quiet=True)
-    F.actor('rt_dance_turret', (54, 22), tag='dance_turret')
+    F.T.add({"rhythm_floor": "studio", "at": [50, 20], "size": [9, 6], "beat": 0.6, "song": 90, "still": 1.0,
+           "routine": ROUTINE, "lit": [1.0, 0.28, 0.78], "dark": [0.06, 0.04, 0.09],
+           "sounds": {"beat": "rt_kick", "bar": "rt_clap"}, "bar": 4}, 0, tag='dance_floor')
+    F.actor('rt_dance_turret', (54, 22), tag='dance_turret')      # it fires only at the out of step (its "watches")
     for k, at in enumerate(((49, 19), (49, 21), (49, 23), (49, 25), (59, 19), (59, 21), (59, 23), (59, 24),
                             (52, 19), (56, 19), (52, 26), (56, 26))):
-        F.actor('rt_dancer_b', at, tag='dancers')
+        F.actor('rt_dancer_b', at, tag='dancers', keeps_step={"floor": "studio", "grudge": 6})
     F.put('rt_mannequin_stylish', (53, 23), None, face='s', tag='riddled')
     for x in (50, 53, 56):                               # the bleachers, cover from the turret
         F.put('mp_bench', (x, 27), 's')

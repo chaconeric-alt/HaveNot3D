@@ -43,6 +43,7 @@ var f_max := 0
 var rooms: Array = []
 var tags: Dictionary = {}        # tag -> Array of Vector2i
 var belts: Dictionary = {}       # Vector3i(x, y, storey) -> Belt: the conveyor belts, by cell
+var rhythm_floors: Dictionary = {}   # name -> RhythmFloor: the floors that keep a beat (the Safety Dance)
 var nav: AStar3D                 # points: ground, deck 1, deck 2 and ramp, per cell
 var tiles_at: Dictionary = {}    # Vector2i -> [[tile id, where it was laid], ..]: which tile is where (Identify)
 var lights_by_room: Dictionary = {}

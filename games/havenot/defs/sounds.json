@@ -455,6 +455,8 @@
    "wave": "sine",
    "decay": 4,
    "gain": 0.4
-  }
+  },
+  "rt_kick": {"freq": 130, "to": 42, "dur": 0.24, "wave": "sine", "decay": 9, "gain": 0.9},
+  "rt_clap": {"freq": 1700, "to": 1200, "dur": 0.14, "noise": 0.9, "decay": 16, "gain": 0.55, "lowpass": 0.7}
  }
 }

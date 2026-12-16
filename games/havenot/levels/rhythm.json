@@ -1,0 +1,241 @@
+{
+ "id": "rhythm",
+ "name": "The Rhythm Room (rhythm floors)",
+ "kit": "omni",
+ "style": "corridor",
+ "intro": "Keep moving. Keep lit.",
+ "ambient_energy": 0.6,
+ "legend": {
+  "X": {
+   "door": "door_split",
+   "sealed": true,
+   "tag": "way_out"
+  }
+ },
+ "map": [
+  "###################",
+  "#..............####",
+  "#..............#..#",
+  "#..............X..#",
+  "#..............#..#",
+  "#..............####",
+  "#..............####",
+  "#..............####",
+  "#..............####",
+  "#..............####",
+  "#..............####",
+  "###################"
+ ],
+ "rooms": [
+  {
+   "name": "The Studio",
+   "rect": [
+    1,
+    1,
+    14,
+    10
+   ],
+   "style": "lab"
+  },
+  {
+   "name": "The Way Out",
+   "rect": [
+    16,
+    2,
+    2,
+    3
+   ],
+   "style": "corridor"
+  }
+ ],
+ "factions": {
+  "studio": {
+   "name": "The Studio",
+   "hostile": [
+    "player"
+   ]
+  },
+  "escort": {
+   "name": "The Escort",
+   "hostile": []
+  }
+ },
+ "things": [
+  {
+   "start": true,
+   "face": "n",
+   "at": [
+    7,
+    8
+   ]
+  },
+  {
+   "sign": "THE RHYTHM ROOM\nkeep moving, keep lit",
+   "face": "s",
+   "color": [
+    1.0,
+    0.3,
+    0.85
+   ],
+   "size": 50,
+   "y": 3.0,
+   "at": [
+    7,
+    1
+   ]
+  },
+  {
+   "rhythm_floor": "steady",
+   "at": [
+    2,
+    2
+   ],
+   "size": [
+    3,
+    3
+   ],
+   "beat": 0.6,
+   "song": 12,
+   "still": 1.0,
+   "routine": [
+    {
+     "kind": "wave",
+     "width": 3,
+     "period": 3,
+     "advance": 0,
+     "beats": 20
+    }
+   ],
+   "lit": [
+    0.3,
+    0.9,
+    1.0
+   ],
+   "sounds": {
+    "beat": "rt_kick",
+    "bar": "rt_clap"
+   },
+   "tag": "steady_floor"
+  },
+  {
+   "rhythm_floor": "wave",
+   "at": [
+    6,
+    2
+   ],
+   "size": [
+    6,
+    4
+   ],
+   "beat": 0.6,
+   "song": 12,
+   "still": 1.0,
+   "routine": [
+    {
+     "kind": "wave",
+     "width": 2,
+     "advance": 1,
+     "beats": 20
+    }
+   ],
+   "lit": [
+    1.0,
+    0.3,
+    0.8
+   ],
+   "sounds": {
+    "beat": "rt_kick",
+    "bar": "rt_clap"
+   },
+   "tag": "wave_floor"
+  },
+  {
+   "actor": "rt_dance_turret",
+   "at": [
+    3,
+    3
+   ],
+   "tag": "steady_turret",
+   "watches": {
+    "floor": "steady",
+    "damage": 35
+   }
+  },
+  {
+   "actor": "rt_dance_turret",
+   "at": [
+    9,
+    3
+   ],
+   "tag": "wave_turret",
+   "watches": {
+    "floor": "wave",
+    "damage": 35
+   }
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    8,
+    8
+   ],
+   "tag": "dancers",
+   "faction": "studio",
+   "keeps_step": {
+    "floor": "wave",
+    "grudge": 6
+   }
+  },
+  {
+   "actor": "rt_dancer_b",
+   "at": [
+    11,
+    8
+   ],
+   "tag": "dancers",
+   "faction": "studio",
+   "keeps_step": {
+    "floor": "wave",
+    "grudge": 6
+   }
+  },
+  {
+   "actor": "eggbot",
+   "at": [
+    2,
+    8
+   ],
+   "faction": "escort",
+   "tag": "escort",
+   "follow": {
+    "keep": 3.0,
+    "leash": 14
+   }
+  }
+ ],
+ "objectives": [
+  {
+   "text": "Dance."
+  }
+ ],
+ "triggers": [
+  {
+   "on": {
+    "type": "song",
+    "name": "wave"
+   },
+   "do": [
+    {
+     "type": "open",
+     "tag": "way_out"
+    },
+    {
+     "type": "seal",
+     "tag": "way_out",
+     "delay": 3.0
+    }
+   ],
+   "once": false
+  }
+ ]
+}

@@ -123,8 +123,10 @@ ACTORS = {
                         hp=600, faction='eggs', robot=True, talk=talk('decanter')),
     # ---------------------------------------------------------------- Concourse B: Compliance's and the studio's
     'rt_dancer_b': like('dancer', name=W('name.dancer'), faction='studio'),
-    'rt_dance_turret': like('turret', name=W('name.dance_turret'), scale=1.6, hp=500, armor=0.4, sight=30,
-                            faction='studio',
+    'rt_dance_turret': like('turret', name=W('name.dance_turret'), scale=1.6, hp=900, armor=0.4, sight=30,
+                            faction='studio',              # it shoots only the out of step on the floor (ActorWatcher)
+                            watches={"floor": "studio", "damage": 35, "kind": "energy", "color": [1.0, 0.3, 0.8],
+                                     "sound": "bolt"},
                             attacks=[attack('turret', 0, damage=12, burst=3, cooldown=1.6, range=30)]),
     # ---------------------------------------------------------------- Concourse B: the Virtuous
     'rt_virtuous': like('monoid', name=W('name.virtuous'), faction='virtuous', tint=[0.8, 0.9, 1.08],

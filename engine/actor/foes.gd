@@ -17,6 +17,9 @@ extends Node
 ## A follower (ActorFollow) is the player's: the player's enemies are its own as well as its side's, and it is theirs;
 ## it never fights the player or another follower; it takes on nothing beyond its leash of the player (or of where it
 ## waits), and lets go of what it has not seen for its "lost" seconds, or that has gone beyond its leash.
+## One that keeps step on a rhythm floor (its entry's or def's "keeps_step": {"floor": "studio", "grudge": 6}: a Dancer)
+## goes, while the floor plays, only for those the floor has found out of step in the last `grudge` seconds, and for
+## whoever hurt it in that time; else it dances (RhythmFloor).
 class_name ActorFoes
 
 const LOOK_EVERY := 0.25
@@ -30,6 +33,8 @@ var angry := false                # a neutral the player hurt: at war with the p
 var _foe: Node3D = null
 var _t := 0.0
 var _unseen := 0.0                # a follower: seconds it has not seen what it is after
+var _owed: Dictionary = {}        # one that keeps step: who hurt it -> seconds left of its grudge
+var _step: Dictionary = {}        # its "keeps_step", or {}
 
 
 ## Does this actor need one? (Its faction is at war with others in this level, or not at war with the player; or the
@@ -56,6 +61,8 @@ static func refresh(level: Level) -> void:
 func setup(actor: Actor) -> void:
 	a = actor
 	faction = Factions.of(actor)
+	var ks: Variant = a.e.get("keeps_step", a.d.get("keeps_step"))
+	_step = ks if ks is Dictionary else ({"floor": str(ks)} if ks is String else {})
 
 
 ## It is of another side now (ActorTurned): what it was after is forgotten, and it looks round at once.
@@ -73,6 +80,10 @@ func target() -> Node3D:
 func _physics_process(dt: float) -> void:
 	if a.dead or a.off_duty:
 		return
+	for o in _owed.keys():
+		_owed[o] = float(_owed[o]) - dt
+		if _owed[o] <= 0.0:
+			_owed.erase(o)
 	_t -= dt
 	if _t > 0.0:
 		return
@@ -88,6 +99,8 @@ func _choose() -> void:
 		_foe = null                                  # gone, or out of its reach on another floor
 	if a.follower != null and _foe != null and not _still_after(_foe):
 		_foe = null                                  # a follower: beyond its leash, or lost
+	if _foe != null and not _out_of_step(_foe):
+		_foe = null                                  # one that keeps step: back in step, it is let be
 	var sight: float = a.senses.sight()
 	var near: Array = []
 	for c in _enemies():
@@ -103,17 +116,17 @@ func _choose() -> void:
 		if (not keep or near[i][0] < foe_d * NEARER) and _sees(near[i][1]):
 			_turn_on(near[i][1])
 			break
-	if _foe == null and at_war_with_player():
+	if _foe == null and at_war_with_player() and _out_of_step(Game.player):
 		_turn_on(Game.player)
 
 
 ## Everything it is at war with, alive and fighting.
 func _enemies() -> Array:
 	var out: Array = []
-	if at_war_with_player() and _alive(Game.player):
+	if at_war_with_player() and _alive(Game.player) and _out_of_step(Game.player):
 		out.append(Game.player)
 	for o in a.level.actors:
-		if o != a and _alive(o) and not (o as Actor).off_duty and _hostile_to(o) and _gets_at(o):
+		if o != a and _alive(o) and not (o as Actor).off_duty and _hostile_to(o) and _gets_at(o) and _out_of_step(o):
 			if a.follower == null or a.follower.may_fight(o):
 				out.append(o)
 	return out
@@ -129,6 +142,17 @@ func _hostile_to(o: Actor) -> bool:
 	if o.follower != null:
 		return at_war_with_player()                  # the player's followers are the player's
 	return a.follower != null and Factions.hostile(Factions.of(o), Factions.PLAYER) and not o.off_duty
+
+
+## May it go for `n`? Always, unless it keeps step on a floor that is playing: then only if the floor found `n` out of
+## step lately, or `n` hurt it.
+func _out_of_step(n: Node3D) -> bool:
+	if _step.is_empty():
+		return true
+	var fl: RhythmFloor = a.level.rhythm_floors.get(str(_step.get("floor", "")), null) as RhythmFloor
+	if fl == null or not fl.playing:
+		return true
+	return _owed.has(n) or fl.judged(n, float(_step.get("grudge", 6.0)))
 
 
 ## A follower keeps after `n` while it is within its leash and seen lately.
@@ -157,6 +181,8 @@ func at_war_with_player() -> bool:
 func hurt_by(by: Variant) -> void:
 	if not (by is Node3D) or not is_instance_valid(by) or by == a:
 		return
+	if not _step.is_empty():
+		_owed[by] = float(_step.get("grudge", 6.0))   # one that keeps step goes for whoever hurt it
 	if by == Game.player:
 		if a.follower == null and faction != Factions.PLAYER and not at_war_with_player():
 			angry = true

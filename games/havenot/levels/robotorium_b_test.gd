@@ -52,6 +52,7 @@ func run() -> void:
 	await ab.yard()
 	await _decanter()
 	await _gallery_and_gym()
+	await ab.dance()
 	await _studio()
 	await ab.glass()                                 # (late: a blast is heard far off, and wakes what sleeps)
 	await ab.sheep()

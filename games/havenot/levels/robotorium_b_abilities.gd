@@ -8,6 +8,8 @@ extends RefCounted
 ##     lamp shot out, it is dark for good (ActorSpotter);
 ##   - the shopfronts' glass: shot, a pane breaks, its cell open to walk and shoot through; a rocket's blast beside
 ##     another shatters it (glass takes three times from a blast) (Pane);
+##   - the Safety Dance's rhythm floor (RhythmFloor): its turret watches, the Dancers keep step; standing still on it the
+##     player is shot and the Dancers come for them;
 ##   - the Electric Sheep Dispensary's counter has four sleep cartridges (Burst, thrown with G); fed one, an electric
 ##     sheep follows the player (ActorFollow).
 class_name RobotoriumBAbilities
@@ -170,3 +172,22 @@ func sheep() -> void:
 	var came := await _until(func() -> bool: return sheep.global_position.distance_to(pl.global_position) < 5.0, 900)
 	t.say(fed and sheep.follower != null and int(Game.haul.get("rt_sleep_cart", 0)) == 3 and came >= 0
 		and start != pl.global_position, "an electric sheep fed a sleep cartridge follows the player out of the Dispensary")
+
+
+# ---------------------------------------------------------------- the Safety Dance
+func dance() -> void:
+	var fl: RhythmFloor = t.level.rhythm_floors.get("studio", null) as RhythmFloor
+	var turret := _one("dance_turret")
+	var dancers := _squad("dancers")
+	var keep := dancers.all(func(a: Actor) -> bool: return a.target() == null)
+	t.say(fl != null and fl.playing and fl.size == Vector2i(9, 6) and turret != null and turret.watcher != null
+		and turret.target() == null and dancers.size() == 12 and keep,
+		"the Safety Dance: the rhythm floor plays (9 x 6), its turret watches, and twelve Dancers dance, going after nobody")
+	var hp0 := pl.hp
+	t.go(Vector2i(52, 23))                            # standing still on the floor
+	var shot := await _until(func() -> bool: return pl.hp < hp0, 180)
+	await t.frames(30)
+	var went := dancers.filter(func(a: Actor) -> bool: return is_instance_valid(a) and a.target() == pl).size()
+	t.say(shot >= 0 and fl.judged(pl, 3.0) and went >= 1,
+		"  standing still on it, the turret shoots the player (%.1f s), and the Dancers go for them (%d)" % [shot / 60.0, went])
+	t.go(Vector2i(55, 18))                            # off the floor

@@ -198,9 +198,9 @@ F.trigger({"type": "clear", "name": "decanter"},
 F.trigger({"type": "clear", "name": "cradle"},
           [flag('rt_b_cradle'), fx('pacify', tag='eggernaut'), msg(w('cradle.down'), 'good')], once=True)
 F.trigger({"type": "clear", "name": "overseer"}, [flag('rt_b_overseer')], once=True)
-F.trigger({"type": "every", "secs": 90},                # the Safety Dance's song ends: the way on opens ten seconds
+F.trigger({"type": "song", "name": "studio"},          # the last beat of the Safety Dance's song: the way on opens ten seconds
           [fx('open', tag='lz3_door'), fx('message', text=w('studio.encore'), kind='info', sound='rt_chime'),
-           dict(fx('seal', tag='lz3_door'), delay=10.0)], unless='rt_b_studio_dark')
+           dict(fx('seal', tag='lz3_door'), delay=10.0)], unless='rt_b_studio_dark', once=False)
 F.trigger({"type": "flag", "name": "rt_b_studio_dark"},
           [fx('system', system='b_studio', to='off'), fx('disable', tag='dance_floor'), fx('pacify', tag='dance_turret'),
            fx('pacify', tag='dancers'), fx('open', tag='lz3_door'), msg(w('studio.dark'), 'good')], once=True)

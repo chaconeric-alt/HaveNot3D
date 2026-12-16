@@ -16,7 +16,7 @@ const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale",
 	"footfall", "dormant_clip", "startle_time", "startle_text", "lounge", "climb", "aim", "screen", "gait", "bob", "swim",
 	"own_materials", "model_yaw", "model_y", "jelly", "tint", "field", "spots", "catches", "touch", "equalizer", "dance", "trail", "talk", "faction",
 	"sides", "split", "fears_light", "makes", "cloak", "drain", "stolen_item", "seals_doors", "regen", "rises", "steals", "avoids",
-	"aloof", "run", "spine", "fears", "drains"]
+	"aloof", "run", "spine", "fears", "drains", "watches", "keeps_step"]
 const ITEM := ["name", "kind", "value", "amount", "ammo", "color", "weapon", "model", "kit", "scale", "glow", "sound",
 	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier", "resist", "points", "place", "bait", "burst", "ammo_more", "meds", "fits", "mag",
 	"use", "verb", "doses", "grip"]
@@ -65,7 +65,7 @@ const THING_KINDS := {
 	"station": ["station", "actor", "shut", "wake", "asleep", "blocks", "robot_needs", "faction", "hail", "talk", "keep_to", "pictures"],
 	"maker": ["maker", "every", "zone", "when", "off", "max", "model", "say"],
 	"actor": ["actor", "rides", "follow", "still", "alert", "asleep", "hp_mul", "on_death", "on_anger", "lounge", "perch", "off_duty", "talk", "provoke",
-		"roam", "greet", "faction", "patrol", "keep_to", "hail", "on", "home"],
+		"roam", "greet", "faction", "patrol", "keep_to", "hail", "on", "home", "keeps_step", "watches"],
 	"set": ["set", "scheme", "pictures", "blocks"],      # furniture laid out together (PropSets)
 	"prop": ["prop", "use", "hp", "loot", "loose", "on_break", "explode", "screen", "solid", "blocks", "lit", "turn", "seat", "seat_gap",
 		"seat_turn", "around", "chairs", "foot", "holds", "hidden", "rattle", "walk", "crammed", "feature", "tip", "broken",
@@ -76,6 +76,7 @@ const THING_KINDS := {
 		"trip", "effects", "delay", "volleys", "interval", "cooldown", "height", "radius", "blast", "cloud", "time",
 		"hidden", "rearm", "model", "warn", "afflict", "pulse", "near", "door", "knock", "bare", "from", "random", "reach"],
 	"belt": ["belt", "speed", "model", "off"],
+	"rhythm_floor": ["rhythm_floor", "size", "beat", "song", "still", "routine", "lit", "dark", "sounds", "bar", "off"],
 	"sign": ["sign", "size", "color", "y", "out", "width", "plain", "count", "plate", "painted", "over", "room", "hang"],
 	"light": ["light", "y", "flicker", "shadows"],
 	"mark": ["mark", "size", "wall", "strength"],       # a place's later life marked on its surfaces (LevelWear)

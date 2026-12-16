@@ -41,6 +41,8 @@ func _init(lv: Level, data: LevelData) -> void:
 	register_kind("sign", _has("sign"), _sign)
 	register_kind("light", _has("light"), _light)
 	register_kind("belt", _has("belt"), _belt)
+	register_kind("rhythm_floor", _has("rhythm_floor"), func(e: Dictionary, p: Vector2i, s: int, pos: Vector3) -> Node3D:
+		return RhythmFloor.make(level, e, p, s, pos))
 	register_kind("mark", _has("mark"), func(e: Dictionary, p: Vector2i, s: int, _pos: Vector3) -> Node3D:
 		level.wear.add_mark(e, p, s)
 		return null)

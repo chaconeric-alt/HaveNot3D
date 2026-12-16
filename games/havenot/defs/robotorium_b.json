@@ -1501,7 +1501,7 @@
    "name": "@rt.b.name.dance_turret",
    "robot": true,
    "model": "actors/turret.glb",
-   "hp": 500,
+   "hp": 900,
    "armor": 0.4,
    "radius": 0.42,
    "height": 0.9,
@@ -1570,7 +1570,18 @@
     "reach": 10
    },
    "faction": "studio",
-   "scale": 1.6
+   "scale": 1.6,
+   "watches": {
+    "floor": "studio",
+    "damage": 35,
+    "kind": "energy",
+    "color": [
+     1.0,
+     0.3,
+     0.8
+    ],
+    "sound": "bolt"
+   }
   },
   "rt_virtuous": {
    "name": "@rt.b.name.virtuous",
