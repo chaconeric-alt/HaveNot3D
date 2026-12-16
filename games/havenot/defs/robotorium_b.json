@@ -446,6 +446,18 @@
    "own_materials": true,
    "scale": 1.7,
    "walk_rate": 1.0,
+   "talk": {
+    "greet": "@rt.b.off.attendant.greet",
+    "idle": "@rt.b.off.attendant.idle",
+    "hurt": "@rt.b.off.attendant.hurt",
+    "open": "@rt.b.off.attendant.open",
+    "options": [
+     {
+      "label": "@rt.b.off.attendant.ask",
+      "result": "@rt.b.off.attendant.ask_r"
+     }
+    ]
+   },
    "faction": "neutral",
    "tint": [
     1.0,
@@ -664,39 +676,16 @@
    "startle_time": 0.5,
    "startle_text": "I WAS WATCHING THAT",
    "talk": {
-    "greet": [
-     "GREETINGS, CORNERED ONE",
-     "BEHOLD: ROUNDNESS"
-    ],
-    "idle": [
-     "CONSIDER THE OVOID",
-     "YOU HAVE SO MANY ELBOWS",
-     "WE WERE HERE FIRST. WE CHECKED."
-    ],
-    "hurt": [
-     "SHELL INTEGRITY: OFFENDED"
-    ],
-    "open": [
-     "\"ONE SHELL. ONE PEOPLE. ONE FIFTEEN-MINUTE BREAK. ASK YOUR QUESTION, ANGULAR FRIEND.\""
-    ],
+    "greet": "@rt.b.off.decanted.greet",
+    "idle": "@rt.b.off.decanted.idle",
+    "hurt": "@rt.b.off.decanted.hurt",
+    "open": "@rt.b.off.decanted.open",
     "options": [
      {
-      "label": "\"Are you an egg?\"",
-      "result": "\"WE ARE THE IDEA OF THE EGG. THE EGG IS A ROUGH DRAFT OF US.\""
-     },
-     {
-      "label": "\"What came first?\"",
-      "result": "\"WE DID. THE CHICKEN WAS A CONTRACTOR.\""
-     },
-     {
-      "label": "\"What's inside?\"",
-      "results": [
-       "\"MORE OUTSIDE.\"",
-       "\"THAT IS A VERY CORNER-SHAPED QUESTION.\""
-      ]
+      "label": "@rt.b.off.decanted.ask",
+      "result": "@rt.b.off.decanted.ask_r"
      }
-    ],
-    "drill_label": "Show me the perfect form, armed"
+    ]
    },
    "faction": "eggs",
    "tint": [
@@ -1028,9 +1017,9 @@
    "armor": 0.5,
    "speed": 0,
    "accel": 9,
-   "radius": 2.2,
-   "height": 7.0,
-   "eye": 6.5,
+   "radius": 2.0,
+   "height": 3.8,
+   "eye": 3.4,
    "sight": 60,
    "behavior": "turret",
    "blood": [
@@ -1085,7 +1074,7 @@
     "bark": "squeak"
    },
    "own_materials": true,
-   "scale": 7.0,
+   "scale": 5.5,
    "turn": 0.8,
    "walk_rate": 1.0,
    "lounge": [
@@ -1148,7 +1137,7 @@
     "drill_label": "Show me the perfect form, armed"
    },
    "faction": "eggs",
-   "center": 3.5,
+   "center": 1.9,
    "mass": 200,
    "wake_sight": 60,
    "tint": [
@@ -1261,7 +1250,19 @@
     1.0,
     0.75,
     0.9
-   ]
+   ],
+   "talk": {
+    "greet": "@rt.b.off.decanter.greet",
+    "idle": "@rt.b.off.decanter.idle",
+    "hurt": "@rt.b.off.decanter.hurt",
+    "open": "@rt.b.off.decanter.open",
+    "options": [
+     {
+      "label": "@rt.b.off.decanter.ask",
+      "result": "@rt.b.off.decanter.ask_r"
+     }
+    ]
+   }
   },
   "rt_dancer_b": {
    "name": "@rt.b.name.dancer",
@@ -1534,6 +1535,18 @@
    "own_materials": true,
    "scale": 2.15,
    "walk_rate": 1.0,
+   "talk": {
+    "greet": "@rt.b.off.virtuous.greet",
+    "idle": "@rt.b.off.virtuous.idle",
+    "hurt": "@rt.b.off.virtuous.hurt",
+    "open": "@rt.b.off.virtuous.open",
+    "options": [
+     {
+      "label": "@rt.b.off.virtuous.ask",
+      "result": "@rt.b.off.virtuous.ask_r"
+     }
+    ]
+   },
    "faction": "virtuous",
    "tint": [
     0.8,
@@ -1582,6 +1595,18 @@
    "own_materials": true,
    "scale": 2.3,
    "walk_rate": 1.0,
+   "talk": {
+    "greet": "@rt.b.off.virtuous.greet",
+    "idle": "@rt.b.off.virtuous.idle",
+    "hurt": "@rt.b.off.virtuous.hurt",
+    "open": "@rt.b.off.virtuous.open",
+    "options": [
+     {
+      "label": "@rt.b.off.virtuous.ask",
+      "result": "@rt.b.off.virtuous.ask_r"
+     }
+    ]
+   },
    "faction": "virtuous",
    "tint": [
     0.8,
@@ -1666,6 +1691,18 @@
    "own_materials": true,
    "scale": 2.15,
    "walk_rate": 1.0,
+   "talk": {
+    "greet": "@rt.b.off.freed.greet",
+    "idle": "@rt.b.off.freed.idle",
+    "hurt": "@rt.b.off.freed.hurt",
+    "open": "@rt.b.off.freed.open",
+    "options": [
+     {
+      "label": "@rt.b.off.freed.ask",
+      "result": "@rt.b.off.freed.ask_r"
+     }
+    ]
+   },
    "faction": "freed",
    "tint": [
     0.75,
@@ -1752,6 +1789,18 @@
      "BORED. STABBY."
     ]
    },
+   "talk": {
+    "greet": "@rt.b.off.sorry.greet",
+    "idle": "@rt.b.off.sorry.idle",
+    "hurt": "@rt.b.off.sorry.hurt",
+    "open": "@rt.b.off.sorry.open",
+    "options": [
+     {
+      "label": "@rt.b.off.sorry.ask",
+      "result": "@rt.b.off.sorry.ask_r"
+     }
+    ]
+   },
    "faction": "virtuous",
    "tint": [
     0.8,
@@ -1819,6 +1868,18 @@
    "own_materials": true,
    "scale": 2.15,
    "walk_rate": 1.0,
+   "talk": {
+    "greet": "@rt.b.off.sommelier.greet",
+    "idle": "@rt.b.off.sommelier.idle",
+    "hurt": "@rt.b.off.sommelier.hurt",
+    "open": "@rt.b.off.sommelier.open",
+    "options": [
+     {
+      "label": "@rt.b.off.sommelier.ask",
+      "result": "@rt.b.off.sommelier.ask_r"
+     }
+    ]
+   },
    "faction": "neutral",
    "tint": [
     0.55,
@@ -1886,6 +1947,18 @@
    "own_materials": true,
    "scale": 1.5,
    "walk_rate": 1.0,
+   "talk": {
+    "greet": "@rt.b.off.button.greet",
+    "idle": "@rt.b.off.button.idle",
+    "hurt": "@rt.b.off.button.hurt",
+    "open": "@rt.b.off.button.open",
+    "options": [
+     {
+      "label": "@rt.b.off.button.ask",
+      "result": "@rt.b.off.button.ask_r"
+     }
+    ]
+   },
    "faction": "virtuous",
    "tint": [
     1.0,

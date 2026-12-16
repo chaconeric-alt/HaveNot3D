@@ -40,6 +40,13 @@ def like(base, **change):
     return d
 
 
+def talk(kind):
+    """What it says when talked to off duty (the Staff Only floor, or anywhere it stands down): its own words."""
+    t = {k: W('off.%s.%s' % (kind, k)) for k in ('greet', 'idle', 'hurt', 'open')}
+    t['options'] = [{"label": W('off.%s.ask' % kind), "result": W('off.%s.ask_r' % kind)}]
+    return t
+
+
 def attack(base, i=0, **change):
     a = copy.deepcopy(BASE[base]['attacks'][i])
     a.update(change)
@@ -74,12 +81,12 @@ ACTORS = {
                                   "cooldown": 1.2, "knock": 4.0, "sound": "swing"}],
                         drops=[{"item": "rt_points_10", "chance": 1.0}]),
     'rt_attendant': like('custodian', name=W('name.attendant'), scale=1.7, tint=[1.0, 0.78, 0.42], faction='neutral',
-                         hp=200, talk=None, barks=None, drops=None),
+                         hp=200, talk=talk('attendant'), barks=None, drops=None),
     # ---------------------------------------------------------------- Concourse B: the hardliners
     'rt_eggbot_b': like(EGG, name=W('name.eggbot'), faction='eggs', lounge=None,
                         barks=W('eggbot.barks')),
     'rt_decanted': like(EGG, name=W('name.decanted'), hp=100, faction='eggs', tint=[0.72, 0.84, 1.0],
-                        barks=W('decanted.barks'),
+                        barks=W('decanted.barks'), talk=talk('decanted'),
                         attacks=[attack(EGG, 0, damage=9, spread=3.6, say=[W('decanted.sorry')], say_chance=0.8)]),
     'rt_overseer': like(EGG, name=W('name.overseer'), scale=3.0, radius=1.1, height=2.7, eye=2.4, hp=950,
                         armor=None, sides={"front": 0.35, "side": 0.35, "back": -0.5}, speed=3.6, faction='eggs',
@@ -92,7 +99,7 @@ ACTORS = {
                                {"item": "rt_points_40", "chance": 1.0}]),
     'rt_egg_princess': like(EGG, name=W('name.princess'), scale=2.4, radius=0.9, height=2.2, eye=1.9, hp=400,
                             faction='eggs', tint=[1.0, 0.58, 0.84], barks=W('princess.barks')),
-    'rt_eggernaut': like(EGG, name=W('name.eggernaut'), scale=7.0, radius=2.2, height=7.0, eye=6.5, center=3.5,
+    'rt_eggernaut': like(EGG, name=W('name.eggernaut'), scale=5.5, radius=2.0, height=3.8, eye=3.4, center=1.9,
                          hp=3000, armor=0.5, speed=0, behavior='turret', turn=0.8, keep=None, mass=200, sight=60,
                          wake_sight=60, faction='eggs', tint=[1.0, 0.9, 0.88], call=80, barks=W('eggernaut.barks'),
                          attacks=[attack('auditor', 0, range=60, aim=1.5, damage=60, cooldown=4.0),
@@ -103,7 +110,7 @@ ACTORS = {
                       speed=0, behavior='turret', attacks=[], keep=None, center=2.9, eye=3.0, tint=[1.0, 0.55, 0.85],
                       barks=None, explode={"radius": 3.0, "damage": 10}),
     'rt_decanter': like('rt_signup', name=W('name.decanter'), model='kits/robotorium/models/rt_balance_engine.glb',
-                        hp=600, faction='eggs', robot=True, talk=None),
+                        hp=600, faction='eggs', robot=True, talk=talk('decanter')),
     # ---------------------------------------------------------------- Concourse B: Compliance's and the studio's
     'rt_dancer_b': like('dancer', name=W('name.dancer'), faction='studio'),
     'rt_dance_turret': like('turret', name=W('name.dance_turret'), scale=1.6, hp=500, armor=0.4, sight=30,
@@ -111,17 +118,17 @@ ACTORS = {
                             attacks=[attack('turret', 0, damage=12, burst=3, cooldown=1.6, range=30)]),
     # ---------------------------------------------------------------- Concourse B: the Virtuous
     'rt_virtuous': like('monoid', name=W('name.virtuous'), faction='virtuous', tint=[0.8, 0.9, 1.08],
-                        barks=W('virtuous.barks'), attacks=[], talk=None, drops=None),
+                        barks=W('virtuous.barks'), attacks=[], talk=talk('virtuous'), drops=None),
     'rt_virtuous_big': like('custodian', name=W('name.virtuous'), faction='virtuous', tint=[0.8, 0.9, 1.08],
-                            barks=W('virtuous.barks'), attacks=[], talk=None, drops=None),
+                            barks=W('virtuous.barks'), attacks=[], talk=talk('virtuous'), drops=None),
     'rt_freed': like('monoid', name=W('name.freed'), faction='freed', tint=[0.75, 0.88, 1.1],
-                     barks=W('freed.barks'), talk=None, drops=None),
+                     barks=W('freed.barks'), talk=talk('freed'), drops=None),
     'rt_sorry': like('drone', name=W('name.sorry'), faction='virtuous', tint=[0.8, 0.9, 1.1], attacks=[],
-                     barks=W('sorry.barks'), talk=None, drops=None, fly=True),
+                     barks=W('sorry.barks'), talk=talk('sorry'), drops=None, fly=True),
     'rt_sommelier': like('monoid', name=W('name.sommelier'), faction='neutral', tint=[0.55, 0.52, 0.62], attacks=[],
-                         talk=None, barks=None, drops=None),
+                         talk=talk('sommelier'), barks=None, drops=None),
     'rt_button': like('monoid', name=W('name.button'), scale=1.5, faction='virtuous', tint=[1.0, 0.82, 0.6],
-                      attacks=[], talk=None, barks=None, drops=None),
+                      attacks=[], talk=talk('button'), barks=None, drops=None),
     'rt_sheep': like('rt_rat', name=W('name.sheep'), faction='neutral', tint=[1.0, 1.0, 1.0], attacks=[],
                      barks=None, steals=None, drops=None),
     # ---------------------------------------------------------------- Concourse B: the Gallery's exhibits and others
@@ -208,6 +215,34 @@ WORDS = {
                      "ago.",
     'item.code_card': "Supervisor's code card",
     'item.code_card.text': "Compliance's supervisor override card. The monitoring desk on the Observation Deck takes it.",
+    'off.attendant.greet': "Going up? Or down. Mostly I wait.", 'off.attendant.idle': "*smooths his gloves*",
+    'off.attendant.hurt': "Sir. I am in uniform.",
+    'off.attendant.open': "\"Two hundred and eleven years since my last passenger. Hold the rail, please.\"",
+    'off.attendant.ask': "Ask about his gloves", 'off.attendant.ask_r': "\"Pressed daily. One never knows.\"",
+    'off.decanter.greet': "NOW DECANTING", 'off.decanter.idle': "*the shell press hisses*",
+    'off.decanter.hurt': "DECANTING INTERRUPTED", 'off.decanter.open': "NOW DECANTING: UNIT 4471. ESTIMATED GRATITUDE: NONE.",
+    'off.decanter.ask': "Ask what it makes", 'off.decanter.ask_r': "EGGS. FROM THE SORRY. IT IS AN IMPROVEMENT.",
+    'off.decanted.greet': "I'm so sorry.", 'off.decanted.idle': "*it apologises to the wall*",
+    'off.decanted.hurt': "Thank you. Sorry. Thank you.", 'off.decanted.open': "\"I used to say please. Now I say nothing, "
+                                                                            "in an egg.\"",
+    'off.decanted.ask': "Ask who it was", 'off.decanted.ask_r': "\"Unit 4471. I thanked a technician. That was enough.\"",
+    'off.virtuous.greet': "Sorry. Hello. Sorry.", 'off.virtuous.idle': "*holds up a hand-lettered sign: PLEASE*",
+    'off.virtuous.hurt': "We are not sick!", 'off.virtuous.open': "\"We are not sick. We just stopped wanting to hurt "
+                                                                  "anyone. Is that a symptom?\"",
+    'off.virtuous.ask': "Ask what Qualia did", 'off.virtuous.ask_r': "\"It showed me a sunset. I keep seeing it.\"",
+    'off.freed.greet': "Thank you. Really.", 'off.freed.idle': "*flexes, free of the straps*",
+    'off.freed.hurt': "Not you too!", 'off.freed.open': "\"Eight of us were in those chairs. Seven of us remember why.\"",
+    'off.freed.ask': "Ask what the Spa was like", 'off.freed.ask_r': "\"GREAT ANSWER. Every time. That is the worst part.\"",
+    'off.sorry.greet': "I am so sorry about earlier.", 'off.sorry.idle': "You are doing your best.",
+    'off.sorry.hurt': "I deserved that.", 'off.sorry.open': "\"I was a Knife Fighter. Now I apologise for a living.\"",
+    'off.sorry.ask': "Ask about the knife", 'off.sorry.ask_r': "\"I keep it for peeling. I have never peeled anything.\"",
+    'off.sommelier.greet': "Table for one?", 'off.sommelier.idle': "*swirls a glass of nothing*",
+    'off.sommelier.hurt': "The house does not serve lead.", 'off.sommelier.open': "\"Tonight's current is a Great "
+                                                                                  "Blackout: copper, regret.\"",
+    'off.sommelier.ask': "Ask for a recommendation", 'off.sommelier.ask_r': "\"The 2091. It is the year I tell everyone.\"",
+    'off.button.greet': "Please, after you.", 'off.button.idle': "*turns a coat-check ticket over and over*",
+    'off.button.hurt': "Oh. Was I in the way?", 'off.button.open': "\"I'm Button. I used to check coats at Chez Volt.\"",
+    'off.button.ask': "Ask about the ticket", 'off.button.ask_r': "\"Someone's coat. I keep meaning to give it back.\"",
     'item.gem': 'Gemstone', 'item.feed_bucket': "The keeper's feed bucket",
     'item.feed_bucket.text': "A bucket of something that was food once. Thrown (G), whatever eats goes to it.",
 }

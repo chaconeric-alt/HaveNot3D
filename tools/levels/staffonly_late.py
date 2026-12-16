@@ -29,8 +29,8 @@ NEWER_MORE = {'port_liberty': [(('pl_atrium', 'pl_affections', 'pl_salon', 'pl_g
 # the Robotorium's latest wing (16 Dec), after every wing before it, so adding it moved nothing: Landing Zone 2's and
 # Concourse B's pieces and Concourse A's hole in the roof, and the monsters and things of defs/robotorium_b.json
 LZ2B = ('rt_cocoon', 'rt_key_switch', 'rt_roof_hole', 'rt_catwalk_fallen', 'rt_walk_broken')
-LAST = {'robotorium': [(('rt_ops', 'rt_cooling', 'rt_machine', 'rt_boutique', 'rt_atrium', 'rt_lobby', 'rt_core', 'rt_service',
-                         'rt_ring'), lambda n: n in LZ2B, 'robotorium_b.json')]}      # (nine rooms: 25 monsters)
+LAST = {'robotorium': [(('rt_ops', 'rt_cooling', 'rt_machine', 'rt_boutique', 'rt_atrium'), lambda n: n in LZ2B,
+                        'robotorium_b.json')]}
 WING_OF = {}                    # a monster's or thing's id -> the further wing it stands in (from NEWER_MORE's defs files)
 # a late kit's wings after its first, after every other wing: the styles and the pieces each took in since its first
 # was laid, so the first moved nothing: the Robotorium's shop fixtures and shop styles (9 Dec), then the shops' wreckage
@@ -139,9 +139,25 @@ def _wing(S, k, name=None, styles=None, takes=None):
         S.kit_wing(*S.later[k], k, styles=rooms_of if later else None,
                    pieces=[n for n in S.kit_furniture(k) if not in_later_wing(k, n)] if later else None)
     mine = lambda i: S.KIT_OF.get(i, S.actors[i].get('kit') if i in S.actors else None) == k and WING_OF.get(i) == name
-    for i, aid in enumerate(a for a in S.LATE_ACTORS if mine(a)):
-        S.put(aid, S.wander_spots[rooms_of[i % len(rooms_of)]].pop(-1))
+    spots = _spread(S, rooms_of) if name in last_wings(S.LATE_KITS) else None
+    ids = [a for a in S.LATE_ACTORS if mine(a)]
+    if spots:                                    # turrets first, each on its room's first cell: its target (staffonly.put,
+        rooted = lambda a: S.actors[a].get('behavior') == 'turret' or bool(S.actors[a].get('mount'))   # three cells
+        ids.sort(key=lambda a: (not rooted(a), a))                        # along) then stands in the same room
+    for i, aid in enumerate(ids):
+        S.put(aid, spots[i] if spots else S.wander_spots[rooms_of[i % len(rooms_of)]].pop(-1))
     _things(S, rooms_of, sorted((n for n in S.LATE_ITEMS if mine(n)), key=_brought))
+
+
+def _spread(S, rooms_of):
+    """A LAST wing's monsters, each on a cell of its own (a wing's wander spots are one cell a room once its rooms are
+    narrow, and monsters put on one cell shove each other into the ceiling): the two rows in front of its things, every
+    cell inside the side walls, round the rooms in turn."""
+    per_room = []
+    for st in rooms_of:
+        x, y, w, h = S.home_of[st]
+        per_room.append([(cx, cy) for cy in (y + 3, y + 4) for cx in range(x + 1, x + w - 1)])
+    return [c for row in zip(*per_room) for c in row]
 
 
 LATER = ('rt_a_', 'rt_staff_badge')                         # Concourse A's things (10 Dec), after the ones before them
