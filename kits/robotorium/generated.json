@@ -10,6 +10,14 @@
     "height": 0.8,
     "radius": 1.5
    },
+   "dome": {
+    "at": [
+     0,
+     11.6,
+     0
+    ],
+    "radius": 8.0
+   },
    "light": {
     "at": [
      0,
@@ -561,41 +569,6 @@
     3.9,
     2.4
    ],
-   "type": "prop"
-  },
-  "rt_insult_board": {
-   "blocks": false,
-   "model": "models/rt_insult_board.glb",
-   "name": "The Insult Composer's Scoreboard",
-   "pictures": {
-    "back": {
-     "at": [
-      0,
-      9.095,
-      -0.2
-     ],
-     "glow": 1.0,
-     "size": [
-      7.2,
-      4.05
-     ],
-     "tilt": 0,
-     "turn": 180
-    },
-    "front": {
-     "at": [
-      0,
-      9.095,
-      0.2
-     ],
-     "glow": 1.0,
-     "size": [
-      7.2,
-      4.05
-     ],
-     "tilt": 0
-    }
-   },
    "type": "prop"
   },
   "rt_lift_car": {

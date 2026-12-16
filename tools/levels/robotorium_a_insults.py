@@ -5,9 +5,9 @@ number so that if a player wants to watch them, they can see a fair number befor
 
 LINES: the Composer's finished work, written by hand, in no order (the engine shuffles them). COMPOSE: the parts it
 puts together between them, in the Knife Fighters' manner (SAY: the templates, {name} for a part; PARTS: the parts),
-some thousands of ways. BOARD: the scoreboard's and the crawl's own words: its title, the focus group's audiences,
-and the verdicts, from the lowest approval band to the highest. Written into the words file as rt.a.insult.* by
-robotorium_a_words.write(); shown by the engine (PropFeed) on the Composer's crawl and its scoreboard.
+some thousands of ways. BOARD: the round screen's and the crawl's own words: its title, the focus group's audiences,
+the verdicts, from the lowest approval band to the highest, and whose words they are in the air and the log. Written into the words file as rt.a.insult.* by
+robotorium_a_words.write(); shown by the engine (PropFeed) on the Composer's crawl and its round screen.
 """
 
 LINES = [
@@ -165,6 +165,7 @@ COMPOSE = {
 
 BOARD = {
     'title': "THE INSULT COMPOSER",
+    'speaker': "The Insult Composer",
     'live': "LIVE",
     'now': "NOW COMPOSING",
     'group': "FOCUS GROUP",

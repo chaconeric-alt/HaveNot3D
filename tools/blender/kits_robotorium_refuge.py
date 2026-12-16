@@ -1,8 +1,7 @@
 """kits_robotorium_refuge.py - Concourse A's third round of pieces (Eric's playtesters, 15 Dec): the lock beside a back
-room's door that turns the room into a refuge ("a locking panel by each door in the back rooms"), and the Insult
-Composer's scoreboard, hung from the Court's ceiling, on which its insults are typed out and voted on ("graphics
-suggesting some kind of scoring or voting mechanism"). Its crawl round the Composer's spire is the Balance Engine's
-"band" (kits_robotorium.py), drawn by the engine (PropFeed).
+room's door that turns the room into a refuge ("a locking panel by each door in the back rooms"). The Insult Composer's
+round screen in the Court's ceiling and its crawl round the spire are the Balance Engine's "dome" and "band"
+(kits_robotorium.py), drawn by the engine (PropFeed).
 
 Every piece faces -Y with its back at +Y, standing on the floor at z = 0; a wall piece's face is at y = 0 and what is
 behind it (in the wall) at +Y.
@@ -12,12 +11,7 @@ from mz import Mesh
 
 MATS = {
     'rt_lockbox':   dict(color=(0.2, 0.22, 0.26), metal=0.6, rough=0.4, shader='worn', grime=0.45),
-    'rt_board':     dict(color=(0.05, 0.05, 0.07), metal=0.4, rough=0.5),
 }
-SW, SH = 7.2, 4.05          # the scoreboard's screens, 16:9: big enough to read from down the arcade
-BZ = 6.9                    # the bottom of its frame above the floor: over the Composer's gallery, which crosses the
-                            # arcades' line at 4 to 5 m, as seen from down the West Arcade
-TOP = 12.0                  # the Court's ceiling, where its cables are hung from
 
 
 def P(m, name, solid=None, **meta):
@@ -49,26 +43,4 @@ def door_lock():
     return P(m, 'Door Lock', (0.4, 1.0, 0.16), mount='wall', blocks=False, focus=(0, -0.15, z - 0.08))
 
 
-def insult_board():
-    """The Insult Composer's scoreboard: two screens back to back in a black frame lit along its top and bottom, hung on
-    four cables from the Court's ceiling, high over the floor in the arcades' line: one face down the West Arcade, the
-    other down the East.
-    The engine draws on its two faces ('front', 'back'): the insult being composed, and the focus group's vote."""
-    m = Mesh('rt_insult_board')
-    fw, fh, fd = SW + 0.3, SH + 0.34, 0.36
-    zc = BZ + fh / 2
-    m.box((fw, fd, fh), at=(0, 0, zc), mat='rt_board', bevel=0.04)
-    for s in (-1, 1):
-        m.box((SW, 0.02, SH), at=(0, s * (fd / 2 + 0.005), zc), mat='screen')
-        for zz in (BZ + 0.06, BZ + fh - 0.06):                       # its lit edges, top and bottom
-            m.box((fw - 0.1, 0.03, 0.05), at=(0, s * (fd / 2 + 0.01), zz), mat='glow_amber')
-    for sx in (-1, 1):
-        for sy in (-1, 1):                                           # its cables, to the ceiling
-            m.cyl(0.015, TOP - (BZ + fh), at=(sx * (fw / 2 - 0.25), sy * 0.1, (BZ + fh + TOP) / 2), mat='rt_steel', seg=6)
-            m.box((0.12, 0.12, 0.06), at=(sx * (fw / 2 - 0.25), sy * 0.1, BZ + fh + 0.03), mat='rt_steel')
-    pics = {'front': dict(at=(0, -(fd / 2 + 0.02), zc), size=(SW, SH), tilt=0, glow=1.0),
-            'back': dict(at=(0, fd / 2 + 0.02, zc), size=(SW, SH), tilt=0, turn=180, glow=1.0)}
-    return P(m, 'The Insult Composer\'s Scoreboard', None, blocks=False, pictures=pics)
-
-
-PROPS = {'rt_door_lock': door_lock, 'rt_insult_board': insult_board}
+PROPS = {'rt_door_lock': door_lock}

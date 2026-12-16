@@ -1680,6 +1680,7 @@
  },
  "rt.a.insult.board": {
   "title": "THE INSULT COMPOSER",
+  "speaker": "The Insult Composer",
   "live": "LIVE",
   "now": "NOW COMPOSING",
   "group": "FOCUS GROUP",

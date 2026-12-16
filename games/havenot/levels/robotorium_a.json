@@ -15716,7 +15716,6 @@
     "lines": "@rt.a.insult.lines",
     "compose": "@rt.a.insult.compose",
     "words": "@rt.a.insult.board",
-    "boards": "insult_board",
     "every": 9,
     "needs": {
      "a_factory": "on"
@@ -23475,21 +23474,6 @@
      "@rt.a.lock.unlocked"
     ]
    }
-  },
-  {
-   "prop": "rt_insult_board",
-   "at": [
-    40,
-    15
-   ],
-   "blocks": false,
-   "face": "w",
-   "offset": [
-    0,
-    0,
-    2.0
-   ],
-   "tag": "insult_board"
   }
  ],
  "triggers": [

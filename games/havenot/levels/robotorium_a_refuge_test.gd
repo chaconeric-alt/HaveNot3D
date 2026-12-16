@@ -6,10 +6,12 @@ extends RefCounted
 ##   - a refuge played: the player in Heavy Fuel's kitchen with both its doors locked, a Monoid in the Court told where
 ##     they are: it never gets in, gives up, and walks back to where it was put (its "home"); unlocked, the player
 ##     walks out;
-##   - the Composer's feed (PropFeed): its crawl round the spire and its scoreboard's two faces; a run of lines, about
-##     two in five put together from parts (none with a part left unfilled), the hand-written ones all different until
-##     every one has been shown, each voted on by five audiences, its verdict the one for its approval; and halted,
-##     its halted line, once the Factory is stopped (after_play).
+##   - the Composer's feed (PropFeed): its crawl round the spire and its round screen in the Court's ceiling, 16 m
+##     across; looked up at from the Court's floor, the line is written in the air in front of the player, and in the
+##     log under the Composer's name, once; a run of lines, about two in five put together from parts (none with a part
+##     left unfilled), the hand-written ones all different until every one has been shown, each voted on by five
+##     audiences, its verdict the one for its approval; and halted, its halted line, once the Factory is stopped
+##     (after_play).
 ## And the overturned cart says what it is.
 
 const KITCHEN := Rect2i(30, 1, 5, 5)
@@ -28,6 +30,7 @@ func run() -> void:
 	_cart()
 	await _locks()
 	await _refuge()
+	await _looked_up()
 	_feed()
 
 
@@ -131,10 +134,8 @@ func _refuge() -> void:
 
 func _feed() -> void:
 	var f := PropFeed.of(t.thing("composer"))
-	var boards: Array = t.level.things_by_tag.get("insult_board", [])
-	var faces := 0
-	for b in boards:
-		faces += int((b as Prop).inst.has_node("Picture_front")) + int((b as Prop).inst.has_node("Picture_back"))
+	var dome: Node3D = f.pr.inst.get_node_or_null("Dome") if f != null else null
+	var big: bool = dome != null and float(f.pr.meta["dome"].get("radius", 0.0)) >= 8.0 and dome.global_position.y > 11.0
 	var band: bool = f != null and f.pr.inst.has_node("Band")
 	if f == null:
 		t.say(false, "the Composer has its feed")
@@ -161,10 +162,43 @@ func _feed() -> void:
 	var distinct := {}
 	for l in written:
 		distinct[l] = true
-	t.say(faces == 2 and band and f.lines.size() >= 100 and made > 50 and made < 110 and bad.is_empty()
+	t.say(big and band and f.lines.size() >= 100 and made > 50 and made < 110 and bad.is_empty()
 		and distinct.size() == written.size() and written.size() == f.lines.size(),
-		"the Composer's crawl (%s) and its scoreboard's %d faces; of 200 lines, %d put together from parts, the %d written ones all different before any came again; each voted on by five audiences, its verdict its approval's (%s)" % [
-			band, faces, made, distinct.size(), bad])
+		"the Composer's crawl (%s) and its round screen in the ceiling (%s); of 200 lines, %d put together from parts, the %d written ones all different before any came again; each voted on by five audiences, its verdict its approval's (%s)" % [
+			band, big, made, distinct.size(), bad])
+
+
+## From the Court's floor east of the Composer's gallery, the player looks up at the round screen: the line is written in
+## the air in front of them and in the log under the Composer's name; looking away and back, not again.
+func _looked_up() -> void:
+	var f := PropFeed.of(t.thing("composer"))
+	if f == null:
+		t.say(false, "the Composer has its feed")
+		return
+	t.go(Vector2i(39, 15))
+	pl.rotation.y = deg_to_rad(90.0)                 # facing west, at the Composer
+	pl.pitch = 0.0
+	await t.frames(10)
+	var down: bool = not f.looked_at()
+	var before: int = f.spoken
+	var logged: int = Game.run_log.entries.size()
+	var dome := (f.pr.inst.get_node("Dome") as Node3D).global_position
+	var eye: Vector3 = pl.cam.global_position
+	pl.pitch = atan2(dome.y - eye.y, Vector2(dome.x - eye.x, dome.z - eye.z).length())
+	await t.frames(6)
+	var up: bool = f.looked_at()
+	var air := f.in_the_air()
+	var said: Array = Game.run_log.entries.slice(logged).filter(func(en: Dictionary) -> bool: return str(en.get("kind", "")) == "said")
+	var named: bool = said.size() == 1 and str(said[0].get("text", "")) == f.line and str(said[0].get("who", "")) == str(f.words.get("speaker", "-"))
+	pl.pitch = 0.0
+	await t.frames(6)
+	pl.pitch = atan2(dome.y - eye.y, Vector2(dome.x - eye.x, dome.z - eye.z).length())
+	await t.frames(6)
+	var once: bool = f.spoken == before + 1
+	pl.pitch = 0.0
+	t.say(down and up and air == f.line and air != "" and named and once,
+		"looked up at, the Composer's round screen writes its line in the air (%s) and in the log under its name (%s), once (%s): %s" % [
+			air != "", named, once, f.line])
 
 
 ## The Factory stopped (robotorium_a_play.gd): the feed is halted.

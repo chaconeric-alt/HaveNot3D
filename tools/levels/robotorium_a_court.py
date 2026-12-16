@@ -97,17 +97,10 @@ RING = ((35, 14, 'n'), (36, 14, 'n'), (34, 15, 'w'), (34, 16, 'w'), (37, 15, 'e'
 
 
 # the Composer's insults, shown as it composes them (Eric's playtesters, 15 Dec): on the crawl round its spire, and on
-# the scoreboard hung over the Court's east side in the arcades' line, one face down the West Arcade and one down the
-# East (PropFeed);
-# halted when the Factory is stopped
+# its round screen in the Court's ceiling over it (Eric: "a circular screen ABOVE the composer on the roof. Make it
+# BIG"), where a line looked up at is written in the air and the log (PropFeed); halted when the Factory is stopped
 FEED = {"lines": W('insult.lines', 'a'), "compose": W('insult.compose', 'a'), "words": W('insult.board', 'a'),
-        "boards": "insult_board", "every": 9, "needs": {"a_factory": "on"}}
-
-
-def scoreboard(F):
-    """The Composer's scoreboard, hung from the Court's ceiling over its east side in the arcades' line, so it is seen
-    from down both (put last of all the level's things, so the things before it keep their keys, and their dice)."""
-    F.put('rt_insult_board', (40, 15), None, face='w', offset=[0, 0, 2.0], tag='insult_board')
+        "every": 9, "needs": {"a_factory": "on"}}
 
 
 def composer(F):

@@ -1,29 +1,31 @@
 extends Node
 ## PropFeed - lines shown on a prop as they are made, each voted on by a crowd (Eric's playtesters, 15 Dec, of Concourse
 ## A's Insult Composer: "a way to see the composer creating creative and humorous insults (maybe have them scrolling
-## across a video screen), and graphics suggesting some kind of scoring or voting mechanism ... a fairly large number").
+## across a video screen), and graphics suggesting some kind of scoring or voting mechanism ... a fairly large number";
+## Eric: "make it a circular screen ABOVE the composer on the roof. Make it BIG. And when the player looks up at it,
+## make the graphic complex and write the words in the air so they can be read / viewed in the log").
 ## A prop entry's "feed": {"lines", "compose", "words", "boards", "every", "needs"}:
 ##   - "lines": a words key whose entry is a list of lines, shown in a shuffled order, none again until all have been;
 ##   - "compose": a words key whose entry is {"say": [templates], "parts": {name: [words]}}: lines put together between
 ##     them ({name} in a template is one of that part), two in five;
-##   - "words": a words key whose entry is the board's own words: title, live, now, group, audiences (five), approval
-##     ("%d"), votes ("%s"), verdicts (lowest band to highest), crawl ("%s %d %s"), halted, halted_line;
-##   - "boards": the tag of the props whose picture places show the board (every place their model has);
-##   - "every": seconds a line (9); "needs": the level's systems it needs (LevelSystems): without them, it is halted.
-## The board (a 1280 x 720 picture drawn as the game runs): the title, the line typed out, then the focus group's vote:
-## a bar for each audience filling to its share, the approval, the votes, and the verdict by the approval's band.
-## The crawl: the model's "band" ({"at", "radius", "height"}: a ring round it), a line at a time running round it.
-## Each line's vote is drawn from the level's dice ("feed <key>"), so the same run shows the same. Far from the
-## camera, nothing is redrawn. SPEC.md 4.5.
+##   - "words": a words key whose entry is the screen's own words: title, live, now, audiences (five), approval ("%d"),
+##     votes ("%s"), verdicts (lowest approval band to highest), crawl ("%s %d %s"), halted, halted_line, speaker (whose
+##     words they are, in the air and the log);
+##   - "boards": the tag of props whose picture places show the screen too; "every": seconds a line (9); "needs": the
+##     level's systems it needs (LevelSystems): without them, it is halted.
+## The screen is round (PropFeedDial, drawn as the game runs): on the model's `dome` ({"at", "radius"}: a disc facing
+## down, set in the ceiling) and on the boards' places. The crawl: the model's `band` ({"at", "radius", "height"}), a
+## line at a time running round it. Looked up at (the view meets the dome, nothing in the way), the line now is written
+## in the air in front of the player, once, and in the log under the speaker's name (Game.run_log). Each line's vote is
+## drawn from the level's dice ("feed <key>"). Farther than AWAKE from the camera, nothing is redrawn. SPEC.md 4.5.
 class_name PropFeed
 
-const BOARD := Vector2i(1280, 720)
 const BAND := Vector2i(2048, 128)
-const TYPE := 1.6                  # seconds the line takes to type out
-const FILL := 1.4                  # and the bars to fill, after it
 const CRAWL := 190.0               # pixels a second the crawl runs
 const AWAKE := 70.0                # metres from the camera: farther, nothing is redrawn
 const COMPOSED := 0.4              # of the lines, put together from parts
+const AIR := 6.0                   # metres in front of the eye the words in the air are written, at most
+const AIR_BELOW := 0.28             # how far below the line of sight the words hang, for each metre out (about 16 degrees)
 
 var pr: Prop
 var spec: Dictionary
@@ -38,14 +40,18 @@ var shares: Array = []             # each audience's, in turn
 var votes := 0
 var verdict := ""
 var shown := 0                     # lines shown so far
+var spoken := 0                    # lines written in the air (and the log), looked up at
 var _order: Array = []             # the hand-written lines not yet shown, in the order they will be
 var _t := 0.0                      # seconds into the line
 var _halted := false
+var _said := false                 # the line now has been written in the air
 var _board: SubViewport
+var _dial: PropFeedDial
 var _band: SubViewport
-var _ui: Dictionary = {}
 var _crawl: Label
 var _once := 1.0                   # how wide one turn of the crawl's line is, in pixels
+var _dome: MeshInstance3D
+var _air: Label3D
 var _boards_put := false
 
 
@@ -71,10 +77,14 @@ func _ready() -> void:
 	var g: Variant = Words.fill(spec.get("compose", "")) if spec.has("compose") else {}
 	grammar = g if g is Dictionary else {}
 	rng = pr.level.dice("feed " + pr.level.key_of(pr))
-	_board = _viewport(BOARD)
-	_make_board()
+	_board = _viewport(Vector2i(PropFeedDial.SIZE, PropFeedDial.SIZE), true)
+	_dial = PropFeedDial.new()
+	_dial.words = words
+	_board.add_child(_dial)
+	if pr.meta.get("dome") is Dictionary:
+		_make_dome(pr.meta["dome"])
 	if pr.meta.get("band") is Dictionary:
-		_band = _viewport(BAND)
+		_band = _viewport(BAND, false)
 		_make_band(pr.meta["band"])
 	next_line()
 
@@ -83,6 +93,7 @@ func _ready() -> void:
 func next_line() -> void:
 	_t = 0.0
 	shown += 1
+	_said = false
 	_halted = halted()
 	if _halted:
 		line = str(words.get("halted_line", ""))
@@ -101,17 +112,17 @@ func next_line() -> void:
 		votes = rng.randi_range(900, 48000)
 		var vs: Array = words.get("verdicts", [""])
 		verdict = str(vs[clampi((approval - 30) * vs.size() / 70, 0, vs.size() - 1)])
-	_show()
-
-
-## How many of the hand-written lines are still to come before they are all shown and shuffled again.
-func left() -> int:
-	return _order.size()
+	_dial.show_line(line, shares, approval, str(words.get("votes", "%s")) % _thousands(votes), verdict, _halted)
 
 
 ## Without the systems it needs, it is halted.
 func halted() -> bool:
 	return spec.get("needs") is Dictionary and not pr.level.systems.ok(spec["needs"])
+
+
+## How many of the hand-written lines are still to come before they are all shown and shuffled again.
+func left() -> int:
+	return _order.size()
 
 
 ## One line put together: a template, each {part} one of that part.
@@ -160,12 +171,15 @@ func _process(dt: float) -> void:
 			vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if near else SubViewport.UPDATE_DISABLED
 	if not near:
 		return
-	_animate()
+	_dial.time = _t
+	_dial.queue_redraw()
 	if _crawl != null:                               # the crawl: its line over and over, round the whole band; a new
 		_crawl.position.x -= CRAWL * dt              # line comes in at the next turn of the old one
 		if _crawl.position.x <= -_once:
 			_crawl.position.x += _once
 			_fill_crawl()
+	if not _said and looked_at():
+		_speak(maxf(3.0, every - _t))
 
 
 func _near() -> bool:
@@ -173,66 +187,90 @@ func _near() -> bool:
 	return cam != null and cam.global_position.distance_to(pr.global_position) < AWAKE
 
 
+## Is the player looking up at the dome: does the camera's view meet it, within its radius, with nothing in the way?
+func looked_at() -> bool:
+	var cam := get_viewport().get_camera_3d() if _dome != null and is_inside_tree() else null
+	if cam == null:
+		return false
+	var from := cam.global_position
+	var fwd := -cam.global_transform.basis.z
+	var y := _dome.global_position.y
+	if fwd.y <= 0.05 or y <= from.y:
+		return false
+	var hit := from + fwd * ((y - from.y) / fwd.y)
+	var off := Vector2(hit.x - _dome.global_position.x, hit.z - _dome.global_position.z).length()
+	return off < float(pr.meta["dome"].get("radius", 8.0)) and hit.distance_to(from) < AWAKE \
+		and pr.level.los(from, hit - Vector3(0, 0.4, 0))
+
+
+## The line now written in the air in front of the player, for `life` seconds, and in the log under the speaker's name.
+func _speak(life: float) -> void:
+	_said = true
+	spoken += 1
+	var cam := get_viewport().get_camera_3d()
+	if is_instance_valid(_air):
+		_air.queue_free()
+	_air = Label3D.new()
+	_air.name = "WordsInTheAir"
+	_air.text = line
+	_air.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	_air.no_depth_test = true
+	_air.font_size = 48
+	_air.pixel_size = 0.0055
+	_air.width = 2.6 / _air.pixel_size
+	_air.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_air.outline_size = 12
+	_air.modulate = Color(1.0, 0.82, 0.35, 0.0)
+	pr.level.add_child(_air)
+	var d := minf(AIR, cam.global_position.distance_to(_dome.global_position) * 0.5)
+	var b := cam.global_transform.basis                 # a little below the line of sight, so the screen is still seen
+	_air.global_position = cam.global_position - b.z * d - b.y * d * AIR_BELOW
+	var tw := _air.create_tween()
+	tw.tween_property(_air, "modulate:a", 1.0, 0.3)
+	tw.parallel().tween_property(_air, "position:y", _air.position.y + 0.5, life)
+	var fade := _air.create_tween()
+	fade.tween_interval(maxf(0.3, life - 1.0))
+	fade.tween_property(_air, "modulate:a", 0.0, 1.0)
+	fade.tween_callback(_air.queue_free)
+	Game.run_log.said(str(words.get("speaker", words.get("title", ""))), line)
+
+
+## What is written in the air now ("" if nothing).
+func in_the_air() -> String:
+	return _air.text if is_instance_valid(_air) else ""
+
+
 # ------------------------------------------------------------------ drawing
-func _viewport(size: Vector2i) -> SubViewport:
+func _viewport(size: Vector2i, clear: bool) -> SubViewport:
 	var vp := SubViewport.new()
 	vp.size = size
 	vp.disable_3d = true
-	vp.transparent_bg = false
+	vp.transparent_bg = clear
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(vp)
 	return vp
 
 
-func _label(text: String, at: Vector2, size: int, c: Color, width := 0.0) -> Label:
-	var l := Label.new()
-	l.text = text
-	l.position = at
-	var ls := LabelSettings.new()
-	ls.font_size = size
-	ls.font_color = c
-	ls.outline_size = 4
-	ls.outline_color = Color(0, 0, 0)
-	l.label_settings = ls
-	if width > 0.0:
-		l.size = Vector2(width, 0)
-		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_board.add_child(l)
-	return l
-
-
-func _rect(at: Vector2, size: Vector2, c: Color) -> ColorRect:
-	var r := ColorRect.new()
-	r.position = at
-	r.size = size
-	r.color = c
-	_board.add_child(r)
-	return r
-
-
-func _make_board() -> void:
-	_rect(Vector2.ZERO, Vector2(BOARD), Color(0.05, 0.04, 0.13))
-	_rect(Vector2(0, 0), Vector2(BOARD.x, 76), Color(0.26, 0.05, 0.3))
-	_ui["title"] = _label(str(words.get("title", "")), Vector2(36, 14), 44, Color(1.0, 0.78, 0.2))
-	_ui["dot"] = _rect(Vector2(1110, 30), Vector2(18, 18), Color(1.0, 0.15, 0.1))
-	_ui["live"] = _label(str(words.get("live", "")), Vector2(1140, 18), 36, Color(1.0, 0.3, 0.25))
-	_ui["now"] = _label(str(words.get("now", "")), Vector2(36, 92), 26, Color(0.45, 0.9, 1.0))
-	_ui["line"] = _label("", Vector2(36, 130), 52, Color(1, 1, 1), 1208.0)
-	_ui["group"] = _label(str(words.get("group", "")), Vector2(36, 402), 28, Color(0.45, 0.9, 1.0))
-	var bars: Array = []
-	var aud: Array = words.get("audiences", [])
-	for i in aud.size():
-		var y := 446.0 + i * 40.0
-		_label(str(aud[i]), Vector2(36, y - 4), 26, Color(0.85, 0.85, 0.9))
-		_rect(Vector2(330, y), Vector2(660, 28), Color(0.12, 0.12, 0.2))
-		var fill := _rect(Vector2(330, y), Vector2(0, 28), Color.from_hsv(0.08 + i * 0.12, 0.85, 1.0))
-		var pct := _label("", Vector2(1004, y - 4), 26, Color(1, 1, 1))
-		bars.append([fill, pct])
-	_ui["bars"] = bars
-	_ui["approval"] = _label("", Vector2(36, 654), 40, Color(1.0, 0.85, 0.25))
-	_ui["votes"] = _label("", Vector2(480, 662), 30, Color(0.8, 0.8, 0.85))
-	_ui["stamp"] = _rect(Vector2(870, 648), Vector2(372, 58), Color(0.75, 0.05, 0.08))
-	_ui["verdict"] = _label("", Vector2(886, 652), 38, Color(1, 1, 1))
+## The round screen: a disc of the dome's radius, facing down where the model's `dome` says, showing the dial.
+func _make_dome(d: Dictionary) -> void:
+	var r := float(d.get("radius", 8.0))
+	var quad := QuadMesh.new()
+	quad.size = Vector2(2 * r, 2 * r)
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	m.alpha_scissor_threshold = 0.5
+	m.albedo_texture = _board.get_texture()
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
+	m.disable_fog = true
+	_dome = MeshInstance3D.new()
+	_dome.name = "Dome"
+	_dome.mesh = quad
+	_dome.set_surface_override_material(0, m)
+	_dome.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_dome.basis = Basis(Vector3.RIGHT, PI / 2)       # facing down
+	_dome.position = LM.vec(d["at"])
+	pr.inst.add_child(_dome)
 
 
 func _make_band(b: Dictionary) -> void:
@@ -285,7 +323,7 @@ func _crawl_text() -> String:
 	return fmt % [line, approval, verdict]
 
 
-## The board's picture on every place of every prop the feed's "boards" tag names (once the level has them all).
+## The screen on every place of every prop the feed's "boards" tag names (once the level has them all).
 func _put_boards() -> void:
 	_boards_put = true
 	for b in pr.level.things_by_tag.get(str(spec.get("boards", "")), []):
@@ -293,37 +331,6 @@ func _put_boards() -> void:
 			for slot in (b as Prop).meta.get("pictures", {}):
 				var q := PropScreen.put(b, slot, _board.get_texture())
 				(q.get_surface_override_material(0) as StandardMaterial3D).texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR
-
-
-## A new line on the board: its words, typed out from nothing; the bars empty.
-func _show() -> void:
-	(_ui["title"] as Label).text = str(words.get("halted" if _halted else "title", ""))
-	(_ui["line"] as Label).text = line
-	(_ui["line"] as Label).visible_ratio = 0.0
-	for k in ["group", "now", "approval", "votes", "stamp", "verdict", "dot", "live"]:
-		(_ui[k] as CanvasItem).visible = not _halted
-	for i in (_ui["bars"] as Array).size():
-		var bar: Array = _ui["bars"][i]
-		(bar[0] as ColorRect).size.x = 0.0
-		(bar[1] as Label).text = ""
-		(bar[0] as ColorRect).visible = not _halted
-	(_ui["approval"] as Label).text = str(words.get("approval", "%d")) % approval if not _halted else ""
-	(_ui["votes"] as Label).text = str(words.get("votes", "%s")) % _thousands(votes) if not _halted else ""
-	(_ui["verdict"] as Label).text = verdict
-
-
-## Typed out, then the bars fill to their shares; the live dot blinks.
-func _animate() -> void:
-	(_ui["line"] as Label).visible_ratio = clampf(_t / TYPE, 0.0, 1.0)
-	(_ui["dot"] as ColorRect).visible = not _halted and fmod(_t, 1.0) < 0.6
-	var k := clampf((_t - TYPE) / FILL, 0.0, 1.0)
-	k = 1.0 - pow(1.0 - k, 3.0)
-	for i in mini(shares.size(), (_ui["bars"] as Array).size()):
-		var bar: Array = _ui["bars"][i]
-		(bar[0] as ColorRect).size.x = 660.0 * float(shares[i]) / 100.0 * k
-		(bar[1] as Label).text = "%d%%" % roundi(float(shares[i]) * k) if k > 0.0 else ""
-	for key in ["approval", "votes", "stamp", "verdict"]:
-		(_ui[key] as CanvasItem).visible = not _halted and k >= 1.0
 
 
 static func _thousands(n: int) -> String:

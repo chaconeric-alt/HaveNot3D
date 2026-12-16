@@ -68,6 +68,7 @@ WARM = (1.0, 0.72, 0.4)
 
 # ---------------------------------------------------------------- big pieces
 BAND_Z, BAND_R, BAND_H = 3.9, 1.5, 0.8      # the Composer's crawl round its spire (Eric's playtesters, 15 Dec)
+DOME_Z, DOME_R = 11.6, 8.0                  # its round screen in the Court's ceiling over it (Eric, 15 Dec: "BIG")
 
 
 def balance_engine():
@@ -95,6 +96,14 @@ def balance_engine():
         a = math.pi / 4 + k * math.pi / 2
         m.tube([(0.5 * math.cos(a), 0.5 * math.sin(a), BAND_Z + 0.6), (BAND_R * math.cos(a), BAND_R * math.sin(a),
                 BAND_Z + BAND_H / 2 + 0.04)], 0.03, mat='rt_steel', seg=6)
+    m.ring(DOME_R + 0.18, 0.16, at=(0, 0, DOME_Z + 0.05), mat='glow_amber', seg=96, tseg=6)    # the round screen's rim
+    m.ring(DOME_R + 0.45, 0.08, at=(0, 0, DOME_Z + 0.12), mat='chrome', seg=96, tseg=6)
+    for k in range(16):                                                           # its lamps, and its hangers to the roof
+        a = 2 * math.pi * k / 16
+        m.ball(0.14, at=((DOME_R + 0.7) * math.cos(a), (DOME_R + 0.7) * math.sin(a), DOME_Z + 0.1), mat='glow_cyan', seg=8)
+        if k % 4 == 0:
+            m.cyl(0.05, 12.0 - DOME_Z, at=((DOME_R + 0.18) * math.cos(a), (DOME_R + 0.18) * math.sin(a), (12.0 + DOME_Z) / 2),
+                  mat='rt_steel', seg=6)
     ring = Mesh('ring')
     ring.ring(1.25, 0.16, at=(0, 0, 0.5), mat='chrome', seg=36, tseg=8)
     for k in range(8):
@@ -104,7 +113,8 @@ def balance_engine():
     objs[1].name = 'ring'
     return dict(objects=objs, meta=dict(type='prop', name='The Balance Engine', solid=(2.0, 8.0, 2.0), spin={'ring': 90},
                                         light=LAMP((0, -2.2, 1.0), 1.2, 8.0, (1.0, 0.7, 0.3)),
-                                        band=dict(at=(0, 0, BAND_Z), radius=BAND_R, height=BAND_H)))
+                                        band=dict(at=(0, 0, BAND_Z), radius=BAND_R, height=BAND_H),
+                                        dome=dict(at=(0, 0, DOME_Z), radius=DOME_R)))
 
 
 def lift_car():

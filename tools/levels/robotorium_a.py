@@ -118,7 +118,6 @@ def build():
     triggers(F)
     quiet.place(F)                                    # and the first leg deep asleep until a shot (Eric, 15 Dec)
     refuge.place(F)                                   # the back rooms' locks, and fighters that go home (15 Dec)
-    court.scoreboard(F)                               # and the Composer's scoreboard (last: the keys before it stay)
     L = {"id": "robotorium_a", "name": "The Robotorium: Concourse A", "kit": "robotorium", "style": "rt_lobby",
          "intro": w('intro'), "ambient_energy": 0.42, "threat": 1,
          "objectives": [{"text": w('objective.badge'), "done": "rt_staff_badge"},
