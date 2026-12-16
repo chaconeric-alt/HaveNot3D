@@ -70,6 +70,7 @@ static func shell(lv: Level) -> void:
 	lv.tiles_at = lv.builder.tiles_at
 	lv.builder.make_bodies()
 	lv.perception = LevelPerception.new(lv)
+	lv.turns = LevelTurns.new(LM.game.get("turns", {}))
 	lv.systems = LevelSystems.new(lv)
 	ld.hung = LevelHung.find(ld)
 	var homes := LevelWayHome.find(ld)

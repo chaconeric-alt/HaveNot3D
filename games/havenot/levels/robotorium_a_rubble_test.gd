@@ -90,8 +90,16 @@ func _stirred() -> void:
 	await t.frames(20)
 
 
-## A Custodian on the near side comes after the player on the far side, over the slope.
+## A Custodian on the near side comes after the player on the far side, over the slope (the maker at the heap's foot
+## stopped meanwhile, and what it made gone, and the creatures about the heap from the fights before, so the Custodian
+## has no bug to fight first: after a fight it searches where its foe fell, and would not be after the player).
 func _over() -> void:
+	var mk: Maker = t.thing("rubble_maker") as Maker
+	if mk != null:                                   # the creatures it puts out would be the Custodian's first fight
+		mk.set_enabled(false)                        # (robots and bugs at war, Eric, 15 Dec): none while it crosses
+		_kill(mk.made)
+	_kill(t.level.actors.filter(func(o: Node) -> bool:
+		return o is Actor and Factions.hostile("robots", Factions.of(o)) and (o as Actor).global_position.distance_to(Vector3(236, 0, 66)) < 30.0))
 	t.go(EAST)
 	await t.frames(5)
 	var m := t.level.spawn_thing({"actor": "custodian"}, Vector2i(55, 16)) as Actor
@@ -110,6 +118,8 @@ func _over() -> void:
 	t.say(best <= 3.5 and top > 2.0, "a Custodian after the player on the far side comes over the rubble's slope (up to %.1f m on it; %.1f m from them, at %.0f s)" % [
 		top, best, n / 60.0])
 	_kill([m])
+	if mk != null:
+		mk.set_enabled(true)
 	await t.frames(20)
 
 

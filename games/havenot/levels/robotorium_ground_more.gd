@@ -286,6 +286,9 @@ func _cookies() -> void:
 		roaches.append(level.spawn_thing({"actor": "roach", "faction": "monsters", "lounge": "none"}, c))
 	await frames(10)
 	_tough()
+	var aff := Afflictions.of(pl)                    # poison left over from the fights before is no roach's doing
+	for k in aff.left.keys():
+		aff.end(str(k), false)
 	var hp0 := pl.hp
 	go(Vector2i(34, 29))
 	look_at(level.center(Vector2i(37, 29), 0.3))

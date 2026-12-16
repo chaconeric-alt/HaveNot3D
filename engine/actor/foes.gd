@@ -11,11 +11,15 @@ extends Node
 ## at war with the player from then on (this one only); an ally takes the player's stray shots without turning.
 ## It sees as far, and as the level is drawn, by its senses (ActorSenses.sight, sees): one rule for both. Turning on
 ## something new, its senses look at it at once (they used to go on with the last one for up to a fifth of a second).
+## An actor it could not get at, on the floor above or below (out of a blow's reach up or down, when it cannot shoot,
+## fly or climb), is not one it fights: a Custodian does not stand under a roach asleep on the gallery for ever while
+## the player goes by (Concourse A's machines and creatures at war, 15 Dec). The player it goes after as ever.
 class_name ActorFoes
 
 const LOOK_EVERY := 0.25
 const NEARER := 0.6               # something this much nearer than what it is after takes its place
 const CHECK := 4                  # how many of the nearest it looks at, each time (a line of sight each)
+const REACH_Y := 2.5              # how far above or below it an actor may be for a blow to reach (ActorAttacks._choose)
 
 var a: Actor
 var faction := ""
@@ -66,8 +70,8 @@ func _physics_process(dt: float) -> void:
 
 
 func _choose() -> void:
-	if not _alive(_foe):
-		_foe = null
+	if not _alive(_foe) or _foe != Game.player and not _gets_at(_foe):
+		_foe = null                                  # gone, or out of its reach on another floor
 	var sight: float = a.senses.sight()
 	var near: Array = []
 	for c in _enemies():
@@ -93,9 +97,16 @@ func _enemies() -> Array:
 	if at_war_with_player() and _alive(Game.player):
 		out.append(Game.player)
 	for o in a.level.actors:
-		if o != a and _alive(o) and not (o as Actor).off_duty and Factions.hostile(faction, Factions.of(o)):
+		if o != a and _alive(o) and not (o as Actor).off_duty and Factions.hostile(faction, Factions.of(o)) and _gets_at(o):
 			out.append(o)
 	return out
+
+
+## It could get at `o`: it shoots, flies or climbs, or `o` is near enough its own height for a blow.
+func _gets_at(o: Node3D) -> bool:
+	if absf(o.global_position.y - a.global_position.y) <= REACH_Y:
+		return true
+	return a.d.get("fly", false) or a.d.has("climb") or (a.attacks != null and a.attacks.shoots())
 
 
 func at_war_with_player() -> bool:

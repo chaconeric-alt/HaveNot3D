@@ -81,4 +81,4 @@ func _physics_process(dt: float) -> void:
 		if pl and is_instance_valid(pl) and not pl.dead:
 			var dv: Vector3 = pl.global_position - global_position
 			if Vector2(dv.x, dv.z).length() < radius * grow and absf(dv.y) < 0.8:
-				pl.hurt(dps * 0.25, {"type": kind, "from": global_position, "by": by})
+				pl.hurt(dps * 0.25, {"type": kind, "from": global_position, "by": by, "steady": true})

@@ -123,6 +123,9 @@ func hunt(dt: float, pl: Node3D, flat: Vector3, dist: float) -> void:
 		a.play("walk" if a.senses.see else "idle")
 		return
 	var want := way.want(dt, pl, flat, dist)
+	if pl == Game.player and dist < a.level.turns.ring and a.level.turns.waiting(a):
+		want = a.level.turns.go_round(a, flat, dist)      # not its turn: it keeps off, going round them (LevelTurns)
+		speed *= 0.6
 	if fleeing():
 		speed *= 1.4
 	var face := flat if a.senses.see and (d.get("behavior", "") == "skirmisher" or dist < 5.0) else Vector3.ZERO

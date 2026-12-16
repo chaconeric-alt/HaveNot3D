@@ -9,7 +9,8 @@ extends SelfTestPart
 ## twice, drinks as it bites, and flees the lamp. A Shroud Stalker is a shimmer the map does not show until it is hurt.
 ## The Brood Matron screeches the player still and gives birth as she fights. A Foreclosure Unit seals the open door near
 ## it (and remembers it), leaves the locked one locked, lays mines as it goes, and opens the door again when it dies.
-## A flame is a short puff that sets the player alight.
+## A flame is a short puff that sets the player alight. Then the crowd checks (PenCrowds): the grace after a hit, and a
+## crowd taking turns at the player.
 
 const ARENA := Vector2i(2, 6)
 
@@ -33,6 +34,7 @@ func run() -> void:
 	await _matron()
 	await _foreclosure()
 	await _flame()
+	await PenCrowds.new(self).run()               # the grace after a hit, and the turns at the player (pen_crowds.gd)
 
 
 # ------------------------------------------------------------------ helpers

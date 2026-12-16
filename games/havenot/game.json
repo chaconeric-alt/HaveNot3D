@@ -551,6 +551,7 @@
  "player": {
   "hp": 100,
   "speed": 8.5,
+  "grace": 0.25,
   "weapons": [
    "handgun"
   ],
@@ -561,6 +562,7 @@
   "lamp": true,
   "level": 1
  },
+ "turns": {"melee": 3, "ranged": 3, "hold": 3.0, "rest": 1.0, "ring": 4.5},
  "carrying": {"slots": 4, "pack": 12, "ammo_start": 0.5, "ammo_free": 0.25, "meds": 3, "doses": 4},
  "words": {
   "carry_title": "WHAT YOU CARRY", "carry_button": "What you carry   (I)", "carry_hand": "READY (mouse wheel)", "carry_worn": "WORN",

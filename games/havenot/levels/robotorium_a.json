@@ -20,6 +20,20 @@
   }
  ],
  "factions": {
+  "robots": {
+   "name": "Machines",
+   "hostile": [
+    "player",
+    "monsters"
+   ]
+  },
+  "monsters": {
+   "name": "Creatures",
+   "hostile": [
+    "player",
+    "robots"
+   ]
+  },
   "stockwatch": {
    "name": "Stock Protection",
    "hostile": []

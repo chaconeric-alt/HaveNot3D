@@ -54,10 +54,15 @@ func run() -> void:
 	var opened: bool = pods.all(func(s: Station) -> bool: return s.open_amount() > 0.9)
 	var flung: bool = vents.all(func(v: Prop) -> bool: return v.remember().get("open", false))
 	var out := _of(["floor_vent_1_out", "floor_vent_2_out"])
-	var down: bool = up.filter(func(a: Actor) -> bool: return is_instance_valid(a) and not a.dead).all(func(a: Actor) -> bool: return a.surf != 2)
+	var down: bool = _off_ceiling(up)
+	var waited := 0
+	while not down and waited < 300:                 # one after a robot across the ceiling takes a little longer (the
+		await t.frames(30)                           # machines and the creatures at war, Eric, 15 Dec)
+		waited += 30
+		down = _off_ceiling(up)
 	t.say(blow_quiet and Game.has_flag("rt_a_roused") and still_asleep.is_empty() and opened and flung and out.size() == 5 and down,
 		"a baton's blow rouses nobody (%s); one shot and the first leg wakes: none asleep (%s), its pods open (%s), its vents flung up and %d out of them, the roaches off the ceiling (%s)" % [
-			blow_quiet, still_asleep, opened, out.size(), down])
+			blow_quiet, still_asleep, opened, out.size(), "%s, %.1f s" % [down, (150 + waited) / 60.0]])
 	for a in _of(tags + ["floor_vent_1_out", "floor_vent_2_out"]):
 		a.hurt(1.0e9, {"type": "test"})
 	await t.frames(30)
@@ -82,3 +87,8 @@ func _of(tags: Array) -> Array:
 			if n is Actor and is_instance_valid(n) and not (n as Actor).dead and not out.has(n):
 				out.append(n)
 	return out
+
+
+## Every roach that was on the ceiling and is still alive is off it.
+func _off_ceiling(up: Array) -> bool:
+	return up.filter(func(a: Actor) -> bool: return is_instance_valid(a) and not a.dead).all(func(a: Actor) -> bool: return a.surf != 2)

@@ -125,7 +125,9 @@ def build():
          "objectives": [{"text": w('objective.badge'), "done": "rt_staff_badge"},
                         {"text": w('objective.east'), "done": "rt_a_shutter_up"},
                         {"text": w('objective.look')}],
-         "factions": {"stockwatch": {"name": "Stock Protection", "hostile": []},
+         "factions": {"robots": {"name": "Machines", "hostile": ["player", "monsters"]},       # robots and bugs at war
+                      "monsters": {"name": "Creatures", "hostile": ["player", "robots"]},     # (Eric, 15 Dec)
+                      "stockwatch": {"name": "Stock Protection", "hostile": []},
                       "mallwatch": {"name": "Mall Watch", "hostile": []},
                       "cleaners": {"name": "Cleaners", "hostile": []},
                       "feed": {"name": "The Feed", "hostile": []},

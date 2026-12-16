@@ -32,6 +32,7 @@ var focus: Node = null           # the usable thing in front of you: E works it
 var last_seen: Dictionary = {}    # easy mode: what E last named (Identify.look), for P's image prompt
 var last_hit_dir := Vector3.ZERO
 var hurt_flash := 0.0
+var _grace_t := 0.0             # seconds left in which a monster's next blow does not land (_graced)
 var afflictions: Afflictions      # burning, poisoned, stunned (engine/afflictions.gd): added the first time
 var controls: PlayerControls
 var movement: PlayerMovement
@@ -195,6 +196,8 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 		return
 	if Detention.spares(self, info):                 # just taken in: the captors' last blows and shots do nothing
 		return
+	if _graced(info):                                # a blow just landed: this one, so soon after, does not
+		return
 	var let_through := Carrying.resist(gear, str(info.get("type", "")))      # worn gear's "resist" (a gas mask: no poison)
 	if let_through <= 0.0:
 		return
@@ -221,6 +224,20 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 		hp = 0.0
 		dead = true
 		Game.finish({"dead": true, "by": info})
+
+
+## A monster's blow or shot within the grace after the last one that landed (the game's player "grace", seconds;
+## Eric, 15 Dec: "For about a quarter of a second after the player is hit, further hits don't land"): it does not land,
+## so a crowd's blows at once do one blow's harm. What hurts steadily ("steady": a grip's squeeze, burning skin, acid
+## underfoot) is not a blow, nor is anything no monster does (a trap, a fall, a cloud, burning).
+func _graced(info: Dictionary) -> bool:
+	var by: Variant = info.get("by")
+	if info.get("steady", false) or not is_instance_valid(by) or not by is ActorCore:
+		return false
+	if _grace_t > 0.0:
+		return true
+	_grace_t = float(LM.game.get("player", {}).get("grace", 0.0))
+	return false
 
 
 ## Over the edge of open sky and too far down to live (LevelDrops): dead, whatever armour or health is left. The end
@@ -278,6 +295,7 @@ func _physics_process(dt: float) -> void:
 	arms.settle(dt)
 	meds.tick(dt)
 	hurt_flash = move_toward(hurt_flash, 0.0, dt * 1.4)
+	_grace_t = maxf(0.0, _grace_t - dt)
 	eye.step(dt, inp.x, movement.bob, arms.view_kick(), movement.dashing())
 	arms.step(dt, eye.zoom, movement.bob, not frozen and not stunned and controls.fire_held())
 	sights.step()

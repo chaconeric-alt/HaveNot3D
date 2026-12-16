@@ -32,6 +32,14 @@ func setup(actor: Actor) -> void:
 	d = actor.d
 
 
+## It has an attack that shoots (it can hit what it cannot walk up to).
+func shoots() -> bool:
+	for at in d.get("attacks", []):
+		if LevelTurns.group_of(str(at.get("type", "melee"))) == "ranged":
+			return true
+	return false
+
+
 ## An attack is under way (its own, or one of ActorMoves').
 func busy() -> bool:
 	return _atk != null or (a.moves != null and a.moves.busy())
@@ -85,7 +93,7 @@ func touch_tick(dt: float) -> void:
 	if tp and is_instance_valid(tp) and not tp.dead and not a.off_duty and absf(tp.global_position.y - a.global_position.y) < d.get("height", 1.6):
 		var td := Vector2(tp.global_position.x - a.global_position.x, tp.global_position.z - a.global_position.z).length()
 		if td < d.get("radius", 0.5) + 0.45 + d["touch"].get("reach", 0.3):
-			tp.hurt(d["touch"].get("dps", 12.0) * 0.25, {"type": d["touch"].get("kind", "acid"), "from": a.global_position, "by": a})
+			tp.hurt(d["touch"].get("dps", 12.0) * 0.25, {"type": d["touch"].get("kind", "acid"), "from": a.global_position, "by": a, "steady": true})
 
 
 ## One hunting tick of attacking: holding on, leaping, an attack under way, or choosing one. False when that took the
@@ -167,6 +175,8 @@ func _choose(pl: Node3D, to: Vector3, dist: float) -> void:
 			continue                                 # on a wall it can only jump off
 		if kind == "melee" and abs(to.y) > 2.5:
 			continue
+		if pl == Game.player and not a.level.turns.may(a, kind):
+			continue                                 # not its turn at the player: it waits (LevelTurns)
 		_begin(at, i)
 		break
 
@@ -353,7 +363,7 @@ func _grab_tick(dt: float, pl: Node3D) -> void:
 	_grab_tick_t -= dt
 	if _grab_tick_t <= 0.0:
 		_grab_tick_t = 0.25
-		pl.hurt(at.get("dps", 12.0) * 0.25, {"type": "crush", "by": a})
+		pl.hurt(at.get("dps", 12.0) * 0.25, {"type": "crush", "by": a, "steady": true})
 	if _grab_hp - a.hp >= at.get("break", 40.0):           # shot until it lets go
 		_let_go(false)
 		a.stun = 0.9

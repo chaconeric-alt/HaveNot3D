@@ -48,6 +48,7 @@ var tiles_at: Dictionary = {}    # Vector2i -> [[tile id, where it was laid], ..
 var lights_by_room: Dictionary = {}
 var explored: Dictionary = {}
 var perception: LevelPerception  # what can be seen and shot here: every actor asks it
+var turns: LevelTurns            # how many may attack the player at once (the game's "turns")
 var way_home: Dictionary = {}    # Vector3i(x, y, floor) -> true: the cells of the ways home, marked (LevelWayHome)
 var way_marks: Array = []        # the lights and squares that mark the ways home (LevelWayHome)
 var doors: Dictionary = {}       # Vector2i -> Door
