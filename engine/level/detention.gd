@@ -1,8 +1,10 @@
 extends RefCounted
 ## Detention - a side that takes the player in rather than kill them (the Robotorium's Loss Prevention: Eric, 6 Dec,
 ## "Loss Prevention can hold the player and take their loot"). A level's "detention":
-##   {"by": ["mallwatch"], "cell": "holding", "evidence": "evidence_locker", "health": 30, "text": "...", "do": [effects]}
-## A hit that would kill the player, by an actor of one of those sides (its blow, its shot, its blast), detains them
+##   {"by": ["mallwatch"], "cell": "holding", "evidence": "evidence_locker", "health": 30, "below": 0.25, "text": "...",
+##    "do": [effects]}
+## A hit that would kill the player (or, with "below", take them under that share of their health), by an actor of one
+## of those sides (its blow, its shot, its blast), detains them
 ## instead (Player.hurt asks first): the screen fades in from black; the player stands in the first cell tagged "cell",
 ## with at least "health"; every treasure they carry leaves the pack and the run's haul, its worth out of the run's
 ## credits (as "take" does), and is put in the container tagged "evidence": in its places first, the rest at its foot,
@@ -28,12 +30,16 @@ static func detain(lv: Level) -> void:
 	Detention._hold(Game.player, lv, rules, cells[0])
 
 
-## Does this level detain the player for that hit? If so, they are detained, and true.
+## Does this level detain the player for the hit that has just landed? If so, they are detained, and true. It takes
+## them when the hit killed them, or, with "below" (a share of their health: Concourse B's Compliance, 0.25), when it
+## brought them under that share.
 static func takes(pl: Player, info: Dictionary) -> bool:
 	var lv: Level = pl.level
 	var rules: Dictionary = lv.data.get("detention", {}) if lv != null else {}
 	var by: Variant = info.get("by")
 	if rules.is_empty() or not (by is Node and is_instance_valid(by)):
+		return false
+	if pl.hp > 0.0 and pl.hp >= pl.max_hp * float(rules.get("below", 0.0)):
 		return false
 	var side := Factions.of(by)
 	if not (rules.get("by", []) as Array).has(side):

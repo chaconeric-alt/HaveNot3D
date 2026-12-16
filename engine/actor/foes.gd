@@ -54,6 +54,13 @@ func setup(actor: Actor) -> void:
 	faction = Factions.of(actor)
 
 
+## It is of another side now (ActorTurned): what it was after is forgotten, and it looks round at once.
+func set_side(f: String) -> void:
+	faction = f
+	_foe = null
+	_t = 0.0
+
+
 ## What it is after now, or null.
 func target() -> Node3D:
 	return _foe if _alive(_foe) else null

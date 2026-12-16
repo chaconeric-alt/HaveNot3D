@@ -51,7 +51,8 @@ def checkpoint_walk():
 
 
 # ---------------------------------------------------------------- the Spa
-FREE_SPA = [fx('wake', tag='spa_virtuous'), flag('rt_b_spa_free'), msg(w('spa.free'), 'good')]
+FREE_SPA = [fx('turn', tag='spa_virtuous', to='freed'), fx('wake', tag='spa_virtuous'), flag('rt_b_spa_free'),
+            msg(w('spa.free'), 'good')]
 
 
 def spa_breaker():
@@ -206,3 +207,29 @@ def overseer_safe():
         opt(w('safe.crack'), [fx('drop', items=['mesh_armor', 'shells', 'rockets', 'statuette'])], w('safe.crack_r'),
             hack=True, hard=0.15, once=True, fail_result=w('safe.fail')),
         opt(w('safe.look'), result=w('safe.look_r'))])
+
+
+# ---------------------------------------------------------------- talking before fighting
+def overseer_hail():
+    """The Overseer across the barricade: taunted ("literally"), it comes on furious, its field down for 6 s."""
+    return {"group": "overseer", "reach": 14, "wait": 6,
+            "talk": {"kicker": w('overseer.kicker'), "title": w('overseer.title'), "open": [w('overseer.open')],
+                     "options": [opt(w('overseer.literally'), [fx('field', tag='overseer', down=6),
+                                                                fx('hail', group='overseer', to='fight'),
+                                                                msg(w('overseer.literally_r'), 'warn')],
+                                     w('overseer.literally_r'), close=True),
+                                 opt(w('overseer.back'), [fx('hail', group='overseer', to='fight')],
+                                     w('overseer.back_r'), close=True)]},
+            "ignored": [msg(w('overseer.ignored'), 'warn')]}
+
+
+def filing_hail(tag):
+    """A Class 1 squad at its filing: one of two words it cannot bear stuns it 4 s; else it files on, then fights."""
+    stun = [fx('daze', tag=tag, secs=4), fx('hail', group=tag, to='fight')]
+    return {"group": tag, "reach": 10, "wait": 8,
+            "talk": {"kicker": w('filing.kicker'), "title": w('filing.title'), "open": [w('filing.open')],
+                     "options": [opt(w('filing.literally'), stun, w('filing.literally_r'), close=True),
+                                 opt(w('filing.optimise'), stun, w('filing.optimise_r'), close=True),
+                                 opt(w('filing.back'), [fx('hail', group=tag, to='fight')], w('filing.back_r'),
+                                     close=True)]},
+            "ignored": [msg(w('filing.ignored'), 'warn')]}

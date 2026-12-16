@@ -90,7 +90,7 @@ def sheep(F):
         F.put('cu_sleep_pod', at, None, face='s')
     F.put('rt_shop_checkout', (18, 6), None, face='s', tag='pharmacy',
           use=dict(type='cache', prompt=w('prompt.pharmacy'), text=w('text.pharmacy'),
-                   loot=[dict(item='rt_volt_cola'), dict(item='health')]))
+                   loot=[dict(item='rt_volt_cola'), dict(item='health')] + [dict(item='rt_sleep_cart')] * 4))
     for at in ((17, 5), (19, 7)):
         F.actor('rt_sheep', at, off_duty=True, tag='sheep')
     sign(F, 'sheep', (17, 11), 's', 24, 3.4, list(CYAN), over=True)
@@ -102,9 +102,11 @@ def spa(F):
         for x in range(24, 33, 2):
             F.put('restraint_chair', (x, row), None, face='s' if row == 4 else 'n', tag='recliner',
                   use=T.recliner())
-    for k, x in enumerate((24, 26, 28, 30)):            # eight Virtuous strapped in, jolted till they align
-        F.actor('rt_freed', (x, 4), asleep=True, still=True, face='s', tag='spa_virtuous', offset=[0, 0, 1.1])
-        F.actor('rt_freed', (x + 2, 7), asleep=True, still=True, face='n', tag='spa_virtuous', offset=[0, 0, -1.1])
+    for k, x in enumerate((24, 26, 28, 30)):            # eight Virtuous strapped in, jolted till they align (of no side
+        F.actor('rt_freed', (x, 4), asleep=True, still=True, face='s', tag='spa_virtuous', offset=[0, 0, 1.1],
+                faction='virtuous')                     # till freed: their wards do not shoot them in their chairs)
+        F.actor('rt_freed', (x + 2, 7), asleep=True, still=True, face='n', tag='spa_virtuous', offset=[0, 0, -1.1],
+                faction='virtuous')
     for at in ((23, 5), (23, 6), (34, 5), (34, 6), (29, 5), (29, 6)):
         F.actor('rt_reedu', at, faction='compliance', tag='spa_ward', home=True)
     F.actor('rt_enforcer', (31, 6), faction='compliance', tag='spa_enforcer', face='s', home=True)
@@ -165,8 +167,9 @@ def gallery(F):
         F.actor('rt_lamprey', at, asleep=True, tag='exhibits')
     for k in range(12):                                  # Charge Leeches in the touch tank's shallow water
         F.actor('rt_leech', (24 + k % 3, 19 + (k // 3) % 3), tag='leeches', offset=[-0.9 + 0.6 * (k % 4), 0, 0.5])
-    for x in range(16, 27, 2):
-        F.put('cu_sleep_pod', (x, 25), None, face='n', tag='tubes_shut')
+    for x in range(16, 27, 2):                       # the stasis tubes: shot open, what is in the Gallery wakes
+        F.put('cu_sleep_pod', (x, 25), None, face='n', tag='tubes_shut', hp=80,
+              on_break=[fx('wake', tag='exhibits'), fx('flag', name='rt_b_tube_broken')])
     F.put('bk_console', (16, 18), 'n', tag='keeper', screen=w('sign.keeper'), use=T.keeper_console())
     F.put('typewriter_desk', (15, 19), 'w', tag='keeper_log', use=T.reading('keeper_log', 'keeper_log'))
     F.item('rt_feed_bucket', (17, 19))

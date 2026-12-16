@@ -50,6 +50,8 @@ static func of(a: Node) -> String:
 	if a is Player:
 		return PLAYER
 	if a is ActorCore:
+		if (a as ActorCore).side_now != "":          # turned for a while (ActorTurned: a Qualia burst)
+			return (a as ActorCore).side_now
 		return str((a as ActorCore).e.get("faction", (a as ActorCore).d.get("faction", "")))
 	return ""
 

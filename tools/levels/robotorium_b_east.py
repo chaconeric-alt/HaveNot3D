@@ -58,7 +58,7 @@ def decanter(F):
 # ---------------------------------------------------------------- B5 the Atrium: the Eggernaut and its Brain Cradle
 def atrium(F):
     F.actor('rt_eggernaut', (50, 5), tag='eggernaut', face='s')
-    F.actor('rt_cradle', (48, 6), tag='cradle', face='s', **UP)
+    F.actor('rt_cradle', (50, 5), tag='cradle', face='s', rides={"tag": "eggernaut", "at": [0, 5.4, -0.3]})
     F.put('lt_box_mp', (46, 5), 'n', tag='scaffold_pack', holds=['find:weapon'], **UP)
     squad(F, ((45, 8), (47, 8), (50, 8), (51, 7), (45, 4), (51, 4)), 'atrium_squad', asleep=True)
     F.put('rt_wreck_glass', (47, 10), None, face='s', solid=False)
@@ -82,12 +82,13 @@ BARRICADES = ((46, 12), (46, 13), (46, 15), (49, 13), (49, 14), (52, 12), (52, 1
 def yard(F):
     for at in BARRICADES:
         F.put('bk_crates', at, None, face='e', tag='barricade')
-    F.actor('rt_overseer', (53, 14), tag='overseer', patrol={"route": [[47, 14], [57, 14]], "pause": 3.0})
+    F.actor('rt_overseer', (53, 14), tag='overseer', patrol={"route": [[47, 14], [57, 14]], "pause": 3.0},
+            hail=T.overseer_hail())
     squad(F, ((48, 12), (48, 15), (51, 13), (54, 12), (57, 15), (59, 13)), 'yard_squad')
     for at in ((47, 16), (50, 11), (53, 16), (56, 11)):
         F.actor('rt_decanted', at, tag='yard_decanted')
     squad(F, ((14, 13), (15, 14), (16, 12), (17, 15), (18, 13), (19, 14)), 'promenade_squad',
-          patrol={"route": [[13, 12], [40, 12]], "pause": 4.0})
+          patrol={"route": [[13, 12], [40, 12]], "pause": 4.0}, hail=T.filing_hail('promenade_squad'))
     sign(F, 'yard', (58, 11), 's', 26, 3.2, list(RED))
 
 

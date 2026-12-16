@@ -19,6 +19,8 @@ extends CharacterBody3D
 ##   ActorMoves         beam, latch, charge, burst                         engine/actor/moves.gd
 ##   ActorBrood         what it makes, doors it seals, while it fights     engine/actor/brood.gd
 ##   ActorCloak         a shimmer while it hunts ("cloak")                 engine/actor/cloak.gd
+##   ActorField         a power field that takes hits first ("field")      engine/actor/field.gd
+##   ActorSpotter       a searchlight: what it sees, its side knows ("spots") engine/actor/spotter.gd
 ## Who it is after is target(): the player, or, with factions at war in the level, what ActorFoes picks. What it does
 ## each tick it thinks is the first of its activities, in their written order, that takes the tick (ActorActivities).
 class_name ActorCore
@@ -66,6 +68,9 @@ var moves: ActorMoves             # beam, latch, charge, burst
 var brood: ActorBrood             # what it makes and the doors it seals while it fights
 var hail: ActorHail               # it speaks before it fights (its entry's "hail")
 var cloak: ActorCloak
+var field: ActorField             # a power field that takes hits first ("field")
+var side_now := ""                # a side it has been turned to for a while (ActorTurned), else ""
+var spotter: ActorSpotter         # a searchlight whose sight is its side's ("spots")
 var mending: ActorMending         # it mends, or gets up again ("regen", "rises")
 var steal: ActorSteal             # a thief ("steals"): it takes things lying about home to its nest
 var lured: ActorLure              # drawn to a bait (Bait): added the first time one lures it
@@ -88,6 +93,7 @@ var bark_t := 3.0                 # until it next says something (barks, or a lo
 var cs: CollisionShape3D
 var _flash_t := 0.0
 var _overlay: StandardMaterial3D
+var rest_overlay: Material = null   # what its surfaces wear between hit flashes (a def's tint, ActorLooks), else nothing
 var _meshes: Array = []
 
 
@@ -273,7 +279,7 @@ func _physics_process(dt: float) -> void:
 		_flash_t -= dt
 		if _flash_t <= 0.0:
 			for m in _meshes:
-				m.material_overlay = null
+				m.material_overlay = rest_overlay           # (its tint back, not bare: a tinted Overseer stays red)
 	if looks:
 		looks.trail_tick(dt)
 	acts.think(dt)                                   # what it does: the first of its activities that takes the tick
@@ -312,6 +318,8 @@ func attacking() -> bool:
 func hurt(amount: float, info: Dictionary = {}) -> void:
 	if dead:
 		return
+	if field:
+		amount = field.soak(amount, str(info.get("type", "")))      # its power field takes what it can first
 	amount *= DamageTypes.taken(d.get("takes", {}), str(info.get("type", "")))
 	amount *= 1.0 - (wounds.armor(info) if wounds else d.get("armor", 0.0))     # by the side it is hit on, or plain
 	hp -= amount

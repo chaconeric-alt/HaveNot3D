@@ -160,7 +160,7 @@
    "robot": true,
    "model": "actors/rt_watch_drone.glb",
    "kit": "robotorium",
-   "hp": 110,
+   "hp": 70,
    "armor": 0.2,
    "speed": 6.0,
    "accel": 8,
@@ -261,6 +261,21 @@
       "label": "@rt.off.drone.ask",
       "result": "@rt.off.drone.ask_r"
      }
+    ]
+   },
+   "field": {
+    "points": 40,
+    "back": 4.0,
+    "rate": 15,
+    "takes": {
+     "shock": 3.0,
+     "energy": 2.0,
+     "beam": 2.0
+    },
+    "color": [
+     1.0,
+     0.7,
+     0.85
     ]
    },
    "tint": [
@@ -513,6 +528,18 @@
       "CRACK IT"
      ],
      "say_chance": 0.7
+    },
+    {
+     "type": "hurl",
+     "range": 18,
+     "min_range": 4,
+     "reach": 8,
+     "windup": 0.8,
+     "speed": 15,
+     "damage": 20,
+     "knock": 6,
+     "cooldown": 7,
+     "sound": "charge"
     }
    ],
    "barks": "@rt.b.eggbot.barks",
@@ -577,7 +604,19 @@
     ],
     "drill_label": "Show me the perfect form, armed"
    },
-   "faction": "eggs"
+   "faction": "eggs",
+   "catches": {
+    "reach": 3.5,
+    "cooldown": 8.0,
+    "kinds": [
+     "explosive"
+    ],
+    "color": [
+     1.0,
+     0.85,
+     0.4
+    ]
+   }
   },
   "rt_decanted": {
    "name": "@rt.b.name.decanted",
@@ -698,7 +737,7 @@
    "name": "@rt.b.name.overseer",
    "robot": true,
    "model": "actors/eggbot_tripo.glb",
-   "hp": 950,
+   "hp": 700,
    "speed": 3.6,
    "accel": 9,
    "radius": 1.1,
@@ -766,6 +805,18 @@
       "CRACK IT"
      ],
      "say_chance": 0.7
+    },
+    {
+     "type": "hurl",
+     "range": 18,
+     "min_range": 4,
+     "reach": 8,
+     "windup": 0.8,
+     "speed": 15,
+     "damage": 30,
+     "knock": 9,
+     "cooldown": 5,
+     "sound": "charge"
     }
    ],
    "barks": "@rt.b.overseer.barks",
@@ -857,6 +908,32 @@
     "drill_label": "Show me the perfect form, armed"
    },
    "faction": "eggs",
+   "field": {
+    "points": 250,
+    "back": 6.0,
+    "rate": 30,
+    "takes": {
+     "shock": 2.5,
+     "energy": 2.0
+    },
+    "color": [
+     1.0,
+     0.45,
+     0.35
+    ]
+   },
+   "catches": {
+    "reach": 3.5,
+    "cooldown": 8.0,
+    "kinds": [
+     "explosive"
+    ],
+    "color": [
+     1.0,
+     0.85,
+     0.4
+    ]
+   },
    "sides": {
     "front": 0.35,
     "side": 0.35,
@@ -1145,7 +1222,28 @@
     0.9,
     0.88
    ],
-   "call": 80
+   "call": 80,
+   "spots": {
+    "cone": 12,
+    "reach": 55,
+    "sweep": 70,
+    "turn": 20,
+    "hold": 1.5,
+    "every": 0.5,
+    "tells": 40,
+    "at": [
+     0,
+     3.4,
+     2.4
+    ],
+    "color": [
+     1.0,
+     0.95,
+     0.8
+    ],
+    "energy": 10,
+    "lamp": 60
+   }
   },
   "rt_cradle": {
    "name": "@rt.b.name.cradle",
@@ -2300,6 +2398,7 @@
      "type": "latch",
      "range": 1.6,
      "steal": "ammo",
+     "ammo": "cells",
      "amount": 5,
      "every": 1.0,
      "hold": 6,
@@ -2540,7 +2639,24 @@
     1.0,
     0.5,
     0.7
-   ]
+   ],
+   "text": "@rt.b.item.qualia.text",
+   "burst": {
+    "radius": 4.5,
+    "robots": true,
+    "sleep": 3,
+    "turn": {
+     "to": "freed",
+     "secs": 25,
+     "keep": 0.3
+    },
+    "color": [
+     1.0,
+     0.55,
+     0.75
+    ],
+    "say": "@rt.b.burst.qualia"
+   }
   },
   "rt_qualia_blank": {
    "name": "@rt.b.item.qualia_blank",
@@ -2579,6 +2695,30 @@
     0.6,
     1.0
    ]
+  },
+  "rt_sleep_cart": {
+   "name": "@rt.b.item.sleep_cart",
+   "kind": "treasure",
+   "value": 0,
+   "bulk": 1,
+   "text": "@rt.b.item.sleep_cart.text",
+   "model": "item_fuel_cell",
+   "glow": [
+    0.5,
+    0.6,
+    1.0
+   ],
+   "burst": {
+    "radius": 5.0,
+    "robots": true,
+    "sleep": 15,
+    "color": [
+     0.5,
+     0.6,
+     1.0
+    ],
+    "say": "@rt.b.burst.sleep"
+   }
   },
   "rt_gem": {
    "name": "@rt.b.item.gem",

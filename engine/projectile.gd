@@ -10,6 +10,7 @@ var by: Node = null
 var from_player := false
 var at_actors := false            # a monster's shot at another monster (factions): it can hit monsters, and the player
 var spares_player := false        # fired by something off duty, showing what it does: it hurts its target, not the player
+var caught := false               # caught and sent back (ActorCatcher): it is not caught again
 var _life := 4.0
 
 
@@ -53,6 +54,10 @@ func _physics_process(dt: float) -> void:
 		return
 	if not is_instance_valid(by):                     # whoever fired it is gone (its body taken away) while it flies
 		by = null
+	if not caught and get_tree().has_group("catchers"):        # a mind that catches shots in front of it (ActorCatcher)
+		for c in get_tree().get_nodes_in_group("catchers"):
+			if (c as ActorCatcher).catch(self):
+				return
 	vel.y -= d.get("gravity", 0.0) * dt
 	var to := global_position + vel * dt
 	var q := PhysicsRayQueryParameters3D.create(global_position, to, 1 | Level.GLASS | (4 if from_player else (6 if at_actors else 2)))
@@ -79,3 +84,14 @@ func _physics_process(dt: float) -> void:
 			info["afflict"] = d["afflict"]
 		col.hurt(damage, info)
 	queue_free()
+
+
+## Caught by `catcher` and sent back along `dir` at the speed it came (ActorCatcher): its now, at whoever fired it.
+func turn_back(catcher: Node, dir: Vector3) -> void:
+	caught = true
+	by = catcher
+	from_player = false
+	at_actors = true                                 # (it can hit the monster that fired it, if a monster did)
+	spares_player = false
+	vel = dir.normalized() * maxf(vel.length(), float(d.get("speed", 24.0)))
+	_life = float(d.get("life", 4.0))

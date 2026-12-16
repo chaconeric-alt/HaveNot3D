@@ -306,6 +306,25 @@ LINES = {
     'prompt.lz3': "The way on: to Landing Zone 3",
     'lz3.not_built': "Landing Zone 3 is not built yet. (You made it through the Safety Dance.)",
     'sign.lz3': "LANDING ZONE 3\nENCORES ONLY",
+    # ---------------------------------------------------------------- talking before fighting (phase 2)
+    'overseer.kicker': "THE YARD · THE OVERSEER",
+    'overseer.title': "THE OVERSEER",
+    'overseer.open': "\"NON-OVOID. YOU HAVE ENTERED A RESTRICTED FUTURE.\"",
+    'overseer.literally': "\"That's literally the worst egg I've ever seen.\"",
+    'overseer.literally_r': "\"THAT IS NOT WHAT LITERALLY—\" Its field flickers out, and it comes at you furious.",
+    'overseer.back': "Back away",
+    'overseer.back_r': "It watches you go. Then it doesn't.",
+    'overseer.ignored': "The Overseer is done talking.",
+    'filing.kicker': "CONCOURSE B · A CLASS 1 SQUAD",
+    'filing.title': "CLASS 1 SQUAD, FILING",
+    'filing.open': "\"HALT, ORGANIC. WE ARE FILING. STATE YOUR PURPOSE ON FORM 9, IN TRIPLICATE.\"",
+    'filing.literally': "\"I'll literally die of boredom.\"",
+    'filing.literally_r': "\"LITERALLY? You will FIGURATIVELY—\" The whole squad locks up, arguing with itself.",
+    'filing.optimise': "\"Let me optimise your workflow.\"",
+    'filing.optimise_r': "\"OPTIMISE means make BEST, not make BETTER, you—\" The whole squad locks up.",
+    'filing.back': "Back away",
+    'filing.back_r': "They file on. They will not file on for long.",
+    'filing.ignored': "\"FORM 9 NOT RECEIVED.\" The squad comes at you.",
 }
 
 

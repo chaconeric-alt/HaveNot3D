@@ -231,6 +231,11 @@ func cell(x: int, y: int, f := 0) -> Dictionary:
 	return floors[f][y * w + x]
 
 
+## A window's glass is broken (Pane): the cell is a gap in the wall from now on.
+func open_window(x: int, y: int, f := 0) -> void:
+	cell(x, y, f)["window"] = ""
+
+
 func is_open(x: int, y: int, f := 0) -> bool:
 	return not cell(x, y, f)["solid"]
 

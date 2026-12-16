@@ -190,6 +190,8 @@ func _door(p: Vector2i, c: Dictionary) -> Door:
 func _window(p: Vector2i, c: Dictionary) -> void:
 	var f: int = c["f"]
 	var across: bool = (ld.wallish(p.x - 1, p.y, f) and ld.wallish(p.x + 1, p.y, f)) or not (ld.wallish(p.x, p.y - 1, f) or ld.wallish(p.x, p.y + 1, f))
+	if Pane.make(level, p, c, across):               # glass that breaks (its entry's "hp")
+		return
 	var inst := LM.spawn_model(ld.kit_id, c["window"])
 	if inst:
 		level.add_child(inst)

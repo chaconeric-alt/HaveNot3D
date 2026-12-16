@@ -11,6 +11,15 @@ func hear(from: Vector3, kind := "", about: Variant = null, by: Node = null) -> 
 	senses.hear(from, kind, about, by)
 
 
+## Dazed for `secs` seconds (a sleep cartridge's burst, Burst): it stands where it is and does nothing, awake or not.
+func daze(secs: float) -> void:
+	if dead:
+		return
+	stun = maxf(stun, secs)
+	velocity = Vector3.ZERO
+	Fx.sparks(level, eye(), Color(0.5, 0.7, 1.0), 10, 3.0)
+
+
 ## The other way (the effect "pacify"): it will not fight again. It can still be talked to.
 func stand_down() -> void:
 	if dead or off_duty:

@@ -18,6 +18,10 @@ func register(reg: EffectRegistry) -> void:
 		reg.register(t, door)
 	reg.register("lights", lights)
 	reg.register("anger", temper)
+	reg.register("field", field_down)
+	reg.register("blind", blind)
+	reg.register("daze", daze)
+	reg.register("turn", turn)
 	reg.register("pacify", temper)
 	reg.register("wake", temper)
 	reg.register("gust", func(ef: Dictionary, _c: Dictionary) -> void: level.ld.drops.gust(ef, level.dice("gust")))
@@ -114,6 +118,35 @@ func park(ef: Dictionary, _ctx: Dictionary) -> void:
 		if a is Actor and is_instance_valid(a):      # spot shoved each other about)
 			a.park(level.center(cells[i % cells.size()], (a as Actor).global_position.y))
 			i += 1
+
+
+## Actors with that tag drop their power field for "down" seconds (ActorField): a taunt that gets under its shell.
+func field_down(ef: Dictionary, _ctx: Dictionary) -> void:
+	for a in _tagged(ef):
+		if a is Actor and is_instance_valid(a) and (a as Actor).field != null:
+			(a as Actor).field.drop(float(ef.get("down", 6.0)))
+
+
+## Actors with that tag stand dazed for "secs" seconds (Actor.daze): a squad stunned by a word it cannot bear.
+func daze(ef: Dictionary, _ctx: Dictionary) -> void:
+	for a in _tagged(ef):
+		if a is Actor and is_instance_valid(a):
+			(a as Actor).daze(float(ef.get("secs", 4.0)))
+
+
+## Actors with that tag go over to side "to": for "secs" seconds, or for good with none (ActorTurned): the Spa's
+## Virtuous, unstrapped, are the Freed, and at war with their wards.
+func turn(ef: Dictionary, _ctx: Dictionary) -> void:
+	for a in _tagged(ef):
+		if a is Actor and is_instance_valid(a) and not a.dead:
+			ActorTurned.turn(a, str(ef.get("to", "")), float(ef.get("secs", 0.0)), not ef.has("secs"))
+
+
+## Actors with that tag have their searchlight put out for good (ActorSpotter), as if it were shot.
+func blind(ef: Dictionary, _ctx: Dictionary) -> void:
+	for a in _tagged(ef):
+		if a is Actor and is_instance_valid(a) and (a as Actor).spotter != null:
+			(a as Actor).spotter.go_blind()
 
 
 ## A tagged sign's new words (a status screen's new status): {"type": "sign", "tag": "...", "text": "@words"}.

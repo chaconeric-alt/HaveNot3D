@@ -183,6 +183,15 @@ func reach(from: Vector3, to: Vector3) -> bool:
 	return false
 
 
+## A cell opened in play (a window's glass broken: Pane): its ground point added and joined to what stands beside it.
+func open_cell(x: int, y: int, f := 0) -> void:
+	var c := ld.cell(x, y, f)
+	if astar.has_point(_nid(x, y, 0, f)) or not _ground_ok(c):
+		return
+	_add(x, y, 0, f, ld.center(Vector2i(x, y), f * ld.H))
+	_link_cell(x, y, f)
+
+
 func block(p: Vector2i, solid := true, f := 0) -> void:
 	var id := _nid(p.x, p.y, 0, f)
 	if astar.has_point(id):

@@ -3,7 +3,8 @@ extends Node
 ## ActorAttacks like any other (range, cooldown, sight), then run here until they are over:
 ##   beam    {"range": 35, "aim": 2.0, "damage": 55, "kind": "beam", "color": [1, 0.1, 0.05]}: paints the target with an
 ##           aiming line for "aim" seconds, then fires along it; anything that breaks the line of sight first spoils it.
-##   latch   {"range": 2.2, "steal": "credits" or "ammo", "amount": 2, "every": 1.0, "hold": 6, "damage": 2}: clamps on in
+##   latch   {"range": 2.2, "steal": "credits" or "ammo", "ammo": "cells", "amount": 2, "every": 1.0, "hold": 6, "damage": 2}:
+##           ("ammo": that kind drained, whatever is in hand, until none is left) clamps on in
 ##           front of the target's face and takes that much every second (credits, or the gun in hand's ammunition),
 ##           then lets go and keeps away; killed, it drops what it took.
 ##   charge  {"range": 18, "min_range": 4, "windup": 1.0, "speed": 22, "damage": 45, "knock": 20, "stun": 2.5,
@@ -11,10 +12,12 @@ extends Node
 ##           its way ("smash" damage); into a wall, it stuns itself for "stun" seconds (its back to the room).
 ##   burst   {"range": 5, "windup": 0.4, "cloud": {cloud}}: swells, and bursts into a cloud that lingers (Cloud), and is
 ##           gone (off duty, showing it on a target, it swells again).
+##   hurl    {"range": 18, "reach": 8, "windup": 0.8, "speed": 16, "damage": 20, "knock": 6}: a loose prop near it lifted
+##           with its mind and thrown at the target (Hurl, engine/hurl.gd); it stands still while the prop rises.
 ## Any of them may carry "afflict" (Afflictions) for what it hurts.
 class_name ActorMoves
 
-const KINDS := ["beam", "latch", "charge", "burst"]
+const KINDS := ["beam", "latch", "charge", "burst", "hurl"]
 
 var a: Actor
 var d: Dictionary
@@ -67,6 +70,8 @@ func tick(dt: float, pl: Node3D, _to: Vector3, flat: Vector3, dist: float) -> bo
 			_charge(dt, pl, flat)
 		"burst":
 			_burst(dt)
+		"hurl":
+			_hurl(dt, pl, flat)
 		_:
 			stop()
 	return false
@@ -121,6 +126,19 @@ func _show_line(from: Vector3, to: Vector3, c: Color) -> void:
 	_line.scale = Vector3(1, length, 1)
 
 
+# ------------------------------------------------------------------ hurl
+func _hurl(dt: float, pl: Node3D, flat: Vector3) -> void:
+	a.move.turn_to(flat, dt, 6.0)
+	_still(dt)
+	if not _hit:
+		_hit = true
+		if not Hurl.start(a, at, pl):                # nothing loose to lift: the attack is spent
+			stop()
+			return
+	if _t >= float(at.get("windup", 0.8)):
+		stop()
+
+
 # ------------------------------------------------------------------ latch
 func _latch(dt: float, pl: Node3D, dist: float) -> void:
 	if not _hit:
@@ -145,11 +163,16 @@ func _latch(dt: float, pl: Node3D, dist: float) -> void:
 			var took: int = mini(n, Game.credits)
 			Game.add_credits(-took)
 			stolen += took
+		elif at.has("ammo") and pl is Player:        # one kind, whatever is in hand: a leech on cells
+			if (pl as Player).drain_ammo(str(at["ammo"]), n) > 0:
+				Fx.sparks(a.level, a.global_position + Vector3(0, 0.4, 0), Color(0.4, 0.8, 1.0), 6, 3.0)
+				LM.sound("zap", a.global_position, -6.0)
 		elif "arms" in pl and pl.arms != null:
 			pl.arms.spend_ammo(n)
 		if float(at.get("damage", 0.0)) > 0.0:
 			pl.hurt(float(at["damage"]), _info(at.get("kind", "melee"), false))
-	if _t >= float(at.get("hold", 6.0)) or (str(at.get("steal", "credits")) == "credits" and Game.credits <= 0):
+	if _t >= float(at.get("hold", 6.0)) or (str(at.get("steal", "credits")) == "credits" and Game.credits <= 0) \
+			or (at.has("ammo") and "ammo" in pl and int(pl.ammo.get(str(at["ammo"]), 0)) <= 0):      # nothing left to drain
 		_keep_away = 4.0
 		stop()
 

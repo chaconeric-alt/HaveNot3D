@@ -72,10 +72,13 @@ F.open((1, 11))                                         # the service passage on
 for x in (5, 18, 28):                                   # back doors onto the north corridor
     F.door(x, 2)
 F.door(40, 2, flag='rt_b_back_open', need=w('back.need'), tag='back_door')     # the Decanter floor's, the Princess's
+PANE = F.legend.letter({'window': True, 'hp': 150, 'broken': 'rt_window_smashed', 'takes': {'explosive': 3}})   # shop glass that breaks (Pane)
 for x0, x1 in ((3, 13), (15, 20), (22, 34), (36, 42), (44, 51), (53, 56)):   # the north shopfronts' glass
-    F.window(*[(x, 10) for x in range(x0, x1 + 1)])
+    for x in range(x0, x1 + 1):
+        F.g[10][x] = PANE
 for x0, x1 in ((2, 13), (15, 27), (29, 40), (42, 46), (48, 61)):            # the south's
-    F.window(*[(x, 17) for x in range(x0, x1 + 1)])
+    for x in range(x0, x1 + 1):
+        F.g[17][x] = PANE
 F.door(7, 10)
 F.door(8, 10)                                           # Qualia
 F.door(17, 10)                                          # Electric Sheep
@@ -159,7 +162,8 @@ L["systems"] = {"b_lockdown": {"kind": "lockdown", "name": "COMPLIANCE", "start"
                 "b_spa": {"kind": "bus", "name": "SPA POWER", "start": "on", "rooms": ["B4 The Re-enforcement Spa"]},
                 "b_gym": {"kind": "bus", "name": "RISE & GRIND", "start": "on", "rooms": []},
                 "b_studio": {"kind": "bus", "name": "DJ BOOTH", "start": "on", "rooms": []}}
-L["detention"] = {"by": ["compliance"], "cell": "spa_bed", "evidence": "spa_evidence", "health": 40, "level": 0,
+L["detention"] = {"by": ["compliance"], "cell": "spa_bed", "evidence": "spa_evidence", "health": 40, "below": 0.25,
+                  "level": 0,
                   "text": w('detained'), "do": [fx('stow', locker='b_confiscation', empty=w('detained_unarmed')),
                                                 flag('rt_b_detained')]}
 

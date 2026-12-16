@@ -207,8 +207,22 @@ func _screening() -> void:
 # ---------------------------------------------------------------- captured
 func _captured() -> void:
 	var guns := pl.weapons.size()
-	Game.run_effects([{"type": "detain"}])
+	var by: Actor = null                              # one of Compliance, landing the blows
+	for a in level.actors:
+		if is_instance_valid(a) and not a.dead and Factions.of(a) == "compliance":
+			by = a
+			break
+	pl.max_hp = 100.0
+	pl.hp = 60.0
+	await frames(30)
+	pl.hurt(5.0, {"type": "physical", "by": by})      # (the place's threat makes it more)
+	await frames(30)
+	var left := pl.hp
+	var standing: bool = pl.hp > 25.0 and not Game.has_flag("stowed:confiscation") and not level.tags["q_cell"].has(level.cell_of(pl.global_position))
+	pl.hurt(40.0, {"type": "physical", "by": by})
 	await frames(150)
+	say(by != null and standing and not pl.dead, "Compliance's blows: at %.0f of 100 the player fights on; brought under a " % left
+		+ "quarter (the level's detention \"below\"), they are taken in, not killed")
 	var cell := level.cell_of(pl.global_position)
 	say(level.tags["q_cell"].has(cell) and door(22, 18).sealed and pl.weapons.is_empty()
 		and Game.has_flag("stowed:confiscation"),

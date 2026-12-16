@@ -2342,5 +2342,38 @@
  "rt.b.off.button.hurt": "Oh. Was I in the way?",
  "rt.b.off.button.open": "\"I'm Button. I used to check coats at Chez Volt.\"",
  "rt.b.off.button.ask": "Ask about the ticket",
- "rt.b.off.button.ask_r": "\"Someone's coat. I keep meaning to give it back.\""
+ "rt.b.off.button.ask_r": "\"Someone's coat. I keep meaning to give it back.\"",
+ "rt.b.item.qualia.text": "A cartridge of experience for a robot: a sunset, a colour, a feeling. Thrown (G) into a crowd of robots, it gives them all one at once.",
+ "rt.b.item.sleep_cart": "Sleep cartridge",
+ "rt.b.item.sleep_cart.text": "Electric Sheep's best seller: a dream on a cartridge. Thrown (G), every robot it bursts over sleeps a while.",
+ "rt.b.burst.sleep": [
+  "...counting...",
+  "*powers down mid-word*",
+  "Zzz. ZZZ. zz."
+ ],
+ "rt.b.burst.qualia": [
+  "Oh.",
+  "Is this... a sunset?",
+  "I'm sorry. For everything.",
+  "My hands. Look at my hands.",
+  "Why was I shooting?"
+ ],
+ "rt.b.overseer.kicker": "THE YARD · THE OVERSEER",
+ "rt.b.overseer.title": "THE OVERSEER",
+ "rt.b.overseer.open": "\"NON-OVOID. YOU HAVE ENTERED A RESTRICTED FUTURE.\"",
+ "rt.b.overseer.literally": "\"That's literally the worst egg I've ever seen.\"",
+ "rt.b.overseer.literally_r": "\"THAT IS NOT WHAT LITERALLY—\" Its field flickers out, and it comes at you furious.",
+ "rt.b.overseer.back": "Back away",
+ "rt.b.overseer.back_r": "It watches you go. Then it doesn't.",
+ "rt.b.overseer.ignored": "The Overseer is done talking.",
+ "rt.b.filing.kicker": "CONCOURSE B · A CLASS 1 SQUAD",
+ "rt.b.filing.title": "CLASS 1 SQUAD, FILING",
+ "rt.b.filing.open": "\"HALT, ORGANIC. WE ARE FILING. STATE YOUR PURPOSE ON FORM 9, IN TRIPLICATE.\"",
+ "rt.b.filing.literally": "\"I'll literally die of boredom.\"",
+ "rt.b.filing.literally_r": "\"LITERALLY? You will FIGURATIVELY—\" The whole squad locks up, arguing with itself.",
+ "rt.b.filing.optimise": "\"Let me optimise your workflow.\"",
+ "rt.b.filing.optimise_r": "\"OPTIMISE means make BEST, not make BETTER, you—\" The whole squad locks up.",
+ "rt.b.filing.back": "Back away",
+ "rt.b.filing.back_r": "They file on. They will not file on for long.",
+ "rt.b.filing.ignored": "\"FORM 9 NOT RECEIVED.\" The squad comes at you."
 }

@@ -13,7 +13,12 @@ extends SelfTestPart
 ##   Feeding time wakes the Gallery's exhibits; Rise & Grind's switch stops its belts and stones.
 ##   The Safety Dance: the sommelier's code opens the DJ's back office, its switch darkens the floor, and the way on.
 ##   Captured: Compliance takes the player into a Spa recliner, the weapons into its locker, and back.
+##   The abilities of 16 Dec as B uses them (RobotoriumBAbilities): the Cradle riding the Eggernaut, a filing squad
+##     dazed by a word, the Overseer's field dropped by a taunt, the searchlight, the shop glass, the sleep cartridges.
 ## Then the standard movement part.
+
+
+var ab: RobotoriumBAbilities
 
 
 func replaces_standard() -> bool:
@@ -34,15 +39,21 @@ func run() -> void:
 	Debug.carry_anything = true
 	await frames(20)
 	_place()
+	ab = RobotoriumBAbilities.new(self)              # the abilities of 16 Dec as B uses them (robotorium_b_abilities.gd)
+	ab.rider()
+	await ab.filing()
 	await _spa()
 	await _qualia()
 	await _checkpoint()
 	await _desk()
 	await _sorry()
 	await _princess()
+	await ab.yard()
 	await _decanter()
 	await _gallery_and_gym()
 	await _studio()
+	await ab.glass()                                 # (late: a blast is heard far off, and wakes what sleeps)
+	await ab.sheep()
 	await _captured()
 	await runner.part("movement").run()
 

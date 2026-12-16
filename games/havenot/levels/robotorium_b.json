@@ -119,6 +119,7 @@
   "cell": "spa_bed",
   "evidence": "spa_evidence",
   "health": 40,
+  "below": 0.25,
   "level": 0,
   "text": "@rt.b.detained",
   "do": [
@@ -144,7 +145,12 @@
    "door": "door_split"
   },
   "C": {
-   "window": true
+   "window": true,
+   "hp": 150,
+   "broken": "rt_window_smashed",
+   "takes": {
+    "explosive": 3
+   }
   },
   "D": {
    "door": "door_bk_blast",
@@ -2458,6 +2464,11 @@
         "to": "off"
        },
        {
+        "type": "turn",
+        "tag": "spa_virtuous",
+        "to": "freed"
+       },
+       {
         "type": "wake",
         "tag": "spa_virtuous"
        },
@@ -2819,6 +2830,18 @@
      },
      {
       "item": "health"
+     },
+     {
+      "item": "rt_sleep_cart"
+     },
+     {
+      "item": "rt_sleep_cart"
+     },
+     {
+      "item": "rt_sleep_cart"
+     },
+     {
+      "item": "rt_sleep_cart"
      }
     ]
    }
@@ -2890,6 +2913,11 @@
         "name": "rt_b_lockdown"
        },
        {
+        "type": "turn",
+        "tag": "spa_virtuous",
+        "to": "freed"
+       },
+       {
         "type": "wake",
         "tag": "spa_virtuous"
        },
@@ -2945,6 +2973,11 @@
        {
         "type": "flag",
         "name": "rt_b_lockdown"
+       },
+       {
+        "type": "turn",
+        "tag": "spa_virtuous",
+        "to": "freed"
        },
        {
         "type": "wake",
@@ -3004,6 +3037,11 @@
         "name": "rt_b_lockdown"
        },
        {
+        "type": "turn",
+        "tag": "spa_virtuous",
+        "to": "freed"
+       },
+       {
         "type": "wake",
         "tag": "spa_virtuous"
        },
@@ -3061,6 +3099,11 @@
         "name": "rt_b_lockdown"
        },
        {
+        "type": "turn",
+        "tag": "spa_virtuous",
+        "to": "freed"
+       },
+       {
         "type": "wake",
         "tag": "spa_virtuous"
        },
@@ -3116,6 +3159,11 @@
        {
         "type": "flag",
         "name": "rt_b_lockdown"
+       },
+       {
+        "type": "turn",
+        "tag": "spa_virtuous",
+        "to": "freed"
        },
        {
         "type": "wake",
@@ -3175,6 +3223,11 @@
         "name": "rt_b_lockdown"
        },
        {
+        "type": "turn",
+        "tag": "spa_virtuous",
+        "to": "freed"
+       },
+       {
         "type": "wake",
         "tag": "spa_virtuous"
        },
@@ -3230,6 +3283,11 @@
        {
         "type": "flag",
         "name": "rt_b_lockdown"
+       },
+       {
+        "type": "turn",
+        "tag": "spa_virtuous",
+        "to": "freed"
        },
        {
         "type": "wake",
@@ -3289,6 +3347,11 @@
         "name": "rt_b_lockdown"
        },
        {
+        "type": "turn",
+        "tag": "spa_virtuous",
+        "to": "freed"
+       },
+       {
         "type": "wake",
         "tag": "spa_virtuous"
        },
@@ -3346,6 +3409,11 @@
         "name": "rt_b_lockdown"
        },
        {
+        "type": "turn",
+        "tag": "spa_virtuous",
+        "to": "freed"
+       },
+       {
         "type": "wake",
         "tag": "spa_virtuous"
        },
@@ -3401,6 +3469,11 @@
        {
         "type": "flag",
         "name": "rt_b_lockdown"
+       },
+       {
+        "type": "turn",
+        "tag": "spa_virtuous",
+        "to": "freed"
        },
        {
         "type": "wake",
@@ -3441,7 +3514,8 @@
     0,
     0,
     1.1
-   ]
+   ],
+   "faction": "virtuous"
   },
   {
    "actor": "rt_freed",
@@ -3457,7 +3531,8 @@
     0,
     0,
     -1.1
-   ]
+   ],
+   "faction": "virtuous"
   },
   {
    "actor": "rt_freed",
@@ -3473,7 +3548,8 @@
     0,
     0,
     1.1
-   ]
+   ],
+   "faction": "virtuous"
   },
   {
    "actor": "rt_freed",
@@ -3489,7 +3565,8 @@
     0,
     0,
     -1.1
-   ]
+   ],
+   "faction": "virtuous"
   },
   {
    "actor": "rt_freed",
@@ -3505,7 +3582,8 @@
     0,
     0,
     1.1
-   ]
+   ],
+   "faction": "virtuous"
   },
   {
    "actor": "rt_freed",
@@ -3521,7 +3599,8 @@
     0,
     0,
     -1.1
-   ]
+   ],
+   "faction": "virtuous"
   },
   {
    "actor": "rt_freed",
@@ -3537,7 +3616,8 @@
     0,
     0,
     1.1
-   ]
+   ],
+   "faction": "virtuous"
   },
   {
    "actor": "rt_freed",
@@ -3553,7 +3633,8 @@
     0,
     0,
     -1.1
-   ]
+   ],
+   "faction": "virtuous"
   },
   {
    "actor": "rt_reedu",
@@ -4672,7 +4753,18 @@
    ],
    "blocks": false,
    "face": "n",
-   "tag": "tubes_shut"
+   "tag": "tubes_shut",
+   "hp": 80,
+   "on_break": [
+    {
+     "type": "wake",
+     "tag": "exhibits"
+    },
+    {
+     "type": "flag",
+     "name": "rt_b_tube_broken"
+    }
+   ]
   },
   {
    "prop": "cu_sleep_pod",
@@ -4682,7 +4774,18 @@
    ],
    "blocks": false,
    "face": "n",
-   "tag": "tubes_shut"
+   "tag": "tubes_shut",
+   "hp": 80,
+   "on_break": [
+    {
+     "type": "wake",
+     "tag": "exhibits"
+    },
+    {
+     "type": "flag",
+     "name": "rt_b_tube_broken"
+    }
+   ]
   },
   {
    "prop": "cu_sleep_pod",
@@ -4692,7 +4795,18 @@
    ],
    "blocks": false,
    "face": "n",
-   "tag": "tubes_shut"
+   "tag": "tubes_shut",
+   "hp": 80,
+   "on_break": [
+    {
+     "type": "wake",
+     "tag": "exhibits"
+    },
+    {
+     "type": "flag",
+     "name": "rt_b_tube_broken"
+    }
+   ]
   },
   {
    "prop": "cu_sleep_pod",
@@ -4702,7 +4816,18 @@
    ],
    "blocks": false,
    "face": "n",
-   "tag": "tubes_shut"
+   "tag": "tubes_shut",
+   "hp": 80,
+   "on_break": [
+    {
+     "type": "wake",
+     "tag": "exhibits"
+    },
+    {
+     "type": "flag",
+     "name": "rt_b_tube_broken"
+    }
+   ]
   },
   {
    "prop": "cu_sleep_pod",
@@ -4712,7 +4837,18 @@
    ],
    "blocks": false,
    "face": "n",
-   "tag": "tubes_shut"
+   "tag": "tubes_shut",
+   "hp": 80,
+   "on_break": [
+    {
+     "type": "wake",
+     "tag": "exhibits"
+    },
+    {
+     "type": "flag",
+     "name": "rt_b_tube_broken"
+    }
+   ]
   },
   {
    "prop": "cu_sleep_pod",
@@ -4722,7 +4858,18 @@
    ],
    "blocks": false,
    "face": "n",
-   "tag": "tubes_shut"
+   "tag": "tubes_shut",
+   "hp": 80,
+   "on_break": [
+    {
+     "type": "wake",
+     "tag": "exhibits"
+    },
+    {
+     "type": "flag",
+     "name": "rt_b_tube_broken"
+    }
+   ]
   },
   {
    "prop": "bk_console",
@@ -5597,12 +5744,19 @@
   {
    "actor": "rt_cradle",
    "at": [
-    48,
-    6
+    50,
+    5
    ],
-   "level": 1,
    "tag": "cradle",
-   "face": "s"
+   "face": "s",
+   "rides": {
+    "tag": "eggernaut",
+    "at": [
+     0,
+     5.4,
+     -0.3
+    ]
+   }
   },
   {
    "prop": "lt_box_mp",
@@ -5939,6 +6093,61 @@
      ]
     ],
     "pause": 3.0
+   },
+   "hail": {
+    "group": "overseer",
+    "reach": 14,
+    "wait": 6,
+    "talk": {
+     "kicker": "@rt.b.overseer.kicker",
+     "title": "@rt.b.overseer.title",
+     "open": [
+      "@rt.b.overseer.open"
+     ],
+     "options": [
+      {
+       "label": "@rt.b.overseer.literally",
+       "effects": [
+        {
+         "type": "field",
+         "tag": "overseer",
+         "down": 6
+        },
+        {
+         "type": "hail",
+         "group": "overseer",
+         "to": "fight"
+        },
+        {
+         "type": "message",
+         "text": "@rt.b.overseer.literally_r",
+         "kind": "warn"
+        }
+       ],
+       "result": "@rt.b.overseer.literally_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.overseer.back",
+       "effects": [
+        {
+         "type": "hail",
+         "group": "overseer",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.overseer.back_r",
+       "close": true
+      }
+     ]
+    },
+    "ignored": [
+     {
+      "type": "message",
+      "text": "@rt.b.overseer.ignored",
+      "kind": "warn"
+     }
+    ]
    }
   },
   {
@@ -6040,6 +6249,73 @@
      ]
     ],
     "pause": 4.0
+   },
+   "hail": {
+    "group": "promenade_squad",
+    "reach": 10,
+    "wait": 8,
+    "talk": {
+     "kicker": "@rt.b.filing.kicker",
+     "title": "@rt.b.filing.title",
+     "open": [
+      "@rt.b.filing.open"
+     ],
+     "options": [
+      {
+       "label": "@rt.b.filing.literally",
+       "effects": [
+        {
+         "type": "daze",
+         "tag": "promenade_squad",
+         "secs": 4
+        },
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.literally_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.filing.optimise",
+       "effects": [
+        {
+         "type": "daze",
+         "tag": "promenade_squad",
+         "secs": 4
+        },
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.optimise_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.filing.back",
+       "effects": [
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.back_r",
+       "close": true
+      }
+     ]
+    },
+    "ignored": [
+     {
+      "type": "message",
+      "text": "@rt.b.filing.ignored",
+      "kind": "warn"
+     }
+    ]
    }
   },
   {
@@ -6061,6 +6337,73 @@
      ]
     ],
     "pause": 4.0
+   },
+   "hail": {
+    "group": "promenade_squad",
+    "reach": 10,
+    "wait": 8,
+    "talk": {
+     "kicker": "@rt.b.filing.kicker",
+     "title": "@rt.b.filing.title",
+     "open": [
+      "@rt.b.filing.open"
+     ],
+     "options": [
+      {
+       "label": "@rt.b.filing.literally",
+       "effects": [
+        {
+         "type": "daze",
+         "tag": "promenade_squad",
+         "secs": 4
+        },
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.literally_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.filing.optimise",
+       "effects": [
+        {
+         "type": "daze",
+         "tag": "promenade_squad",
+         "secs": 4
+        },
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.optimise_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.filing.back",
+       "effects": [
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.back_r",
+       "close": true
+      }
+     ]
+    },
+    "ignored": [
+     {
+      "type": "message",
+      "text": "@rt.b.filing.ignored",
+      "kind": "warn"
+     }
+    ]
    }
   },
   {
@@ -6082,6 +6425,73 @@
      ]
     ],
     "pause": 4.0
+   },
+   "hail": {
+    "group": "promenade_squad",
+    "reach": 10,
+    "wait": 8,
+    "talk": {
+     "kicker": "@rt.b.filing.kicker",
+     "title": "@rt.b.filing.title",
+     "open": [
+      "@rt.b.filing.open"
+     ],
+     "options": [
+      {
+       "label": "@rt.b.filing.literally",
+       "effects": [
+        {
+         "type": "daze",
+         "tag": "promenade_squad",
+         "secs": 4
+        },
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.literally_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.filing.optimise",
+       "effects": [
+        {
+         "type": "daze",
+         "tag": "promenade_squad",
+         "secs": 4
+        },
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.optimise_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.filing.back",
+       "effects": [
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.back_r",
+       "close": true
+      }
+     ]
+    },
+    "ignored": [
+     {
+      "type": "message",
+      "text": "@rt.b.filing.ignored",
+      "kind": "warn"
+     }
+    ]
    }
   },
   {
@@ -6103,6 +6513,73 @@
      ]
     ],
     "pause": 4.0
+   },
+   "hail": {
+    "group": "promenade_squad",
+    "reach": 10,
+    "wait": 8,
+    "talk": {
+     "kicker": "@rt.b.filing.kicker",
+     "title": "@rt.b.filing.title",
+     "open": [
+      "@rt.b.filing.open"
+     ],
+     "options": [
+      {
+       "label": "@rt.b.filing.literally",
+       "effects": [
+        {
+         "type": "daze",
+         "tag": "promenade_squad",
+         "secs": 4
+        },
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.literally_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.filing.optimise",
+       "effects": [
+        {
+         "type": "daze",
+         "tag": "promenade_squad",
+         "secs": 4
+        },
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.optimise_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.filing.back",
+       "effects": [
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.back_r",
+       "close": true
+      }
+     ]
+    },
+    "ignored": [
+     {
+      "type": "message",
+      "text": "@rt.b.filing.ignored",
+      "kind": "warn"
+     }
+    ]
    }
   },
   {
@@ -6124,6 +6601,73 @@
      ]
     ],
     "pause": 4.0
+   },
+   "hail": {
+    "group": "promenade_squad",
+    "reach": 10,
+    "wait": 8,
+    "talk": {
+     "kicker": "@rt.b.filing.kicker",
+     "title": "@rt.b.filing.title",
+     "open": [
+      "@rt.b.filing.open"
+     ],
+     "options": [
+      {
+       "label": "@rt.b.filing.literally",
+       "effects": [
+        {
+         "type": "daze",
+         "tag": "promenade_squad",
+         "secs": 4
+        },
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.literally_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.filing.optimise",
+       "effects": [
+        {
+         "type": "daze",
+         "tag": "promenade_squad",
+         "secs": 4
+        },
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.optimise_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.filing.back",
+       "effects": [
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.back_r",
+       "close": true
+      }
+     ]
+    },
+    "ignored": [
+     {
+      "type": "message",
+      "text": "@rt.b.filing.ignored",
+      "kind": "warn"
+     }
+    ]
    }
   },
   {
@@ -6145,6 +6689,73 @@
      ]
     ],
     "pause": 4.0
+   },
+   "hail": {
+    "group": "promenade_squad",
+    "reach": 10,
+    "wait": 8,
+    "talk": {
+     "kicker": "@rt.b.filing.kicker",
+     "title": "@rt.b.filing.title",
+     "open": [
+      "@rt.b.filing.open"
+     ],
+     "options": [
+      {
+       "label": "@rt.b.filing.literally",
+       "effects": [
+        {
+         "type": "daze",
+         "tag": "promenade_squad",
+         "secs": 4
+        },
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.literally_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.filing.optimise",
+       "effects": [
+        {
+         "type": "daze",
+         "tag": "promenade_squad",
+         "secs": 4
+        },
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.optimise_r",
+       "close": true
+      },
+      {
+       "label": "@rt.b.filing.back",
+       "effects": [
+        {
+         "type": "hail",
+         "group": "promenade_squad",
+         "to": "fight"
+        }
+       ],
+       "result": "@rt.b.filing.back_r",
+       "close": true
+      }
+     ]
+    },
+    "ignored": [
+     {
+      "type": "message",
+      "text": "@rt.b.filing.ignored",
+      "kind": "warn"
+     }
+    ]
    }
   },
   {

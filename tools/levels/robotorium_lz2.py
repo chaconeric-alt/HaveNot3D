@@ -119,7 +119,8 @@ L["systems"] = {"lz2_lift": {"kind": "bus", "name": "LIFT 2", "start": "off", "r
                 "lz2_vents": {"kind": "valve", "name": "FLOOR VENTS", "start": "open", "rooms": []},
                 "lz2_screening": {"kind": "bus", "name": "SCREENING", "start": "on", "rooms": []},
                 "lz2_quarantine": {"kind": "bus", "name": "AIRLOCK", "start": "off", "rooms": []}}
-L["detention"] = {"by": ["compliance"], "cell": "q_cell", "evidence": "q_evidence", "health": 40, "level": 0,
+L["detention"] = {"by": ["compliance"], "cell": "q_cell", "evidence": "q_evidence", "health": 40, "below": 0.25,
+                  "level": 0,
                   "text": w('detained'), "do": [fx('stow', locker='confiscation', empty=w('detained_unarmed')),
                                                 fx('seal', tag='cell_door'), flag('rt_lz2_detained')]}
 

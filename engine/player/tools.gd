@@ -14,10 +14,10 @@ const BAIT_RANGE := 8.0            # metres a bait can be thrown
 static var _last := ""             # the last tool or bait used this run: what G uses again
 
 
-## "place" (set down), "bait" (thrown), or "" (neither).
+## "place" (set down), "bait" (thrown: a bait, or a burst that goes off where it lands), or "" (neither).
 static func kind(item_id: String) -> String:
 	var d: Dictionary = LM.defs.get("items", {}).get(item_id, {})
-	return "place" if d.get("place") is Dictionary else ("bait" if d.get("bait") is Dictionary else "")
+	return "place" if d.get("place") is Dictionary else ("bait" if d.get("bait") is Dictionary or d.get("burst") is Dictionary else "")
 
 
 ## The tools and baits the player has with them, each once: worn first, then the pack.

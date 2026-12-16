@@ -91,6 +91,7 @@
   "cell": "q_cell",
   "evidence": "q_evidence",
   "health": 40,
+  "below": 0.25,
   "level": 0,
   "text": "@rt.lz2.detained",
   "do": [

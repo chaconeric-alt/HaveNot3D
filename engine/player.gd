@@ -139,6 +139,16 @@ func add_ammo(kind: String, n: int) -> bool:
 	return arms.add_ammo(kind, n)
 
 
+## Up to `n` of one kind of ammunition taken out of what is carried (not out of a loaded magazine): a Charge Leech
+## draining the cells. How many it got.
+func drain_ammo(kind: String, n: int) -> int:
+	var took: int = mini(n, int(ammo.get(kind, 0)))
+	if took > 0:
+		ammo[kind] = int(ammo[kind]) - took
+		Game.changed.emit()
+	return took
+
+
 ## The gun in hand has cooled down from its last shot.
 func ready_to_fire() -> bool:
 	return arms.cooled()
@@ -218,7 +228,7 @@ func hurt(amount: float, info: Dictionary = {}) -> void:
 		velocity.y += float(info.get("lift", 0.0))     # a blast's (SPEC.md 5.21): thrown up as well as back
 	LM.sound("hurt")
 	Game.changed.emit()
-	if hp <= 0.0 and Detention.takes(self, info):   # taken in rather than killed (a level's "detention")
+	if Detention.takes(self, info):                  # taken in rather than killed, or brought low (a level's "detention")
 		return
 	if hp <= 0.0:
 		hp = 0.0

@@ -59,6 +59,7 @@ func _tint(c: Color) -> void:
 	over.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	over.blend_mode = BaseMaterial3D.BLEND_MODE_MUL
 	over.albedo_color = c
+	a.rest_overlay = over                            # a hit's flash goes back to it, not to nothing
 	for m in a.meshes():
 		if m is MeshInstance3D:
 			(m as MeshInstance3D).material_overlay = over

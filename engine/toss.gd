@@ -1,7 +1,7 @@
 extends Node3D
 ## Toss - something the player throws, in the air: its model flies in an arc from the hand to where it will land (a
 ## metre and a half over the straight line at the top), turning over, and becomes a pickup lying there. A bait lures
-## as it lands (Bait). PlayerTools.throw starts one. SPEC.md 5.17.
+## as it lands (Bait); a burst goes off where it lands and is gone (Burst). PlayerTools.throw starts one. SPEC.md 5.17.
 class_name Toss
 
 const SPEED := 9.0                 # metres a second along the ground
@@ -37,6 +37,12 @@ func _physics_process(dt: float) -> void:
 	global_position = _from.lerp(_to, k) + Vector3(0, RISE * 4.0 * k * (1.0 - k), 0)
 	rotation.x = k * TAU
 	if k < 1.0:
+		return
+	var burst: Dictionary = LM.get_def("items", item).get("burst", {})
+	if not burst.is_empty():                         # it goes off where it lands, and is used up (Burst)
+		Burst.go(level, _to, item, burst)
+		Events.emit("item.thrown", {"item": item, "at": [snappedf(_to.x, 0.01), snappedf(_to.z, 0.01)]})
+		queue_free()
 		return
 	var n := level.spawn_thing({"item": item, "rest": true}, level.cell_of(_to))
 	if n != null:
