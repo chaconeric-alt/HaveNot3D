@@ -79,6 +79,7 @@ var lured: ActorLure              # drawn to a bait (Bait): added the first time
 var aloof: ActorAloof             # keeping its distance from the player ("aloof")
 var drain: ActorDrain             # draining the machines it clings to dark ("drains", its entry's "on")
 var spine: ActorSpine             # a long body that goes the way its front went ("spine"; on its skeleton)
+var treads: ActorTreads           # tracks that run as it goes ("treads"; on its skeleton)
 var afflictions: Afflictions      # burning, poisoned, stunned: added the first time it is
 var pace: ActorPace               # how often it thinks: every tick, or every few when far off and calm (always)
 var acts: ActorActivities         # what it does when it thinks: the first of its activities that takes the tick (always)

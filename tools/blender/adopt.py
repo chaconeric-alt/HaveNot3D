@@ -1,4 +1,4 @@
-"""adopt.py - take a rigged .glb made somewhere else (Tripo, Meshy, by hand) and give it clips.
+"""adopt.py - take a rigged .glb (or an .fbx, a Tripo game asset) made somewhere else (Tripo, Meshy, by hand) and give it clips.
 
     import adopt
     a = adopt.Adopted('actors/source/thing.glb', rename={'tripo::Root': 'root', ...})
@@ -17,7 +17,11 @@ class Adopted:
     def __init__(self, path, rename=None, world_axes=False):
         self.world_axes = world_axes
         bpy.ops.wm.read_factory_settings(use_empty=True)
-        bpy.ops.import_scene.gltf(filepath=path)
+        if path.lower().endswith('.fbx'):                 # Tripo's game assets come as FBX, their map beside it
+            bpy.ops.import_scene.fbx(filepath=path)
+            _find_maps(path)
+        else:
+            bpy.ops.import_scene.gltf(filepath=path)
         for o in list(bpy.data.objects):                 # importers leave a bone-shape sphere behind
             if o.type == 'MESH' and not o.vertex_groups and o.name.lower().startswith('icosphere'):
                 bpy.data.objects.remove(o)
@@ -187,6 +191,20 @@ class Adopted:
         for tr in ad.nla_tracks:
             tr.mute = False
         bpy.context.scene.frame_set(0)
+
+
+def _find_maps(path):
+    """An FBX names its maps by where Tripo wrote them; a map that is not there is looked for beside the FBX instead
+    (the one .jpg there, or the one whose name ends the same way)."""
+    import os, glob
+    here = os.path.dirname(os.path.abspath(path))
+    jpgs = sorted(glob.glob(os.path.join(here, '*.jpg')) + glob.glob(os.path.join(here, '*.png')))
+    for im in bpy.data.images:
+        if im.filepath and os.path.exists(bpy.path.abspath(im.filepath)):
+            continue
+        if len(jpgs) == 1:
+            im.filepath = jpgs[0]
+            im.reload()
 
 
 def plain_jpegs(path, quality=90, change=None, named=False):

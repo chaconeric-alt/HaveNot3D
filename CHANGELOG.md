@@ -2,6 +2,17 @@
 
 What changed and when, newest first. The reference for how things are now is `SPEC.md`; how to work on the code is `CLAUDE.md`.
 
+## 2026-12-17
+
+- **The simple Eggbot and the simple Dancer** (Eric, 17 Dec: "a MUCH simpler Eggbot generated as a Tripo gaming asset ... make it move a bit more as I imagine Eggbots actually moving ... the 'tank treads' appear to move driven by wheels ... When the Eggbot rotates, one tread stops and the other rotates the bot ... the top half of the egg should be its own object so the yellow eye can rotate like a tank turret", and "a simplified Dancer which, hopefully can perform the same excellent moves"; branch `eggbot-dancer`, on `playtest-16dec`).
+  - *The Eggbot* (`actors/eggbot_treads.glb`, `tools/blender/adopt_eggbot_treads.py` with `eggbot_treads_parts.py`; source `actors/source/eggbot_simple/`): 11,300 triangles and one 2K map, where the old one had 22,000 and three maps. Its 26 loose parts each follow one bone: the egg is cut across inside its utility belt (the seam hidden) and everything above, the eye, the box on its back and the aerials, is the turret; the pods rock on their suspension; each of the six hubs is a bone; the aerials bend along their length. Each pod has a belt of its own laid just outside its tread. Clips: idle (it looks about, the turret swinging one way and the other), walk (the hull hums, the pods rock, the aerials stream back), attack (rocks back, snaps forward, the turret kicks on its ring), hurt, die (over on its side, the turret popping off), startle, watch.
+  - *Treads* (`ActorTreads`, `engine/actor/treads.gd`, the def's `treads`; `engine/shaders/tread.gdshader`): each tick, how far each tread ran: ahead both alike, turning as it goes the inner one less; turning on the spot, the inner tread stands and the outer drives the body round it (the body moved round the stopped tread). The hubs turn and the belts' blocks roll by each side's distance.
+  - *The turret*: the Eggbot's def has `aim` (the `turret` bone, the shot from the eye, the hull turning at a third of its rate while it aims), so the eye tracks its target whichever way the hull is going; its idle, walk and watch clips turn the turret only while it is not aiming. Its `eye` is 0.95 m, where the model's is. Concourse B's hardliners wear it too; the kinds made from the old Eggbot (the Decanted, the Overseer, the Princess, the Eggernaut) keep theirs, without `aim` or `treads`.
+  - *The Dancer* (`actors/dancer_tripo.glb`, `adopt_dancer.py`; source `actors/source/dancer_simple/`): 8,900 triangles and one 2K map, where it had 24,000 and three maps. Rigged as before (tilt, body, blade, head), each of its 166 loose parts following one bone; the same clips. The old model's three extracted maps are gone.
+  - `adopt.py` reads a Tripo game asset's `.fbx` (its one map found beside it).
+  - Tests: the Listening Post's test drives an Eggbot (`perception_treads.gd`): its hubs turned by the distance over their radius, both treads running alike ahead and the belts rolling as many links, a quarter turn each way on the spot with the inner tread standing where it was and the body gone round it, and woken, its turret on the player before its hull.
+  - Full baseline: 55 runs, all passing.
+
 ## 2026-12-16
 
 - **The playtest of 16 Dec, evening: the Monoids at the keys, and Concourse B's frame rate** (branch `playtest-16dec`).

@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b47g2bxosq48g"
-path.s3tc="res://.godot/imported/dancer_tripo_futuristic_dagger_3d_model_basecolor.jpg-1aa0b09a411fa5677c90cef251427287.s3tc.ctex"
+uid="uid://bccjuj12uo2kp"
+path.s3tc="res://.godot/imported/eggbot_treads_eggbot_simple_basecolor.jpg-a8acb852acabba7aaef695398ad24230.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "226c1379778f7089c578ea97d39540af"
+"md5": "a084365d02f32d84cda095fd02e543cf"
 }
 
 [deps]
 
-source_file="res://actors/dancer_tripo_futuristic_dagger_3d_model_basecolor.jpg"
-dest_files=["res://.godot/imported/dancer_tripo_futuristic_dagger_3d_model_basecolor.jpg-1aa0b09a411fa5677c90cef251427287.s3tc.ctex"]
+source_file="res://actors/eggbot_treads_eggbot_simple_basecolor.jpg"
+dest_files=["res://.godot/imported/eggbot_treads_eggbot_simple_basecolor.jpg-a8acb852acabba7aaef695398ad24230.s3tc.ctex"]
 
 [params]
 

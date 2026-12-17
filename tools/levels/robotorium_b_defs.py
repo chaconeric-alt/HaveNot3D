@@ -60,6 +60,7 @@ def attack(base, i=0, **change):
 
 
 EGG = 'eggbot'
+OLD_EGG = dict(aim=None, treads=None)      # the kinds made from the old Eggbot's model: no turret, no treads that run
 CATCH = {"reach": 3.5, "cooldown": 8.0, "kinds": ["explosive"], "color": [1.0, 0.85, 0.4]}     # rockets and grenades back
 HURL = {"type": "hurl", "range": 18, "min_range": 4, "reach": 8, "windup": 0.8, "speed": 15, "damage": 20, "knock": 6,
         "cooldown": 7, "sound": "charge"}
@@ -102,11 +103,11 @@ ACTORS = {
     'rt_eggbot_b': like(EGG, name=W('name.eggbot'), faction='eggs', lounge=None,
                         barks=W('eggbot.barks'), catches=CATCH,
                         attacks=BASE[EGG]['attacks'] + [HURL]),
-    'rt_decanted': like(EGG, name=W('name.decanted'), model='actors/rt_decanted.glb', own_materials=None,
+    'rt_decanted': like(EGG, **OLD_EGG, eye=1.2, name=W('name.decanted'), model='actors/rt_decanted.glb', own_materials=None,
                         kit='robotorium', hp=100, faction='eggs',
                         barks=W('decanted.barks'), talk=talk('decanted'),
                         attacks=[attack(EGG, 0, damage=9, spread=3.6, say=[W('decanted.sorry')], say_chance=0.8)]),
-    'rt_overseer': like(EGG, name=W('name.overseer'), model='actors/rt_overseer.glb', own_materials=None,
+    'rt_overseer': like(EGG, **OLD_EGG, name=W('name.overseer'), model='actors/rt_overseer.glb', own_materials=None,
                         kit='robotorium', scale=3.0, radius=1.1, height=2.7, eye=2.4, hp=700,
                         field={"points": 250, "back": 6.0, "rate": 30, "takes": {"shock": 2.5, "energy": 2.0},
                                "color": [1.0, 0.45, 0.35]}, catches=CATCH,
@@ -118,10 +119,10 @@ ACTORS = {
                                  attack(EGG, 0, damage=14), dict(HURL, damage=30, knock=9, cooldown=5)],
                         drops=[{"item": "rt_manager_key", "chance": 1.0}, {"item": "rt_ray_emitter", "chance": 1.0},
                                {"item": "rt_points_40", "chance": 1.0}]),
-    'rt_egg_princess': like(EGG, name=W('name.princess'), model='actors/rt_egg_princess.glb', own_materials=None,
+    'rt_egg_princess': like(EGG, **OLD_EGG, name=W('name.princess'), model='actors/rt_egg_princess.glb', own_materials=None,
                             kit='robotorium', scale=2.4, radius=0.9, height=2.2, eye=1.9, hp=400,
                             faction='eggs', barks=W('princess.barks')),
-    'rt_eggernaut': like(EGG, name=W('name.eggernaut'), model='actors/rt_eggernaut.glb', own_materials=None,
+    'rt_eggernaut': like(EGG, **OLD_EGG, name=W('name.eggernaut'), model='actors/rt_eggernaut.glb', own_materials=None,
                          kit='robotorium', scale=1.0, radius=2.0, height=3.8, eye=3.4, center=1.9,
                          hp=3000, armor=0.5, speed=0, behavior='turret', turn=0.8, keep=None, mass=200, sight=60,
                          wake_sight=60, faction='eggs', call=80, barks=W('eggernaut.barks'),

@@ -8,7 +8,8 @@ extends SelfTestPart
 ## hides); a flyer under the gallery; where a monster goes when the player vanishes; how one startles; a call; going
 ## round a dead body or a desk with the player just behind it (`perception_furniture.gd`); a Chatterpillar's tail
 ## following its head round a corner, and straightening when it stands (`perception_spine.gd`); sleepers that stir as
-## the player comes near, measured as a spread (`perception_stir.gd`).
+## the player comes near, measured as a spread (`perception_stir.gd`); an Eggbot's treads running as it goes, round a
+## stopped one as it turns on the spot, and its turret on the player before its hull (`perception_treads.gd`).
 
 const NORTH := Vector2i(3, 4)        # a cell of the north gallery (storey 1)
 const SOUTH := Vector2i(3, 9)        # a cell of the south gallery, which only the lift reaches
@@ -17,6 +18,7 @@ const OFFICE := Vector2i(2, 1)       # the Office, on storey 1 over the Store
 
 const Furniture := preload("res://games/havenot/levels/perception_furniture.gd")   # going round a body or a desk
 const Spine := preload("res://games/havenot/levels/perception_spine.gd")           # a long body following its front
+const Treads := preload("res://games/havenot/levels/perception_treads.gd")         # tracks that run, a turret that turns
 const Stir := preload("res://games/havenot/levels/perception_stir.gd")             # sleepers stirring as the player comes
 
 
@@ -40,6 +42,7 @@ func run() -> void:
 	await Furniture.new(self).run()
 	await Spine.new(self).run()
 	await Stir.new(self).run()
+	await Treads.new(self).run()
 
 
 # ------------------------------------------------------------------ helpers

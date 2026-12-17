@@ -566,14 +566,16 @@
   "eggbot": {
    "name": "Eggbot",
    "robot": true,
-   "model": "actors/eggbot_tripo.glb",
+   "model": "actors/eggbot_treads.glb",
+   "aim": {"yaw_bone": "turret", "speed": 6.0, "body_turn": 0.35, "muzzle": [0, 0.48, 0.22], "aligned": 9, "keyed": ["idle", "walk", "watch"]},
+   "treads": {"wheels_l": ["wheel_l1", "wheel_l2", "wheel_l3"], "wheels_r": ["wheel_r1", "wheel_r2", "wheel_r3"], "belts": ["belt_l", "belt_r"], "gauge": 0.535, "wheel": 0.075, "link": 0.02785, "pivot": true},
    "hp": 80,
    "armor": 0.2,
    "speed": 4.6,
    "accel": 9,
    "radius": 0.7,
    "height": 1.7,
-   "eye": 1.2,
+   "eye": 0.95,
    "sight": 28,
    "behavior": "skirmisher",
    "keep": [

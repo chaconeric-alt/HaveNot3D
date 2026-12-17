@@ -2,20 +2,20 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dy755jjp37slk"
-path.s3tc="res://.godot/imported/dancer_tripo_futuristic_dagger_3d_model_normal.png-d2592425a60b3c18cc87ea70355a98b6.s3tc.ctex"
+uid="uid://d3j7qlp4ang53"
+path.s3tc="res://.godot/imported/dancer_tripo_dancer_simple_basecolor.jpg-186023ffbd154bb86aefc8d9e2a36806.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "9165657fc937b556349c7b85ee46fcbd"
+"md5": "499887205556d3b32c76e8ac62437e2c"
 }
 
 [deps]
 
-source_file="res://actors/dancer_tripo_futuristic_dagger_3d_model_normal.png"
-dest_files=["res://.godot/imported/dancer_tripo_futuristic_dagger_3d_model_normal.png-d2592425a60b3c18cc87ea70355a98b6.s3tc.ctex"]
+source_file="res://actors/dancer_tripo_dancer_simple_basecolor.jpg"
+dest_files=["res://.godot/imported/dancer_tripo_dancer_simple_basecolor.jpg-186023ffbd154bb86aefc8d9e2a36806.s3tc.ctex"]
 
 [params]
 
@@ -25,7 +25,7 @@ compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=1
+compress/normal_map=0
 compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1

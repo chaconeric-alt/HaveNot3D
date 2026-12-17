@@ -1,32 +1,59 @@
-"""The Dancer from Tripo (actors/source/dancer_tripo.glb): a tall thin spinning machine, a dagger balanced on its point,
-with a toothed ring for a waist and one red eye near the top.
+"""The Dancer: a tall thin spinning machine, a dagger balanced on its point, with a toothed ring for a waist and one red
+eye near the top. Eric's simpler Tripo game asset (16 Dec: "a simplified Dancer which, hopefully can perform the same
+excellent moves the current one does"; actors/source/dancer_simple/, 8,900 triangles and one 2K map, where the first
+model, actors/source/dancer_tripo.glb, was thinned to 24,000 with three maps).
     python3 adopt_dancer.py [preview]      writes actors/dancer_tripo.glb
-Axes: the eye faces -Y, +Z up; 0.99 tall, standing on its needle at the origin (the def scales it).
+Axes: the eye faces -Y, +Z up; 1 unit tall, standing on its needle at the origin (the def scales it).
 It came with no skeleton. This gives it:
     tilt            at the point of the needle: the whole thing leans and wobbles about it, like a top
     tilt > body     everything but the ring and the head; spins about the upright
     tilt > blade    the toothed ring and its spokes; spins much faster
     tilt > head     the eye and the spike over it; does NOT spin, so the eye can look at what it shoots
-Every vertex follows exactly one bone, by where it is. The engine's equalizer shader lights the red strips."""
+The mesh is in 166 loose parts; each follows one bone wholly, by where it is: the parts in the ring's plane that reach
+wider than its hub are the blade, those wholly above the shoulders the head, the rest the body. The engine's equalizer
+shader lights the red strips."""
 import sys, math, os
 import adopt
+import bmesh
+import eggbot_treads_parts as P
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-a = adopt.Adopted(os.path.join(ROOT, 'actors', 'source', 'dancer_tripo.glb'))
-a.decimate(0.42)
+a = adopt.Adopted(os.path.join(ROOT, 'actors', 'source', 'dancer_simple', 'dancer_simple.fbx'))
+RING = (0.53, 0.61)                                   # the ring's plane
+HEAD = 0.80                                           # what lies wholly above this is the head
+
+
+def by_part(mesh):
+    """Each vertex's bone, by the loose part it belongs to (keyed by where it is, rounded)."""
+    bm = bmesh.new()
+    bm.from_mesh(mesh.data)
+    bm.transform(mesh.matrix_world)
+    out = {}
+    for part in P.loose_parts(bm):
+        zs = [v.co.z for v in part]
+        wide = max(math.hypot(v.co.x, v.co.y) for v in part)
+        if RING[0] <= min(zs) and max(zs) <= RING[1] and wide > 0.1:
+            b = 'blade'
+        elif min(zs) >= HEAD:
+            b = 'head'
+        else:
+            b = 'body'
+        for v in part:
+            out[tuple(round(c, 5) for c in v.co)] = b
+    bm.free()
+    return out
+
+
+BONE = by_part(a.meshes[0])
 
 
 def assign(p, old):
-    if p[2] >= 0.79:
-        return 'head'
-    if 0.46 < p[2] < 0.585 and math.hypot(p[0], p[1]) > 0.085:
-        return 'blade'
-    return 'body'
+    return BONE.get(tuple(round(c, 5) for c in p), 'body')
 
 
 a.rerig([('tilt', None, (0, 0, 0), (0, 0, 0.25)), ('body', 'tilt', (0, 0, 0.25), (0, 0, 0.75)),
-         ('blade', 'tilt', (0, 0, 0.52), (0, 0, 0.6)), ('head', 'tilt', (0, 0, 0.79), (0, 0, 0.98))], assign)
+         ('blade', 'tilt', (0, 0, 0.53), (0, 0, 0.6)), ('head', 'tilt', (0, 0, HEAD), (0, 0, 0.98))], assign)
 print('vertices per bone:', a.counts)
 
 Z3 = (0, 0, 0)

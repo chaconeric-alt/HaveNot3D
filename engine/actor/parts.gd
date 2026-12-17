@@ -60,3 +60,5 @@ static func add_all(a: ActorCore) -> void:
 		a.add_part(ActorStir.new())
 	if a.d.get("spine") is Dictionary:              # a long body that follows its front (a skeleton modifier)
 		a.spine = ActorSpine.attach(a, LM.find_type(a.vis, "Skeleton3D") as Skeleton3D, a.d["spine"])
+	if a.d.get("treads") is Dictionary:             # tracks that run as it goes, round a stopped one as it turns (17 Dec)
+		a.treads = ActorTreads.attach(a, LM.find_type(a.vis, "Skeleton3D") as Skeleton3D, a.d["treads"])

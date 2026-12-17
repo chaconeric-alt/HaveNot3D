@@ -16,7 +16,7 @@ const ACTOR := ["relentless", "search", "call", "name", "model", "kit", "scale",
 	"footfall", "dormant_clip", "startle_time", "startle_text", "lounge", "climb", "aim", "screen", "gait", "bob", "swim",
 	"own_materials", "model_yaw", "model_y", "jelly", "tint", "field", "spots", "catches", "touch", "equalizer", "dance", "trail", "talk", "faction",
 	"sides", "split", "fears_light", "makes", "cloak", "drain", "stolen_item", "seals_doors", "regen", "rises", "steals", "avoids",
-	"aloof", "run", "spine", "fears", "drains", "watches", "keeps_step"]
+	"aloof", "run", "spine", "fears", "drains", "watches", "keeps_step", "treads"]
 const ITEM := ["name", "kind", "value", "amount", "ammo", "color", "weapon", "model", "kit", "scale", "glow", "sound",
 	"effects", "flag", "text", "trophy", "bulk", "wear", "capacity", "slots", "armor", "tier", "resist", "points", "place", "bait", "burst", "ammo_more", "meds", "fits", "mag",
 	"use", "verb", "doses", "grip"]
