@@ -249,16 +249,17 @@
    "faction": "compliance",
    "scale": 1.0,
    "talk": {
-    "greet": "@rt.off.drone.greet",
-    "idle": "@rt.off.drone.idle",
-    "hurt": "@rt.off.drone.hurt",
-    "open": "@rt.off.drone.open",
+    "greet": "@rt.b.off.reedu.greet",
+    "idle": "@rt.b.off.reedu.idle",
+    "hurt": "@rt.b.off.reedu.hurt",
+    "open": "@rt.b.off.reedu.open",
     "options": [
      {
-      "label": "@rt.off.drone.ask",
-      "result": "@rt.off.drone.ask_r"
+      "label": "@rt.b.off.reedu.ask",
+      "result": "@rt.b.off.reedu.ask_r"
      }
-    ]
+    ],
+    "kicker": "@rt.b.compliance.kicker"
    },
    "field": {
     "points": 40,
@@ -372,16 +373,17 @@
    ],
    "faction": "compliance",
    "talk": {
-    "greet": "@rt.off.mallwatch.greet",
-    "idle": "@rt.off.mallwatch.idle",
-    "hurt": "@rt.off.mallwatch.hurt",
-    "open": "@rt.off.mallwatch.open",
+    "greet": "@rt.b.off.enforcer.greet",
+    "idle": "@rt.b.off.enforcer.idle",
+    "hurt": "@rt.b.off.enforcer.hurt",
+    "open": "@rt.b.off.enforcer.open",
     "options": [
      {
-      "label": "@rt.off.mallwatch.ask",
-      "result": "@rt.off.mallwatch.ask_r"
+      "label": "@rt.b.off.enforcer.ask",
+      "result": "@rt.b.off.enforcer.ask_r"
      }
-    ]
+    ],
+    "kicker": "@rt.b.compliance.kicker"
    },
    "kit": "robotorium",
    "sides": {

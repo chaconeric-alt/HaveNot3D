@@ -54,6 +54,7 @@ const LEVEL_TALLY := ["name", "cross"]                           # a level's tal
 const TALLY_CROSS := ["at", "up", "down"]
 const SYSTEM := ["name", "states"]                               # the game's systems
 const LEVEL_THREAT := ["level", "cleared"]                        # a level's threat level (SPEC.md 5.26)
+const LEVEL_STIR := ["near", "near_chance", "close", "close_chance"]     # a level's sleepers stirring (SPEC.md 5.24)
 const CULLING := ["per_metre", "least", "most", "pickups", "actors", "margin", "occlusion"]     # what is not drawn (5.31)
 const THINKING := ["near", "far", "mid_every", "far_every"]     # how often far, calm monsters think (5.32)
 const LEVEL_WEAR := ["rect", "cells", "level", "burn", "water", "growth", "decay", "line", "spill"]     # a worn part of a level (4.14)
@@ -155,6 +156,9 @@ static func check_level(lv: Dictionary) -> Array:
 	for k in (lv["threat"] if lv.get("threat") is Dictionary else {}):
 		if not k in LEVEL_THREAT:
 			out.append("level '%s', its threat: %s" % [lv.get("id", "?"), unknown(k, LEVEL_THREAT)])
+	for k in (lv["stir"] if lv.get("stir") is Dictionary else {}):
+		if not k in LEVEL_STIR:
+			out.append("level '%s', its stir: %s" % [lv.get("id", "?"), unknown(k, LEVEL_STIR)])
 	for a in lv.get("wear", []):
 		for k in a:
 			if not k in LEVEL_WEAR:
@@ -252,7 +256,7 @@ static func undocumented(spec_text: String) -> Array:
 			said[w.get_string()] = true
 	var all: Array = WEAPON + ACTOR + ITEM + INSTALLATION + ENTRANCE + REGROW + THING + PIT + COLLAPSE + STAT + SKILL + ORIGIN + MUTATION + GIVES \
 		+ PROGRAMME + PROG_SPINE + PROG_ROOM + PROG_WING + PROG_LOCK + PURPOSE + PIECE + PROG_LIFTS + DANGER + LEVEL_SYSTEM + SYSTEM + SYSTEM_STATE \
-		+ PROG_LINK + PROG_RELEASE + LEVEL_TALLY + TALLY_CROSS + LEVEL_THREAT + LEVEL_WEAR + ITEM_ARMOR + CULLING + SchemaSettings.KEYS
+		+ PROG_LINK + PROG_RELEASE + LEVEL_TALLY + TALLY_CROSS + LEVEL_THREAT + LEVEL_STIR + LEVEL_WEAR + ITEM_ARMOR + CULLING + SchemaSettings.KEYS
 	for kind in THING_KINDS:
 		all += THING_KINDS[kind]
 	var out: Array = []

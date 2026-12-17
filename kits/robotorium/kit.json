@@ -687,6 +687,34 @@
    "ceiling": [],
    "wall_plain": "wall_rt_facade"
   },
+  "rt_ledge": {
+   "floor": [
+    [
+     "floor_grate",
+     3
+    ],
+    [
+     "floor_plate_a",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_rt_facade",
+     3
+    ],
+    [
+     "wall_rt_facade2",
+     2
+    ],
+    [
+     "wall_rt_facade3",
+     2
+    ]
+   ],
+   "ceiling": [],
+   "wall_plain": "wall_rt_facade"
+  },
   "rt_helipad": {
    "floor": [
     [

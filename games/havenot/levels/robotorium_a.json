@@ -24540,5 +24540,11 @@
    "spill": 0,
    "decay": 0.25
   }
- ]
+ ],
+ "stir": {
+  "near": 4.0,
+  "near_chance": 0.75,
+  "close": 2.5,
+  "close_chance": 0.8
+ }
 }

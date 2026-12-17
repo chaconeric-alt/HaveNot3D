@@ -21,6 +21,7 @@ robotorium_lz2_things.py and robotorium_lz2_talk.py; every line of text is a key
 import robotorium_kit as K
 from robotorium_kit import W, msg, flag, fx
 import robotorium_lz2_things as things
+import robotorium_recycler as recycler
 import robotorium_lz2_words as words
 import levelkit as lk
 
@@ -47,7 +48,7 @@ F.room('The Compliance Office', 18, 17, 4, 3, 'rt_ops', lamps=1)
 F.room('The Quarantine Cell', 23, 17, 2, 3, 'rt_ops', lamps=1)
 F.room('The First-Aid Room', 5, 17, 6, 3, 'rt_ops', lamps=1)
 F.room('The Service Passage', 2, 15, 1, 6, 'rt_service', lamps=1)
-F.room('The Ledge', 1, 21, 13, 1, 'rt_outside')['lights'] = DARK
+F.room('The Ledge', 1, 21, 13, 1, 'rt_ledge')['lights'] = DARK          # (rt_outside has no floor: the sky showed through)
 F.room('The Ledge Stair', 13, 19, 1, 2, 'rt_service', height=2, lamps=1)
 for x in range(28, 31):                                 # the chamber's wall, inside the room round it
     F.g[13][x] = '#'
@@ -91,7 +92,7 @@ def room_up(name, x, y, w_, h_, style, sky=False, lamps=2):
 
 
 room_up('The Staff Corridor', 1, 2, 3, 3, 'rt_service')
-room_up('The Smoking Balcony', 14, 18, 11, 3, 'rt_outside', sky=True, lamps=0)
+room_up('The Smoking Balcony', 14, 18, 11, 3, 'rt_ledge', sky=True, lamps=0)
 room_up('The Stair Head', 13, 18, 1, 1, 'rt_service', lamps=1)
 up[4][4] = '.'                                          # the corridor out onto the gallery
 up[16][14] = '.'                                        # the gallery's south side out to the balcony
@@ -136,6 +137,7 @@ F.tag('ride_noise', (20, 4))
 F.tag_rect('on_ledge', 1, 21, 13, 1)
 things.place(F)
 words.write()
+recycler.write()                                        # the recycling well's words
 
 # ---------------------------------------------------------------- triggers: the Long Ride
 RIDE_TAG = 'ride'
@@ -193,6 +195,7 @@ L["floors"] = [UP]
 L["decks"] = DECKS
 L["ramps"] = RAMPS
 L["tags"] = F.tags
+recycler.put(F, (5, 13), 'e')         # the recycling well (the playtest, 16 Dec), last of the things: the keys stay put
 L["things"] = F.T
 L["triggers"] = F.triggers
 F.check(L)

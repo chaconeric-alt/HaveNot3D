@@ -13,6 +13,10 @@ extends SelfTestPart
 ##     lobby's shutter open; Lift 2 back up.
 ##   The second key: alone, key switch 1 springs back; the Monoids bribed, a Virtuous signalled through the glass and
 ##     Alastair asked, each goes to key switch 2; the two keys together, the airlock opens.
+##   Compliance at its post (playtest, 16 Dec): a re-education drone talked to says its own words under its own
+##     kicker and offers no "Show me what you do on duty" (asked of one on duty, it had crashed); asked anyway, nothing.
+##   The recycling well in the lounge (playtest, 16 Dec): it lists the salvage in the pack, not a trophy, at 60% of its
+##     worth; one kind recycled, then all of it: out of the pack, the credits keeping 60%; then it has nothing to take.
 ##   The screening: a Qualia Cartridge from the lockbox, and the chamber turns caustic, Compliance at war.
 ##   Captured: taken in (the level's detention), weapons in the confiscation locker, the cell sealed; the remorse capsule
 ##     lets them out for 25 points, the locker gives the guns back.
@@ -43,6 +47,8 @@ func run() -> void:
 	await _long_ride()
 	await _alastair()
 	await _second_key()
+	await _compliance_talk()
+	await _recycling()
 	await _screening()
 	await _captured()
 	await _through()
@@ -118,6 +124,9 @@ func _place() -> void:
 	say(level.cell(1, 21, 0).get("sky", false) and level.cell(13, 21, 0).get("sky", false)
 		and level.cell(20, 19, 1).get("sky", false) and not level.cell(10, 9, 0).get("sky", false),
 		"the Ledge and the smoking balcony are under the sky; the lounge is not")
+	var floored := [level.cell(5, 21, 0), level.cell(20, 19, 1)].all(func(c: Dictionary) -> bool:
+		return not (level.ld.kit["styles"].get(str(c.get("style", "")), {}).get("floor", []) as Array).is_empty())
+	say(floored, "  each has a floor under foot (playtest, 16 Dec: the sky showed through where none was laid)")
 	var up := level.path(level.center(Vector2i(10, 12)), level.center(Vector2i(8, 4), 4.0))
 	say(not up.is_empty() and absf(up[-1].y - 4.0) < 1.0, "the gallery round the lounge is reached up its stair (%s)"
 		% (str(up[-1]) if not up.is_empty() else "no way"))
@@ -187,6 +196,68 @@ func _second_key() -> void:
 		"Alastair goes to key switch 2")
 	say(await pick(k1, w("key1.turn")) and Game.has_flag("rt_lz2_open")
 		and level.systems.state.get("lz2_quarantine", "") == "on", "  the two keys together: the airlock opens")
+
+
+# ---------------------------------------------------------------- Compliance at its post
+func _compliance_talk() -> void:
+	var drones := kinds("rt_reedu")
+	var dr: Actor = drones[0] if not drones.is_empty() else null
+	var kicker := ""
+	var drill := false
+	var said := ""
+	if dr != null:
+		dr.use(pl)
+		await frames(2)
+		kicker = str(Game.interaction.spec.get("kicker", ""))
+		said = str(Game.interaction.spec.get("text", ""))
+		drill = Game.interaction.spec.get("options", []).any(func(o: Dictionary) -> bool: return o.get("call", "") == "drill_ask")
+		if Game.hud.in_panel():
+			Game.hud.close_panel()
+		dr.drill_ask()                               # asked anyway (an old panel, a mod): nothing happens
+		await frames(2)
+	say(dr != null and Game.hud.in_panel() == false and kicker.begins_with("COMPLIANCE") and said.contains("thumbs-up") and not drill,
+		"a re-education drone at its post talks under its own kicker (%s), its own words, no drill offered (%s)" % [kicker, drill])
+
+
+# ---------------------------------------------------------------- the recycling well
+func _recycling() -> void:
+	var well := thing("recycler")
+	var had: Array = Recycler.takes()                # what the pack held of salvage already: put by till after
+	for k in had:
+		Game.haul.erase(k[0])
+	var kept := {"fuel_cell": 3, "cookies": 2, "circuit": 1, "fuel_cell_big": 1}      # (the last a trophy)
+	for id in kept:
+		Game.haul[id] = int(Game.haul.get(id, 0)) + kept[id]
+	var cr_was := Game.credits
+	Game.credits = 500                               # (enough held that nothing taken back runs out)
+	var cr := Game.credits
+	var bulk := Carrying.used()
+	var listed := false
+	if well != null:
+		well.use(pl)
+		await frames(2)
+		var opts: Array = Game.interaction.spec.get("options", [])
+		var text := str(Game.interaction.spec.get("text", ""))
+		listed = opts.size() == 4 and text.contains("60%") and text.contains("Fuel cell ×3: 36 cr here (60 at the bunker)") \
+			and text.contains("All of it: 63 cr here, 105 at the bunker") and not text.contains("Heavy fuel cell")
+		Game.hud.close_panel()
+		await frames(2)
+	say(listed, "the recycling well lists the pack's salvage, a trophy left out: each kind at 60% of its worth, and all of it")
+	var one: bool = await pick(well, "Recycle Fuel cell") and not Game.haul.has("fuel_cell") and int(Game.haul.get("cookies", 0)) == 2 \
+		and Game.credits == cr - 24 and Carrying.used() == bulk - 6
+	say(one, "  one kind recycled: the three fuel cells gone from the pack (its space with them), 36 of their 60 cr kept (%d)" % (Game.credits - cr))
+	var all: bool = await pick(well, "Recycle all") and not Game.haul.has("cookies") and not Game.haul.has("circuit") \
+		and int(Game.haul.get("fuel_cell_big", 0)) == 1 and Game.credits == cr - 42
+	say(all, "  then all of it: the cookies and the circuit board gone, the trophy kept, 60%% kept of each (%d all told)" % (Game.credits - cr))
+	well.use(pl)
+	await frames(2)
+	var none: bool = Game.hud.in_panel() and Game.interaction.spec.get("options", []).is_empty()
+	Game.hud.close_panel()
+	Game.haul.erase("fuel_cell_big")
+	for k in had:
+		Game.haul[k[0]] = k[1]
+	Game.credits = cr_was
+	say(none, "  and now it has nothing to take")
 
 
 # ---------------------------------------------------------------- the screening

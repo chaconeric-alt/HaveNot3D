@@ -5,7 +5,8 @@ extends Node
 ##    "riddles": [{"q": "..", "answers": ["..", ".."], "right": 0, "yes": "..", "no": ".."}], "prize": credits (once),
 ##    "drill_label": "..", "reach": 9, "drill_time": 8, "color": [r, g, b], "prompt": "..", "pages": {name: {...}}}
 ## The level may give one its own ("talk" on the thing), and "after": [{"when": flag, ...}] blocks lay changes over it
-## once their flag is set. Anything with attacks gets a last option that sends it to show what it does (drill_ask).
+## once their flag is set. Anything off duty with attacks gets a last option that sends it to show what it does
+## (drill_ask); a neutral on duty (Compliance at its post, Alastair at his lift) has no drill to show, so it is not asked.
 class_name ActorConversation
 
 var a: Actor
@@ -74,7 +75,7 @@ func use() -> void:
 		_riddle(t, spec)
 	for o in t.get("options", []):
 		spec["options"].append(o)
-	if not d.get("attacks", []).is_empty() and not a.e.has("talk"):
+	if a.od and not d.get("attacks", []).is_empty() and not a.e.has("talk"):
 		spec["options"].append({"label": t.get("drill_label", "Show me what you do on duty"), "call": "drill_ask", "close": true, "after": true})
 	if a.od:
 		a.od.attend()

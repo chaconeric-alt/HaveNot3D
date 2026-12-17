@@ -4036,6 +4036,32 @@
     "left": "pictures/rt_win_helix_left.png",
     "right": "pictures/rt_win_helix_right.png"
    }
+  },
+  {
+   "prop": "rt_recycler",
+   "at": [
+    13,
+    8
+   ],
+   "blocks": true,
+   "face": "e",
+   "tag": "recycler",
+   "use": {
+    "type": "recycle",
+    "rate": 0.6,
+    "prompt": "@rt.recycler.prompt",
+    "kicker": "@rt.recycler.kicker",
+    "title": "@rt.recycler.title",
+    "text": "@rt.recycler.text",
+    "line": "@rt.recycler.line",
+    "totals": "@rt.recycler.totals",
+    "all": "@rt.recycler.all",
+    "one": "@rt.recycler.one",
+    "more": "@rt.recycler.more",
+    "none": "@rt.recycler.none",
+    "done": "@rt.recycler.done"
+   },
+   "lit": true
   }
  ],
  "triggers": [

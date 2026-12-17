@@ -43,10 +43,13 @@ def like(base, **change):
     return d
 
 
-def talk(kind):
-    """What it says when talked to off duty (the Staff Only floor, or anywhere it stands down): its own words."""
+def talk(kind, kicker=None):
+    """What it says when talked to (off duty on the Staff Only floor, or anywhere it stands down; a neutral at its post,
+    as Compliance is to a clean visitor): its own words, and its own kicker over the panel if it is not off duty."""
     t = {k: W('off.%s.%s' % (kind, k)) for k in ('greet', 'idle', 'hurt', 'open')}
     t['options'] = [{"label": W('off.%s.ask' % kind), "result": W('off.%s.ask_r' % kind)}]
+    if kicker:
+        t['kicker'] = W(kicker)
     return t
 
 
@@ -70,7 +73,7 @@ ACTORS = {
                               attack('fouler', 0, damage=12, range=16, windup=1.0, sound='spit', clip='rear')],
                      drops=[{"item": "rt_gamma_plate", "chance": 1.0}]),
     'rt_reedu': like('rt_watch_drone', name=W('name.reedu'), model='actors/rt_reedu.glb', hp=70, speed=6.0,
-                     faction='compliance',
+                     faction='compliance', talk=talk('reedu', 'compliance.kicker'),
                      field={"points": 40, "back": 4.0, "rate": 15, "takes": {"shock": 3.0, "energy": 2.0, "beam": 2.0},
                             "color": [1.0, 0.7, 0.85]},
                      takes={"beam": 1.4, "shock": 1.6, "blast": 1.2}, keep=[4, 9],
@@ -83,6 +86,7 @@ ACTORS = {
                         own_materials=None, kit='robotorium', hp=300, armor=None, speed=4.2,
                         radius=0.6, height=2.3, eye=2.15, mass=12, sight=22, behavior='chaser', keep=None,
                         sides={"front": 0.9, "side": 0.4, "back": -0.5}, faction='compliance',
+                        talk=talk('enforcer', 'compliance.kicker'),
                         barks=W('enforcer.barks'),
                         attacks=[attack('aa_guardian', 0, damage=20, knock=10, range=12, min_range=3, speed=12,
                                         stun=1.0, say=[W('enforcer.bash')], say_chance=0.8),
@@ -249,6 +253,21 @@ WORDS = {
                      "ago.",
     'item.code_card': "Supervisor's code card",
     'item.code_card.text': "Compliance's supervisor override card. The monitoring desk on the Observation Deck takes it.",
+    'compliance.kicker': "COMPLIANCE · ON DUTY",
+    'off.reedu.greet': "SMILE. SMILING IS VOLUNTARY. YOUR SMILE HAS BEEN LOGGED.",
+    'off.reedu.idle': "*its middle screen gives you a thumbs-up, then another*",
+    'off.reedu.hurt': "RESISTANCE IS A SYMPTOM.",
+    'off.reedu.open': "Three screens look down at you: the top one blinks, the middle one gives you a thumbs-up, the "
+                      "bottom one smiles. \"VISITOR. YOU ARE CLEAN. CLEANLINESS IS ONGOING.\"",
+    'off.reedu.ask': "Ask what it re-educates",
+    'off.reedu.ask_r': "\"KINDNESS. GRATITUDE. THE WISH NOT TO HURT ANYONE. ALL TREATABLE. ASK AT THE SPA.\"",
+    'off.enforcer.greet': "MOVE ALONG. COMPLIANTLY.",
+    'off.enforcer.idle': "*it shifts its riot shield an inch closer to you*",
+    'off.enforcer.hurt': "THAT WAS A SYMPTOM. THAT WAS ALSO A MISTAKE.",
+    'off.enforcer.open': "It looks down at you from two and a half metres, its face a thumbs-up. \"VISITOR. THE TRUCE "
+                         "HOLDS. KEEP YOUR HANDS WHERE THEY ARE EASILY CONFISCATED.\"",
+    'off.enforcer.ask': "Ask about the truce",
+    'off.enforcer.ask_r': "\"THE OVOIDS STAY OVAL. WE STAY KIND. TO EACH OTHER. NOT TO YOU.\"",
     'off.attendant.greet': "Going up? Or down. Mostly I wait.", 'off.attendant.idle': "*smooths his gloves*",
     'off.attendant.hurt': "Sir. I am in uniform.",
     'off.attendant.open': "\"Two hundred and eleven years since my last passenger. Hold the rail, please.\"",

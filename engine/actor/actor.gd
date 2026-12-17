@@ -337,9 +337,10 @@ func drill_end() -> void:
 		od.drill_end()
 
 
-## The panel's "Show me what you do on duty".
+## The panel's "Show me what you do on duty" (only off duty: ActorConversation offers it then).
 func drill_ask() -> void:
-	od.drill_ask()
+	if od:
+		od.drill_ask()
 
 
 ## Has it put it back where it was (the self-test moves it there itself).

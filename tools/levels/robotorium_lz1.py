@@ -23,6 +23,7 @@ The ride up from the Ground Floor plays the "lift_ride" show; the ride down, "li
 import robotorium_kit as K
 from robotorium_kit import W, msg, flag, fx
 import robotorium_lz1_things as things
+import robotorium_recycler as recycler
 import robotorium_showcase_windows as showcases
 
 F = K.Floor(36, 21)
@@ -77,6 +78,7 @@ F.tag('jingle', (17, 10))                                              # the Gre
 F.tag('break_door', (6, 8))                                            # HUMAN ON PREMISES: heard at the Break Room
 F.tag('pa', (15, 9))
 things.place(F)
+recycler.write()                                        # the recycling well's words
 showcases.place(F, showcases.LZ1)                                      # the mall's showcase windows (Eric, 12 Dec)
 
 # ---------------------------------------------------------------- triggers
@@ -88,6 +90,8 @@ F.trigger({"type": "enter", "name": "c_watch"}, [flag('rt_lz1_dragged'), fx('sou
           msg(W('c.drag', 'lz1'), 'warn')], once=True)
 F.trigger({"type": "flag", "name": "rt_lz1_a_open"}, [fx('sound', id='rt_rumble'),
           fx('message', text=W('pa.a_open', 'lz1'), kind='broadcast', sound='rt_chime', delay=2.5)], once=True)
+
+recycler.put(F, (13, 8), 'e')         # the recycling well (the playtest, 16 Dec), last of the things: the keys stay put
 
 L["legend"] = dict(F.legend)
 L["map"] = K.lk.rows(F.g)

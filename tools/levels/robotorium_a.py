@@ -151,7 +151,8 @@ def write(F, L, wear):
     L["things"] = F.T
     L["triggers"] = F.triggers
     L["wear"] = wear
-    F.check(L)
+    L["stir"] = {"near": 4.0, "near_chance": 0.75, "close": 2.5, "close_chance": 0.8}    # sleepers stir as the player
+    F.check(L)                                            # comes near (the playtest, 16 Dec: killing them was unsporting)
     K.lk.write(L, ensure_ascii=False)
     print('\n'.join(L["map"]))
     print('wrote robotorium_a: %d things, %d rooms' % (len(F.T), len(F.rooms)))

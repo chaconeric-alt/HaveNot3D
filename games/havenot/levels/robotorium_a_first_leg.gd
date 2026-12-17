@@ -3,9 +3,11 @@ extends RefCounted
 ## first leg of concourse A -- to the central plaza -- be deserted of active monsters ... Shooting activates everyone --
 ## but if the player walks, then they can collect treasure and move through the area without being attacked"), checked
 ## by robotorium_a_round2.gd before anything else is played:
-##   - walked from end to end down the arcade, nothing wakes: the first leg's two vents stay shut, the first two waves'
-##     pods shut on their sleeping robots, and the roaches out in the arcade and in the Mart hang on the ceiling;
-##   - a blow with the Loss Prevention baton rouses nobody;
+##   - walked from end to end down the arcade's middle, past some sleepers and under others: since the playtest of 16 Dec
+##     the level's sleepers stir as the player comes near (its `stir`, ActorStir), so what woke is only what the walk
+##     came within `near` of, and everything it kept further from sleeps on; the first leg's two vents stay shut, the
+##     first two waves' pods shut on their sleeping robots, and the roaches the walk kept away from hang on the ceiling;
+##   - a blow with the Loss Prevention baton rouses nobody (nobody asleep as it is swung is awake after);
 ##   - one shot, and the first leg wakes at once: the roaches drop from the ceiling, the pods open and their robots come
 ##     out, the vents are flung up and what lay under them comes out.
 ## What woke is put down after, for the rest of the floor's checks.
@@ -25,25 +27,33 @@ func run() -> void:
 	var vents: Array = ["floor_vent_1", "floor_vent_2"].map(func(v: String) -> Prop: return t.thing(v) as Prop)
 	var pods: Array = t.level.get_children().filter(func(n: Node) -> bool: return n is Station and str((n as Station).e.get("tag", "")) in ["pods_w1", "pods_w2"])
 	var up := _of(["customers_w", "mart_roaches"])
+	var near := float(t.level.data.get("stir", {}).get("near", 0.0))
+	var closest := {}                                # each sleeper: the nearest the walk came to it
 	for x in range(4, 30, 2):                        # walked down the arcade to the Court's edge
 		t.go(Vector2i(x, 15))
-		await t.frames(8)
+		for f in 8:
+			await t.frames(1)
+			_nearest(sleepers, closest)
 	await t.frames(40)
-	var awake: Array = sleepers.filter(func(a: Actor) -> bool: return a.awake).map(func(a: Actor) -> String: return str(a.e.get("tag", "")))
+	var awake: Array = sleepers.filter(func(a: Actor) -> bool: return a.awake)
+	var came_near: Array = sleepers.filter(func(a: Actor) -> bool: return float(closest.get(a, INF)) <= near)
+	var stirred_right: bool = awake.all(func(a: Actor) -> bool: return came_near.has(a))
 	var shut: bool = vents.all(func(v: Prop) -> bool: return v != null and not v.remember().get("open", false)) \
 		and _of(["floor_vent_1_out", "floor_vent_2_out"]).is_empty()
 	var pods_shut: bool = pods.size() == 4 and pods.all(func(s: Station) -> bool: return s.open_amount() < 0.1 and s.bot != null and not s.bot.awake)
-	var hung: bool = up.size() >= 4 and up.all(func(a: Actor) -> bool: return a.surf == 2)
-	t.say(sleepers.size() > 20 and awake.is_empty() and shut and pods_shut and hung,
-		"Concourse A's first leg, walked through to the Court: %d sleepers and none woken (%s), its vents shut (%s), its four pods shut (%s), %d roaches on the ceiling (%s)" % [
-			sleepers.size(), awake, shut, pods_shut, up.size(), hung])
+	var hung: bool = up.size() >= 4 and up.filter(func(a: Actor) -> bool: return not came_near.has(a)).all(func(a: Actor) -> bool: return a.surf == 2)
+	t.say(sleepers.size() > 20 and near > 0.0 and stirred_right and awake.size() < sleepers.size() - 15 and shut and pods_shut and hung,
+		"Concourse A's first leg, walked down the middle to the Court: of %d sleepers the walk came within %.0f m of %d, and %d woke, all of those (%s); the rest sleep on, its vents shut (%s), its four pods shut (%s), the roaches it kept from on the ceiling (%s)" % [
+			sleepers.size(), near, came_near.size(), awake.size(), stirred_right, shut, pods_shut, hung])
 	pl.give_weapon("rt_baton")
 	pl.equip(pl.weapons.find("rt_baton"))
 	t.go(Vector2i(10, 15))
 	await t.frames(20)
+	var asleep_then: Array = sleepers.filter(func(a: Actor) -> bool: return is_instance_valid(a) and not a.dead and not a.awake)
 	pl.fire()
 	await t.frames(60)
-	var blow_quiet: bool = not Game.has_flag("rt_a_roused") and sleepers.all(func(a: Actor) -> bool: return not a.awake)
+	var blow_quiet: bool = not Game.has_flag("rt_a_roused") and asleep_then.size() > 15 \
+		and asleep_then.all(func(a: Actor) -> bool: return not is_instance_valid(a) or a.dead or not a.awake)
 	pl.equip(pl.weapons.find("handgun"))
 	await t.frames(10)
 	t.look_at(pl.global_position + Vector3(0, 30, 0.1))
@@ -67,6 +77,14 @@ func run() -> void:
 		a.hurt(1.0e9, {"type": "test"})
 	await t.frames(30)
 	pl.hp = pl.max_hp
+
+
+## Each sleeper's nearest yet to the player (as ActorStir measures it: its eye, their middle).
+func _nearest(sleepers: Array, closest: Dictionary) -> void:
+	var p := pl.global_position + Vector3(0, ActorStir.MIDDLE, 0)
+	for a in sleepers:
+		if is_instance_valid(a) and not (a as Actor).dead:
+			closest[a] = minf(float(closest.get(a, INF)), (a as Actor).eye().distance_to(p))
 
 
 ## The tags the first loud shot wakes (its trigger in the level's data).

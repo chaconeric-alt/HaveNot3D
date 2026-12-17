@@ -29,8 +29,12 @@ NEWER_MORE = {'port_liberty': [(('pl_atrium', 'pl_affections', 'pl_salon', 'pl_g
 # the Robotorium's latest wing (16 Dec), after every wing before it, so adding it moved nothing: Landing Zone 2's and
 # Concourse B's pieces and Concourse A's hole in the roof, and the monsters and things of defs/robotorium_b.json
 LZ2B = ('rt_cocoon', 'rt_key_switch', 'rt_roof_hole', 'rt_catwalk_fallen', 'rt_walk_broken')
+# then the playtest of 16 Dec's: the landing zones' recycling well, in a room of the Ledge's new style (rt_ledge)
+PLAYTEST_16 = ('rt_recycler',)
 LAST = {'robotorium': [(('rt_ops', 'rt_cooling', 'rt_machine', 'rt_boutique', 'rt_atrium'), lambda n: n in LZ2B,
-                        'robotorium_b.json')]}
+                        'robotorium_b.json'),
+                       (('rt_ledge',), lambda n: n in PLAYTEST_16, None)]}
+NEW_STYLES = {'robotorium': ('rt_ledge',)}      # styles a kit took in after its first wing was laid: kept out of it
 WING_OF = {}                    # a monster's or thing's id -> the further wing it stands in (from NEWER_MORE's defs files)
 # a late kit's wings after its first, after every other wing: the styles and the pieces each took in since its first
 # was laid, so the first moved nothing: the Robotorium's shop fixtures and shop styles (9 Dec), then the shops' wreckage
@@ -64,7 +68,8 @@ def first_wings(kits):
 
 
 def later_styles(k):
-    return [st for (styles, _) in MORE.get(k, []) for st in styles] + [st for (styles, _, _) in NEWER_MORE.get(k, []) for st in styles]
+    return [st for (styles, _) in MORE.get(k, []) for st in styles] + [st for (styles, _, _) in NEWER_MORE.get(k, []) for st in styles] \
+        + list(NEW_STYLES.get(k, ()))
 
 
 def in_later_wing(k, n):

@@ -41,6 +41,7 @@ var playing := false
 var over := false
 var effects := EffectRegistry.new()     # effect type -> handler: the one place that says what each effect does
 var _prop_uses := PropUses.new()        # held here: the registry's handlers do not keep their owners alive
+var _recycler := Recycler.new()         # a recycling well's (a prop's use "recycle"), held here for the same reason
 var _gates := OptionGates.new()
 var interaction := Interaction.new()    # the rules of panels, and what has been used (engine/interaction.gd)
 var run_log := RunLog.new()             # what was said and what happened on this expedition (L: HudScreens.run_log)
@@ -239,6 +240,7 @@ func _register_effects() -> void:
 	effects.register("travel", func(ef: Dictionary, _c: Dictionary) -> void: travel_requested.emit(str(ef.get("level", "")), str(ef.get("arrive", "")), str(ef.get("show", ""))))
 	effects.register("pass_time", func(ef: Dictionary, _c: Dictionary) -> void: State.pass_days(int(ef.get("days", 1))))
 	_prop_uses.register(effects)
+	_recycler.register(effects)                       # use:recycle: a recycling well, salvage out of the pack for a part of its worth
 	_gates.register(effects)
 	Conditions.register(effects)                      # afflict, clear: the player's conditions (Port Liberty's chemicals)
 	HomeStaff.register(effects)                       # recruit, dose: the bunker's staff, and doses given
