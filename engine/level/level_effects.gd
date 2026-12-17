@@ -109,16 +109,22 @@ func temper(ef: Dictionary, _ctx: Dictionary) -> void:
 				a.stand_down()
 
 
-## "park": the actors with that tag go to the first cell of "at" (a tag) and stand down there for good.
+## "park": the actors with that tag go to the cells of "at" (a tag), each to the next, and stand down there for good;
+## with "face", "clip" or "then", what they do when they get there, together (ParkErrand).
 func park(ef: Dictionary, _ctx: Dictionary) -> void:
 	var cells: Array = level.tags.get(str(ef.get("at", "")), [])
 	if cells.is_empty():
 		return
 	var i := 0
+	var sent: Array = []
 	for a in _tagged(ef):                            # each to a cell of its own, the cells in turn (two Arachnos on one
-		if a is Actor and is_instance_valid(a):      # spot shoved each other about)
+		if a is Actor and is_instance_valid(a) and not (a as Actor).dead:      # spot shoved each other about)
 			a.park(level.center(cells[i % cells.size()], (a as Actor).global_position.y))
 			i += 1
+			if (a as Actor).od != null:
+				sent.append(a)
+	if ParkErrand.wanted(ef) and not sent.is_empty():
+		level.add_child(ParkErrand.new(level, ef, sent))
 
 
 ## Actors with that tag drop their power field for "down" seconds (ActorField): a taunt that gets under its shell.

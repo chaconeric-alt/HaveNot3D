@@ -50,7 +50,7 @@ room('The West Service Passage', 1, 1, 1, 10, 'rt_service', lamps=2)
 room('B1 Qualia Incorporated', 3, 3, 11, 7, 'rt_boutique', height=2, lamps=3)
 room('B3 The Electric Sheep Dispensary', 15, 3, 6, 7, 'rt_store_soft', lamps=2)
 room('B4 The Re-enforcement Spa', 22, 3, 13, 7, 'rt_ops', lamps=3)
-room('B5 The Decanter Floor', 36, 3, 7, 7, 'rt_machine', 3, lamps=2)
+decanter = room('B5 The Decanter Floor', 36, 3, 7, 7, 'rt_machine', 3, lamps=2)
 room('B5 The Atrium', 44, 3, 8, 7, 'rt_atrium', 3, height=2, lamps=2)
 room("The Princess's Boudoir", 53, 3, 4, 3, 'rt_boutique', 3, lamps=1)
 room("The Overseer's Office", 53, 7, 4, 3, 'rt_core', 3, lamps=1)
@@ -58,10 +58,12 @@ room('The Promenade (west)', 1, 11, 31, 6, 'rt_atrium', 2, height=2, lamps=6)
 room('The Promenade (east)', 32, 11, 31, 6, 'rt_atrium', 3, height=2, lamps=6)
 room('B2 The Creatorium', 2, 18, 12, 8, 'rt_store_soft', lamps=3)
 room('B7 The Gross-Out Gallery', 15, 18, 13, 8, 'rt_cooling', lamps=3)
-room('B6 Rise & Grind', 29, 18, 12, 8, 'rt_machine', 3, lamps=3)
+grind = room('B6 Rise & Grind', 29, 18, 12, 8, 'rt_machine', 3, lamps=3)
 room('The Re-Alignment Desk', 42, 18, 5, 8, 'rt_ops', 3, lamps=2)
 room('B8 The Dance Studio', 48, 18, 14, 10, 'rt_store', 3, height=2, lamps=4)
 room('The South Rim Walk', 2, 27, 45, 1, 'rt_service', lamps=6)
+for r in (decanter, grind):                             # their truss ceiling is a lamp in every other cell: some
+    r['lights']['shadows'] = False                      # ninety-seven shadows, past the 64 places the game keeps
 for x in range(59, 62):                                 # the back office's wall, inside the studio
     F.g[25][x] = '#'
 F.g[26][58] = '#'

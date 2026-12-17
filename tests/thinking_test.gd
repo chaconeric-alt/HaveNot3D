@@ -2,8 +2,9 @@ extends SelfTestPart
 ## How often monsters think (ActorPace). Every tick near the camera, or with anything going on (aware of someone,
 ## fighting, stunned, climbing, falling, a thief, a bait, a hail, keeping its distance, a burn); far off and calm, every
 ## few ticks with the time between, its animation advanced with its thoughts rather than by Godot every frame; and every
-## tick, its animation Godot's again, with Debug.think_always (--thinking=all). Near the end of the standard parts: it
-## waits a few frames, which would shift every fight after it. It puts the switch back as it found it.
+## tick, its animation Godot's again, with Debug.think_always (--thinking=all). A monster with no animation (a kiosk or a
+## greeter on its stand: calm now that having nobody to fight is calm) has none to play by hand. Near the end of the
+## standard parts: it waits a few frames, which would shift every fight after it. It puts the switch back as it found it.
 
 
 func run() -> void:
@@ -20,10 +21,14 @@ func run() -> void:
 	groups = _groups(s)
 	# Only those far (or near) and calm both before and after the wait: one that has just calmed down, or just come
 	# within 20 m, may not have had its tick yet (GitHub, 12 Dec: the Works failed it there, with two far, not here).
-	var still_far: Array = groups[1].filter(func(a): return far.has(a))
-	var still_near: Array = groups[0].filter(func(a): return near.has(a))
+	# (One with no animation at all, a kiosk or a greeter on its stand, has none to play either way.)
+	var still_far: Array = groups[1].filter(func(a): return far.has(a) and a.anim != null)
+	var still_near: Array = groups[0].filter(func(a): return near.has(a) and a.anim != null)
+	var still: int = groups[0].filter(func(a): return near.has(a) and a.anim == null).size() \
+		+ groups[1].filter(func(a): return far.has(a) and a.anim == null).size()
 	say(still_far.all(func(a): return _by_hand(a)) and still_near.all(func(a): return not _by_hand(a)),
-		"a far, calm one's animation plays with its thoughts, a near one's every frame (%d far, %d near)" % [still_far.size(), still_near.size()])
+		"a far, calm one's animation plays with its thoughts, a near one's every frame (%d far, %d near; %d with no animation)"
+		% [still_far.size(), still_near.size(), still])
 	var was := Debug.think_always
 	Debug.think_always = true
 	await frames(int(s["far_every"]) + 1)

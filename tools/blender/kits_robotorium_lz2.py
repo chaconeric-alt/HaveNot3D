@@ -53,18 +53,23 @@ def cocoon():
 
 
 def key_switch():
-    """A brass post 1.1 m tall with the key in a lit collar on top and a handle each side; its front is -Y."""
+    """A brass post 1.1 m tall with the key in a lit collar on top and a handle each side; its front is -Y. The key is
+    an object of its own, 'key', turned a quarter round when the switch is (the `open` effect: its `parts`): a lit bar
+    standing upright that lies flat once turned, so the turn is seen across the room (Eric, 16 Dec: it "wasn't clear
+    that they had")."""
     m = Mesh('rt_key_switch')
     m.cyl(0.22, 0.08, at=(0, 0, 0.04), mat='rt_steel', seg=16)
     m.cyl(0.09, 0.95, at=(0, 0, 0.5), mat='brass', seg=12)
     m.box((0.34, 0.26, 0.22), at=(0, 0, 1.0), mat='brass', bevel=0.03)
     m.cyl(0.08, 0.03, at=(0, -0.14, 1.02), rot=(90, 0, 0), mat='glow_cyan', seg=16)
-    m.box((0.03, 0.06, 0.16), at=(0, -0.18, 1.02), mat='rt_steel')            # the key in it
-    m.box((0.12, 0.03, 0.04), at=(0, -0.2, 1.1), mat='rt_steel')
     for x in (-0.24, 0.24):                                                   # the handles
         m.tube([(x * 0.7, 0, 0.92), (x, 0, 0.92), (x, 0, 1.12), (x * 0.7, 0, 1.12)], 0.02, mat='rt_steel', seg=6)
-    return dict(objects=[m.to_object()], meta=dict(type='prop', name='Key Switch', blocks=False,
-                                                    solid=[0.5, 1.2, 0.4]))
+    k = Mesh('key')                                                           # the key in it: a lit bar standing upright,
+    k.box((0.075, 0.035, 0.26), at=(0, -0.19, 1.02), mat='glow_amber')        # turned, it lies flat
+    k.box((0.085, 0.02, 0.05), at=(0, -0.21, 1.02), mat='rt_steel')
+    return dict(objects=[m.to_object(), k.to_object(origin=(0, -0.18, 1.02))],
+                meta=dict(type='prop', name='Key Switch', blocks=False, solid=[0.5, 1.2, 0.4], time=0.3,
+                          parts={'key': dict(rot_axis=(0, 1, 0), rot_deg=90)}))      # about the key's length: clockwise, seen from the front
 
 
 def recycler():

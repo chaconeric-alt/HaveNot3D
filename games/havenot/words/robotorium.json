@@ -2019,9 +2019,9 @@
  "rt.lz2.monoids.open": "\"Do you mind? This is a smoking balcony. We are smoking. On it.\"",
  "rt.lz2.monoids.view": "Ask about the view",
  "rt.lz2.monoids.view_r": "\"Those lights across the plate? Platinum Lounge. The safe in there's never been opened. Nobody's ever been bothered.\"",
- "rt.lz2.monoids.bribe_pts": "Bribe them to turn the second key (20 Reward Points)",
+ "rt.lz2.monoids.bribe_pts": "Bribe them to turn the keys (20 Reward Points)",
  "rt.lz2.monoids.bribe_sticks": "Bribe them with the coolant sticks",
- "rt.lz2.monoids.bribe_r": "\"Fine. The one in the glass? I'm not running.\" One of them flicks its stub over the rail and saunters off, looking at your shoes.",
+ "rt.lz2.monoids.bribe_r": "\"Fine. Both keys. You'd only turn yours wrong.\" They flick their stubs over the rail and saunter off down the stair, one to each key switch, looking at your shoes.",
  "rt.lz2.monoids.poor": "\"Twenty. Points. Not twenty of whatever that is.\"",
  "rt.lz2.monoids.leave": "Leave",
  "rt.lz2.monoids.leave_r": "\"Shut the door. You're letting the outside in.\"",
@@ -2435,5 +2435,7 @@
  "rt.recycler.one": "Recycle %s ×%d: keep %d cr",
  "rt.recycler.more": "More salvage...",
  "rt.recycler.none": "The well hums at you. Nothing in your pack is salvage it takes: no trophies, nothing worth nothing, no weapons, no gear.",
- "rt.recycler.done": "The well takes %s with a sound like a sigh: %d cr kept of %d."
+ "rt.recycler.done": "The well takes %s with a sound like a sigh: %d cr kept of %d.",
+ "rt.lz2.monoids.count": "On one. One.",
+ "rt.lz2.monoids.turned": "The Monoids turn both keys at once. Somewhere a bolt the size of a leg slides back. AIRLOCK OPEN."
 }

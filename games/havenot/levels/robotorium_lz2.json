@@ -969,6 +969,16 @@
     11
    ]
   ],
+  "key_spots": [
+   [
+    28,
+    11
+   ],
+   [
+    30,
+    11
+   ]
+  ],
   "ride_noise": [
    [
     20,
@@ -2275,6 +2285,14 @@
       "label": "@rt.lz2.key1.turn",
       "effects": [
        {
+        "type": "open",
+        "tag": "key1"
+       },
+       {
+        "type": "open",
+        "tag": "key2"
+       },
+       {
         "type": "flag",
         "name": "rt_lz2_open"
        },
@@ -3224,19 +3242,71 @@
       "effects": [
        {
         "type": "flag",
-        "name": "rt_lz2_k2_monoid"
+        "name": "rt_lz2_bribed"
        },
        {
         "type": "park",
         "tag": "smoker",
-        "at": "key2_spot"
+        "at": "key_spots",
+        "face": [
+         "key1",
+         "key2"
+        ],
+        "stand": 0.85,
+        "clip": "turnkey",
+        "say": "@rt.lz2.monoids.count",
+        "then": [
+         {
+          "type": "open",
+          "tag": "key1",
+          "delay": 1.3
+         },
+         {
+          "type": "open",
+          "tag": "key2",
+          "delay": 1.3
+         },
+         {
+          "type": "flag",
+          "name": "rt_lz2_open",
+          "delay": 1.7
+         },
+         {
+          "type": "system",
+          "system": "lz2_quarantine",
+          "to": "on",
+          "delay": 1.7
+         },
+         {
+          "type": "sound",
+          "id": "door_heavy",
+          "delay": 1.7
+         },
+         {
+          "type": "sign",
+          "tag": "airlock_sign",
+          "text": "@rt.lz2.sign.airlock_open",
+          "delay": 1.7
+         },
+         {
+          "type": "flag",
+          "name": "rt_lz2_k2_monoid",
+          "delay": 1.7
+         },
+         {
+          "type": "message",
+          "text": "@rt.lz2.monoids.turned",
+          "kind": "good",
+          "delay": 1.7
+         }
+        ]
        }
       ],
       "result": "@rt.lz2.monoids.bribe_r",
       "points": 20,
       "missing": "@rt.lz2.monoids.poor",
       "unless": [
-       "rt_lz2_k2_monoid",
+       "rt_lz2_bribed",
        "rt_lz2_open"
       ],
       "close": true
@@ -3250,18 +3320,70 @@
        },
        {
         "type": "flag",
-        "name": "rt_lz2_k2_monoid"
+        "name": "rt_lz2_bribed"
        },
        {
         "type": "park",
         "tag": "smoker",
-        "at": "key2_spot"
+        "at": "key_spots",
+        "face": [
+         "key1",
+         "key2"
+        ],
+        "stand": 0.85,
+        "clip": "turnkey",
+        "say": "@rt.lz2.monoids.count",
+        "then": [
+         {
+          "type": "open",
+          "tag": "key1",
+          "delay": 1.3
+         },
+         {
+          "type": "open",
+          "tag": "key2",
+          "delay": 1.3
+         },
+         {
+          "type": "flag",
+          "name": "rt_lz2_open",
+          "delay": 1.7
+         },
+         {
+          "type": "system",
+          "system": "lz2_quarantine",
+          "to": "on",
+          "delay": 1.7
+         },
+         {
+          "type": "sound",
+          "id": "door_heavy",
+          "delay": 1.7
+         },
+         {
+          "type": "sign",
+          "tag": "airlock_sign",
+          "text": "@rt.lz2.sign.airlock_open",
+          "delay": 1.7
+         },
+         {
+          "type": "flag",
+          "name": "rt_lz2_k2_monoid",
+          "delay": 1.7
+         },
+         {
+          "type": "message",
+          "text": "@rt.lz2.monoids.turned",
+          "kind": "good",
+          "delay": 1.7
+         }
+        ]
        }
       ],
       "result": "@rt.lz2.monoids.bribe_r",
       "carrying": "rt_coolant",
       "unless": [
-       "rt_lz2_k2_monoid",
+       "rt_lz2_bribed",
        "rt_lz2_open"
       ],
       "close": true
@@ -3305,19 +3427,71 @@
       "effects": [
        {
         "type": "flag",
-        "name": "rt_lz2_k2_monoid"
+        "name": "rt_lz2_bribed"
        },
        {
         "type": "park",
         "tag": "smoker",
-        "at": "key2_spot"
+        "at": "key_spots",
+        "face": [
+         "key1",
+         "key2"
+        ],
+        "stand": 0.85,
+        "clip": "turnkey",
+        "say": "@rt.lz2.monoids.count",
+        "then": [
+         {
+          "type": "open",
+          "tag": "key1",
+          "delay": 1.3
+         },
+         {
+          "type": "open",
+          "tag": "key2",
+          "delay": 1.3
+         },
+         {
+          "type": "flag",
+          "name": "rt_lz2_open",
+          "delay": 1.7
+         },
+         {
+          "type": "system",
+          "system": "lz2_quarantine",
+          "to": "on",
+          "delay": 1.7
+         },
+         {
+          "type": "sound",
+          "id": "door_heavy",
+          "delay": 1.7
+         },
+         {
+          "type": "sign",
+          "tag": "airlock_sign",
+          "text": "@rt.lz2.sign.airlock_open",
+          "delay": 1.7
+         },
+         {
+          "type": "flag",
+          "name": "rt_lz2_k2_monoid",
+          "delay": 1.7
+         },
+         {
+          "type": "message",
+          "text": "@rt.lz2.monoids.turned",
+          "kind": "good",
+          "delay": 1.7
+         }
+        ]
        }
       ],
       "result": "@rt.lz2.monoids.bribe_r",
       "points": 20,
       "missing": "@rt.lz2.monoids.poor",
       "unless": [
-       "rt_lz2_k2_monoid",
+       "rt_lz2_bribed",
        "rt_lz2_open"
       ],
       "close": true
@@ -3331,18 +3505,70 @@
        },
        {
         "type": "flag",
-        "name": "rt_lz2_k2_monoid"
+        "name": "rt_lz2_bribed"
        },
        {
         "type": "park",
         "tag": "smoker",
-        "at": "key2_spot"
+        "at": "key_spots",
+        "face": [
+         "key1",
+         "key2"
+        ],
+        "stand": 0.85,
+        "clip": "turnkey",
+        "say": "@rt.lz2.monoids.count",
+        "then": [
+         {
+          "type": "open",
+          "tag": "key1",
+          "delay": 1.3
+         },
+         {
+          "type": "open",
+          "tag": "key2",
+          "delay": 1.3
+         },
+         {
+          "type": "flag",
+          "name": "rt_lz2_open",
+          "delay": 1.7
+         },
+         {
+          "type": "system",
+          "system": "lz2_quarantine",
+          "to": "on",
+          "delay": 1.7
+         },
+         {
+          "type": "sound",
+          "id": "door_heavy",
+          "delay": 1.7
+         },
+         {
+          "type": "sign",
+          "tag": "airlock_sign",
+          "text": "@rt.lz2.sign.airlock_open",
+          "delay": 1.7
+         },
+         {
+          "type": "flag",
+          "name": "rt_lz2_k2_monoid",
+          "delay": 1.7
+         },
+         {
+          "type": "message",
+          "text": "@rt.lz2.monoids.turned",
+          "kind": "good",
+          "delay": 1.7
+         }
+        ]
        }
       ],
       "result": "@rt.lz2.monoids.bribe_r",
       "carrying": "rt_coolant",
       "unless": [
-       "rt_lz2_k2_monoid",
+       "rt_lz2_bribed",
        "rt_lz2_open"
       ],
       "close": true

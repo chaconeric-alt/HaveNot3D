@@ -118,12 +118,13 @@ BREACH = [fx('war', side='compliance', on='player'), fx('wake', tag='qc_drones')
           fx('message', text=w('breach'), kind='broadcast', sound='alarm')]
 OPEN = [flag('rt_lz2_open'), fx('system', system='lz2_quarantine', to='on'), fx('sound', id='door_heavy'),
         fx('sign', tag='airlock_sign', text=w('sign.airlock_open'))]
+KEYS = [fx('open', tag='key1'), fx('open', tag='key2')]                          # both keys seen turned, and staying so
 
 
 def key_switch_1():
     """Key switch 1, in the booth. It opens the airlock only with someone at key switch 2 turning theirs."""
     return term('key1', 'key1', [
-        opt(w('key1.turn'), OPEN, w('key1.both'), when=HELPERS, unless='rt_lz2_open', close=True),
+        opt(w('key1.turn'), KEYS + OPEN, w('key1.both'), when=HELPERS, unless='rt_lz2_open', close=True),
         opt(w('key1.turn'), result=w('key1.alone'), unless=HELPERS + ['rt_lz2_open']),
         opt(w('key1.done'), result=w('key1.done_r'), when='rt_lz2_open')])
 
@@ -172,17 +173,27 @@ def window_signal():
 
 
 # ---------------------------------------------------------------- the smoking balcony
+def key_turners():
+    """The Monoids, bribed: they split up, one to each key switch (the tag `key_spots`: the switches' cells, in the
+    smokers' order), stand in front of it, and when both are there turn both keys together (ParkErrand; Eric, 16 Dec:
+    "they should split up, move to the two keys and go through an animation that makes it clear they're turning the
+    keys"). The keys turn as their hands do, 1.3 s into the clip; the airlock opens with the bolt a beat later."""
+    later = lambda efs, t: [dict(e, delay=t) for e in efs]
+    return fx('park', tag='smoker', at='key_spots', face=['key1', 'key2'], stand=0.85, clip='turnkey',
+              say=w('monoids.count'), then=later(KEYS, 1.3) + later(OPEN + [flag('rt_lz2_k2_monoid'),
+                                                                     msg(w('monoids.turned'), 'good')], 1.7))
+
+
 def monoids():
     return {"kicker": w('monoids.kicker'), "reach": 5, "prompt": w('monoids.prompt'), "greet": w('monoids.greet'),
             "idle": w('monoids.idle'), "hurt": w('monoids.hurt'), "open": [w('monoids.open')],
             "options": [
                 opt(w('monoids.view'), result=w('monoids.view_r')),
-                opt(w('monoids.bribe_pts'), [flag('rt_lz2_k2_monoid'), fx('park', tag='smoker', at='key2_spot')],
-                    w('monoids.bribe_r'), points=20, missing=w('monoids.poor'), unless=['rt_lz2_k2_monoid', 'rt_lz2_open'],
+                opt(w('monoids.bribe_pts'), [flag('rt_lz2_bribed'), key_turners()],
+                    w('monoids.bribe_r'), points=20, missing=w('monoids.poor'), unless=['rt_lz2_bribed', 'rt_lz2_open'],
                     close=True),
-                opt(w('monoids.bribe_sticks'), [fx('take', item='rt_coolant'), flag('rt_lz2_k2_monoid'),
-                                                fx('park', tag='smoker', at='key2_spot')],
-                    w('monoids.bribe_r'), carrying='rt_coolant', unless=['rt_lz2_k2_monoid', 'rt_lz2_open'], close=True),
+                opt(w('monoids.bribe_sticks'), [fx('take', item='rt_coolant'), flag('rt_lz2_bribed'), key_turners()],
+                    w('monoids.bribe_r'), carrying='rt_coolant', unless=['rt_lz2_bribed', 'rt_lz2_open'], close=True),
                 opt(w('monoids.leave'), result=w('monoids.leave_r'), close=True)]}
 
 

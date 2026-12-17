@@ -11,8 +11,11 @@ extends SelfTestPart
 ##     of them is dead.
 ##   Alastair: the ride down to the Ground Floor's Lobby 2 behind its show, Lift 2 powered for good (a world flag), the
 ##     lobby's shutter open; Lift 2 back up.
-##   The second key: alone, key switch 1 springs back; the Monoids bribed, a Virtuous signalled through the glass and
-##     Alastair asked, each goes to key switch 2; the two keys together, the airlock opens.
+##   The Monoids bribed (playtest, 16 Dec), before the visit is forgotten: they split up, one to each key switch, and
+##     turn both keys together, facing them, the keys seen turning; the airlock opens with no hand of the player's on
+##     either.
+##   The second key: alone, key switch 1 springs back; a Virtuous signalled through the glass and Alastair asked, each
+##     goes to key switch 2; the two keys together, both seen turned, the airlock opens.
 ##   Compliance at its post (playtest, 16 Dec): a re-education drone talked to says its own words under its own
 ##     kicker and offers no "Show me what you do on duty" (asked of one on duty, it had crashed); asked anyway, nothing.
 ##   The recycling well in the lounge (playtest, 16 Dec): it lists the salvage in the pack, not a trophy, at 60% of its
@@ -43,6 +46,7 @@ func run() -> void:
 	await frames(20)
 	_place()
 	await _quiet_way()
+	await _monoid_keys()
 	await _fresh_visit()
 	await _long_ride()
 	await _alastair()
@@ -186,16 +190,46 @@ func _alastair() -> void:
 func _second_key() -> void:
 	var k1 := thing("key1")
 	say(await pick(k1, w("key1.turn")) and not Game.has_flag("rt_lz2_open"), "alone, key switch 1 springs back")
-	Points.add(20, true)
-	var pts := Points.held()
-	say(await pick(thing("smoker"), w("monoids.bribe_pts")) and Game.has_flag("rt_lz2_k2_monoid") and Points.held() == pts - 20,
-		"the Monoids on the balcony, bribed with 20 points, send one to key switch 2")
 	say(await pick(thing("glass_panel"), w("glass.flash")) and Game.has_flag("rt_lz2_k2_virtuous"),
 		"a Virtuous robot, signalled through the glass, goes to it on its side")
 	say(await pick(thing("alastair"), w("alastair.key")) and Game.has_flag("rt_lz2_k2_alastair"),
 		"Alastair goes to key switch 2")
-	say(await pick(k1, w("key1.turn")) and Game.has_flag("rt_lz2_open")
-		and level.systems.state.get("lz2_quarantine", "") == "on", "  the two keys together: the airlock opens")
+	say(await pick(k1, w("key1.turn")) and Game.has_flag("rt_lz2_open") and _keys_turned()
+		and level.systems.state.get("lz2_quarantine", "") == "on", "  the two keys together, both seen turned: the airlock opens")
+
+
+func _keys_turned() -> bool:
+	return [thing("key1"), thing("key2")].all(func(k: Node) -> bool: return k is Prop and (k as Prop).is_open())
+
+
+## Bribed, the Monoids split up to the two switches and turn both keys together (ParkErrand).
+func _monoid_keys() -> void:
+	Points.add(20, true)
+	var pts := Points.held()
+	var smokers: Array = (level.things_by_tag.get("smoker", []) as Array).duplicate()
+	say(await pick(thing("smoker"), w("monoids.bribe_pts")) and Points.held() == pts - 20 and not Game.has_flag("rt_lz2_open"),
+		"the Monoids on the balcony, bribed with 20 points, set off for the key switches")
+	var turning := {}
+	var t := 0
+	while not Game.has_flag("rt_lz2_open") and t < 60 * 60:
+		await frames(10)
+		t += 10
+		for a in smokers:
+			if is_instance_valid(a) and a.anim and a.anim.current_animation == "turnkey":
+				turning[a] = true
+	await frames(30)
+	var at := {}                                      # each Monoid's switch: the nearest, within reach, facing it
+	for a in smokers:
+		for k in [thing("key1"), thing("key2")]:
+			var to: Vector3 = k.global_position - a.global_position
+			to.y = 0.0
+			if to.length() < 1.4 and a.global_transform.basis.z.dot(to.normalized()) > 0.8:
+				at[k] = a
+	say(Game.has_flag("rt_lz2_open") and Game.has_flag("rt_lz2_k2_monoid") and level.systems.state.get("lz2_quarantine", "") == "on",
+		"  they turn both keys together and the airlock opens (%.1f s after the bribe)" % (t / 60.0))
+	say(at.size() == 2 and turning.size() == 2, "  one at each switch, facing it, each turning its key (%d at a switch, %d seen turning)"
+		% [at.size(), turning.size()])
+	say(_keys_turned(), "  both keys seen turned, and staying so")
 
 
 # ---------------------------------------------------------------- Compliance at its post

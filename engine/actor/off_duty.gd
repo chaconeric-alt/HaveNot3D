@@ -27,6 +27,8 @@ var _chat_t := 4.0
 var _roam_t := 3.0
 var _roam_for := 0.0
 var _ow_t := 0.0
+var face_at := Vector3.INF       # what it turns to where it was sent (ParkErrand: a key switch), nobody talking to it
+var _act_t := 0.0                # seconds left of a clip it is playing there (ParkErrand.perform)
 
 
 func setup(actor: Actor) -> void:
@@ -73,9 +75,12 @@ func attend() -> void:
 	_rouse_t = 0.0
 
 
-## Sent somewhere to stay (the "park" effect): that is its post now; it goes there and stands, wandering nowhere.
+## Sent somewhere to stay (the "park" effect): that is its post now; it gets up from any lounging, goes there and
+## stands, wandering nowhere.
 func send(to: Vector3) -> void:
 	parked = true
+	if a.lounge and a.lounge.active():
+		a.lounge.get_up()
 	post = to
 	_post_lounge = {}
 	_od = "back"
@@ -139,6 +144,11 @@ func _tick(dt: float, pl: Node3D) -> void:
 	if _od == "back":                                # going home after a drill
 		_go_back(dt)
 		return
+	if _act_t > 0.0:                                 # doing what it was sent to do (ParkErrand)
+		_act_t -= dt
+		_face(dt, 6.0)
+		a.move.drive.halt(dt, 30.0, true, ActorDrive.CLIP_KEEP)
+		return
 	if a.lounge and a.lounge.active():
 		a.lounge.tick(dt)
 		return
@@ -191,8 +201,10 @@ func _go_back(dt: float) -> void:
 func _stay(dt: float, flat: Vector3, dist: float) -> void:
 	var mv := a.move
 	if a.dock != null or a.fixed or a.surf != 0 or d.get("mount", "") == "ceiling" or d.get("still", false) or a.e.get("still", false) or parked:
-		if a.roused and a.dock == null and a.surf == 0 and dist < 1e8:
+		if a.roused and a.dock == null and a.surf == 0 and dist < 1e8 and (face_at == Vector3.INF or dist < 4.5):
 			mv.turn_to(flat, dt, 3.0)
+		elif parked:
+			_face(dt, 3.0)
 		mv.stand(dt, a.dock == null and a.surf == 0 and d.get("mount", "") != "ceiling")
 		return
 	if d.has("dormant_clip") and not a.roused:
@@ -216,6 +228,22 @@ func _stay(dt: float, flat: Vector3, dist: float) -> void:
 	if _roam_t <= 0.0:
 		_roam_t = 1.5
 		_pick_stroll()
+
+
+## Turned toward what it was sent to (face_at), if anything.
+func _face(dt: float, rate: float) -> void:
+	if face_at != Vector3.INF:
+		a.move.turn_to(Vector3(face_at.x - a.global_position.x, 0, face_at.z - a.global_position.z), dt, rate)
+
+
+## Play `clip` once where it was sent, turned to face_at, before anything else it does (ParkErrand: the key turned).
+## Returns how long the clip is, or 0 if it has no such clip.
+func perform(clip: String) -> float:
+	if not a.play(clip):
+		return 0.0
+	a.anim.seek(0.0)
+	_act_t = a.anim.current_animation_length
+	return _act_t
 
 
 ## Somewhere near its post to walk to: open floor, not a door, a pit, a lift or (unless it swims) water.

@@ -601,11 +601,22 @@
    "blocks": false,
    "model": "models/rt_key_switch.glb",
    "name": "Key Switch",
+   "parts": {
+    "key": {
+     "rot_axis": [
+      0,
+      0,
+      -1
+     ],
+     "rot_deg": 90
+    }
+   },
    "solid": [
     0.5,
     1.2,
     0.4
    ],
+   "time": 0.3,
    "type": "prop"
   },
   "rt_lift_car": {

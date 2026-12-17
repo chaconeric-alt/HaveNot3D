@@ -150,7 +150,7 @@ func _balconies_and_rails(batches: Dictionary, c: Dictionary, x: int, y: int, f:
 		if lv > 0:
 			_boxes.append(Transform3D(Basis().scaled(Vector3(ld.C - 0.03, 0.3, ld.C - 0.03)), p + Vector3(0, lv * ld.H - 0.17, 0)))      # a little inside the floor tile on it, so their edges are not drawn in the same place
 			var under_tile := ld.pick(st.get("ceiling"))
-			_add(batches, under_tile, _under(under_tile, p + Vector3(0, lv * ld.H - 0.55, 0), 0.24), x, y, room)      # below the slab, not inside it
+			_add(batches, under_tile, _under(under_tile, p + Vector3(0, lv * ld.H - 0.55, 0), 0.24), x, y, room, st)      # below the slab, not inside it; its lamp lit as its style says (a style's lights without shadows had cast them here: Concourse B's mezzanines, 95 lamps)
 			_add(batches, ld.pick(st.get("floor")), Transform3D(Basis(Vector3.UP, quarter), p + Vector3(0, lv * ld.H, 0)), x, y, room)
 		elif c["door"] != "" or c.has("lift"):
 			continue

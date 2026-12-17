@@ -13,6 +13,9 @@ class_name ActorPace
 const DEFAULTS := {"near": 20.0, "far": 40.0, "mid_every": 2, "far_every": 4}
 const FOOTING := 12              # physics ticks off the floor that still count as on its feet: a robot riding over a step
                                  # or a plate loses the floor for a tick or two, and should not take that for a fall
+const SETTLE := 60               # physics ticks from its first thought that it thinks every one, wherever it is, while it
+                                 # settles: put down on top of another, a walker thinking every fourth tick was carried
+                                 # up on a rising drone and left standing on it (Staff Only, 16 Dec)
 
 var a: ActorCore
 var steps := 1.0                 # ticks of time this thought carries: slide moves it that far
@@ -21,6 +24,7 @@ var _phase := -1                 # its own place in the cycle, from its key's se
 var _manual := false             # its animation is advanced with its thoughts, not by Godot every frame
 var _mode := AnimationMixer.ANIMATION_CALLBACK_MODE_PROCESS_IDLE
 var _floor_at := -1000           # the physics tick it last stood on the floor
+var _born := -1                  # the physics tick of its first thought
 
 static var _spec := {}
 
@@ -57,7 +61,9 @@ func due(dt: float) -> float:
 
 ## How many ticks apart its thoughts are now: 1 near the camera or with anything going on.
 func ticks() -> int:
-	if Debug.think_always or not calm():
+	if _born < 0:
+		_born = Engine.get_physics_frames()
+	if Debug.think_always or Engine.get_physics_frames() - _born < SETTLE or not calm():
 		return 1
 	var eye := _eye()
 	if eye == null:
@@ -72,7 +78,9 @@ func ticks() -> int:
 ## Nothing going on that a tick's time matters to: what it is doing is one of the calm activities (ActorActivities.CALM:
 ## not a bait, a theft, a hail or keeping its distance, which keep their own close time; it used to be enough to be a
 ## thief, or to have been lured once, to think every tick for good), unaware, not fighting anyone, on its feet (or
-## flying, or a turret), and not afflicted (a burn).
+## flying, or a turret), and not afflicted (a burn). Not fighting anyone includes having nobody to fight: a side at war
+## with nobody here (Concourse B's Compliance, the Virtuous, the Dancers; playtest, 16 Dec, its frame rate) had counted
+## as fighting another side's, and some sixty of its monsters thought every tick however far off.
 func calm() -> bool:
 	if a.dead or a.stun > 0.0 or a.surf != 0 or a.roused or a.afflictions:
 		return false
@@ -82,7 +90,8 @@ func calm() -> bool:
 		return false
 	if a.attacks and a.attacks.busy():
 		return false
-	if a.target() != Game.player:                   # fighting another faction's
+	var t := a.target()
+	if t != null and t != Game.player:              # fighting another faction's
 		return false
 	return a.fixed or on_feet() or (a.move != null and a.move.fly)
 

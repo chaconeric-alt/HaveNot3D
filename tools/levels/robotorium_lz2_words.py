@@ -263,10 +263,12 @@ LINES = {
     'monoids.view': "Ask about the view",
     'monoids.view_r': "\"Those lights across the plate? Platinum Lounge. The safe in there's never been opened. Nobody's ever "
                       "been bothered.\"",
-    'monoids.bribe_pts': "Bribe them to turn the second key (20 Reward Points)",
+    'monoids.bribe_pts': "Bribe them to turn the keys (20 Reward Points)",
     'monoids.bribe_sticks': "Bribe them with the coolant sticks",
-    'monoids.bribe_r': "\"Fine. The one in the glass? I'm not running.\" One of them flicks its stub over the rail and "
-                       "saunters off, looking at your shoes.",
+    'monoids.bribe_r': "\"Fine. Both keys. You'd only turn yours wrong.\" They flick their stubs over the rail and "
+                       "saunter off down the stair, one to each key switch, looking at your shoes.",
+    'monoids.count': "On one. One.",
+    'monoids.turned': "The Monoids turn both keys at once. Somewhere a bolt the size of a leg slides back. AIRLOCK OPEN.",
     'monoids.poor': "\"Twenty. Points. Not twenty of whatever that is.\"",
     'monoids.leave': "Leave",
     'monoids.leave_r': "\"Shut the door. You're letting the outside in.\"",

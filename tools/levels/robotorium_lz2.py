@@ -133,6 +133,7 @@ F.tag('fountain_drop', (9, 9), (12, 9), (9, 11), (12, 11))
 F.tag('lobby', *[(x, y) for x in range(18, 24) for y in range(3, 9)])
 F.tag('key2_spot', (30, 10))
 F.tag('key2_far', (32, 11))
+F.tag('key_spots', (28, 11), (30, 11))                 # the switches' cells: a bribed Monoid to each
 F.tag('ride_noise', (20, 4))
 F.tag_rect('on_ledge', 1, 21, 13, 1)
 things.place(F)

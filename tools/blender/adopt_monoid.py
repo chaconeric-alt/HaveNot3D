@@ -135,9 +135,32 @@ a.clip('startle', 0.55, {
     'LeftUpLeg': [(0, (-42, 0, 0)), (0.2, (0, 0, 0)), (0.55, Z3)], 'LeftLeg': [(0, (96, 0, 0)), (0.2, (10, 0, 0)), (0.55, Z3)],
 })
 
+# ---- turnkey: at a key switch (Landing Zone 2's two-person rule; Eric, 16 Dec: "go through an animation that makes it
+# clear they're turning the keys"). It bends to the switch and takes the key, waits a beat, turns it a quarter round
+# with a twist of the hand, a roll of the shoulder and a nod (at 1.15 to 1.45 s: the switch's key turns then), holds it, lets go and stands.
+L = 2.8
+REACH, TURNED = (-84, 6, 12), (-84, 12, 12)
+a.clip('turnkey', L, {
+    'Hips': [(0, Z3, Z3), (0.6, (4, 0, 0), (0, -0.03, -0.01)), (2.2, (4, 0, 0), (0, -0.03, -0.01)), (2.8, Z3, Z3)],
+    'Spine': [(0, (7, 0, 0)), (0.6, (16, 0, -4)), (2.2, (16, 0, -4)), (2.8, (7, 0, 0))],
+    'Spine2': [(0, (6, 0, 0)), (0.6, (12, 0, 0)), (2.2, (12, 0, 0)), (2.8, (6, 0, 0))],
+    'Head': [(0, (6, 0, 0)), (0.6, (26, 0, 0)), (1.0, (26, 0, 0)), (1.3, (36, 0, 0)), (1.6, (22, 0, 0)), (2.2, (24, 0, 0)), (2.8, (6, 0, 0))],
+    'RightArm': [(0, (0, 4, 0)), (0.6, REACH), (1.15, REACH), (1.45, TURNED), (2.1, TURNED), (2.8, (0, 4, 0))],
+    'RightForeArm': [(0, (-10, 0, 0)), (0.6, (-36, 0, 0)), (2.1, (-36, 0, 0)), (2.4, (-30, 0, 0)), (2.8, (-10, 0, 0))],
+    'RightHand': [(0, Z3), (0.6, Z3), (1.15, Z3), (1.45, (0, 0, 90)), (2.1, (0, 0, 90)), (2.4, (0, 0, 20)), (2.8, Z3)],      # the turn: about its own length
+    'LeftArm': [(0, (0, -4, 0)), (0.6, (-8, -16, 0)), (2.2, (-8, -16, 0)), (2.8, (0, -4, 0))],
+    'LeftForeArm': [(0, (-10, 0, 0)), (0.6, (-24, 0, 0)), (2.2, (-24, 0, 0)), (2.8, (-10, 0, 0))],
+    'LeftUpLeg': [(0, Z3), (0.6, (-8, 0, 0)), (2.2, (-8, 0, 0)), (2.8, Z3)], 'LeftLeg': [(0, Z3), (0.6, (10, 0, 0)), (2.2, (10, 0, 0)), (2.8, Z3)],
+    **{'RightHand%s%d' % (f, j): [(0, Z3), (0.5, Z3), (0.8, (-50 + 10 * j, 0, 0)), (2.1, (-50 + 10 * j, 0, 0)), (2.4, Z3), (2.8, Z3)]
+       for f in ('Index', 'Middle', 'Ring', 'Pinky') for j in (1, 2)},
+})
+
 if len(sys.argv) > 1 and sys.argv[-1] == 'preview':
     os.makedirs('/tmp/monoid', exist_ok=True)
-    for nm, t in (('idle-loop', 1.0), ('walk-loop', 0.3), ('attack', 0.42), ('die', 1.2), ('lean-loop', 1.0), ('smoke-loop', 3.0), ('sit-loop', 1.0), ('startle', 0.14)):
-        a.preview('/tmp/monoid/p_%s.png' % nm.replace('-loop', ''), nm, t, (1.7, -2.2, 0.9), (0, 0, 0.5))
+    for nm, t in (('idle-loop', 1.0), ('walk-loop', 0.3), ('attack', 0.42), ('die', 1.2), ('lean-loop', 1.0), ('smoke-loop', 3.0), ('sit-loop', 1.0), ('startle', 0.14), ('turnkey', 0.9), ('turnkey', 1.7)):
+        a.preview('/tmp/monoid/p_%s_%g.png' % (nm.replace('-loop', ''), t), nm, t, (1.7, -2.2, 0.9), (0, 0, 0.5))
+    for t in (0.0, 0.9, 1.7):                         # the key turned, seen from in front and to its right
+        a.preview('/tmp/monoid/side_turnkey_%g.png' % t, 'turnkey', t, (-1.6, -1.4, 0.7), (0, -0.1, 0.45), (600, 700))
+        a.preview('/tmp/monoid/top_turnkey_%g.png' % t, 'turnkey', t, (0.0, -0.6, 2.4), (0, -0.3, 0.4), (500, 500))
 a.export(os.path.join(ROOT, 'actors', 'monoid_tripo.glb'))
 print('adopted monoid: clips', a.names)

@@ -305,6 +305,11 @@ func open_up(k := 1.0) -> void:
 	_clear(k > 0.5)
 
 
+## Whether its lid, door or key is open (or opening): it was told so last (open_up).
+func is_open() -> bool:
+	return _open_target > 0.5
+
+
 ## A model with "clears" (a security cage that lifts) stops nothing while it is open: its solids off, its cells free.
 func _clear(open: bool) -> void:
 	if not meta.get("clears", false):

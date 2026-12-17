@@ -20,6 +20,7 @@ const ALL := [
 	["half_res", "3D drawn at half resolution"],
 	["no_effects", "No ambient occlusion, volumetric fog, glow or anti-aliasing"],
 	["frozen", "Monsters frozen (no thinking, no moving)"],
+	["unseen", "Monsters not drawn (they still think, move and animate)"],
 	["no_culling", "Nothing culled (every thing drawn at any distance, and behind walls: as before 10 Dec)"],
 	["every_tick", "Every monster thinks every tick, far or near (as before 11 Dec)"],
 ]
@@ -127,6 +128,13 @@ static func apply(id: String, level: Level, vp: Viewport) -> Dictionary:
 					a.process_mode = Node.PROCESS_MODE_DISABLED
 					n += 1
 			return {"frozen": n}
+		"unseen":                                    # what drawing them costs (their meshes, skins and shadows), apart
+			var u := 0                               # from what thinking and animating them does (frozen)
+			for a in level.actors:
+				if is_instance_valid(a) and a.visible:
+					a.visible = false
+					u += 1
+			return {"unseen": u}
 	return {}
 
 
