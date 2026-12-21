@@ -1,0 +1,4306 @@
+{
+ "id": "good_fences",
+ "name": "Good Fences",
+ "kit": "wonders",
+ "style": "wd_kitchen",
+ "threat": {
+  "level": 2,
+  "cleared": "wd_peace"
+ },
+ "ambient": [
+  0.72,
+  0.62,
+  0.78
+ ],
+ "ambient_energy": 0.42,
+ "exposure": 1.0,
+ "fog": {
+  "color": [
+   0.95,
+   0.62,
+   0.72
+  ],
+  "density": 0.0016,
+  "volumetric": false
+ },
+ "sky": {
+  "top": [
+   0.22,
+   0.3,
+   0.72
+  ],
+  "horizon": [
+   1.0,
+   0.62,
+   0.6
+  ],
+  "ground": [
+   0.75,
+   0.45,
+   0.7
+  ],
+  "energy": 1.0,
+  "fog": 0.0
+ },
+ "far": 1200.0,
+ "fall_text": "It is a long way down, and very beautiful.",
+ "factions": {
+  "wd_sun": {
+   "name": "The Sun House",
+   "hostile": [
+    "player",
+    "wd_moon"
+   ]
+  },
+  "wd_moon": {
+   "name": "The Moon House",
+   "hostile": [
+    "player",
+    "wd_sun"
+   ]
+  }
+ },
+ "fluid": {
+  "level": 0.6,
+  "color": [
+   0.12,
+   0.4,
+   0.85,
+   0.62
+  ],
+  "glow": 0.5,
+  "lip": [
+   0.78,
+   0.85,
+   0.95
+  ]
+ },
+ "legend": {
+  "A": {
+   "solid": true,
+   "tall": 1
+  },
+  "B": {
+   "drop": true
+  },
+  "C": {
+   "sky": true
+  },
+  "D": {
+   "fluid": true
+  },
+  "E": {
+   "door": "door_wd_kitchen",
+   "flag": "wd_peace",
+   "need": "two halves of one thing, and some peace and quiet",
+   "tag": "kitchen_door",
+   "tall": 1,
+   "style": "wd_kitchen"
+  },
+  "F": {
+   "window": "wd_window_cottage"
+  },
+  "G": {
+   "door": "door_wd_sun",
+   "style": "wd_sun_hall"
+  },
+  "H": {
+   "door": "door_wd_secret_sun",
+   "style": "wd_sun_hall"
+  },
+  "I": {
+   "window": "wd_window_sun",
+   "style": "wd_sun_hall"
+  },
+  "J": {
+   "door": "door_wd_sun",
+   "tag": "bedroom_sun",
+   "flag": "wd_show",
+   "need": "the show to go on",
+   "style": "wd_sun_hall"
+  },
+  "K": {
+   "door": "door_wd_moon",
+   "style": "wd_moon_hall"
+  },
+  "L": {
+   "door": "door_wd_secret_moon",
+   "style": "wd_moon_hall"
+  },
+  "M": {
+   "window": "wd_window_moon",
+   "style": "wd_moon_hall"
+  },
+  "N": {
+   "door": "door_wd_moon",
+   "tag": "bedroom_moon",
+   "style": "wd_moon_hall"
+  }
+ },
+ "map": [
+  "####################AAAAAAAAAAAAAAAAA####################",
+  "####################AAAAAAAAAAAAAAAAA####################",
+  "####################AAAAAAAAAAAAAAAAA####################",
+  "############..............F...F..............############",
+  "############H#######AAAAAAA...AAAAAAA#######L############",
+  "####...........#####AAAAAAAAEAAAAAAAA#####...........####",
+  "####...........#####BBCCCCCCCCCCCCCBB#####...........####",
+  "####...........#####BBCCCCCCCCCCCCCBB#####...........####",
+  "####...........#####BBCCCCCCCCCCCCCBB#####...........####",
+  "####...........#####BBCCCCCCCCCCCCCBB#####...........####",
+  "#########G##########BBCCCCCCCCCCCCCBB##########K#########",
+  "#####.........######BBCCCCCCCCCCCCCBB######.........#####",
+  "#####.........######BBCCCCCCCCCCCCCBB######.........#####",
+  "#####.........######BBCCCCCCCCCCCCCBB######.DDDDDDD.#####",
+  "#####.........#....#BBCCCCCCCCCCCCCBB#....#.DDDDDDD.#####",
+  "#####.........#....#BBCCCCCCCCCCCCCBB#....#.DDDDDDD.#####",
+  "#####.........G....GCCCCCCCCCCCCCCCCCK....K.DDD.DDD.#####",
+  "#####.........#....#BBCCCCCCCCCCCCCBB#....#.DDDDDDD.#####",
+  "#####.........#....#BBCCCCCCCCCCCCCBB#....#.DDDDDDD.#####",
+  "#####.........######BBCCCCCCCCCCCCCBB######.DDDDDDD.#####",
+  "#####.........######BBCCCCCCCCCCCCCBB######.........#####",
+  "#####.........######BBCCCCCCCCCCCCCBB######.........#####",
+  "#########G##########BBCCCCCCCCCCCCCBB##########K#########",
+  "####...........#####BBCCCCCCCCCCCCCBB#####...........####",
+  "####...........#####BBCCCCCCCCCCCCCBB#####...........####",
+  "####...........#####BBCCCCCCCCCCCCCBB#####...........####",
+  "####...........#####BBCCCCCCCCCCCCCBB#####...........####",
+  "####...........#####BBBBBBBBCBBBBBBBB#####...........####",
+  "#####.........######BBBBBBBBCBBBBBBBB#####...........####",
+  "#####.........######BBBBBBCCCCCBBBBBB#####...........####",
+  "#####.........######BBBBBBCCCCCBBBBBB#####...........####",
+  "####################BBBBBBCCCCCBBBBBB####################",
+  "####################BBBBBBBBBBBBBBBBB####################",
+  "####################BBBBBBBBBBBBBBBBB####################"
+ ],
+ "rooms": [
+  {
+   "name": "The Moon's Stand",
+   "rect": [
+    32,
+    18,
+    2,
+    6
+   ],
+   "style": "wd_moon_stand",
+   "height": 3
+  },
+  {
+   "name": "The Sun's Stand",
+   "rect": [
+    23,
+    18,
+    2,
+    6
+   ],
+   "style": "wd_sun_stand",
+   "height": 3
+  },
+  {
+   "name": "The Sun Bridge",
+   "rect": [
+    20,
+    6,
+    2,
+    28
+   ],
+   "style": "wd_sun_face",
+   "height": 3
+  },
+  {
+   "name": "The Moon Bridge",
+   "rect": [
+    35,
+    6,
+    2,
+    28
+   ],
+   "style": "wd_moon_face",
+   "height": 3
+  },
+  {
+   "name": "The Landing",
+   "rect": [
+    22,
+    27,
+    13,
+    7
+   ],
+   "style": "wd_landing",
+   "height": 3
+  },
+  {
+   "name": "The Garden",
+   "rect": [
+    22,
+    6,
+    13,
+    21
+   ],
+   "style": "wd_garden",
+   "height": 3
+  },
+  {
+   "name": "The Kitchen",
+   "rect": [
+    27,
+    3,
+    3,
+    2
+   ],
+   "style": "wd_kitchen",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Sun Door",
+   "rect": [
+    15,
+    14,
+    4,
+    5
+   ],
+   "style": "wd_sun_hall",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 0,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Hall of Noon",
+   "rect": [
+    5,
+    11,
+    9,
+    11
+   ],
+   "style": "wd_sun_hall",
+   "height": 3,
+   "lights": {
+    "every": 3,
+    "ox": 0,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Orangery",
+   "rect": [
+    4,
+    5,
+    11,
+    5
+   ],
+   "style": "wd_sun_hall",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Sun's Back Way",
+   "rect": [
+    12,
+    3,
+    14,
+    1
+   ],
+   "style": "wd_passage",
+   "height": 1
+  },
+  {
+   "name": "The Moon Door",
+   "rect": [
+    38,
+    14,
+    4,
+    5
+   ],
+   "style": "wd_moon_hall",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 0
+   }
+  },
+  {
+   "name": "The Hall of Tides",
+   "rect": [
+    43,
+    11,
+    9,
+    11
+   ],
+   "style": "wd_moon_hall",
+   "height": 3,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 2
+   }
+  },
+  {
+   "name": "The Letter Room",
+   "rect": [
+    42,
+    5,
+    11,
+    5
+   ],
+   "style": "wd_letters",
+   "height": 1,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Moon's Back Way",
+   "rect": [
+    31,
+    3,
+    14,
+    1
+   ],
+   "style": "wd_passage",
+   "height": 1
+  },
+  {
+   "name": "The Stage",
+   "rect": [
+    5,
+    28,
+    9,
+    3
+   ],
+   "style": "wd_stage",
+   "height": 2,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Theatre",
+   "rect": [
+    4,
+    23,
+    11,
+    5
+   ],
+   "style": "wd_theatre",
+   "height": 2,
+   "lights": {
+    "every": 2,
+    "ox": 1,
+    "oy": 1
+   }
+  },
+  {
+   "name": "The Observatory",
+   "rect": [
+    42,
+    23,
+    11,
+    8
+   ],
+   "style": "wd_moon_hall",
+   "height": 3,
+   "lights": {
+    "every": 3,
+    "ox": 1,
+    "oy": 1
+   }
+  }
+ ],
+ "floors": [
+  {
+   "level": 1,
+   "map": [
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "###############....###################....###############",
+    "###############....I#################M....###############",
+    "##############J....I#################M....N##############",
+    "###############....I#################M....###############",
+    "###############....###################....###############",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#############################################K###########",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################",
+    "#########################################################"
+   ],
+   "rooms": [
+    {
+     "name": "The Sun's Bedroom",
+     "rect": [
+      15,
+      14,
+      4,
+      5
+     ],
+     "style": "wd_sun_room",
+     "height": 2,
+     "lights": {
+      "every": 2,
+      "ox": 0,
+      "oy": 0
+     }
+    },
+    {
+     "name": "The Moon's Bedroom",
+     "rect": [
+      38,
+      14,
+      4,
+      5
+     ],
+     "style": "wd_moon_room",
+     "height": 2,
+     "lights": {
+      "every": 2,
+      "ox": 1,
+      "oy": 0
+     }
+    }
+   ]
+  }
+ ],
+ "decks": [
+  {
+   "rect": [
+    13,
+    11,
+    1,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "rect": [
+    5,
+    11,
+    8,
+    1
+   ],
+   "level": 1
+  },
+  {
+   "rect": [
+    43,
+    11,
+    1,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "rect": [
+    44,
+    21,
+    8,
+    1
+   ],
+   "level": 1
+  },
+  {
+   "rect": [
+    42,
+    23,
+    11,
+    1
+   ],
+   "level": 1
+  },
+  {
+   "rect": [
+    52,
+    24,
+    1,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "rect": [
+    42,
+    24,
+    1,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "rect": [
+    23,
+    18,
+    2,
+    4
+   ],
+   "level": 1
+  },
+  {
+   "rect": [
+    32,
+    18,
+    2,
+    4
+   ],
+   "level": 1
+  }
+ ],
+ "ramps": [
+  {
+   "at": [
+    5,
+    13
+   ],
+   "dir": "n",
+   "from": 0,
+   "to": 2
+  },
+  {
+   "at": [
+    5,
+    12
+   ],
+   "dir": "n",
+   "from": 2,
+   "to": 4
+  },
+  {
+   "at": [
+    52,
+    29
+   ],
+   "dir": "n",
+   "from": 0,
+   "to": 2
+  },
+  {
+   "at": [
+    52,
+    28
+   ],
+   "dir": "n",
+   "from": 2,
+   "to": 4
+  },
+  {
+   "at": [
+    23,
+    23
+   ],
+   "dir": "n",
+   "from": 0,
+   "to": 2
+  },
+  {
+   "at": [
+    23,
+    22
+   ],
+   "dir": "n",
+   "from": 2,
+   "to": 4
+  },
+  {
+   "at": [
+    33,
+    23
+   ],
+   "dir": "n",
+   "from": 0,
+   "to": 2
+  },
+  {
+   "at": [
+    33,
+    22
+   ],
+   "dir": "n",
+   "from": 2,
+   "to": 4
+  }
+ ],
+ "tags": {
+  "secret_sun": [
+   [
+    13,
+    3
+   ]
+  ],
+  "hall_sun": [
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    20
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    20
+   ]
+  ],
+  "foyer_sun": [
+   [
+    16,
+    15
+   ],
+   [
+    16,
+    17
+   ]
+  ],
+  "secret_moon": [
+   [
+    43,
+    3
+   ]
+  ],
+  "hall_moon": [
+   [
+    50,
+    12
+   ],
+   [
+    50,
+    20
+   ],
+   [
+    44,
+    12
+   ],
+   [
+    44,
+    20
+   ]
+  ],
+  "foyer_moon": [
+   [
+    40,
+    15
+   ],
+   [
+    40,
+    17
+   ]
+  ],
+  "theatre_door": [
+   [
+    8,
+    23
+   ],
+   [
+    10,
+    23
+   ]
+  ],
+  "moon_raid": [
+   [
+    24,
+    13
+   ],
+   [
+    25,
+    17
+   ]
+  ],
+  "gallery_sun": [
+   [
+    9,
+    11
+   ],
+   [
+    13,
+    20
+   ]
+  ],
+  "gallery_moon": [
+   [
+    43,
+    12
+   ],
+   [
+    43,
+    13
+   ],
+   [
+    47,
+    21
+   ]
+  ],
+  "sun_raid": [
+   [
+    32,
+    15
+   ],
+   [
+    32,
+    17
+   ]
+  ],
+  "regards_sun_spot": [
+   [
+    24,
+    14
+   ]
+  ],
+  "regards_moon_spot": [
+   [
+    32,
+    14
+   ]
+  ],
+  "regards_guard_sun": [
+   [
+    23,
+    11
+   ],
+   [
+    23,
+    20
+   ]
+  ],
+  "regards_guard_moon": [
+   [
+    33,
+    11
+   ],
+   [
+    33,
+    20
+   ]
+  ]
+ },
+ "things": [
+  {
+   "prop": "wd_armchair_sun",
+   "at": [
+    18,
+    16
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "e",
+   "offset": [
+    0.7,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "wd_tea_table_sun",
+   "at": [
+    18,
+    16
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "offset": [
+    0.9,
+    0,
+    1.3
+   ]
+  },
+  {
+   "prop": "wd_bed_sun",
+   "at": [
+    16,
+    18
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    0.35
+   ]
+  },
+  {
+   "prop": "wd_valet_sun",
+   "at": [
+    15,
+    14
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.45
+   ]
+  },
+  {
+   "prop": "wd_clock",
+   "at": [
+    17,
+    14
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s"
+  },
+  {
+   "prop": "wd_clock",
+   "at": [
+    17,
+    14
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "item": "wd_heart_sun",
+   "at": [
+    16,
+    16
+   ],
+   "level": 1,
+   "tag": "heart_sun"
+  },
+  {
+   "lift": [
+    0,
+    1
+   ],
+   "at": [
+    18,
+    18
+   ],
+   "home": 1,
+   "color": [
+    1.0,
+    0.7,
+    0.3
+   ],
+   "lock": {
+    "flag": "wd_gold",
+    "need": "someone upstairs"
+   }
+  },
+  {
+   "item": "wd_cup_1",
+   "at": [
+    24,
+    3
+   ]
+  },
+  {
+   "prop": "chair_plain",
+   "at": [
+    25,
+    3
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    0.9,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_armchair_moon",
+   "at": [
+    38,
+    16
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "w",
+   "offset": [
+    -0.7,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "wd_tea_table_moon",
+   "at": [
+    38,
+    16
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "offset": [
+    -0.9,
+    0,
+    1.3
+   ]
+  },
+  {
+   "prop": "wd_bed_moon",
+   "at": [
+    40,
+    18
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "n",
+   "offset": [
+    0.0,
+    0,
+    0.35
+   ]
+  },
+  {
+   "prop": "wd_valet_moon",
+   "at": [
+    41,
+    14
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.45
+   ]
+  },
+  {
+   "prop": "wd_clock",
+   "at": [
+    39,
+    14
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s"
+  },
+  {
+   "prop": "wd_clock",
+   "at": [
+    39,
+    14
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "item": "wd_heart_moon",
+   "at": [
+    40,
+    16
+   ],
+   "level": 1,
+   "tag": "heart_moon"
+  },
+  {
+   "lift": [
+    0,
+    1
+   ],
+   "at": [
+    38,
+    18
+   ],
+   "home": 1,
+   "color": [
+    0.5,
+    0.75,
+    1.0
+   ],
+   "lock": {
+    "flag": "wd_silver",
+    "need": "someone upstairs"
+   }
+  },
+  {
+   "item": "wd_cup_2",
+   "at": [
+    32,
+    3
+   ]
+  },
+  {
+   "prop": "chair_plain",
+   "at": [
+    31,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    -0.9,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_orb_sun",
+   "at": [
+    9,
+    16
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "orb_sun"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    9,
+    14
+   ],
+   "period": 5.6,
+   "on": 1.5,
+   "phase": 5.6,
+   "damage": 9,
+   "reach": 2.0,
+   "ignore": "robots",
+   "hear": 9,
+   "tag": "hazard"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    11,
+    14
+   ],
+   "period": 5.6,
+   "on": 1.5,
+   "phase": 4.9,
+   "damage": 9,
+   "reach": 2.0,
+   "ignore": "robots",
+   "hear": 9,
+   "tag": "hazard"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    11,
+    16
+   ],
+   "period": 5.6,
+   "on": 1.5,
+   "phase": 4.2,
+   "damage": 9,
+   "reach": 2.0,
+   "ignore": "robots",
+   "hear": 9,
+   "tag": "hazard"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    11,
+    18
+   ],
+   "period": 5.6,
+   "on": 1.5,
+   "phase": 3.5,
+   "damage": 9,
+   "reach": 2.0,
+   "ignore": "robots",
+   "hear": 9,
+   "tag": "hazard"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    9,
+    18
+   ],
+   "period": 5.6,
+   "on": 1.5,
+   "phase": 2.8,
+   "damage": 9,
+   "reach": 2.0,
+   "ignore": "robots",
+   "hear": 9,
+   "tag": "hazard"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    7,
+    18
+   ],
+   "period": 5.6,
+   "on": 1.5,
+   "phase": 2.1,
+   "damage": 9,
+   "reach": 2.0,
+   "ignore": "robots",
+   "hear": 9,
+   "tag": "hazard"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    7,
+    16
+   ],
+   "period": 5.6,
+   "on": 1.5,
+   "phase": 1.4,
+   "damage": 9,
+   "reach": 2.0,
+   "ignore": "robots",
+   "hear": 9,
+   "tag": "hazard"
+  },
+  {
+   "trap": "flame",
+   "at": [
+    7,
+    14
+   ],
+   "period": 5.6,
+   "on": 1.5,
+   "phase": 0.7,
+   "damage": 9,
+   "reach": 2.0,
+   "ignore": "robots",
+   "hear": 9,
+   "tag": "hazard"
+  },
+  {
+   "prop": "wd_awards",
+   "at": [
+    13,
+    20
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "wd_topiary_sun",
+   "at": [
+    5,
+    21
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "wd_topiary_sun",
+   "at": [
+    13,
+    21
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "wd_lantern_sun",
+   "at": [
+    13,
+    11
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "actor": "wd_footman_sun",
+   "at": [
+    6,
+    18
+   ]
+  },
+  {
+   "actor": "wd_footman_sun",
+   "at": [
+    12,
+    13
+   ]
+  },
+  {
+   "actor": "wd_footman_sun",
+   "at": [
+    7,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "actor": "wd_footman_sun",
+   "at": [
+    13,
+    19
+   ],
+   "level": 1
+  },
+  {
+   "actor": "wd_footman_sun",
+   "at": [
+    5,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "actor": "wd_footman_sun",
+   "at": [
+    6,
+    15
+   ]
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    6,
+    20
+   ]
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    12,
+    20
+   ]
+  },
+  {
+   "item": "health",
+   "at": [
+    13,
+    13
+   ],
+   "level": 1
+  },
+  {
+   "item": "shells",
+   "at": [
+    5,
+    11
+   ],
+   "level": 1
+  },
+  {
+   "prop": "wd_chest_sun",
+   "at": [
+    13,
+    11
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.32
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the chest",
+    "loot": [
+     {
+      "item": "armor"
+     },
+     {
+      "item": "shells"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "wd_topiary_sun",
+   "at": [
+    15,
+    14
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_topiary_sun",
+   "at": [
+    15,
+    18
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "item": "wd_pie_returned",
+   "at": [
+    17,
+    14
+   ]
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    6,
+    5
+   ]
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    12,
+    5
+   ]
+  },
+  {
+   "actor": "wd_heliotrope",
+   "at": [
+    5,
+    6
+   ],
+   "face": "s"
+  },
+  {
+   "actor": "wd_heliotrope",
+   "at": [
+    13,
+    6
+   ],
+   "face": "s"
+  },
+  {
+   "actor": "wd_heliotrope",
+   "at": [
+    9,
+    5
+   ],
+   "face": "s"
+  },
+  {
+   "prop": "wd_flowerbed",
+   "at": [
+    7,
+    8
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_flowerbed",
+   "at": [
+    11,
+    8
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_flowerbed",
+   "at": [
+    7,
+    6
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_flowerbed",
+   "at": [
+    11,
+    6
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_topiary_sun",
+   "at": [
+    4,
+    9
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_topiary_sun",
+   "at": [
+    14,
+    9
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_topiary_sun",
+   "at": [
+    4,
+    5
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_chest_sun",
+   "at": [
+    4,
+    7
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.32,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the chest",
+    "loot": [
+     {
+      "item": "launcher"
+     },
+     {
+      "item": "rockets"
+     },
+     {
+      "item": "rockets"
+     }
+    ]
+   }
+  },
+  {
+   "item": "wd_rosette_1",
+   "at": [
+    14,
+    7
+   ]
+  },
+  {
+   "item": "health",
+   "at": [
+    6,
+    9
+   ]
+  },
+  {
+   "prop": "wd_seat_row",
+   "at": [
+    6,
+    24
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_seat_row",
+   "at": [
+    7,
+    24
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_seat_row",
+   "at": [
+    8,
+    24
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_seat_row",
+   "at": [
+    10,
+    24
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_seat_row",
+   "at": [
+    11,
+    24
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_seat_row",
+   "at": [
+    12,
+    24
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_seat_row",
+   "at": [
+    6,
+    26
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_seat_row",
+   "at": [
+    7,
+    26
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_seat_row",
+   "at": [
+    8,
+    26
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_seat_row",
+   "at": [
+    10,
+    26
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_seat_row",
+   "at": [
+    11,
+    26
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_seat_row",
+   "at": [
+    12,
+    26
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_seat_kept",
+   "at": [
+    9,
+    26
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "item": "wd_ticket",
+   "at": [
+    9,
+    27
+   ]
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    6,
+    25
+   ],
+   "face": "s",
+   "asleep": true,
+   "still": true,
+   "tag": "audience"
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    7,
+    25
+   ],
+   "face": "s",
+   "asleep": true,
+   "still": true,
+   "tag": "audience"
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    11,
+    25
+   ],
+   "face": "s",
+   "asleep": true,
+   "still": true,
+   "tag": "audience"
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    12,
+    25
+   ],
+   "face": "s",
+   "asleep": true,
+   "still": true,
+   "tag": "audience"
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    6,
+    27
+   ],
+   "face": "s",
+   "asleep": true,
+   "still": true,
+   "tag": "audience"
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    7,
+    27
+   ],
+   "face": "s",
+   "asleep": true,
+   "still": true,
+   "tag": "audience"
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    11,
+    27
+   ],
+   "face": "s",
+   "asleep": true,
+   "still": true,
+   "tag": "audience"
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    12,
+    27
+   ],
+   "face": "s",
+   "asleep": true,
+   "still": true,
+   "tag": "audience"
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    8,
+    25
+   ],
+   "face": "s",
+   "asleep": true,
+   "still": true,
+   "tag": "audience"
+  },
+  {
+   "actor": "wd_admirer_sun",
+   "at": [
+    10,
+    25
+   ],
+   "face": "s",
+   "asleep": true,
+   "still": true,
+   "tag": "audience"
+  },
+  {
+   "prop": "wd_stage_set",
+   "at": [
+    8,
+    30
+   ],
+   "blocks": false,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    1.4
+   ]
+  },
+  {
+   "prop": "wd_table_two",
+   "at": [
+    9,
+    29
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "wd_kitchen_chair_sun",
+   "at": [
+    9,
+    29
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "wd_kitchen_chair_moon",
+   "at": [
+    9,
+    29
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.2,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "wd_lever",
+   "at": [
+    12,
+    29
+   ],
+   "blocks": false,
+   "face": "n",
+   "tag": "lever",
+   "use": {
+    "type": "effects",
+    "prompt": "Pull",
+    "once": true,
+    "effects": [
+     {
+      "type": "open",
+      "tag": "lever"
+     },
+     {
+      "type": "flag",
+      "name": "wd_show"
+     }
+    ]
+   }
+  },
+  {
+   "item": "wd_script",
+   "at": [
+    10,
+    30
+   ]
+  },
+  {
+   "item": "shells",
+   "at": [
+    6,
+    29
+   ]
+  },
+  {
+   "item": "health",
+   "at": [
+    5,
+    30
+   ]
+  },
+  {
+   "item": "wd_invite",
+   "at": [
+    16,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "prop": "wd_orb_moon",
+   "at": [
+    47,
+    16
+   ],
+   "blocks": true,
+   "face": "s",
+   "tag": "orb_moon"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    45,
+    13
+   ],
+   "period": 4.2,
+   "phase": 1.8,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    47,
+    13
+   ],
+   "period": 4.2,
+   "phase": 1.8,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    49,
+    13
+   ],
+   "period": 4.2,
+   "phase": 1.8,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    44,
+    14
+   ],
+   "period": 4.2,
+   "phase": 1.8,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    46,
+    14
+   ],
+   "period": 4.2,
+   "phase": 2.6,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    48,
+    14
+   ],
+   "period": 4.2,
+   "phase": 2.6,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    50,
+    14
+   ],
+   "period": 4.2,
+   "phase": 1.8,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    45,
+    15
+   ],
+   "period": 4.2,
+   "phase": 2.6,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    47,
+    15
+   ],
+   "period": 4.2,
+   "phase": 3.4,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    49,
+    15
+   ],
+   "period": 4.2,
+   "phase": 2.6,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    44,
+    16
+   ],
+   "period": 4.2,
+   "phase": 1.8,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    46,
+    16
+   ],
+   "period": 4.2,
+   "phase": 3.4,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    48,
+    16
+   ],
+   "period": 4.2,
+   "phase": 3.4,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    50,
+    16
+   ],
+   "period": 4.2,
+   "phase": 1.8,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    45,
+    17
+   ],
+   "period": 4.2,
+   "phase": 2.6,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    47,
+    17
+   ],
+   "period": 4.2,
+   "phase": 3.4,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    49,
+    17
+   ],
+   "period": 4.2,
+   "phase": 2.6,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    44,
+    18
+   ],
+   "period": 4.2,
+   "phase": 1.8,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    46,
+    18
+   ],
+   "period": 4.2,
+   "phase": 2.6,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    48,
+    18
+   ],
+   "period": 4.2,
+   "phase": 2.6,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    50,
+    18
+   ],
+   "period": 4.2,
+   "phase": 1.8,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    45,
+    19
+   ],
+   "period": 4.2,
+   "phase": 1.8,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    47,
+    19
+   ],
+   "period": 4.2,
+   "phase": 1.8,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "trap": "shock",
+   "at": [
+    49,
+    19
+   ],
+   "period": 4.2,
+   "phase": 1.8,
+   "damage": 14,
+   "bare": true,
+   "ignore": "robots",
+   "hear": 7,
+   "tag": "hazard"
+  },
+  {
+   "prop": "wd_topiary_moon",
+   "at": [
+    51,
+    21
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "prop": "wd_topiary_moon",
+   "at": [
+    51,
+    11
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "actor": "wd_footman_moon",
+   "at": [
+    51,
+    14
+   ]
+  },
+  {
+   "actor": "wd_footman_moon",
+   "at": [
+    51,
+    19
+   ]
+  },
+  {
+   "actor": "wd_footman_moon",
+   "at": [
+    43,
+    13
+   ],
+   "level": 1
+  },
+  {
+   "actor": "wd_footman_moon",
+   "at": [
+    49,
+    21
+   ],
+   "level": 1
+  },
+  {
+   "actor": "wd_footman_moon",
+   "at": [
+    45,
+    21
+   ],
+   "level": 1
+  },
+  {
+   "actor": "wd_moth",
+   "at": [
+    45,
+    12
+   ]
+  },
+  {
+   "actor": "wd_moth",
+   "at": [
+    47,
+    12
+   ]
+  },
+  {
+   "actor": "wd_moth",
+   "at": [
+    49,
+    20
+   ]
+  },
+  {
+   "item": "cells",
+   "at": [
+    46,
+    14
+   ]
+  },
+  {
+   "item": "health",
+   "at": [
+    50,
+    18
+   ]
+  },
+  {
+   "prop": "wd_chest_moon",
+   "at": [
+    43,
+    11
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.32
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the chest",
+    "loot": [
+     {
+      "item": "armor"
+     },
+     {
+      "item": "cells"
+     }
+    ]
+   }
+  },
+  {
+   "prop": "wd_topiary_moon",
+   "at": [
+    41,
+    14
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_topiary_moon",
+   "at": [
+    41,
+    18
+   ],
+   "blocks": false,
+   "face": "n"
+  },
+  {
+   "item": "wd_pie_returned_2",
+   "at": [
+    39,
+    14
+   ]
+  },
+  {
+   "prop": "wd_drafts",
+   "at": [
+    47,
+    6
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_drafts",
+   "at": [
+    51,
+    7
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_drafts",
+   "at": [
+    43,
+    7
+   ],
+   "blocks": true,
+   "face": "e"
+  },
+  {
+   "prop": "wd_paper_drift",
+   "at": [
+    45,
+    8
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_paper_drift",
+   "at": [
+    49,
+    5
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_paper_drift",
+   "at": [
+    46,
+    5
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_paper_drift",
+   "at": [
+    50,
+    9
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_paper_drift",
+   "at": [
+    42,
+    9
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_paper_drift",
+   "at": [
+    52,
+    5
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "actor": "wd_admirer_moon",
+   "at": [
+    45,
+    6
+   ]
+  },
+  {
+   "actor": "wd_admirer_moon",
+   "at": [
+    49,
+    7
+   ]
+  },
+  {
+   "actor": "wd_admirer_moon",
+   "at": [
+    44,
+    5
+   ]
+  },
+  {
+   "actor": "wd_admirer_moon",
+   "at": [
+    50,
+    6
+   ]
+  },
+  {
+   "actor": "wd_footman_moon",
+   "at": [
+    52,
+    8
+   ]
+  },
+  {
+   "prop": "wd_chest_moon",
+   "at": [
+    52,
+    7
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.32,
+    0,
+    0.0
+   ],
+   "use": {
+    "type": "cache",
+    "prompt": "Open the chest",
+    "loot": [
+     {
+      "item": "arc"
+     },
+     {
+      "item": "cells"
+     },
+     {
+      "item": "cells"
+     }
+    ]
+   }
+  },
+  {
+   "item": "wd_draft_1",
+   "at": [
+    42,
+    6
+   ]
+  },
+  {
+   "item": "wd_draft_2",
+   "at": [
+    48,
+    8
+   ]
+  },
+  {
+   "item": "wd_draft_3",
+   "at": [
+    47,
+    5
+   ]
+  },
+  {
+   "item": "health",
+   "at": [
+    42,
+    5
+   ]
+  },
+  {
+   "prop": "wd_telescope",
+   "at": [
+    46,
+    27
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "item": "wd_log",
+   "at": [
+    48,
+    28
+   ]
+  },
+  {
+   "prop": "wd_lantern_moon",
+   "at": [
+    44,
+    25
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_lantern_moon",
+   "at": [
+    50,
+    25
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_lantern_moon",
+   "at": [
+    44,
+    29
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_lantern_moon",
+   "at": [
+    50,
+    29
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "actor": "wd_footman_moon",
+   "at": [
+    43,
+    29
+   ]
+  },
+  {
+   "actor": "wd_footman_moon",
+   "at": [
+    52,
+    25
+   ],
+   "level": 1
+  },
+  {
+   "actor": "wd_footman_moon",
+   "at": [
+    42,
+    25
+   ],
+   "level": 1
+  },
+  {
+   "actor": "wd_moth",
+   "at": [
+    45,
+    25
+   ]
+  },
+  {
+   "actor": "wd_moth",
+   "at": [
+    49,
+    27
+   ]
+  },
+  {
+   "actor": "wd_moth",
+   "at": [
+    47,
+    24
+   ]
+  },
+  {
+   "actor": "wd_moth",
+   "at": [
+    51,
+    26
+   ]
+  },
+  {
+   "actor": "wd_moth",
+   "at": [
+    44,
+    27
+   ]
+  },
+  {
+   "actor": "wd_moth",
+   "at": [
+    49,
+    30
+   ]
+  },
+  {
+   "item": "cells",
+   "at": [
+    42,
+    27
+   ],
+   "level": 1
+  },
+  {
+   "item": "health",
+   "at": [
+    43,
+    30
+   ]
+  },
+  {
+   "item": "shells",
+   "at": [
+    50,
+    30
+   ]
+  },
+  {
+   "item": "wd_reply",
+   "at": [
+    40,
+    15
+   ],
+   "level": 1
+  },
+  {
+   "prop": "wd_column_sun_3",
+   "at": [
+    6,
+    13
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_sun_3",
+   "at": [
+    12,
+    19
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_sun_1",
+   "at": [
+    6,
+    7
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_sun_1",
+   "at": [
+    12,
+    7
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_moon_3",
+   "at": [
+    51,
+    12
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_moon_3",
+   "at": [
+    44,
+    20
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_moon_1",
+   "at": [
+    50,
+    7
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_moon_1",
+   "at": [
+    44,
+    7
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_sun_2",
+   "at": [
+    4,
+    24
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_sun_2",
+   "at": [
+    4,
+    27
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_sun_2",
+   "at": [
+    14,
+    24
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_sun_2",
+   "at": [
+    14,
+    27
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_moon_3",
+   "at": [
+    44,
+    28
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_moon_3",
+   "at": [
+    50,
+    28
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_column_moon_3",
+   "at": [
+    47,
+    30
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "actor": "wd_footman_sun",
+   "at": [
+    24,
+    19
+   ],
+   "level": 1,
+   "tag": "garden"
+  },
+  {
+   "prop": "wd_lantern_sun",
+   "at": [
+    23,
+    18
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "offset": [
+    -1.4,
+    0,
+    -1.4
+   ]
+  },
+  {
+   "actor": "wd_footman_moon",
+   "at": [
+    32,
+    19
+   ],
+   "level": 1,
+   "tag": "garden"
+  },
+  {
+   "prop": "wd_lantern_moon",
+   "at": [
+    33,
+    18
+   ],
+   "blocks": false,
+   "level": 1,
+   "face": "s",
+   "offset": [
+    1.4,
+    0,
+    -1.4
+   ]
+  },
+  {
+   "prop": "wd_chest_sun",
+   "at": [
+    23,
+    19
+   ],
+   "blocks": false,
+   "level": 1,
+   "use": {
+    "type": "cache",
+    "prompt": "Open the chest",
+    "loot": [
+     {
+      "item": "shells"
+     },
+     {
+      "item": "health"
+     }
+    ]
+   },
+   "face": "s"
+  },
+  {
+   "prop": "wd_chest_moon",
+   "at": [
+    33,
+    19
+   ],
+   "blocks": false,
+   "level": 1,
+   "use": {
+    "type": "cache",
+    "prompt": "Open the chest",
+    "loot": [
+     {
+      "item": "cells"
+     },
+     {
+      "item": "armor"
+     }
+    ]
+   },
+   "face": "s"
+  },
+  {
+   "prop": "wd_fence_1",
+   "at": [
+    28,
+    9
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_1",
+   "at": [
+    28,
+    10
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_1",
+   "at": [
+    28,
+    11
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_2",
+   "at": [
+    28,
+    12
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_2",
+   "at": [
+    28,
+    13
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_2",
+   "at": [
+    28,
+    14
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_3",
+   "at": [
+    28,
+    15
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_3",
+   "at": [
+    28,
+    17
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_3",
+   "at": [
+    28,
+    18
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_4",
+   "at": [
+    28,
+    19
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_4",
+   "at": [
+    28,
+    20
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_4",
+   "at": [
+    28,
+    21
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_5",
+   "at": [
+    28,
+    23
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_5",
+   "at": [
+    28,
+    24
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_fence_5",
+   "at": [
+    28,
+    25
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_rival_sun_1",
+   "at": [
+    25,
+    10
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "wd_rival_moon_1",
+   "at": [
+    31,
+    10
+   ],
+   "blocks": false,
+   "face": "w"
+  },
+  {
+   "prop": "wd_rival_sun_2",
+   "at": [
+    25,
+    13
+   ],
+   "blocks": true,
+   "face": "e"
+  },
+  {
+   "prop": "wd_rival_moon_2",
+   "at": [
+    31,
+    13
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_rival_sun_3",
+   "at": [
+    25,
+    19
+   ],
+   "blocks": true,
+   "face": "e"
+  },
+  {
+   "prop": "wd_rival_moon_3",
+   "at": [
+    31,
+    19
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_rival_sun_4",
+   "at": [
+    25,
+    24
+   ],
+   "blocks": true,
+   "face": "e"
+  },
+  {
+   "prop": "wd_rival_moon_4",
+   "at": [
+    31,
+    24
+   ],
+   "blocks": true,
+   "face": "w"
+  },
+  {
+   "prop": "wd_apple_tree",
+   "at": [
+    28,
+    8
+   ],
+   "blocks": true,
+   "face": "n",
+   "offset": [
+    0,
+    0,
+    0.6
+   ]
+  },
+  {
+   "prop": "wd_bench",
+   "at": [
+    29,
+    7
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    1.2,
+    0,
+    -1.2
+   ]
+  },
+  {
+   "prop": "wd_flowerbed",
+   "at": [
+    23,
+    13
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "wd_flowerbed",
+   "at": [
+    26,
+    12
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "wd_flowerbed",
+   "at": [
+    26,
+    23
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "wd_lantern_sun",
+   "at": [
+    22,
+    15
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.6,
+    0,
+    -1.4
+   ]
+  },
+  {
+   "prop": "wd_lantern_sun",
+   "at": [
+    22,
+    17
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.6,
+    0,
+    1.4
+   ]
+  },
+  {
+   "prop": "wd_lantern_sun",
+   "at": [
+    22,
+    7
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.6,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "wd_lantern_sun",
+   "at": [
+    26,
+    26
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.6,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "wd_lantern_sun",
+   "at": [
+    22,
+    25
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.6,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "wd_topiary_sun",
+   "at": [
+    23,
+    9
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_topiary_sun",
+   "at": [
+    26,
+    16
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_topiary_sun",
+   "at": [
+    23,
+    25
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_topiary_sun",
+   "at": [
+    27,
+    6
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    25,
+    11
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    26,
+    14
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    24,
+    15
+   ],
+   "blocks": true,
+   "face": "e"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    25,
+    18
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    26,
+    21
+   ],
+   "blocks": true,
+   "face": "e"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    25,
+    26
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    23,
+    8
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "actor": "wd_footman_sun",
+   "at": [
+    25,
+    12
+   ],
+   "tag": "garden"
+  },
+  {
+   "actor": "wd_footman_sun",
+   "at": [
+    26,
+    17
+   ],
+   "tag": "garden"
+  },
+  {
+   "prop": "wd_flowerbed",
+   "at": [
+    33,
+    13
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "wd_flowerbed",
+   "at": [
+    30,
+    12
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "wd_flowerbed",
+   "at": [
+    30,
+    23
+   ],
+   "blocks": false,
+   "face": "e"
+  },
+  {
+   "prop": "wd_lantern_moon",
+   "at": [
+    34,
+    15
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.6,
+    0,
+    -1.4
+   ]
+  },
+  {
+   "prop": "wd_lantern_moon",
+   "at": [
+    34,
+    17
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.6,
+    0,
+    1.4
+   ]
+  },
+  {
+   "prop": "wd_lantern_moon",
+   "at": [
+    34,
+    7
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.6,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "wd_lantern_moon",
+   "at": [
+    30,
+    26
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.6,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "wd_lantern_moon",
+   "at": [
+    34,
+    25
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.6,
+    0,
+    0
+   ]
+  },
+  {
+   "prop": "wd_topiary_moon",
+   "at": [
+    33,
+    9
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_topiary_moon",
+   "at": [
+    30,
+    16
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_topiary_moon",
+   "at": [
+    33,
+    25
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_topiary_moon",
+   "at": [
+    29,
+    6
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    31,
+    11
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    30,
+    14
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    32,
+    15
+   ],
+   "blocks": true,
+   "face": "e"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    31,
+    18
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    30,
+    21
+   ],
+   "blocks": true,
+   "face": "e"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    31,
+    26
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "prop": "wd_hedge",
+   "at": [
+    33,
+    8
+   ],
+   "blocks": true,
+   "face": "s"
+  },
+  {
+   "actor": "wd_footman_moon",
+   "at": [
+    31,
+    12
+   ],
+   "tag": "garden"
+  },
+  {
+   "actor": "wd_footman_moon",
+   "at": [
+    30,
+    17
+   ],
+   "tag": "garden"
+  },
+  {
+   "actor": "wd_heliotrope",
+   "at": [
+    24,
+    11
+   ],
+   "face": "e",
+   "tag": "garden"
+  },
+  {
+   "actor": "wd_moth",
+   "at": [
+    32,
+    12
+   ],
+   "tag": "garden"
+  },
+  {
+   "actor": "wd_moth",
+   "at": [
+    30,
+    14
+   ],
+   "tag": "garden"
+  },
+  {
+   "item": "wd_rosette_3",
+   "at": [
+    22,
+    25
+   ]
+  },
+  {
+   "item": "wd_rosette_2",
+   "at": [
+    34,
+    9
+   ]
+  },
+  {
+   "item": "shells",
+   "at": [
+    34,
+    25
+   ]
+  },
+  {
+   "item": "health",
+   "at": [
+    22,
+    12
+   ]
+  },
+  {
+   "item": "health",
+   "at": [
+    34,
+    20
+   ]
+  },
+  {
+   "item": "cells",
+   "at": [
+    34,
+    14
+   ]
+  },
+  {
+   "start": true,
+   "at": [
+    28,
+    31
+   ],
+   "face": "n"
+  },
+  {
+   "prop": "wd_lantern_sun",
+   "at": [
+    26,
+    29
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_lantern_moon",
+   "at": [
+    30,
+    29
+   ],
+   "blocks": false,
+   "face": "s"
+  },
+  {
+   "prop": "wd_chest_sun",
+   "at": [
+    26,
+    31
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Open the chest",
+    "loot": [
+     {
+      "item": "scattergun"
+     },
+     {
+      "item": "shells"
+     }
+    ]
+   },
+   "face": "n"
+  },
+  {
+   "prop": "wd_chest_moon",
+   "at": [
+    30,
+    31
+   ],
+   "blocks": false,
+   "use": {
+    "type": "cache",
+    "prompt": "Open the chest",
+    "loot": [
+     {
+      "item": "armor"
+     },
+     {
+      "item": "health"
+     }
+    ]
+   },
+   "face": "n"
+  },
+  {
+   "prop": "wd_island_a",
+   "at": [
+    28,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    -42,
+    9,
+    -52
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_island_b",
+   "at": [
+    28,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    44,
+    13,
+    -46
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_island_c",
+   "at": [
+    28,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    8,
+    24,
+    -78
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_island_c",
+   "at": [
+    28,
+    30
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    -66,
+    5,
+    70
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_island_b",
+   "at": [
+    28,
+    30
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    -20,
+    -8,
+    95
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_island_a",
+   "at": [
+    28,
+    30
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    58,
+    10,
+    82
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_dome",
+   "at": [
+    28,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    -60,
+    -20,
+    -260
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_cloud",
+   "at": [
+    28,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    -34,
+    -8,
+    -60
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_cloud",
+   "at": [
+    28,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    40,
+    -5,
+    -52
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_cloud",
+   "at": [
+    28,
+    6
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    6,
+    18,
+    -120
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_cloud",
+   "at": [
+    28,
+    30
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    30,
+    -9,
+    48
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_cloud",
+   "at": [
+    28,
+    30
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    -40,
+    -12,
+    40
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_cloud",
+   "at": [
+    28,
+    16
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    -34,
+    -26,
+    14
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_cloud",
+   "at": [
+    28,
+    16
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    34,
+    -28,
+    -10
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_cloud",
+   "at": [
+    28,
+    30
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    2,
+    30,
+    130
+   ],
+   "beyond": true
+  },
+  {
+   "prop": "wd_table_two",
+   "at": [
+    28,
+    3
+   ],
+   "blocks": true,
+   "face": "s",
+   "offset": [
+    0,
+    0,
+    1.2
+   ],
+   "tag": "table"
+  },
+  {
+   "prop": "wd_kitchen_chair_sun",
+   "at": [
+    28,
+    3
+   ],
+   "blocks": false,
+   "face": "e",
+   "offset": [
+    -1.75,
+    0,
+    1.5
+   ],
+   "turn": -25,
+   "tag": "seat_sun",
+   "use": {
+    "type": "effects",
+    "prompt": "Sit down",
+    "effects": [
+     {
+      "type": "end",
+      "title": "Two Minutes to Seven",
+      "text": "You eat both slices."
+     }
+    ]
+   }
+  },
+  {
+   "prop": "wd_kitchen_chair_moon",
+   "at": [
+    28,
+    3
+   ],
+   "blocks": false,
+   "face": "w",
+   "offset": [
+    1.1,
+    0,
+    1.2
+   ],
+   "tag": "seat_moon",
+   "use": {
+    "type": "effects",
+    "prompt": "Sit down",
+    "effects": [
+     {
+      "type": "end",
+      "title": "Two Minutes to Seven",
+      "text": "You eat both slices."
+     }
+    ]
+   }
+  },
+  {
+   "prop": "wd_range",
+   "at": [
+    27,
+    3
+   ],
+   "blocks": false,
+   "face": "s",
+   "offset": [
+    0.0,
+    0,
+    -1.32
+   ]
+  },
+  {
+   "prop": "wd_clock",
+   "at": [
+    28,
+    3
+   ],
+   "blocks": false,
+   "face": "s"
+  }
+ ],
+ "triggers": [
+  {
+   "on": {
+    "type": "flag",
+    "name": "wd_show"
+   },
+   "do": [
+    {
+     "type": "sound",
+     "id": "door_heavy"
+    },
+    {
+     "type": "lights",
+     "room": "The Theatre",
+     "color": [
+      1.0,
+      0.25,
+      0.2
+     ],
+     "energy": 1.6
+    },
+    {
+     "type": "wake",
+     "tag": "audience",
+     "delay": 0.8
+    },
+    {
+     "type": "spawn",
+     "tag": "theatre_door",
+     "actor": "wd_footman_sun",
+     "count": 2,
+     "delay": 6.0
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "wd_gold"
+   },
+   "do": [
+    {
+     "type": "quake",
+     "strength": 0.4
+    },
+    {
+     "type": "sound",
+     "id": "alarm"
+    },
+    {
+     "type": "spawn",
+     "tag": "hall_sun",
+     "actor": "wd_admirer_sun",
+     "count": 5
+    },
+    {
+     "type": "spawn",
+     "tag": "foyer_sun",
+     "actor": "wd_footman_sun",
+     "count": 2
+    },
+    {
+     "type": "spawn",
+     "tag": "gallery_sun",
+     "actor": "wd_footman_sun",
+     "count": 2,
+     "level": 1
+    },
+    {
+     "type": "spawn",
+     "tag": "moon_raid",
+     "actor": "wd_footman_moon",
+     "count": 2
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "wd_silver"
+   },
+   "do": [
+    {
+     "type": "quake",
+     "strength": 0.3
+    },
+    {
+     "type": "sound",
+     "id": "charge"
+    },
+    {
+     "type": "lights",
+     "room": "*",
+     "on": false,
+     "delay": 0.3
+    },
+    {
+     "type": "spawn",
+     "tag": "hall_moon",
+     "actor": "wd_moth",
+     "count": 5
+    },
+    {
+     "type": "spawn",
+     "tag": "foyer_moon",
+     "actor": "wd_admirer_moon",
+     "count": 3
+    },
+    {
+     "type": "spawn",
+     "tag": "gallery_moon",
+     "actor": "wd_admirer_moon",
+     "count": 3,
+     "level": 1
+    },
+    {
+     "type": "spawn",
+     "tag": "sun_raid",
+     "actor": "wd_footman_sun",
+     "count": 2
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "wd_gold"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "wd_both"
+    }
+   ],
+   "once": true,
+   "when": "wd_silver"
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "wd_silver"
+   },
+   "do": [
+    {
+     "type": "flag",
+     "name": "wd_both"
+    }
+   ],
+   "once": true,
+   "when": "wd_gold"
+  },
+  {
+   "on": {
+    "type": "flag",
+    "name": "wd_both"
+   },
+   "do": [
+    {
+     "type": "quake",
+     "strength": 0.8
+    },
+    {
+     "type": "sound",
+     "id": "aa_horn"
+    },
+    {
+     "type": "spawn",
+     "tag": "regards_sun_spot",
+     "actor": "wd_regards_sun",
+     "count": 1,
+     "as": "regards"
+    },
+    {
+     "type": "spawn",
+     "tag": "regards_moon_spot",
+     "actor": "wd_regards_moon",
+     "count": 1,
+     "as": "regards"
+    },
+    {
+     "type": "spawn",
+     "tag": "regards_guard_sun",
+     "actor": "wd_footman_sun",
+     "count": 2
+    },
+    {
+     "type": "spawn",
+     "tag": "regards_guard_moon",
+     "actor": "wd_footman_moon",
+     "count": 2
+    }
+   ],
+   "once": true
+  },
+  {
+   "on": {
+    "type": "clear",
+    "name": "regards"
+   },
+   "do": [
+    {
+     "type": "peace",
+     "side": "wd_sun",
+     "on": [
+      "wd_moon",
+      "player"
+     ]
+    },
+    {
+     "type": "peace",
+     "side": "wd_moon",
+     "on": [
+      "wd_sun",
+      "player"
+     ]
+    },
+    {
+     "type": "flag",
+     "name": "wd_peace"
+    },
+    {
+     "type": "disable",
+     "tag": "hazard"
+    },
+    {
+     "type": "open",
+     "tag": "kitchen_door"
+    },
+    {
+     "type": "sound",
+     "id": "unlock"
+    },
+    {
+     "type": "lights",
+     "room": "*",
+     "on": true
+    }
+   ],
+   "once": true,
+   "when": "wd_both"
+  }
+ ]
+}

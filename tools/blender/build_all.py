@@ -115,7 +115,7 @@ def main():
     import actors_carbon, actors_carbon2
     import kits_robotorium, actors_robotorium, kits_lounge_sets
     import actors_robotorium_b, actors_robotorium_folk, actors_robotorium_eggs, actors_robotorium_gallery
-    import kits_port_liberty
+    import kits_port_liberty, kits_wonders, actors_wonders
     later = dict(kits_works_bunker_crypt.KITS)
     later.update(kits_executive_megaplex_hospital_basilica.KITS)
     later.update(kits_robots_loot.KITS)
@@ -134,6 +134,7 @@ def main():
     later.update(kits_robotorium.KITS)
     later.update(kits_port_liberty.KITS)
     later.update(kits_lounge_sets.KITS)
+    later.update(kits_wonders.KITS)
     just = [k for k in os.environ.get('MZ_KITS', '').split(',') if k]        # MZ_KITS=hospital,basilica: only those kits, no actors
     acts = [k for k in os.environ.get('MZ_ACTORS', '').split(',') if k]     # MZ_ACTORS=heavy,emitter: only those actors, no kits
     if acts:
@@ -167,6 +168,7 @@ def main():
     actors.ACTORS.update(actors_robotorium_folk.ACTORS_ROBOTORIUM_FOLK)     # its people
     actors.ACTORS.update(actors_robotorium_eggs.ACTORS_ROBOTORIUM_EGGS)     # the Eggernaut and its Brain Cradle
     actors.ACTORS.update(actors_robotorium_gallery.ACTORS_ROBOTORIUM_GALLERY)   # the Gallery's exhibits and the glass's
+    actors.ACTORS.update(actors_wonders.ACTORS_WONDERS)                     # Good Fences: the two houses' servants
     os.makedirs(os.path.join(ROOT, 'actors'), exist_ok=True)
     for name, fn in actors.ACTORS.items():
         if only and name not in only:

@@ -1,0 +1,985 @@
+{
+ "actors": {
+  "wd_footman_sun": {
+   "name": "Sun Footman",
+   "robot": true,
+   "faction": "wd_sun",
+   "model": "actors/wd_footman_sun.glb",
+   "kit": "wonders",
+   "hp": 55,
+   "speed": 4.8,
+   "accel": 16,
+   "radius": 0.42,
+   "height": 2.1,
+   "eye": 1.85,
+   "mass": 3,
+   "sight": 30,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    13
+   ],
+   "blood": [
+    1.0,
+    0.72,
+    0.25
+   ],
+   "takes": {
+    "energy": 1.7,
+    "blast": 0.8
+   },
+   "call": 16,
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "wd_spark",
+     "damage": 11,
+     "windup": 0.36,
+     "recover": 0.3,
+     "cooldown": 1.6,
+     "range": 30,
+     "muzzle": 1.65,
+     "spread": 1.4,
+     "lead": 0.6,
+     "sound": "bolt",
+     "burst": 1
+    }
+   ],
+   "drops": [
+    {
+     "item": "shells",
+     "chance": 0.55
+    }
+   ],
+   "sounds": {
+    "alert": "ping",
+    "die": "break"
+   },
+   "talk": {
+    "kicker": "OFF DUTY",
+    "open": [
+     "It bows from the waist, exactly as far as its master ever told it to, and holds it."
+    ],
+    "greet": [
+     "*it bows*"
+    ],
+    "idle": [
+     "*it straightens a cuff*"
+    ],
+    "hurt": [
+     "*it takes this very well*"
+    ],
+    "options": [
+     {
+      "label": "Ask whom it is waiting on",
+      "result": "It looks across at the other house, and then, quickly, does not."
+     }
+    ]
+   }
+  },
+  "wd_admirer_sun": {
+   "name": "Admirer",
+   "robot": true,
+   "faction": "wd_sun",
+   "model": "actors/wd_admirer_sun.glb",
+   "kit": "wonders",
+   "hp": 24,
+   "speed": 7.6,
+   "accel": 30,
+   "radius": 0.38,
+   "height": 1.75,
+   "eye": 1.6,
+   "mass": 2,
+   "sight": 24,
+   "behavior": "chaser",
+   "relentless": true,
+   "blood": [
+    1,
+    0.95,
+    0.95
+   ],
+   "takes": {
+    "energy": 1.7,
+    "blast": 0.8
+   },
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 9,
+     "range": 1.8,
+     "windup": 0.2,
+     "recover": 0.25,
+     "cooldown": 0.75,
+     "knock": 2.0,
+     "sound": "swing"
+    }
+   ],
+   "gait": {
+    "burst": [
+     0.8,
+     1.6
+    ],
+    "pause": [
+     0,
+     0.1
+    ],
+    "fast": 1.15,
+    "weave": 0.4,
+    "weave_rate": 3.0
+   },
+   "drops": [
+    {
+     "item": "health",
+     "chance": 0.08
+    }
+   ],
+   "sounds": {
+    "alert": "rattle",
+    "die": "break"
+   },
+   "talk": {
+    "kicker": "OFF DUTY",
+    "open": [
+     "It has no eyes and a painted smile, and it is clapping. You have not done anything yet."
+    ],
+    "greet": [
+     "*applause*"
+    ],
+    "idle": [
+     "*applause*"
+    ],
+    "hurt": [
+     "*applause*"
+    ],
+    "options": [
+     {
+      "label": "Take a bow",
+      "result": "The applause gets faster. It does not get any louder, or any warmer."
+     }
+    ]
+   },
+   "hearing": 3
+  },
+  "wd_footman_moon": {
+   "name": "Moon Footman",
+   "robot": true,
+   "faction": "wd_moon",
+   "model": "actors/wd_footman_moon.glb",
+   "kit": "wonders",
+   "hp": 55,
+   "speed": 4.8,
+   "accel": 16,
+   "radius": 0.42,
+   "height": 2.1,
+   "eye": 1.85,
+   "mass": 3,
+   "sight": 30,
+   "behavior": "skirmisher",
+   "keep": [
+    6,
+    13
+   ],
+   "blood": [
+    0.45,
+    0.72,
+    1.0
+   ],
+   "takes": {
+    "blast": 1.7,
+    "bullet": 1.25,
+    "energy": 0.6
+   },
+   "call": 16,
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "wd_shard",
+     "damage": 7,
+     "windup": 0.36,
+     "recover": 0.3,
+     "cooldown": 1.6,
+     "range": 30,
+     "muzzle": 1.65,
+     "spread": 1.4,
+     "lead": 0.6,
+     "sound": "bolt",
+     "burst": 3,
+     "burst_gap": 0.12
+    }
+   ],
+   "drops": [
+    {
+     "item": "cells",
+     "chance": 0.55
+    }
+   ],
+   "sounds": {
+    "alert": "ping",
+    "die": "break"
+   },
+   "talk": {
+    "kicker": "OFF DUTY",
+    "open": [
+     "It bows from the waist, exactly as far as its master ever told it to, and holds it."
+    ],
+    "greet": [
+     "*it bows*"
+    ],
+    "idle": [
+     "*it straightens a cuff*"
+    ],
+    "hurt": [
+     "*it takes this very well*"
+    ],
+    "options": [
+     {
+      "label": "Ask whom it is waiting on",
+      "result": "It looks across at the other house, and then, quickly, does not."
+     }
+    ]
+   }
+  },
+  "wd_admirer_moon": {
+   "name": "Admirer",
+   "robot": true,
+   "faction": "wd_moon",
+   "model": "actors/wd_admirer_moon.glb",
+   "kit": "wonders",
+   "hp": 24,
+   "speed": 7.6,
+   "accel": 30,
+   "radius": 0.38,
+   "height": 1.75,
+   "eye": 1.6,
+   "mass": 2,
+   "sight": 24,
+   "behavior": "chaser",
+   "relentless": true,
+   "blood": [
+    1,
+    0.95,
+    0.95
+   ],
+   "takes": {
+    "blast": 1.7,
+    "bullet": 1.25,
+    "energy": 0.6
+   },
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 9,
+     "range": 1.8,
+     "windup": 0.2,
+     "recover": 0.25,
+     "cooldown": 0.75,
+     "knock": 2.0,
+     "sound": "swing"
+    }
+   ],
+   "gait": {
+    "burst": [
+     0.8,
+     1.6
+    ],
+    "pause": [
+     0,
+     0.1
+    ],
+    "fast": 1.15,
+    "weave": 0.4,
+    "weave_rate": 3.0
+   },
+   "drops": [
+    {
+     "item": "health",
+     "chance": 0.08
+    }
+   ],
+   "sounds": {
+    "alert": "rattle",
+    "die": "break"
+   },
+   "talk": {
+    "kicker": "OFF DUTY",
+    "open": [
+     "It has no eyes and a painted smile, and it is clapping. You have not done anything yet."
+    ],
+    "greet": [
+     "*applause*"
+    ],
+    "idle": [
+     "*applause*"
+    ],
+    "hurt": [
+     "*applause*"
+    ],
+    "options": [
+     {
+      "label": "Take a bow",
+      "result": "The applause gets faster. It does not get any louder, or any warmer."
+     }
+    ]
+   },
+   "hearing": 3
+  },
+  "wd_heliotrope": {
+   "name": "Heliotrope",
+   "robot": true,
+   "faction": "wd_sun",
+   "model": "actors/wd_heliotrope.glb",
+   "kit": "wonders",
+   "hp": 90,
+   "speed": 0,
+   "radius": 0.6,
+   "height": 2.9,
+   "eye": 2.5,
+   "mass": 20,
+   "sight": 32,
+   "behavior": "turret",
+   "still": true,
+   "turn": 2.6,
+   "blood": [
+    1.0,
+    0.72,
+    0.25
+   ],
+   "takes": {
+    "energy": 1.7,
+    "fire": 1.5,
+    "blast": 0.9
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "wd_seed",
+     "damage": 8,
+     "burst": 5,
+     "burst_gap": 0.1,
+     "windup": 0.55,
+     "recover": 0.4,
+     "cooldown": 2.1,
+     "range": 30,
+     "muzzle": 2.5,
+     "spread": 2.6,
+     "lead": 0.6,
+     "sound": "bolt",
+     "windup_sound": "charge"
+    }
+   ],
+   "drops": [
+    {
+     "item": "shells",
+     "chance": 0.5
+    }
+   ],
+   "sounds": {
+    "alert": "ping",
+    "die": "squish"
+   },
+   "talk": {
+    "kicker": "OFF DUTY",
+    "open": [
+     "A sunflower as tall as a door. It has turned to look at you. It goes on looking."
+    ],
+    "greet": [
+     "*it turns to you*"
+    ],
+    "idle": [
+     "*it leans toward the light*"
+    ],
+    "hurt": [
+     "*petals*"
+    ],
+    "options": [
+     {
+      "label": "Step to one side",
+      "result": "It turns to look at you."
+     }
+    ]
+   }
+  },
+  "wd_moth": {
+   "name": "Moon Moth",
+   "robot": true,
+   "faction": "wd_moon",
+   "model": "actors/wd_moth.glb",
+   "kit": "wonders",
+   "hp": 22,
+   "speed": 8.0,
+   "accel": 22,
+   "radius": 0.55,
+   "height": 0.8,
+   "center": 1.7,
+   "eye": 1.7,
+   "model_y": 1.7,
+   "fly": true,
+   "mass": 1,
+   "sight": 30,
+   "behavior": "chaser",
+   "blood": [
+    0.45,
+    0.72,
+    1.0
+   ],
+   "takes": {
+    "blast": 1.7,
+    "bullet": 1.25,
+    "energy": 0.6
+   },
+   "bob": {
+    "height": 0.35,
+    "rate": 3.0
+   },
+   "gait": {
+    "burst": [
+     1.0,
+     2.0
+    ],
+    "pause": [
+     0,
+     0.2
+    ],
+    "fast": 1.1,
+    "weave": 0.9,
+    "weave_rate": 3.6
+   },
+   "attacks": [
+    {
+     "type": "melee",
+     "damage": 8,
+     "range": 1.8,
+     "windup": 0.18,
+     "recover": 0.25,
+     "cooldown": 0.9,
+     "knock": 1.5,
+     "sound": "chitter"
+    }
+   ],
+   "drops": [
+    {
+     "item": "cells",
+     "chance": 0.3
+    }
+   ],
+   "sounds": {
+    "alert": "squeak",
+    "die": "squish"
+   },
+   "talk": {
+    "kicker": "OFF DUTY",
+    "open": [
+     "It settles on nothing at all, about a metre in front of you, and opens and shuts its four wings."
+    ],
+    "greet": [
+     "*wings*"
+    ],
+    "idle": [
+     "*wings*"
+    ],
+    "hurt": [
+     "*a scatter of blue dust*"
+    ],
+    "options": [
+     {
+      "label": "Hold up your lamp",
+      "result": "It considers this the best thing that has ever happened."
+     }
+    ]
+   }
+  },
+  "wd_regards_sun": {
+   "name": "The Sun's Regards",
+   "robot": true,
+   "faction": "wd_sun",
+   "model": "actors/wd_regards_sun.glb",
+   "kit": "wonders",
+   "hp": 950,
+   "armor": 0.15,
+   "speed": 3.9,
+   "accel": 9,
+   "radius": 1.1,
+   "height": 3.6,
+   "eye": 3.1,
+   "mass": 30,
+   "sight": 60,
+   "relentless": true,
+   "behavior": "chaser",
+   "blood": [
+    1.0,
+    0.72,
+    0.25
+   ],
+   "takes": {
+    "energy": 1.6
+   },
+   "attacks": [
+    {
+     "type": "charge",
+     "range": 16,
+     "min_range": 5,
+     "windup": 1.0,
+     "speed": 13,
+     "damage": 24,
+     "knock": 10,
+     "stun": 0.6,
+     "smash": 40,
+     "cooldown": 7,
+     "windup_sound": "aa_horn",
+     "hit_sound": "clang"
+    },
+    {
+     "type": "melee",
+     "damage": 26,
+     "range": 3.4,
+     "windup": 0.55,
+     "recover": 0.6,
+     "cooldown": 1.6,
+     "knock": 9.0,
+     "sound": "clang"
+    },
+    {
+     "type": "beam",
+     "range": 44,
+     "aim": 1.4,
+     "damage": 32,
+     "kind": "beam",
+     "cooldown": 5.5,
+     "color": [
+      1.0,
+      0.7,
+      0.2
+     ],
+     "windup_sound": "charge",
+     "sound": "zap",
+     "clip": "beam"
+    }
+   ],
+   "drops": [
+    {
+     "item": "rockets",
+     "chance": 1.0
+    },
+    {
+     "item": "health",
+     "chance": 1.0
+    }
+   ],
+   "sounds": {
+    "alert": "aa_horn",
+    "die": "explode"
+   },
+   "talk": {
+    "kicker": "OFF DUTY",
+    "open": [
+     "Round, and gold, and four metres tall, and smiling. It flexes for you. It will not stop until you have seen all of it."
+    ],
+    "greet": [
+     "*it flexes*"
+    ],
+    "idle": [
+     "*it flexes*"
+    ],
+    "hurt": [
+     "*it flexes*"
+    ],
+    "options": [
+     {
+      "label": "Be impressed",
+      "result": "It is what it was made for. It is also, you notice, flexing at the house next door."
+     }
+    ]
+   }
+  },
+  "wd_regards_moon": {
+   "name": "The Moon's Regards",
+   "robot": true,
+   "faction": "wd_moon",
+   "model": "actors/wd_regards_moon.glb",
+   "kit": "wonders",
+   "hp": 820,
+   "armor": 0.1,
+   "speed": 3.6,
+   "accel": 8,
+   "radius": 1.0,
+   "height": 3.5,
+   "eye": 3.0,
+   "mass": 24,
+   "sight": 60,
+   "relentless": true,
+   "behavior": "skirmisher",
+   "keep": [
+    8,
+    16
+   ],
+   "blood": [
+    0.45,
+    0.72,
+    1.0
+   ],
+   "takes": {
+    "blast": 1.5,
+    "energy": 0.6
+   },
+   "attacks": [
+    {
+     "type": "ranged",
+     "projectile": "wd_moonlet",
+     "damage": 16,
+     "windup": 0.6,
+     "recover": 0.5,
+     "cooldown": 2.8,
+     "range": 44,
+     "muzzle": 2.3,
+     "spread": 9.0,
+     "lead": 0.5,
+     "burst": 5,
+     "burst_gap": 0.09,
+     "sound": "plasma",
+     "windup_sound": "charge"
+    },
+    {
+     "type": "melee",
+     "damage": 18,
+     "range": 3.2,
+     "windup": 0.4,
+     "recover": 0.5,
+     "cooldown": 1.8,
+     "knock": 8.0,
+     "sound": "swing"
+    }
+   ],
+   "makes": [
+    {
+     "actor": "wd_moth",
+     "every": 9,
+     "max": 4,
+     "when": "fight"
+    }
+   ],
+   "drops": [
+    {
+     "item": "cells",
+     "chance": 1.0
+    },
+    {
+     "item": "health",
+     "chance": 1.0
+    }
+   ],
+   "sounds": {
+    "alert": "growl",
+    "die": "explode"
+   },
+   "talk": {
+    "kicker": "OFF DUTY",
+    "open": [
+     "It inclines its crescent. Three small moons go round it, and for a moment you feel the tide in your own head."
+    ],
+    "greet": [
+     "*it inclines*"
+    ],
+    "idle": [
+     "*its moons go round*"
+    ],
+    "hurt": [
+     "*it is above that*"
+    ],
+    "options": [
+     {
+      "label": "Ask what it is for",
+      "result": "It points one long silver finger at the house next door, then folds it away with the other three hands."
+     }
+    ]
+   }
+  }
+ },
+ "items": {
+  "wd_heart_sun": {
+   "name": "Half a Friendship Heart (\"BE FRI\")",
+   "kind": "quest",
+   "flag": "wd_gold",
+   "model": "item_wd_heart_sun",
+   "kit": "wonders",
+   "glow": [
+    1.0,
+    0.72,
+    0.25
+   ],
+   "scale": 2.4,
+   "sound": "unlock",
+   "text": "Half a friendship heart, gold: \"BE FRI\"."
+  },
+  "wd_heart_moon": {
+   "name": "Half a Friendship Heart (\"ST ENDS\")",
+   "kind": "quest",
+   "flag": "wd_silver",
+   "model": "item_wd_heart_moon",
+   "kit": "wonders",
+   "glow": [
+    0.45,
+    0.72,
+    1.0
+   ],
+   "scale": 2.4,
+   "sound": "unlock",
+   "text": "Half a friendship heart, silver: \"ST ENDS\"."
+  },
+  "wd_pie_returned": {
+   "name": "Housewarming Pie (Returned)",
+   "kind": "treasure",
+   "value": 15,
+   "bulk": 1,
+   "model": "item_wd_pie",
+   "kit": "wonders",
+   "glow": [
+    1.0,
+    0.72,
+    0.25
+   ],
+   "scale": 2.0
+  },
+  "wd_pie_returned_2": {
+   "name": "Housewarming Pie (Returned, Bitten Out of Spite)",
+   "kind": "treasure",
+   "value": 15,
+   "bulk": 1,
+   "model": "item_wd_pie",
+   "kit": "wonders",
+   "glow": [
+    0.45,
+    0.72,
+    1.0
+   ],
+   "scale": 2.0
+  },
+  "wd_rosette_1": {
+   "name": "Rosette: \"Best Garden\"",
+   "kind": "treasure",
+   "value": 30,
+   "bulk": 1,
+   "model": "item_wd_rosette",
+   "kit": "wonders",
+   "glow": [
+    1,
+    0.4,
+    0.4
+   ],
+   "scale": 2.0
+  },
+  "wd_rosette_2": {
+   "name": "Rosette: \"Best Garden (Appealed)\"",
+   "kind": "treasure",
+   "value": 35,
+   "bulk": 1,
+   "model": "item_wd_rosette",
+   "kit": "wonders",
+   "glow": [
+    1,
+    0.4,
+    0.4
+   ],
+   "scale": 2.0
+  },
+  "wd_rosette_3": {
+   "name": "Rosette: \"Best Fence\"",
+   "kind": "treasure",
+   "value": 40,
+   "bulk": 1,
+   "model": "item_wd_rosette",
+   "kit": "wonders",
+   "glow": [
+    1,
+    0.4,
+    0.4
+   ],
+   "scale": 2.0
+  },
+  "wd_ticket": {
+   "name": "Ticket: Front Row, Seat One (Never Collected)",
+   "kind": "treasure",
+   "value": 45,
+   "bulk": 1,
+   "model": "item_wd_letter",
+   "kit": "wonders",
+   "glow": [
+    0.45,
+    0.72,
+    1.0
+   ],
+   "scale": 2.0
+  },
+  "wd_script": {
+   "name": "Script: \"Sorry\", a Play in One Line (4,000th Performance)",
+   "kind": "treasure",
+   "value": 45,
+   "bulk": 1,
+   "model": "item_wd_letter",
+   "kit": "wonders",
+   "glow": [
+    1.0,
+    0.72,
+    0.25
+   ],
+   "scale": 2.0
+  },
+  "wd_draft_1": {
+   "name": "Letter, 1st Draft: \"How dare you\"",
+   "kind": "treasure",
+   "value": 10,
+   "bulk": 1,
+   "model": "item_wd_letter",
+   "kit": "wonders",
+   "glow": [
+    0.9,
+    0.92,
+    1.0
+   ],
+   "scale": 2.0
+  },
+  "wd_draft_2": {
+   "name": "Letter, 212th Draft: \"It has come to my attention that I miss\"",
+   "kind": "treasure",
+   "value": 20,
+   "bulk": 1,
+   "model": "item_wd_letter",
+   "kit": "wonders",
+   "glow": [
+    0.9,
+    0.92,
+    1.0
+   ],
+   "scale": 2.0
+  },
+  "wd_draft_3": {
+   "name": "Letter, 9,406th Draft: \"Sorry.\" (Unsent)",
+   "kind": "treasure",
+   "value": 50,
+   "bulk": 1,
+   "model": "item_wd_letter",
+   "kit": "wonders",
+   "glow": [
+    0.9,
+    0.92,
+    1.0
+   ],
+   "scale": 2.0
+  },
+  "wd_log": {
+   "name": "Observer's Log: \"The light was on late again. Is he eating?\"",
+   "kind": "treasure",
+   "value": 50,
+   "bulk": 1,
+   "model": "item_wd_letter",
+   "kit": "wonders",
+   "glow": [
+    0.45,
+    0.72,
+    1.0
+   ],
+   "scale": 2.0
+  },
+  "wd_invite": {
+   "name": "Invitation, Silver Ink, Unfolded Many Times: \"Tomorrow, seven, the old kitchen?\"",
+   "kind": "treasure",
+   "value": 60,
+   "bulk": 1,
+   "model": "item_wd_letter",
+   "kit": "wonders",
+   "glow": [
+    0.45,
+    0.72,
+    1.0
+   ],
+   "scale": 2.0
+  },
+  "wd_reply": {
+   "name": "Reply, Gold Ink: \"Yes\" (Underlined Twice)",
+   "kind": "treasure",
+   "value": 60,
+   "bulk": 1,
+   "model": "item_wd_letter",
+   "kit": "wonders",
+   "glow": [
+    1.0,
+    0.72,
+    0.25
+   ],
+   "scale": 2.0
+  },
+  "wd_cup_1": {
+   "name": "Teacup, One of a Pair (Used Daily)",
+   "kind": "treasure",
+   "value": 40,
+   "bulk": 1,
+   "model": "item_wd_cup",
+   "kit": "wonders",
+   "glow": [
+    1.0,
+    0.72,
+    0.25
+   ],
+   "scale": 2.0
+  },
+  "wd_cup_2": {
+   "name": "Teacup, the Other One (Kept Clean, Just in Case)",
+   "kind": "treasure",
+   "value": 40,
+   "bulk": 1,
+   "model": "item_wd_cup",
+   "kit": "wonders",
+   "glow": [
+    0.45,
+    0.72,
+    1.0
+   ],
+   "scale": 2.0
+  }
+ },
+ "projectiles": {
+  "wd_spark": {
+   "speed": 25,
+   "radius": 0.15,
+   "color": [
+    1.0,
+    0.62,
+    0.15
+   ],
+   "light": 1.6,
+   "kind": "energy"
+  },
+  "wd_shard": {
+   "speed": 29,
+   "radius": 0.09,
+   "color": [
+    0.45,
+    0.75,
+    1.0
+   ],
+   "light": 1.6,
+   "kind": "energy"
+  },
+  "wd_seed": {
+   "speed": 25,
+   "radius": 0.1,
+   "color": [
+    1.0,
+    0.85,
+    0.2
+   ],
+   "light": 1.6,
+   "kind": "energy"
+  },
+  "wd_moonlet": {
+   "speed": 16,
+   "radius": 0.28,
+   "color": [
+    0.6,
+    0.8,
+    1.0
+   ],
+   "light": 1.6,
+   "kind": "energy"
+  }
+ }
+}

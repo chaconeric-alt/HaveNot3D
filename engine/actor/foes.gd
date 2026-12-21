@@ -58,6 +58,22 @@ static func refresh(level: Level) -> void:
 			ActorFoes.ensure(a)
 
 
+## A "peace" made in play: whoever was after something of a side it is no longer at war with lets it go at once. (It kept
+## after what it had till it died: Good Fences, where a war ends with the servants in full cry.)
+static func stand_down(level: Level) -> void:
+	for a in level.actors:
+		if is_instance_valid(a) and a.foes != null:
+			a.foes.let_go()
+
+
+## Forget what it is after, if it is not at war with it.
+func let_go() -> void:
+	if _foe == null or not is_instance_valid(_foe):
+		return
+	if not (at_war_with_player() if _foe == Game.player else (_foe is Actor and _hostile_to(_foe))):
+		_foe = null
+
+
 func setup(actor: Actor) -> void:
 	a = actor
 	faction = Factions.of(actor)

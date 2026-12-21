@@ -1,0 +1,1062 @@
+{
+ "models": {
+  "door_wd_kitchen": {
+   "model": "models/door_wd_kitchen.glb",
+   "parts": {
+    "leaf": {
+     "rot_axis": [
+      0,
+      1,
+      0
+     ],
+     "rot_deg": 100
+    }
+   },
+   "sound": "door_heavy",
+   "time": 1.1,
+   "type": "door"
+  },
+  "door_wd_moon": {
+   "model": "models/door_wd_moon.glb",
+   "parts": {
+    "leaf_l": {
+     "move": [
+      -1.28,
+      0,
+      0
+     ]
+    },
+    "leaf_r": {
+     "delay": 0.08,
+     "move": [
+      1.28,
+      0,
+      0
+     ]
+    }
+   },
+   "sound": "door_slide",
+   "time": 0.5,
+   "type": "door"
+  },
+  "door_wd_secret_moon": {
+   "model": "models/door_wd_secret_moon.glb",
+   "parts": {
+    "leaf": {
+     "move": [
+      0,
+      -3.75,
+      0
+     ]
+    }
+   },
+   "sound": "door_heavy",
+   "time": 1.0,
+   "type": "door"
+  },
+  "door_wd_secret_sun": {
+   "model": "models/door_wd_secret_sun.glb",
+   "parts": {
+    "leaf": {
+     "move": [
+      0,
+      -3.75,
+      0
+     ]
+    }
+   },
+   "sound": "door_heavy",
+   "time": 1.0,
+   "type": "door"
+  },
+  "door_wd_sun": {
+   "model": "models/door_wd_sun.glb",
+   "parts": {
+    "leaf_l": {
+     "move": [
+      -1.28,
+      0,
+      0
+     ]
+    },
+    "leaf_r": {
+     "delay": 0.08,
+     "move": [
+      1.28,
+      0,
+      0
+     ]
+    }
+   },
+   "sound": "door_slide",
+   "time": 0.5,
+   "type": "door"
+  },
+  "item_wd_cup": {
+   "model": "models/item_wd_cup.glb",
+   "type": "item"
+  },
+  "item_wd_heart_moon": {
+   "model": "models/item_wd_heart_moon.glb",
+   "type": "item"
+  },
+  "item_wd_heart_sun": {
+   "model": "models/item_wd_heart_sun.glb",
+   "type": "item"
+  },
+  "item_wd_letter": {
+   "model": "models/item_wd_letter.glb",
+   "type": "item"
+  },
+  "item_wd_pie": {
+   "model": "models/item_wd_pie.glb",
+   "type": "item"
+  },
+  "item_wd_rosette": {
+   "model": "models/item_wd_rosette.glb",
+   "type": "item"
+  },
+  "wd_apple_tree": {
+   "model": "models/wd_apple_tree.glb",
+   "name": "Apple Tree",
+   "solid": [
+    0.8,
+    3.0,
+    0.8
+   ],
+   "type": "prop"
+  },
+  "wd_armchair_moon": {
+   "model": "models/wd_armchair_moon.glb",
+   "name": "Worn Armchair",
+   "solid": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "wd_armchair_sun": {
+   "model": "models/wd_armchair_sun.glb",
+   "name": "Worn Armchair",
+   "solid": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "wd_awards": {
+   "model": "models/wd_awards.glb",
+   "mount": "wall",
+   "name": "Best Garden, Every Year",
+   "solid": [
+    3.2,
+    3.1,
+    0.3
+   ],
+   "type": "prop"
+  },
+  "wd_bed_moon": {
+   "model": "models/wd_bed_moon.glb",
+   "name": "Enormous Bed",
+   "solid": [
+    2.9,
+    1.0,
+    2.8
+   ],
+   "type": "prop"
+  },
+  "wd_bed_sun": {
+   "model": "models/wd_bed_sun.glb",
+   "name": "Enormous Bed",
+   "solid": [
+    2.9,
+    1.0,
+    2.8
+   ],
+   "type": "prop"
+  },
+  "wd_bench": {
+   "model": "models/wd_bench.glb",
+   "name": "Garden Bench",
+   "solid": [
+    1.8,
+    0.9,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "wd_chest_moon": {
+   "model": "models/wd_chest_moon.glb",
+   "name": "Blanket Chest",
+   "parts": {
+    "lid": {
+     "rot_axis": [
+      1,
+      0,
+      0
+     ],
+     "rot_deg": -95
+    }
+   },
+   "solid": [
+    1.35,
+    1.05,
+    0.85
+   ],
+   "time": 0.5,
+   "type": "prop"
+  },
+  "wd_chest_sun": {
+   "model": "models/wd_chest_sun.glb",
+   "name": "Blanket Chest",
+   "parts": {
+    "lid": {
+     "rot_axis": [
+      1,
+      0,
+      0
+     ],
+     "rot_deg": -95
+    }
+   },
+   "solid": [
+    1.35,
+    1.05,
+    0.85
+   ],
+   "time": 0.5,
+   "type": "prop"
+  },
+  "wd_clock": {
+   "model": "models/wd_clock.glb",
+   "mount": "wall",
+   "name": "Stopped Clock",
+   "solid": [
+    0.9,
+    3.1,
+    0.12
+   ],
+   "type": "prop"
+  },
+  "wd_cloud": {
+   "model": "models/wd_cloud.glb",
+   "name": "Cloud",
+   "type": "prop"
+  },
+  "wd_column_moon_1": {
+   "model": "models/wd_column_moon_1.glb",
+   "name": "Column",
+   "solid": [
+    1.0,
+    4.0,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "wd_column_moon_2": {
+   "model": "models/wd_column_moon_2.glb",
+   "name": "Column",
+   "solid": [
+    1.0,
+    8.0,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "wd_column_moon_3": {
+   "model": "models/wd_column_moon_3.glb",
+   "name": "Column",
+   "solid": [
+    1.0,
+    12.0,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "wd_column_sun_1": {
+   "model": "models/wd_column_sun_1.glb",
+   "name": "Column",
+   "solid": [
+    1.0,
+    4.0,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "wd_column_sun_2": {
+   "model": "models/wd_column_sun_2.glb",
+   "name": "Column",
+   "solid": [
+    1.0,
+    8.0,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "wd_column_sun_3": {
+   "model": "models/wd_column_sun_3.glb",
+   "name": "Column",
+   "solid": [
+    1.0,
+    12.0,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "wd_dome": {
+   "model": "models/wd_dome.glb",
+   "name": "The Dome",
+   "type": "prop"
+  },
+  "wd_drafts": {
+   "model": "models/wd_drafts.glb",
+   "name": "Writing Desk",
+   "solid": [
+    1.7,
+    1.0,
+    0.8
+   ],
+   "type": "prop"
+  },
+  "wd_fence_1": {
+   "model": "models/wd_fence_1.glb",
+   "name": "Picket Fence",
+   "solid": [
+    4.0,
+    1.1,
+    0.25
+   ],
+   "type": "prop"
+  },
+  "wd_fence_2": {
+   "model": "models/wd_fence_2.glb",
+   "name": "Hedge",
+   "solid": [
+    4.0,
+    2.2,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "wd_fence_3": {
+   "model": "models/wd_fence_3.glb",
+   "name": "Brick Wall",
+   "solid": [
+    4.0,
+    3.2,
+    0.7
+   ],
+   "type": "prop"
+  },
+  "wd_fence_4": {
+   "model": "models/wd_fence_4.glb",
+   "name": "Battlement",
+   "solid": [
+    4.0,
+    5.1,
+    1.3
+   ],
+   "type": "prop"
+  },
+  "wd_fence_5": {
+   "model": "models/wd_fence_5.glb",
+   "name": "The Fence",
+   "solid": [
+    4.0,
+    7.4,
+    1.7
+   ],
+   "type": "prop"
+  },
+  "wd_flowerbed": {
+   "model": "models/wd_flowerbed.glb",
+   "name": "Flowerbed",
+   "solid": [
+    3.4,
+    0.6,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "wd_hedge": {
+   "model": "models/wd_hedge.glb",
+   "name": "Clipped Hedge",
+   "solid": [
+    3.7,
+    1.25,
+    1.0
+   ],
+   "type": "prop"
+  },
+  "wd_island_a": {
+   "model": "models/wd_island_a.glb",
+   "name": "Somebody Else's Island",
+   "type": "prop"
+  },
+  "wd_island_b": {
+   "model": "models/wd_island_b.glb",
+   "name": "Somebody Else's Island",
+   "type": "prop"
+  },
+  "wd_island_c": {
+   "model": "models/wd_island_c.glb",
+   "name": "Somebody Else's Island",
+   "type": "prop"
+  },
+  "wd_kitchen_chair_moon": {
+   "model": "models/wd_kitchen_chair_moon.glb",
+   "name": "Kitchen Chair",
+   "solid": [
+    0.5,
+    1.0,
+    0.5
+   ],
+   "type": "prop"
+  },
+  "wd_kitchen_chair_sun": {
+   "model": "models/wd_kitchen_chair_sun.glb",
+   "name": "Kitchen Chair",
+   "solid": [
+    0.5,
+    1.0,
+    0.5
+   ],
+   "type": "prop"
+  },
+  "wd_lantern_moon": {
+   "light": {
+    "at": [
+     0,
+     2.9,
+     0.55
+    ],
+    "color": [
+     0.55,
+     0.72,
+     1.0
+    ],
+    "energy": 2.4,
+    "range": 11
+   },
+   "model": "models/wd_lantern_moon.glb",
+   "name": "Lamp",
+   "solid": [
+    0.45,
+    2.6,
+    0.45
+   ],
+   "type": "prop"
+  },
+  "wd_lantern_sun": {
+   "light": {
+    "at": [
+     0,
+     2.9,
+     0
+    ],
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "energy": 2.4,
+    "range": 11
+   },
+   "model": "models/wd_lantern_sun.glb",
+   "name": "Lamp",
+   "solid": [
+    0.45,
+    2.6,
+    0.45
+   ],
+   "type": "prop"
+  },
+  "wd_lever": {
+   "model": "models/wd_lever.glb",
+   "name": "Curtain Lever",
+   "parts": {
+    "handle": {
+     "rot_axis": [
+      1,
+      0,
+      0
+     ],
+     "rot_deg": -70
+    }
+   },
+   "solid": [
+    0.7,
+    1.2,
+    0.5
+   ],
+   "time": 0.6,
+   "type": "prop"
+  },
+  "wd_orb_moon": {
+   "light": {
+    "at": [
+     0,
+     5.76,
+     0
+    ],
+    "color": [
+     0.55,
+     0.72,
+     1.0
+    ],
+    "energy": 2.6,
+    "pulse": 0.1,
+    "range": 24
+   },
+   "model": "models/wd_orb_moon.glb",
+   "name": "The Captive Moon",
+   "solid": [
+    3.9,
+    8.0,
+    3.9
+   ],
+   "spin": {
+    "core": 8,
+    "hoop0": 34,
+    "hoop1": -22
+   },
+   "type": "prop"
+  },
+  "wd_orb_sun": {
+   "light": {
+    "at": [
+     0,
+     5.76,
+     0
+    ],
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "energy": 2.6,
+    "pulse": 0.1,
+    "range": 24
+   },
+   "model": "models/wd_orb_sun.glb",
+   "name": "The Captive Sun",
+   "solid": [
+    3.9,
+    8.0,
+    3.9
+   ],
+   "spin": {
+    "core": 8,
+    "hoop0": 34,
+    "hoop1": -22
+   },
+   "type": "prop"
+  },
+  "wd_paper_drift": {
+   "model": "models/wd_paper_drift.glb",
+   "name": "Drift of Crumpled Letters",
+   "solid": [
+    1.6,
+    0.35,
+    1.6
+   ],
+   "type": "prop"
+  },
+  "wd_range": {
+   "light": {
+    "at": [
+     0,
+     0.6,
+     0.8
+    ],
+    "color": [
+     1.0,
+     0.6,
+     0.3
+    ],
+    "energy": 1.0,
+    "range": 4
+   },
+   "model": "models/wd_range.glb",
+   "name": "Kitchen Range",
+   "solid": [
+    1.7,
+    1.2,
+    0.85
+   ],
+   "type": "prop"
+  },
+  "wd_rival_moon_1": {
+   "model": "models/wd_rival_moon_1.glb",
+   "name": "Garden Gnome",
+   "solid": [
+    0.4,
+    0.8,
+    0.4
+   ],
+   "type": "prop"
+  },
+  "wd_rival_moon_2": {
+   "model": "models/wd_rival_moon_2.glb",
+   "name": "Portrait Statue",
+   "solid": [
+    0.95,
+    1.9500000000000002,
+    0.95
+   ],
+   "type": "prop"
+  },
+  "wd_rival_moon_3": {
+   "light": {
+    "at": [
+     0,
+     4.301,
+     0.69
+    ],
+    "color": [
+     0.55,
+     0.72,
+     1.0
+    ],
+    "energy": 1.2,
+    "range": 8.6
+   },
+   "model": "models/wd_rival_moon_3.glb",
+   "name": "Larger Statue",
+   "solid": [
+    2.2,
+    4.484999999999999,
+    2.2
+   ],
+   "type": "prop"
+  },
+  "wd_rival_moon_4": {
+   "light": {
+    "at": [
+     0,
+     7.892,
+     1.38
+    ],
+    "color": [
+     0.55,
+     0.72,
+     1.0
+    ],
+    "energy": 1.2,
+    "range": 13.2
+   },
+   "model": "models/wd_rival_moon_4.glb",
+   "name": "Much Larger Statue",
+   "solid": [
+    3.0,
+    8.26,
+    3.0
+   ],
+   "type": "prop"
+  },
+  "wd_rival_sun_1": {
+   "model": "models/wd_rival_sun_1.glb",
+   "name": "Garden Gnome",
+   "solid": [
+    0.4,
+    0.8,
+    0.4
+   ],
+   "type": "prop"
+  },
+  "wd_rival_sun_2": {
+   "model": "models/wd_rival_sun_2.glb",
+   "name": "Portrait Statue",
+   "solid": [
+    0.95,
+    1.9500000000000002,
+    0.95
+   ],
+   "type": "prop"
+  },
+  "wd_rival_sun_3": {
+   "light": {
+    "at": [
+     0,
+     4.301,
+     0.69
+    ],
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "energy": 1.2,
+    "range": 8.6
+   },
+   "model": "models/wd_rival_sun_3.glb",
+   "name": "Larger Statue",
+   "solid": [
+    2.2,
+    4.484999999999999,
+    2.2
+   ],
+   "type": "prop"
+  },
+  "wd_rival_sun_4": {
+   "light": {
+    "at": [
+     0,
+     7.892,
+     1.38
+    ],
+    "color": [
+     1.0,
+     0.8,
+     0.5
+    ],
+    "energy": 1.2,
+    "range": 13.2
+   },
+   "model": "models/wd_rival_sun_4.glb",
+   "name": "Much Larger Statue",
+   "solid": [
+    3.0,
+    8.26,
+    3.0
+   ],
+   "type": "prop"
+  },
+  "wd_seat_kept": {
+   "light": {
+    "at": [
+     0,
+     1.4,
+     0.5
+    ],
+    "color": [
+     0.55,
+     0.72,
+     1.0
+    ],
+    "energy": 0.8,
+    "range": 3.5
+   },
+   "model": "models/wd_seat_kept.glb",
+   "name": "Reserved Seat",
+   "solid": [
+    0.9,
+    1.1,
+    0.7
+   ],
+   "type": "prop"
+  },
+  "wd_seat_row": {
+   "model": "models/wd_seat_row.glb",
+   "name": "Theatre Seats",
+   "solid": [
+    2.5,
+    1.0,
+    0.7
+   ],
+   "type": "prop"
+  },
+  "wd_stage_set": {
+   "cells": [
+    2,
+    1
+   ],
+   "model": "models/wd_stage_set.glb",
+   "name": "Painted Kitchen",
+   "solid": [
+    7.6,
+    3.5,
+    0.4
+   ],
+   "type": "prop"
+  },
+  "wd_table_two": {
+   "model": "models/wd_table_two.glb",
+   "name": "A Table Laid For Two",
+   "solid": [
+    1.6,
+    0.9,
+    1.6
+   ],
+   "type": "prop"
+  },
+  "wd_tea_table_moon": {
+   "model": "models/wd_tea_table_moon.glb",
+   "name": "Tea For Two",
+   "solid": [
+    0.7,
+    0.8,
+    0.7
+   ],
+   "type": "prop"
+  },
+  "wd_tea_table_sun": {
+   "model": "models/wd_tea_table_sun.glb",
+   "name": "Tea For Two",
+   "solid": [
+    0.7,
+    0.8,
+    0.7
+   ],
+   "type": "prop"
+  },
+  "wd_telescope": {
+   "light": {
+    "at": [
+     0,
+     2.7,
+     4.1
+    ],
+    "color": [
+     0.5,
+     0.7,
+     1.0
+    ],
+    "energy": 0.8,
+    "range": 5
+   },
+   "model": "models/wd_telescope.glb",
+   "name": "Telescope",
+   "solid": [
+    2.6,
+    3.2,
+    3.8
+   ],
+   "type": "prop"
+  },
+  "wd_topiary_moon": {
+   "model": "models/wd_topiary_moon.glb",
+   "name": "Weeping Moon-Willow",
+   "solid": [
+    0.9,
+    1.5,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "wd_topiary_sun": {
+   "model": "models/wd_topiary_sun.glb",
+   "name": "Orange Tree",
+   "solid": [
+    0.9,
+    1.5,
+    0.9
+   ],
+   "type": "prop"
+  },
+  "wd_valet_moon": {
+   "model": "models/wd_valet_moon.glb",
+   "name": "Dressed To Go Out",
+   "solid": [
+    1.3,
+    1.5,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "wd_valet_sun": {
+   "model": "models/wd_valet_sun.glb",
+   "name": "Dressed To Go Out",
+   "solid": [
+    1.3,
+    1.5,
+    0.6
+   ],
+   "type": "prop"
+  },
+  "wd_window_cottage": {
+   "model": "models/wd_window_cottage.glb",
+   "type": "prop"
+  },
+  "wd_window_moon": {
+   "model": "models/wd_window_moon.glb",
+   "type": "prop"
+  },
+  "wd_window_sun": {
+   "model": "models/wd_window_sun.glb",
+   "type": "prop"
+  }
+ },
+ "tiles": {
+  "ceil_wd_beam": {
+   "kind": "ceiling",
+   "model": "models/ceil_wd_beam.glb"
+  },
+  "ceil_wd_beam_lit": {
+   "kind": "ceiling",
+   "light": {
+    "at": [
+     0.6,
+     -1.1,
+     0
+    ],
+    "color": [
+     1.0,
+     0.8,
+     0.55
+    ],
+    "energy": 1.2,
+    "range": 10
+   },
+   "model": "models/ceil_wd_beam_lit.glb"
+  },
+  "ceil_wd_moon": {
+   "kind": "ceiling",
+   "model": "models/ceil_wd_moon.glb"
+  },
+  "ceil_wd_moon_lit": {
+   "kind": "ceiling",
+   "light": {
+    "at": [
+     0,
+     -0.5,
+     0
+    ],
+    "color": [
+     0.55,
+     0.68,
+     1.0
+    ],
+    "energy": 1.4,
+    "range": 13
+   },
+   "model": "models/ceil_wd_moon_lit.glb"
+  },
+  "ceil_wd_sun": {
+   "kind": "ceiling",
+   "model": "models/ceil_wd_sun.glb"
+  },
+  "ceil_wd_sun_lit": {
+   "kind": "ceiling",
+   "light": {
+    "at": [
+     0,
+     -0.5,
+     0
+    ],
+    "color": [
+     1.0,
+     0.8,
+     0.52
+    ],
+    "energy": 1.0,
+    "range": 13
+   },
+   "model": "models/ceil_wd_sun_lit.glb"
+  },
+  "floor_wd_boards": {
+   "kind": "floor",
+   "model": "models/floor_wd_boards.glb"
+  },
+  "floor_wd_flags": {
+   "kind": "floor",
+   "model": "models/floor_wd_flags.glb"
+  },
+  "floor_wd_grass": {
+   "kind": "floor",
+   "model": "models/floor_wd_grass.glb"
+  },
+  "floor_wd_grass2": {
+   "kind": "floor",
+   "model": "models/floor_wd_grass2.glb"
+  },
+  "floor_wd_moon": {
+   "kind": "floor",
+   "model": "models/floor_wd_moon.glb"
+  },
+  "floor_wd_moon_carpet": {
+   "kind": "floor",
+   "model": "models/floor_wd_moon_carpet.glb"
+  },
+  "floor_wd_moon_inlay": {
+   "kind": "floor",
+   "model": "models/floor_wd_moon_inlay.glb"
+  },
+  "floor_wd_stage": {
+   "kind": "floor",
+   "model": "models/floor_wd_stage.glb"
+  },
+  "floor_wd_starry": {
+   "kind": "floor",
+   "model": "models/floor_wd_starry.glb"
+  },
+  "floor_wd_stones": {
+   "kind": "floor",
+   "model": "models/floor_wd_stones.glb"
+  },
+  "floor_wd_sun": {
+   "kind": "floor",
+   "model": "models/floor_wd_sun.glb"
+  },
+  "floor_wd_sun_carpet": {
+   "kind": "floor",
+   "model": "models/floor_wd_sun_carpet.glb"
+  },
+  "floor_wd_sun_inlay": {
+   "kind": "floor",
+   "model": "models/floor_wd_sun_inlay.glb"
+  },
+  "wall_wd_cottage": {
+   "kind": "wall",
+   "model": "models/wall_wd_cottage.glb"
+  },
+  "wall_wd_drape": {
+   "kind": "wall",
+   "model": "models/wall_wd_drape.glb"
+  },
+  "wall_wd_kitchen": {
+   "kind": "wall",
+   "model": "models/wall_wd_kitchen.glb"
+  },
+  "wall_wd_kitchen_shelf": {
+   "kind": "wall",
+   "model": "models/wall_wd_kitchen_shelf.glb"
+  },
+  "wall_wd_letters": {
+   "kind": "wall",
+   "model": "models/wall_wd_letters.glb"
+  },
+  "wall_wd_moon": {
+   "kind": "wall",
+   "model": "models/wall_wd_moon.glb"
+  },
+  "wall_wd_moon_crest": {
+   "kind": "wall",
+   "model": "models/wall_wd_moon_crest.glb"
+  },
+  "wall_wd_moon_glass": {
+   "kind": "wall",
+   "model": "models/wall_wd_moon_glass.glb"
+  },
+  "wall_wd_moon_glass_up": {
+   "kind": "wall",
+   "model": "models/wall_wd_moon_glass_up.glb"
+  },
+  "wall_wd_moon_up": {
+   "kind": "wall",
+   "model": "models/wall_wd_moon_up.glb"
+  },
+  "wall_wd_sun": {
+   "kind": "wall",
+   "model": "models/wall_wd_sun.glb"
+  },
+  "wall_wd_sun_crest": {
+   "kind": "wall",
+   "model": "models/wall_wd_sun_crest.glb"
+  },
+  "wall_wd_sun_glass": {
+   "kind": "wall",
+   "model": "models/wall_wd_sun_glass.glb"
+  },
+  "wall_wd_sun_glass_up": {
+   "kind": "wall",
+   "model": "models/wall_wd_sun_glass_up.glb"
+  },
+  "wall_wd_sun_up": {
+   "kind": "wall",
+   "model": "models/wall_wd_sun_up.glb"
+  }
+ }
+}

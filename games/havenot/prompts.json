@@ -66,6 +66,38 @@
   "blob": "an unrigged GLB is fine; it gets a soft rig made for it."
  },
  "actors": {
+  "wd_footman_sun": {
+   "body": "humanoid",
+   "look": "a slender footman in a dark red tailcoat with gold buttons and epaulettes, white gloves and long white legs, a smiling gold sun with pointed rays for a head, a gold sceptre topped with a glowing ball"
+  },
+  "wd_footman_moon": {
+   "body": "humanoid",
+   "look": "a slender footman in an indigo tailcoat with silver buttons and epaulettes, white gloves and long white legs, a tall crescent moon with one eye for a head, a silver sceptre topped with a glowing ball"
+  },
+  "wd_admirer_sun": {
+   "body": "humanoid",
+   "look": "a smooth white porcelain mannequin with no eyes and a painted smile, gold joints and a gold hat brim, a red sash and a rosette, hands held up clapping"
+  },
+  "wd_admirer_moon": {
+   "body": "humanoid",
+   "look": "a smooth white porcelain mannequin with no eyes and a painted smile, silver joints and a silver hat brim, an indigo sash and a rosette, hands held up clapping"
+  },
+  "wd_heliotrope": {
+   "body": "creature",
+   "look": "a sunflower as tall as a door in a gilt urn, its petals yellow and apricot, the middle of its face a glowing eye with a gold barrel"
+  },
+  "wd_moth": {
+   "body": "creature",
+   "look": "a plush blue moth two metres across with a porcelain face, glowing eyes, silver feather antennae and four teal and lilac wings with a glowing eye-spot on each"
+  },
+  "wd_regards_sun": {
+   "body": "machine",
+   "look": "a four-metre strongman, round and gold all over, huge ball fists, a smiling sun with a mane of rays for a head, a glowing sun medallion on his chest"
+  },
+  "wd_regards_moon": {
+   "body": "humanoid",
+   "look": "a tall gliding bishop in a bell-shaped indigo velvet robe with a silver star-studded stole, four thin silver arms, a white mask face, a great crescent for a mitre, three small glowing moons circling it"
+  },
   "roach": {
    "body": "creature",
    "look": "an armoured steampunk insect the size of a large dog, like a lobster crossed with a cockroach: two jointed blade arms raised in front, five walking legs, a short segmented tail, gun barrels along its back and long antennae"
@@ -165,7 +197,7 @@
   "order": "a signed official document in a folder",
   "ad_core": "a glowing core device torn out of a machine"
  },
- "material_prefixes": ["an_", "hm_", "rb_"],
+ "material_prefixes": ["an_", "hm_", "rb_", "wd_"],
  "materials": {
   "brass": "brass", "chrome": "chrome", "copper": "copper", "gold": "gold", "gold_burn": "burnished gold", "rose_gold": "rose gold",
   "iron": "{c} iron", "steel": "{c} steel", "steel_dark": "dark steel", "tin": "tin", "mirror": "mirror glass", "rb_frame": "{c} steel frame",

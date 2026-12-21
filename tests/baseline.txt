@@ -53,5 +53,6 @@ pl_concourse     | --level=pl_concourse --selftest
 pl_f1            | --level=pl_f1 --selftest
 pl_f2            | --level=pl_f2 --selftest
 lounge           | --level=lounge --selftest
+good_fences      | --level=good_fences --selftest
 bench           | --bench=check --repeatable
 bench_diagnose  | --bench=check --diagnose --repeatable

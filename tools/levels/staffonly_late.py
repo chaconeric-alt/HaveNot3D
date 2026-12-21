@@ -7,7 +7,8 @@ rooms, three to a cell along the row under their north walls.
 Given staffonly.py's helpers and lists (a namespace of its globals), as the other staffonly_ modules are.
 """
 
-KITS = ('cafe', 'clinic', 'warbunker', 'robotorium', 'port_liberty')
+KITS = ('cafe', 'clinic', 'warbunker', 'robotorium', 'port_liberty', 'wonders')
+ONLY_LAST = ('wonders',)         # taken in after everything (21 Dec, Good Fences): all its wings are LAST ones, so nothing moved
 NEWER = ('port_liberty',)       # taken in after the Robotorium's further wings were laid: their wings after those, so nothing moved
 # a NEWER kit's further wings, after its first: their styles, the pieces they took in, and the defs file whose monsters
 # and things stand in them (or None); Port Liberty's Floor One (14 Dec): the House of Affections and the suites, then
@@ -33,7 +34,19 @@ LZ2B = ('rt_cocoon', 'rt_key_switch', 'rt_roof_hole', 'rt_catwalk_fallen', 'rt_w
 PLAYTEST_16 = ('rt_recycler',)
 LAST = {'robotorium': [(('rt_ops', 'rt_cooling', 'rt_machine', 'rt_boutique', 'rt_atrium'), lambda n: n in LZ2B,
                         'robotorium_b.json'),
-                       (('rt_ledge',), lambda n: n in PLAYTEST_16, None)]}
+                       (('rt_ledge',), lambda n: n in PLAYTEST_16, None)],
+        # the Wonders kit (Good Fences): the Sun house with what neither house owns, then the Moon house, then the garden
+        'wonders': [(('wd_sun_hall', 'wd_sun_room', 'wd_theatre', 'wd_stage'), lambda n: _wd(n) == 'sun', None),
+                    (('wd_moon_hall', 'wd_moon_room', 'wd_letters', 'wd_passage', 'wd_kitchen'), lambda n: _wd(n) == 'moon', 'wonders.json'),
+                    (('wd_garden', 'wd_landing', 'wd_sun_face', 'wd_moon_face', 'wd_sun_stand', 'wd_moon_stand'), lambda n: _wd(n) == 'court', None)]}
+WD_COURT = ('wd_fence', 'wd_rival', 'wd_island', 'wd_apple', 'wd_hedge', 'wd_bench', 'wd_cloud', 'wd_dome', 'wd_flower', 'wd_lantern', 'wd_topiary')
+
+
+def _wd(n):
+    """Which of the Wonders kit's wings a piece stands in."""
+    return 'court' if n.startswith(WD_COURT) else 'moon' if 'moon' in n or n in ('wd_telescope', 'wd_drafts', 'wd_paper_drift', 'wd_table_two', 'wd_range') else 'sun'
+
+
 NEW_STYLES = {'robotorium': ('rt_ledge',)}      # styles a kit took in after its first wing was laid: kept out of it
 WING_OF = {}                    # a monster's or thing's id -> the further wing it stands in (from NEWER_MORE's defs files)
 # a late kit's wings after its first, after every other wing: the styles and the pieces each took in since its first
@@ -64,7 +77,7 @@ def last_wings(kits):
 
 def first_wings(kits):
     """The late kits whose wings come before the further wings: all but NEWER."""
-    return [k for k in kits if k not in NEWER]
+    return [k for k in kits if k not in NEWER and k not in ONLY_LAST]
 
 
 def later_styles(k):
@@ -83,6 +96,7 @@ def _last_name(k, i):
 
 
 OWN_DEFS = {'robotorium': [('defs', 'robotorium.json'), ('defs', 'robotorium_b.json')],      # kit -> its own defs files
+            'wonders': [('defs', 'wonders.json')],
             'port_liberty': [('defs', 'port_liberty.json'), ('defs', 'port_liberty_f1.json'), ('defs', 'port_liberty_f2.json')]}
 
 

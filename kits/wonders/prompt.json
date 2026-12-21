@@ -1,0 +1,340 @@
+{
+ "about": "How easy mode's P describes this kit to an image generator (engine/imageprompt.gd).",
+ "tag": "wd",
+ "tail": "an Age of Wonders palace, spotless and joyful, one of a feuding pair: either cream marble, coral, apricot and polished gold with suns, or indigo, night-blue marble, teal and silver with moons and stars; smooth storybook shapes, no wear, no grime",
+ "styles": {
+  "wd_sun_hall": "a great hall of cream marble and gold with sunburst reliefs and warm stained glass",
+  "wd_moon_hall": "a great hall of indigo and silver with pointed arches, stars let into a night marble floor and blue stained glass",
+  "wd_theatre": "a small private theatre hung with red velvet",
+  "wd_letters": "a library of pigeonholes crammed with unsent letters",
+  "wd_garden": "a floating garden of bright turf and flowers under a pink sky",
+  "wd_kitchen": "a small plain cottage kitchen, plaster, duck-egg boards, oak beams"
+ },
+ "looks": {
+  "door_wd_sun": {
+   "name": "Sun Palace Doors",
+   "look": "a pair of sliding palace doors in polished gold, coral red and cream, with sunburst ornament, half of a big round emblem on each leaf so that opening them parts it",
+   "class": "floor"
+  },
+  "door_wd_secret_sun": {
+   "name": "Secret Door",
+   "look": "a hidden door made as a piece of the wall itself, in polished gold, coral red and cream, with sunburst ornament, sinking into the floor",
+   "class": "floor"
+  },
+  "wd_window_sun": {
+   "name": "Balcony Window",
+   "look": "a wide clear window in a deep wall, its frame and sill in polished gold, coral red and cream, with sunburst ornament",
+   "class": "floor"
+  },
+  "wd_bed_sun": {
+   "name": "Enormous Bed",
+   "look": "a huge canopied four-poster bed in polished gold, coral red and cream, with sunburst ornament, slept in on one side only",
+   "class": "centrepiece"
+  },
+  "wd_orb_sun": {
+   "name": "The Captive Sun",
+   "look": "a glowing sun on an ornate pedestal, two great hoops turning round it, in polished gold, coral red and cream, with sunburst ornament",
+   "class": "centrepiece"
+  },
+  "wd_armchair_sun": {
+   "name": "Worn Armchair",
+   "look": "an upholstered armchair in polished gold, coral red and cream, with sunburst ornament, its seat sat through and its arms rubbed pale, a checked rug over its back",
+   "class": "floor"
+  },
+  "wd_tea_table_sun": {
+   "name": "Tea For Two",
+   "look": "a small round pedestal table in polished gold, coral red and cream, with sunburst ornament, a white teapot and two cups on it, one used, one clean",
+   "class": "floor"
+  },
+  "wd_chest_sun": {
+   "name": "Blanket Chest",
+   "look": "a barrel-lidded chest on ball feet in polished gold, coral red and cream, with sunburst ornament, two metal straps, a glowing lock",
+   "class": "floor"
+  },
+  "wd_kitchen_chair_sun": {
+   "name": "Kitchen Chair",
+   "look": "a plain oak ladder-back kitchen chair with a round cushion in red velvet",
+   "class": "floor"
+  },
+  "wd_valet_sun": {
+   "name": "Dressed To Go Out",
+   "look": "a valet stand with a brushed tailcoat and bow tie in polished gold, coral red and cream, with sunburst ornament, polished black shoes under it, a small ribboned parcel beside it",
+   "class": "floor"
+  },
+  "wd_lantern_sun": {
+   "name": "Garden Lamp",
+   "look": "a slim lamp post in polished gold, coral red and cream, with sunburst ornament, its light a small glowing sun in a cage",
+   "class": "floor"
+  },
+  "wd_topiary_sun": {
+   "name": "Topiary",
+   "look": "a clipped orange tree with fruit in a tub, in polished gold, coral red and cream, with sunburst ornament",
+   "class": "floor"
+  },
+  "wd_column_sun_1": {
+   "name": "Column",
+   "look": "a one-storey palace column in polished gold, coral red and cream, with sunburst ornament, a square foot and an ornate capital",
+   "class": "floor"
+  },
+  "wd_column_sun_2": {
+   "name": "Column",
+   "look": "a two-storey palace column in polished gold, coral red and cream, with sunburst ornament, a square foot and an ornate capital",
+   "class": "floor"
+  },
+  "wd_column_sun_3": {
+   "name": "Column",
+   "look": "a three-storey palace column in polished gold, coral red and cream, with sunburst ornament, a square foot and an ornate capital",
+   "class": "floor"
+  },
+  "wd_rival_sun_1": {
+   "name": "Garden Gnome",
+   "look": "a cheerful garden gnome with a fishing rod and a pointed cap in polished gold, coral red and cream, with sunburst ornament",
+   "class": "floor"
+  },
+  "wd_rival_sun_2": {
+   "name": "Portrait Statue",
+   "look": "a man-high faceless robed statue on a plinth, one arm flung out pointing in accusation, a glowing sunburst halo, in polished gold, coral red and cream, with sunburst ornament",
+   "class": "centrepiece"
+  },
+  "wd_rival_sun_3": {
+   "name": "Larger Statue",
+   "look": "a four-metre faceless robed statue on a plinth, one arm flung out pointing in accusation, a glowing sunburst halo, in polished gold, coral red and cream, with sunburst ornament",
+   "class": "centrepiece"
+  },
+  "wd_rival_sun_4": {
+   "name": "Much Larger Statue",
+   "look": "an eight-metre colossal faceless robed statue on a plinth, one arm flung out pointing in accusation, a glowing sunburst halo, in polished gold, coral red and cream, with sunburst ornament",
+   "class": "centrepiece"
+  },
+  "door_wd_moon": {
+   "name": "Moon Palace Doors",
+   "look": "a pair of sliding palace doors in silver, indigo and teal, with crescent and star ornament, half of a big round emblem on each leaf so that opening them parts it",
+   "class": "floor"
+  },
+  "door_wd_secret_moon": {
+   "name": "Secret Door",
+   "look": "a hidden door made as a piece of the wall itself, in silver, indigo and teal, with crescent and star ornament, sinking into the floor",
+   "class": "floor"
+  },
+  "wd_window_moon": {
+   "name": "Balcony Window",
+   "look": "a wide clear window in a deep wall, its frame and sill in silver, indigo and teal, with crescent and star ornament",
+   "class": "floor"
+  },
+  "wd_bed_moon": {
+   "name": "Enormous Bed",
+   "look": "a huge canopied four-poster bed in silver, indigo and teal, with crescent and star ornament, slept in on one side only",
+   "class": "centrepiece"
+  },
+  "wd_orb_moon": {
+   "name": "The Captive Moon",
+   "look": "a glowing moon on an ornate pedestal, two great hoops turning round it, in silver, indigo and teal, with crescent and star ornament",
+   "class": "centrepiece"
+  },
+  "wd_armchair_moon": {
+   "name": "Worn Armchair",
+   "look": "an upholstered armchair in silver, indigo and teal, with crescent and star ornament, its seat sat through and its arms rubbed pale, a checked rug over its back",
+   "class": "floor"
+  },
+  "wd_tea_table_moon": {
+   "name": "Tea For Two",
+   "look": "a small round pedestal table in silver, indigo and teal, with crescent and star ornament, a white teapot and two cups on it, one used, one clean",
+   "class": "floor"
+  },
+  "wd_chest_moon": {
+   "name": "Blanket Chest",
+   "look": "a barrel-lidded chest on ball feet in silver, indigo and teal, with crescent and star ornament, two metal straps, a glowing lock",
+   "class": "floor"
+  },
+  "wd_kitchen_chair_moon": {
+   "name": "Kitchen Chair",
+   "look": "a plain oak ladder-back kitchen chair with a round cushion in deep blue velvet",
+   "class": "floor"
+  },
+  "wd_valet_moon": {
+   "name": "Dressed To Go Out",
+   "look": "a valet stand with a brushed tailcoat and bow tie in silver, indigo and teal, with crescent and star ornament, polished black shoes under it, a small ribboned parcel beside it",
+   "class": "floor"
+  },
+  "wd_lantern_moon": {
+   "name": "Garden Lamp",
+   "look": "a slim lamp post in silver, indigo and teal, with crescent and star ornament, its light a small glowing moon hung from a crook",
+   "class": "floor"
+  },
+  "wd_topiary_moon": {
+   "name": "Topiary",
+   "look": "a clipped weeping silver willow dripping light in a tub, in silver, indigo and teal, with crescent and star ornament",
+   "class": "floor"
+  },
+  "wd_column_moon_1": {
+   "name": "Column",
+   "look": "a one-storey palace column in silver, indigo and teal, with crescent and star ornament, a square foot and an ornate capital",
+   "class": "floor"
+  },
+  "wd_column_moon_2": {
+   "name": "Column",
+   "look": "a two-storey palace column in silver, indigo and teal, with crescent and star ornament, a square foot and an ornate capital",
+   "class": "floor"
+  },
+  "wd_column_moon_3": {
+   "name": "Column",
+   "look": "a three-storey palace column in silver, indigo and teal, with crescent and star ornament, a square foot and an ornate capital",
+   "class": "floor"
+  },
+  "wd_rival_moon_1": {
+   "name": "Garden Gnome",
+   "look": "a cheerful garden gnome with a fishing rod and a pointed cap in silver, indigo and teal, with crescent and star ornament",
+   "class": "floor"
+  },
+  "wd_rival_moon_2": {
+   "name": "Portrait Statue",
+   "look": "a man-high faceless robed statue on a plinth, one arm flung out pointing in accusation, a glowing crescent halo, in silver, indigo and teal, with crescent and star ornament",
+   "class": "centrepiece"
+  },
+  "wd_rival_moon_3": {
+   "name": "Larger Statue",
+   "look": "a four-metre faceless robed statue on a plinth, one arm flung out pointing in accusation, a glowing crescent halo, in silver, indigo and teal, with crescent and star ornament",
+   "class": "centrepiece"
+  },
+  "wd_rival_moon_4": {
+   "name": "Much Larger Statue",
+   "look": "an eight-metre colossal faceless robed statue on a plinth, one arm flung out pointing in accusation, a glowing crescent halo, in silver, indigo and teal, with crescent and star ornament",
+   "class": "centrepiece"
+  },
+  "door_wd_kitchen": {
+   "name": "Kitchen Door",
+   "look": "an old plank cottage door in faded duck-egg blue, iron strap hinges, a porcelain knob, a gold keyhole and a silver keyhole side by side",
+   "class": "floor"
+  },
+  "wd_window_cottage": {
+   "name": "Cottage Window",
+   "look": "a small-paned white wooden cottage window in a thick plaster wall, with a sill",
+   "class": "floor"
+  },
+  "wd_fence_1": {
+   "name": "Picket Fence",
+   "look": "a waist-high white picket fence with a little gate latched on both sides",
+   "class": "floor"
+  },
+  "wd_fence_2": {
+   "name": "Hedge",
+   "look": "a tall clipped green hedge, two topiary hands thumbing their noses on top",
+   "class": "floor"
+  },
+  "wd_fence_3": {
+   "name": "Brick Wall",
+   "look": "a high red brick wall, its coping set with broken glass, amber on one side and blue on the other",
+   "class": "floor"
+  },
+  "wd_fence_4": {
+   "name": "Battlement",
+   "look": "a castle battlement, one face cream and one indigo, arrow slits, a small cannon poking through each way",
+   "class": "floor"
+  },
+  "wd_fence_5": {
+   "name": "The Fence",
+   "look": "an absurd seven-metre spiked wall, gold on one face and silver on the other, glowing strips, a loud-hailer through it each way",
+   "class": "floor"
+  },
+  "wd_hedge": {
+   "name": "Clipped Hedge",
+   "look": "a chest-high clipped hedge with pink blossom and a leafy ball at each end",
+   "class": "floor"
+  },
+  "wd_flowerbed": {
+   "name": "Flowerbed",
+   "look": "a long stone-kerbed flowerbed of tulips, planted alternately yellow and white",
+   "class": "floor"
+  },
+  "wd_apple_tree": {
+   "name": "Apple Tree",
+   "look": "an old apple tree in pink blossom, gold apples on one side and silver on the other, a swing for two hanging from it",
+   "class": "centrepiece"
+  },
+  "wd_bench": {
+   "name": "Garden Bench",
+   "look": "an oak and iron garden bench with two places worn into it side by side",
+   "class": "floor"
+  },
+  "wd_cloud": {
+   "name": "Cloud",
+   "look": "a soft puffy pink-white cloud",
+   "class": "floor"
+  },
+  "wd_dome": {
+   "name": "The Dome",
+   "look": "a vast dark dome of ringed plates on the horizon",
+   "class": "centrepiece"
+  },
+  "wd_island_a": {
+   "name": "Somebody Else's Island",
+   "look": "a small floating island of turf on a hanging root of violet rock, on it a candy-striped tower with a gold onion top",
+   "class": "centrepiece"
+  },
+  "wd_island_b": {
+   "name": "Somebody Else's Island",
+   "look": "a small floating island of turf on a hanging root of violet rock, on it a house in the shape of a giant white teapot, still pouring",
+   "class": "centrepiece"
+  },
+  "wd_island_c": {
+   "name": "Somebody Else's Island",
+   "look": "a small floating island of turf on a hanging root of violet rock, on it a ring of cream columns with a small sun floating over it",
+   "class": "centrepiece"
+  },
+  "wd_awards": {
+   "name": "Best Garden, Every Year",
+   "look": "a wall shelf in honey wood crowded with gold cups and red rosettes",
+   "class": "mounted"
+  },
+  "wd_clock": {
+   "name": "Stopped Clock",
+   "look": "a round oak kitchen wall clock with a white face, stopped at two minutes to seven",
+   "class": "mounted"
+  },
+  "wd_stage_set": {
+   "name": "Painted Kitchen",
+   "look": "a flat theatre backdrop painted as a cottage kitchen: a blue door with two keyholes, a window with an apple tree, wooden braces behind",
+   "class": "floor"
+  },
+  "wd_lever": {
+   "name": "Curtain Lever",
+   "look": "a big brass theatre lever with a red ball on a wooden box",
+   "class": "floor"
+  },
+  "wd_seat_row": {
+   "name": "Theatre Seats",
+   "look": "three joined theatre seats in dark red velvet and gilt",
+   "class": "floor"
+  },
+  "wd_seat_kept": {
+   "name": "Reserved Seat",
+   "look": "one theatre seat in deep blue velvet and silver, a red ribbon tied across its arms",
+   "class": "floor"
+  },
+  "wd_telescope": {
+   "name": "Telescope",
+   "look": "a huge silver and indigo telescope on a round teal mount, lying level, a stool at its eyepiece",
+   "class": "centrepiece"
+  },
+  "wd_drafts": {
+   "name": "Writing Desk",
+   "look": "a black writing desk buried under stacks of letters, crumpled paper all round its feet, a quill in the ink",
+   "class": "floor"
+  },
+  "wd_paper_drift": {
+   "name": "Drift of Crumpled Letters",
+   "look": "a knee-high drift of crumpled paper balls",
+   "class": "floor"
+  },
+  "wd_table_two": {
+   "name": "A Table Laid For Two",
+   "look": "a round oak table with a red checked cloth laid for two, one plate rimmed in gold and one in silver, a pie with two slices cut, a candle burned down",
+   "class": "floor"
+  },
+  "wd_range": {
+   "name": "Kitchen Range",
+   "look": "a black iron kitchen range with a kettle, two aprons on its rail, copper pans over it",
+   "class": "floor"
+  }
+ }
+}

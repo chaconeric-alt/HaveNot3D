@@ -2,6 +2,15 @@
 
 What changed and when, newest first. The reference for how things are now is `SPEC.md`; how to work on the code is `CLAUDE.md`.
 
+## 2026-12-21
+
+- **Good Fences**, an Age of Wonders level played like a Doom or Quake one (Eric, 21 Dec; branch `good-fences`; SPEC section 7). Two half-heart keys in two feuding palaces, either first; a fight in a sundial and one in a tide; two houses at war to be played off against each other; a hidden back way out of each house; two champions; one kitchen door. Its story is told by what stands there and what is picked up, and nothing else.
+  - *The Wonders kit* (`kits/wonders`, SPEC 2.5): 34 tiles and 71 models (5 doors and 3 windows among them), all code-built, no bitmaps, no shadow-casting lamps. *Monsters* (`tools/blender/actors_wonders.py`, `defs/wonders.json`): Sun and Moon Footmen, Admirers, the Heliotrope, the Moon Moth, the Sun's Regards, the Moon's Regards. Seventeen things to find.
+  - *Low rock* (SPEC 4.2): a legend entry's `tall` (`{"solid": true, "tall": 1}`): rock seen from open sky that stands only so many storeys, the sky going on over it (`LevelDrops`).
+  - *Peace lets go* (`ActorFoes.stand_down`): the `peace` effect now makes whoever was after someone of the other side let them go. Before, they kept after them till one was dead.
+  - Staff Only: three wings after every other (nothing before them moved); `omni` uses `wonders`; easy mode's P knows the kit and its monsters.
+  - Tests: `good_fences`, played on foot from the landing to the kitchen, in the baseline.
+
 ## 2026-12-17
 
 - **The simple Eggbot and the simple Dancer** (Eric, 17 Dec: "a MUCH simpler Eggbot generated as a Tripo gaming asset ... make it move a bit more as I imagine Eggbots actually moving ... the 'tank treads' appear to move driven by wheels ... When the Eggbot rotates, one tread stops and the other rotates the bot ... the top half of the egg should be its own object so the yellow eye can rotate like a tank turret", and "a simplified Dancer which, hopefully can perform the same excellent moves"; branch `eggbot-dancer`, on `playtest-16dec`).

@@ -65,7 +65,14 @@ func safety_y() -> float:
 func wall_toward(n: Vector2i, s: int, faced: Dictionary) -> bool:
 	if ld.cell(n.x, n.y, 0).get("void", false) or ld.cell(n.x, n.y, s).get("drop", false) or faced.has(Vector3i(n.x, n.y, s)):
 		return false
-	return not ld.open_s(n.x, n.y, s)
+	return not ld.open_s(n.x, n.y, s) and not _over_low_rock(n.x, n.y, s)
+
+
+## Over the top of rock (or a door in it) whose legend entry says how many storeys it stands ("tall": 1, a cottage's outside among towers):
+## no wall is drawn there, and it hides nothing, so the sky goes on over its roof. (Its collision goes all the way up.)
+func _over_low_rock(x: int, y: int, s: int) -> bool:
+	var c := ld.cell(x, y, 0)
+	return s >= int((c.get("entry", {}) as Dictionary).get("tall", 1 << 20))
 
 
 ## The rock that hides nothing when there are drops: outside the building (the main map's void, " ", at that column,
@@ -73,7 +80,7 @@ func wall_toward(n: Vector2i, s: int, faced: Dictionary) -> bool:
 func hides_nothing(x: int, y: int, s: int) -> bool:
 	if not any():
 		return false
-	return ld.cell(x, y, 0).get("void", false) or open_below(x, y, s)
+	return ld.cell(x, y, 0).get("void", false) or open_below(x, y, s) or _over_low_rock(x, y, s)
 
 
 ## The "gust" effect: {"dirs": ["s", "e", "w"], "speed": 3.5, "secs": 1.5, "lead": 1.5, "say": text, "sound": id}:

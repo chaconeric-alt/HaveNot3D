@@ -1,0 +1,505 @@
+{
+ "name": "Wonders",
+ "about": "An Age of Wonders place as it was, whole and shining (the level Good Fences): two neighbours' palaces built from one plan in two tempers, the Sun house (cream marble, coral, apricot, gold, warm stained glass) and the Moon house (indigo, night marble, teal, silver, starlight), the garden and the fence between them, and the plain kitchen they both came from. Clean, with no grime: nothing here has worn but what was sat in. Built by tools/blender/kits_wonders.py, kits_wonders_court.py and kits_wonders_house.py; its servants, tools/blender/actors_wonders.py.",
+ "uses": [
+  "hightech",
+  "fittings",
+  "loot",
+  "robots",
+  "arms"
+ ],
+ "cell": 4.0,
+ "height": 4.0,
+ "grime": 0.0,
+ "styles": {
+  "wd_sun_hall": {
+   "floor": [
+    [
+     "floor_wd_sun",
+     4
+    ],
+    [
+     "floor_wd_sun_inlay",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_sun",
+     3
+    ],
+    [
+     "wall_wd_sun_crest",
+     1
+    ],
+    [
+     "wall_wd_sun_glass",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_wd_sun",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_wd_sun_up",
+     3
+    ],
+    [
+     "wall_wd_sun_glass_up",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_wd_sun_lit",
+    "every": 2,
+    "flicker": 0,
+    "shadows": false
+   },
+   "wall_plain": "wall_wd_sun"
+  },
+  "wd_sun_room": {
+   "floor": [
+    [
+     "floor_wd_sun_carpet",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_sun",
+     3
+    ],
+    [
+     "wall_wd_sun_crest",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_wd_sun",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_wd_sun_up",
+     3
+    ],
+    [
+     "wall_wd_sun_glass_up",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_wd_sun_lit",
+    "every": 2,
+    "flicker": 0,
+    "shadows": false
+   },
+   "wall_plain": "wall_wd_sun"
+  },
+  "wd_sun_face": {
+   "floor": [
+    [
+     "floor_wd_flags",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_sun_glass",
+     2
+    ],
+    [
+     "wall_wd_sun_crest",
+     1
+    ],
+    [
+     "wall_wd_sun",
+     1
+    ]
+   ],
+   "ceiling": [],
+   "wall_upper": [
+    [
+     "wall_wd_sun_glass_up",
+     3
+    ],
+    [
+     "wall_wd_sun_up",
+     2
+    ]
+   ],
+   "wall_plain": "wall_wd_sun"
+  },
+  "wd_moon_hall": {
+   "floor": [
+    [
+     "floor_wd_moon",
+     2
+    ],
+    [
+     "floor_wd_starry",
+     2
+    ],
+    [
+     "floor_wd_moon_inlay",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_moon",
+     3
+    ],
+    [
+     "wall_wd_moon_crest",
+     1
+    ],
+    [
+     "wall_wd_moon_glass",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_wd_moon",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_wd_moon_up",
+     3
+    ],
+    [
+     "wall_wd_moon_glass_up",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_wd_moon_lit",
+    "every": 2,
+    "flicker": 0,
+    "shadows": false
+   },
+   "wall_plain": "wall_wd_moon"
+  },
+  "wd_moon_room": {
+   "floor": [
+    [
+     "floor_wd_moon_carpet",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_moon",
+     3
+    ],
+    [
+     "wall_wd_moon_crest",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_wd_moon",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_wd_moon_up",
+     3
+    ],
+    [
+     "wall_wd_moon_glass_up",
+     2
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_wd_moon_lit",
+    "every": 2,
+    "flicker": 0,
+    "shadows": false
+   },
+   "wall_plain": "wall_wd_moon"
+  },
+  "wd_moon_face": {
+   "floor": [
+    [
+     "floor_wd_flags",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_moon_glass",
+     2
+    ],
+    [
+     "wall_wd_moon_crest",
+     1
+    ],
+    [
+     "wall_wd_moon",
+     1
+    ]
+   ],
+   "ceiling": [],
+   "wall_upper": [
+    [
+     "wall_wd_moon_glass_up",
+     3
+    ],
+    [
+     "wall_wd_moon_up",
+     2
+    ]
+   ],
+   "wall_plain": "wall_wd_moon"
+  },
+  "wd_theatre": {
+   "floor": [
+    [
+     "floor_wd_sun_carpet",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_drape",
+     4
+    ],
+    [
+     "wall_wd_sun_crest",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_wd_sun",
+     1
+    ]
+   ],
+   "wall_upper": [
+    [
+     "wall_wd_drape",
+     3
+    ],
+    [
+     "wall_wd_sun_up",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_wd_sun_lit",
+    "every": 2,
+    "flicker": 0,
+    "shadows": false,
+    "energy": 0.8
+   },
+   "wall_plain": "wall_wd_sun"
+  },
+  "wd_stage": {
+   "floor": [
+    [
+     "floor_wd_stage",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_drape",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_wd_sun",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_wd_sun_lit",
+    "every": 2,
+    "flicker": 0,
+    "shadows": false
+   },
+   "wall_plain": "wall_wd_drape"
+  },
+  "wd_letters": {
+   "floor": [
+    [
+     "floor_wd_starry",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_letters",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_wd_moon",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_wd_moon_lit",
+    "every": 2,
+    "flicker": 0,
+    "shadows": false
+   },
+   "wall_plain": "wall_wd_letters"
+  },
+  "wd_garden": {
+   "floor": [
+    [
+     "floor_wd_grass",
+     4
+    ],
+    [
+     "floor_wd_grass2",
+     4
+    ],
+    [
+     "floor_wd_stones",
+     2
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_cottage",
+     1
+    ]
+   ],
+   "ceiling": [],
+   "wall_plain": "wall_wd_cottage"
+  },
+  "wd_landing": {
+   "floor": [
+    [
+     "floor_wd_flags",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_cottage",
+     1
+    ]
+   ],
+   "ceiling": [],
+   "wall_plain": "wall_wd_cottage"
+  },
+  "wd_passage": {
+   "floor": [
+    [
+     "floor_wd_boards",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_kitchen",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_wd_beam",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_wd_beam_lit",
+    "every": 3,
+    "flicker": 0,
+    "shadows": false,
+    "energy": 0.7
+   },
+   "wall_plain": "wall_wd_kitchen"
+  },
+  "wd_kitchen": {
+   "floor": [
+    [
+     "floor_wd_boards",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_kitchen",
+     2
+    ],
+    [
+     "wall_wd_kitchen_shelf",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_wd_beam",
+     1
+    ]
+   ],
+   "lights": {
+    "tile": "ceil_wd_beam_lit",
+    "every": 2,
+    "flicker": 0,
+    "shadows": false
+   },
+   "wall_plain": "wall_wd_kitchen"
+  },
+  "wd_sun_stand": {
+   "floor": [
+    [
+     "floor_wd_sun",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_sun",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_wd_sun",
+     1
+    ]
+   ],
+   "wall_plain": "wall_wd_sun"
+  },
+  "wd_moon_stand": {
+   "floor": [
+    [
+     "floor_wd_moon",
+     1
+    ]
+   ],
+   "wall": [
+    [
+     "wall_wd_moon",
+     1
+    ]
+   ],
+   "ceiling": [
+    [
+     "ceil_wd_moon",
+     1
+    ]
+   ],
+   "wall_plain": "wall_wd_moon"
+  }
+ }
+}

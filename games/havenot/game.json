@@ -45,7 +45,8 @@
   "carbon",
   "robotorium",
   "port_liberty",
-  "lounge"
+  "lounge",
+  "wonders"
  ],
  "defs": [
   "defs/arsenal.json",
@@ -62,7 +63,8 @@
   "defs/overlays.json",
   "defs/curios.json",
   "defs/robotorium.json", "defs/robotorium_b.json",
-  "defs/port_liberty.json", "defs/port_liberty_f1.json", "defs/port_liberty_f2.json"
+  "defs/port_liberty.json", "defs/port_liberty_f1.json", "defs/port_liberty_f2.json",
+  "defs/wonders.json"
  ],
  "levels": [
   "levels/home.json",
@@ -103,7 +105,7 @@
   "levels/robotorium_a_draft.json",
   "levels/robotorium_a_wreck.json",
   "levels/pl_concourse.json", "levels/pl_f1.json", "levels/pl_f2.json",
-  "levels/lounge.json"
+  "levels/lounge.json", "levels/good_fences.json"
  ],
  "looks": {
   "exalted_cup": {
@@ -470,6 +472,7 @@
   "robotorium_a_draft",
   "robotorium_a_wreck",
   "port_liberty",
+  "good_fences",
   "lounge",
   "anomalous",
   "deepworks",
@@ -494,6 +497,7 @@
     {"label": "Robotorium (Threat 1-4)", "start": "robotorium"},
     {"label": "Anomalous Structure (Threat 1)", "start": "anomalous"},
     {"label": "Port Liberty (Threat 2)", "start": "port_liberty"},
+    {"label": "Good Fences (Threat 2)", "start": "good_fences"},
     {"label": "Artilect Asylum (Threat 3)", "start": "artilect_asylum"}]},
    {"title": "UNCATEGORIZED INSTALLATIONS", "places": [
     {"start": "gen:rooms"},

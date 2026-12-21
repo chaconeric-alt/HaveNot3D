@@ -1,0 +1,530 @@
+{
+ "accent": {
+  "color": [
+   1.0,
+   0.8,
+   0.38
+  ],
+  "metal": 0.65,
+  "rough": 0.28
+ },
+ "glass": {
+  "alpha": 0.18,
+  "color": [
+   0.6,
+   0.85,
+   1.0
+  ],
+  "shader": "glass"
+ },
+ "hull_dark": {
+  "color": [
+   0.86,
+   0.8,
+   0.74
+  ],
+  "metal": 0.0,
+  "rough": 0.4
+ },
+ "lock": {
+  "color": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "emit": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "energy": 3.0,
+  "pulse": 0.0,
+  "shader": "glow"
+ },
+ "trim": {
+  "color": [
+   0.86,
+   0.8,
+   0.74
+  ],
+  "metal": 0.0,
+  "rough": 0.4
+ },
+ "wd_apricot": {
+  "color": [
+   0.88,
+   0.5,
+   0.27
+  ],
+  "metal": 0.0,
+  "rough": 0.45
+ },
+ "wd_bark": {
+  "color": [
+   0.32,
+   0.2,
+   0.13
+  ],
+  "metal": 0.0,
+  "rough": 0.9
+ },
+ "wd_blossom": {
+  "color": [
+   1.0,
+   0.55,
+   0.72
+  ],
+  "metal": 0.0,
+  "rough": 0.8
+ },
+ "wd_brick": {
+  "color": [
+   0.62,
+   0.25,
+   0.18
+  ],
+  "metal": 0.0,
+  "rough": 0.85
+ },
+ "wd_check": {
+  "color": [
+   0.85,
+   0.2,
+   0.2
+  ],
+  "metal": 0.0,
+  "rough": 0.8
+ },
+ "wd_cloud": {
+  "color": [
+   1.0,
+   0.93,
+   0.96
+  ],
+  "emit": [
+   1.0,
+   0.75,
+   0.8
+  ],
+  "energy": 0.35,
+  "rough": 1.0
+ },
+ "wd_coral": {
+  "color": [
+   0.74,
+   0.27,
+   0.22
+  ],
+  "metal": 0.0,
+  "rough": 0.4
+ },
+ "wd_cream": {
+  "color": [
+   0.86,
+   0.76,
+   0.6
+  ],
+  "metal": 0.0,
+  "rough": 0.45
+ },
+ "wd_crust": {
+  "color": [
+   0.8,
+   0.5,
+   0.2
+  ],
+  "metal": 0.0,
+  "rough": 0.7
+ },
+ "wd_duck": {
+  "color": [
+   0.42,
+   0.62,
+   0.66
+  ],
+  "metal": 0.0,
+  "rough": 0.7
+ },
+ "wd_dusk": {
+  "color": [
+   0.2,
+   0.2,
+   0.5
+  ],
+  "metal": 0.0,
+  "rough": 0.14
+ },
+ "wd_ebony": {
+  "color": [
+   0.09,
+   0.08,
+   0.16
+  ],
+  "metal": 0.0,
+  "rough": 0.3
+ },
+ "wd_flame": {
+  "color": [
+   1.0,
+   0.72,
+   0.3
+  ],
+  "emit": [
+   1.0,
+   0.72,
+   0.3
+  ],
+  "energy": 4.0,
+  "pulse": 0.3,
+  "shader": "glow"
+ },
+ "wd_glass_moon": {
+  "c1": [
+   0.2,
+   0.4,
+   1.0
+  ],
+  "c2": [
+   0.1,
+   0.75,
+   0.85
+  ],
+  "c3": [
+   0.55,
+   0.35,
+   1.0
+  ],
+  "c4": [
+   0.75,
+   0.9,
+   1.0
+  ],
+  "color": [
+   0.4,
+   0.6,
+   1.0
+  ],
+  "energy": 1.1,
+  "lead": [
+   0.1,
+   0.12,
+   0.3
+  ],
+  "look": 0,
+  "shader": "stained"
+ },
+ "wd_glass_sun": {
+  "c1": [
+   1.0,
+   0.45,
+   0.12
+  ],
+  "c2": [
+   1.0,
+   0.75,
+   0.2
+  ],
+  "c3": [
+   0.95,
+   0.2,
+   0.2
+  ],
+  "c4": [
+   1.0,
+   0.9,
+   0.55
+  ],
+  "color": [
+   1.0,
+   0.7,
+   0.3
+  ],
+  "energy": 1.15,
+  "lead": [
+   0.35,
+   0.2,
+   0.05
+  ],
+  "look": 0,
+  "shader": "stained"
+ },
+ "wd_glow_moon": {
+  "color": [
+   0.4,
+   0.72,
+   1.0
+  ],
+  "emit": [
+   0.4,
+   0.72,
+   1.0
+  ],
+  "energy": 2.2,
+  "pulse": 0.08,
+  "shader": "glow"
+ },
+ "wd_glow_star": {
+  "color": [
+   0.85,
+   0.92,
+   1.0
+  ],
+  "emit": [
+   0.85,
+   0.92,
+   1.0
+  ],
+  "energy": 3.0,
+  "pulse": 0.25,
+  "shader": "glow"
+ },
+ "wd_glow_sun": {
+  "color": [
+   1.0,
+   0.6,
+   0.18
+  ],
+  "emit": [
+   1.0,
+   0.6,
+   0.18
+  ],
+  "energy": 2.4,
+  "pulse": 0.05,
+  "shader": "glow"
+ },
+ "wd_gold": {
+  "color": [
+   1.0,
+   0.8,
+   0.38
+  ],
+  "metal": 0.65,
+  "rough": 0.28
+ },
+ "wd_grass": {
+  "color": [
+   0.2,
+   0.52,
+   0.2
+  ],
+  "metal": 0.0,
+  "rough": 0.95
+ },
+ "wd_grass2": {
+  "color": [
+   0.3,
+   0.62,
+   0.22
+  ],
+  "metal": 0.0,
+  "rough": 0.95
+ },
+ "wd_honey": {
+  "color": [
+   0.62,
+   0.34,
+   0.12
+  ],
+  "metal": 0.0,
+  "rough": 0.4
+ },
+ "wd_indigo": {
+  "color": [
+   0.17,
+   0.15,
+   0.46
+  ],
+  "metal": 0.0,
+  "rough": 0.35
+ },
+ "wd_ink": {
+  "color": [
+   0.05,
+   0.05,
+   0.12
+  ],
+  "metal": 0.0,
+  "rough": 0.6
+ },
+ "wd_iron": {
+  "color": [
+   0.12,
+   0.12,
+   0.13
+  ],
+  "metal": 0.5,
+  "rough": 0.5
+ },
+ "wd_leaf": {
+  "color": [
+   0.1,
+   0.42,
+   0.2
+  ],
+  "metal": 0.0,
+  "rough": 0.8
+ },
+ "wd_lilac": {
+  "color": [
+   0.52,
+   0.45,
+   0.85
+  ],
+  "metal": 0.0,
+  "rough": 0.4
+ },
+ "wd_night": {
+  "color": [
+   0.07,
+   0.08,
+   0.24
+  ],
+  "metal": 0.0,
+  "rough": 0.1
+ },
+ "wd_oak": {
+  "color": [
+   0.55,
+   0.36,
+   0.2
+  ],
+  "metal": 0.0,
+  "rough": 0.7
+ },
+ "wd_oak2": {
+  "color": [
+   0.46,
+   0.29,
+   0.16
+  ],
+  "metal": 0.0,
+  "rough": 0.7
+ },
+ "wd_pale": {
+  "color": [
+   0.85,
+   0.82,
+   0.78
+  ],
+  "metal": 0.0,
+  "rough": 0.6
+ },
+ "wd_paper": {
+  "color": [
+   0.97,
+   0.95,
+   0.88
+  ],
+  "metal": 0.0,
+  "rough": 0.9
+ },
+ "wd_peach": {
+  "color": [
+   0.72,
+   0.38,
+   0.28
+  ],
+  "metal": 0.0,
+  "rough": 0.22
+ },
+ "wd_petal_w": {
+  "color": [
+   0.97,
+   0.95,
+   1.0
+  ],
+  "metal": 0.0,
+  "rough": 0.7
+ },
+ "wd_petal_y": {
+  "color": [
+   1.0,
+   0.85,
+   0.2
+  ],
+  "metal": 0.0,
+  "rough": 0.7
+ },
+ "wd_plaster": {
+  "color": [
+   0.92,
+   0.88,
+   0.78
+  ],
+  "metal": 0.0,
+  "rough": 0.9
+ },
+ "wd_porcelain": {
+  "color": [
+   0.98,
+   0.97,
+   0.97
+  ],
+  "metal": 0.0,
+  "rough": 0.15
+ },
+ "wd_rock": {
+  "color": [
+   0.42,
+   0.33,
+   0.42
+  ],
+  "metal": 0.0,
+  "rough": 0.9
+ },
+ "wd_silver": {
+  "color": [
+   0.78,
+   0.85,
+   0.95
+  ],
+  "metal": 0.85,
+  "rough": 0.2
+ },
+ "wd_sunstone": {
+  "color": [
+   0.8,
+   0.64,
+   0.44
+  ],
+  "metal": 0.0,
+  "rough": 0.2
+ },
+ "wd_teal": {
+  "color": [
+   0.06,
+   0.42,
+   0.5
+  ],
+  "metal": 0.0,
+  "rough": 0.3
+ },
+ "wd_velvet_moon": {
+  "color": [
+   0.12,
+   0.1,
+   0.5
+  ],
+  "metal": 0.0,
+  "rough": 0.95
+ },
+ "wd_velvet_sun": {
+  "color": [
+   0.42,
+   0.05,
+   0.08
+  ],
+  "metal": 0.0,
+  "rough": 0.95
+ },
+ "wd_white": {
+  "color": [
+   0.96,
+   0.96,
+   0.94
+  ],
+  "metal": 0.0,
+  "rough": 0.4
+ }
+}

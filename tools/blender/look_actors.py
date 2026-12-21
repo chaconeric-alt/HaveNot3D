@@ -15,7 +15,7 @@ import actors
 OUT = '/tmp/look'
 for mod, table in (('actors2', 'ACTORS2'), ('actors_robotorium', 'ACTORS_ROBOTORIUM'), ('actors_robotorium_b', 'ACTORS_ROBOTORIUM_B'),
                    ('actors_robotorium_folk', 'ACTORS_ROBOTORIUM_FOLK'), ('actors_robotorium_eggs', 'ACTORS_ROBOTORIUM_EGGS'),
-                   ('actors_robotorium_gallery', 'ACTORS_ROBOTORIUM_GALLERY')):
+                   ('actors_robotorium_gallery', 'ACTORS_ROBOTORIUM_GALLERY'), ('actors_wonders', 'ACTORS_WONDERS')):
     try:
         actors.ACTORS.update(getattr(importlib.import_module(mod), table))
     except ImportError as e:                         # (a module not written yet)

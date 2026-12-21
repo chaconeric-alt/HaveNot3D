@@ -294,3 +294,5 @@ func war(ef: Dictionary, _ctx: Dictionary) -> void:
 	for other in (on if on is Array else [on]):
 		Factions.declare(str(ef.get("side", "")), str(other), ef.get("type", "war") == "war")
 	ActorFoes.refresh(level)
+	if ef.get("type", "war") == "peace":
+		ActorFoes.stand_down(level)
